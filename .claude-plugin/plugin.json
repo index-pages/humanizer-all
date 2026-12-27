@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "humanizer-all",
   "description": "Edit machine-sounding text in 33 languages so it reads like a careful native writer, without changing what it says.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "author": {
     "name": "Index Pages",
     "url": "https://index-pages.com"

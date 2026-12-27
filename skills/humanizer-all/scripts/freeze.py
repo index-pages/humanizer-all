@@ -88,6 +88,16 @@ def extract(text):
     return found
 
 
+def resolve_lang(code):
+    """Accept the same language tags as scan.py (pt-BR, zh_TW, nb)."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    try:
+        from scan import resolve_lang as resolve
+    except ImportError:
+        return code.strip().lower().replace("_", "-")
+    return resolve(code)[0]
+
+
 def load_pack(lang):
     path = Path(__file__).resolve().parent.parent / "rules" / (lang + ".json")
     if not path.is_file():
@@ -171,7 +181,7 @@ def main():
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     original, edited = read_text(args.original), read_text(args.edited)
     diff = compare(extract(original), extract(edited))
-    warnings = word_warnings(args.lang.lower(), original, edited) \
+    warnings = word_warnings(resolve_lang(args.lang), original, edited) \
         if args.lang else {}
     if args.json:
         json.dump({"tool": "humanizer-all freeze", "differences": diff,

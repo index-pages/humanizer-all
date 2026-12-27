@@ -197,6 +197,9 @@ without them.
   said is not the author's style. Where the language file lists varieties
   (Arabic, Chinese, Portuguese and others), pass `--variant`; without it
   the scanner assumes the main variety named in that file.
+  Common tags are understood in any case, with `-` or `_`: `zh`, `zh-CN`
+  (Simplified), `zh-TW`, `zh-HK` (Traditional, with that variety), `pt-BR`,
+  `pt-PT`, `nb`, `nn`, `en-US`, `fr-CA` and the like.
 - `freeze.py --lang <code> <original> <edited>` lists numbers, links, emails
   and code that differ between the two versions, and warns when the count of
   negation or certainty words changed. Exit code 0 means nothing countable

@@ -117,6 +117,68 @@ def prepare(text, pack):
     return text
 
 
+# Common codes for packs that are named differently here. The value is the
+# pack and, where the code implies one, the variety.
+ALIASES = {
+    "zh": ("zh-hans", None), "zh-cn": ("zh-hans", None),
+    "zh-sg": ("zh-hans", None), "zh-my": ("zh-hans", None),
+    "zh-tw": ("zh-hant", "tw"), "zh-hk": ("zh-hant", "hk"),
+    "zh-mo": ("zh-hant", "hk"),
+    "nb": ("no", "nb"), "nn": ("no", "nn"),
+    "in": ("id", None), "iw": ("he", None),
+}
+
+
+def resolve_lang(code):
+    """Map a language tag (pt-BR, zh_TW, nb, EN-us) to (pack, variety).
+
+    The variety is None when the tag names none; the pack's main variety
+    then applies. An unknown tag comes back unchanged, in lower case.
+    """
+    tag = code.strip().lower().replace("_", "-")
+    names = available()
+    if tag in names:
+        return tag, None
+    if tag in ALIASES:
+        return ALIASES[tag]
+    parts = tag.split("-")
+    # Region: two letters or three digits. Script subtags (four letters)
+    # carry no variety of their own, except for Chinese.
+    region = next((p for p in parts[1:]
+                   if re.fullmatch(r"[a-z]{2}|\d{3}", p)), None)
+    if parts[0] == "zh":
+        if "hant" in parts:
+            return "zh-hant", {"hk": "hk", "mo": "hk"}.get(region, region)
+        if "hans" in parts:
+            return "zh-hans", None
+    base = parts[0] + ("-" + region if region else "")
+    if base in ALIASES:
+        return ALIASES[base]
+    pack, variety = ALIASES.get(parts[0], (parts[0], None))
+    if pack not in names:
+        return tag, None
+    if not region or variety:
+        return pack, variety
+    known = pack_varieties(pack)
+    if region in known:
+        return pack, region
+    if pack == "pt":
+        return pack, "pt"
+    if pack == "ar" or not known:
+        return pack, None
+    # A region the pack has no rules for: pass it on, so that rules written
+    # for one named region stay quiet.
+    return pack, region
+
+
+def pack_varieties(name):
+    pack = json.loads((RULES_DIR / (name + ".json")).read_text(encoding="utf-8"))
+    found = set()
+    for rule in pack.get("rules", []):
+        found.update(rule.get("variants") or ())
+    return found
+
+
 def load_pack(lang):
     path = RULES_DIR / (lang.lower() + ".json")
     if not path.is_file():
@@ -263,7 +325,8 @@ def print_report(report, lang, limit):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     parser.add_argument("file", nargs="?", help="text file, or stdin")
-    parser.add_argument("--lang", help="language code, e.g. fr, pt, zh-hans")
+    parser.add_argument("--lang", help="language code, e.g. fr, pt, zh-hans; tags such "
+                             "as pt-BR, zh-TW or nb are understood")
     parser.add_argument("--variant",
                         help="regional variety, e.g. tw, hk, br, pt; rules "
                              "limited to other varieties are skipped")
@@ -281,13 +344,15 @@ def main():
         return
     if not args.lang:
         parser.error("--lang is required (see --list)")
-    pack, compiled = load_pack(args.lang)
-    report = scan(read_text(args.file), compiled, pack, args.variant)
+    lang, variety = resolve_lang(args.lang)
+    pack, compiled = load_pack(lang)
+    report = scan(read_text(args.file), compiled, pack,
+                  args.variant or variety)
     if args.json:
         json.dump(report, sys.stdout, ensure_ascii=False, indent=2)
         print()
     else:
-        print_report(report, args.lang, args.max_hits)
+        print_report(report, lang, args.max_hits)
 
 
 if __name__ == "__main__":
