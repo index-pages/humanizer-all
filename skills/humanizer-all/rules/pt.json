@@ -1,0 +1,752 @@
+{
+ "lang": "pt",
+ "default_variant": "br",
+ "frozen": {
+  "negation": [
+   "não",
+   "nem",
+   "nunca",
+   "jamais",
+   "ninguém",
+   "nenhum",
+   "nenhuma",
+   "sem"
+  ],
+  "hedges": [
+   "talvez",
+   "pode",
+   "podem",
+   "poderá",
+   "poderia",
+   "poderiam",
+   "provavelmente",
+   "possivelmente",
+   "aparentemente",
+   "parece",
+   "parecem",
+   "cerca de",
+   "aproximadamente",
+   "quase",
+   "em geral",
+   "costuma",
+   "costumam"
+  ],
+  "limits": [
+   "até",
+   "no máximo",
+   "no mínimo",
+   "pelo menos",
+   "ao menos",
+   "apenas",
+   "só",
+   "somente",
+   "mais de",
+   "menos de",
+   "exceto",
+   "salvo",
+   "desde que",
+   "a menos que",
+   "a não ser que",
+   "a partir de"
+  ]
+ },
+ "rules": [
+  {
+   "id": "pt-01",
+   "name": "announcing formula",
+   "pattern": "\\b(?:vale|cabe|cumpre|convém|é (?:importante|fundamental|essencial|necessário|crucial))\\s+(?:ressaltar|destacar|salientar|mencionar|notar|frisar|observar|referir|registrar|registar|realçar|sublinhar)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut the frame and keep the claim. Legal and academic text may keep one."
+  },
+  {
+   "id": "pt-02",
+   "name": "opening that fits any subject",
+   "pattern": "\\b(?:em um|num) mundo (?:cada vez mais|em constante)\\b|\\bn[oa] (?:cenário|panorama) (?:atual|contemporâneo|digital)\\b|\\bna era digital\\b|\\bno mundo digital de hoje\\b|\\bdesde os primórdios\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Start at the first concrete sentence. Fine in front of a dated comparison."
+  },
+  {
+   "id": "pt-03",
+   "name": "gerund tail praising an abstract noun",
+   "pattern": ",\\s+(?:destacando|ressaltando|evidenciando|reforçando|refletindo|simbolizando|demonstrando|consolidando|sublinhando|reafirmando)\\s+(?:\\w+\\s+){0,3}(?:compromisso|importância|papel|posição|relevância|força|potencial|liderança|necessidade|excelência|dedicação)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut the tail, or give a real claim its own finite verb."
+  },
+  {
+   "id": "pt-04",
+   "name": "not just X",
+   "pattern": "\\bnão (?:é|são|se trata) (?:de )?(?:apenas|só|somente|meramente)\\b[^.!?;\\n]{1,100}(?:,\\s*mas\\b|[,.;:–—]\\s*(?:é|são|trata-se)\\b)|\\bnão se trata de\\b[^.!?\\n]{1,60}[,.;]\\s*(?:mas|trata-se|é)\\b|\\bvai (?:muito )?além d[eoa]s? (?:um|uma|simples|mero|mera)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One real contrast is fine. Cut it when nobody claimed X. The scan lists only the pairs with both halves."
+  },
+  {
+   "id": "pt-05",
+   "name": "não é sobre X, é sobre Y",
+   "pattern": "\\bnão é sobre\\b[^\\n]{1,80}?\\bé sobre\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Calque of 'it's not about'. State Y with a verb. Subject matter (o filme é sobre) is fine."
+  },
+  {
+   "id": "pt-06",
+   "name": "telemarketing gerund",
+   "pattern": "\\b(?:vou|vai|vamos|vão) estar (?!lindo\\b|quando\\b|segundo\\b)\\w+ndo\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "vou estar enviando > vou enviar. Fine for an action in progress at that future moment.",
+   "variants": [
+    "br"
+   ]
+  },
+  {
+   "id": "pt-07",
+   "name": "verb dressed up to avoid 'é'",
+   "pattern": "\\b(?:configuram?|constituem|constitui|apresentam?|consolidam?|afiguram?)-se como\\b|\\bse (?:configuram?|constituem|constitui|consolidam?|afiguram?) como\\b|\\bdespontam? como\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Usually é, tem or fica. Legal definitions keep the formal verb."
+  },
+  {
+   "id": "pt-08",
+   "name": "inflated role or milestone",
+   "pattern": "\\b(?:papel|momento|marco) (?:crucial|fundamental|vital|decisivo)\\b|\\bdivisor de águas\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what it does or what changed. marco legal, marco regulatório and dated history are fine."
+  },
+  {
+   "id": "pt-09",
+   "name": "calqued English idiom",
+   "pattern": "\\bmudança de jogo\\b|\\bao próximo nível\\b|\\b(?:desbloque(?:ar|ie|ia)|destrav(?:ar|e|a)) (?:todo )?(?:o|seu) (?:seu |teu )?potencial\\b|\\bnavegar (?:pel[oa]s|[oa]s) (?:desafios|complexidades)\\b|\\bestar na mesma página\\b|\\blembrete gentil\\b|\\b(?:rica|vibrante) tapeçaria\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Restate the meaning in ordinary Portuguese."
+  },
+  {
+   "id": "pt-10",
+   "name": "no final do dia, as a figure of speech",
+   "pattern": "\\bno final do dia,",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Fine when it means the evening. Otherwise cut, or use no fim das contas."
+  },
+  {
+   "id": "pt-11",
+   "name": "translated e-mail opener",
+   "pattern": "\\bespero que (?:est[ea]|ess[ea]) (?:e-?mail|mensagem) (?:[oa]s? |te )?encontre\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Use a native greeting: Bom dia, tudo bem? (BR) or a plain Bom dia (PT)."
+  },
+  {
+   "id": "pt-12",
+   "name": "endereçar a problem",
+   "pattern": "\\bendereç(?:ar|amos|ou|a|am|ando) (?:\\w+ )?(?:problemas?|desafios?|quest(?:ão|ões)|preocupaç(?:ão|ões))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Tratar, resolver or enfrentar. endereçar is for letters."
+  },
+  {
+   "id": "pt-13",
+   "name": "officialese",
+   "pattern": "\\b(?:outrossim|destarte|mister se faz|nesse diapasão|no que tange|no tocante a|venho por meio dest[ea]|supracitad[oa]s?|cumpre-(?:me|nos))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Normal in petitions, contracts and official letters. Elsewhere use the plain word or cut."
+  },
+  {
+   "id": "pt-14",
+   "name": "chat reply left in the text",
+   "pattern": "\\b(?:espero ter ajudado|espero que isso ajude|(?:ótima|excelente) pergunta!|como (?:um )?modelo de linguagem|minha última atualização|(?:gostaria|quer|deseja) que eu (?:ajuste|adapte|crie|elabore|reescreva|aprofunde))",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Delete."
+  },
+  {
+   "id": "pt-15",
+   "name": "tool trace",
+   "pattern": "oaicite|citeturn\\d|\\bcontentReference\\b|:contentReference\\[",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Delete the trace, keep the link target."
+  },
+  {
+   "id": "pt-16",
+   "name": "unfilled placeholder",
+   "pattern": "\\[(?:seu|sua|o seu|a sua|o teu|a tua|inserir|insira|nome d[aeo])\\b[^\\]\\n]{0,40}\\](?!\\()",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Ask for the value. Fine in a real template."
+  },
+  {
+   "id": "pt-17",
+   "name": "unnamed authority",
+   "pattern": "\\b(?:especialistas|estudos|pesquisas|analistas) (?:afirmam|apontam|indicam|mostram|dizem|acreditam|sugerem|destacam|revelam)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the source if the text has it. Fine when the source follows in the next sentence."
+  },
+  {
+   "id": "pt-18",
+   "name": "generic hopeful closer",
+   "pattern": "\\bfuturo (?:é|parece|se mostra|mostra-se) (?:muito )?promissor\\b|\\bfuturo promissor\\b|\\bo céu é o limite\\b|\\bas possibilidades são infinitas\\b|\\bsó o tempo dirá\\b|\\bestamos apenas (?:começando|a começar|no começo)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut, and end on the last fact."
+  },
+  {
+   "id": "pt-19",
+   "name": "question answered by its own author",
+   "pattern": "(?:^|(?<=[.!?…]))[ \\t]*(?:E )?[oa] (?:resultado|segredo|problema|solução|resposta|desafio|detalhe|melhor parte|impacto|motivo|diferença|truque|pegadinha)\\?[ \\t\\n]+\\S",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Merge into one statement. Fine in FAQs and scripts."
+  },
+  {
+   "id": "pt-20",
+   "name": "staged reveal",
+   "pattern": "\\bé (?:aqui|aí) que (?:tudo muda|as coisas mudam|a mágica)|\\be isso muda tudo\\b|\\bo que ninguém te conta\\b|\\bsem mais delongas\\b|\\bvamos mergulhar\\b|\\bneste artigo,? (?:vamos|iremos|você vai|exploraremos)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Drop the drum roll, state the thing."
+  },
+  {
+   "id": "pt-21",
+   "name": "announced conclusion",
+   "pattern": "^(?:em suma|em resumo|em conclusão|em síntese|concluindo|resumindo|diante do exposto|para concluir|conclui-se que)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut if it repeats. Fine in papers and legal opinions."
+  },
+  {
+   "id": "pt-22",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:pode(?:m|rá|ria)?|talvez) (?:\\w+ ){0,2}(?:eventualmente|potencialmente|possivelmente|talvez)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep exactly one hedge, never zero."
+  },
+  {
+   "id": "pt-23",
+   "name": "paragraphs that open on a connective",
+   "pattern": "^(?:além disso|além do mais|ademais|adicionalmente|nesse sentido|neste sentido|nesse contexto|neste contexto|dessa forma|desta forma|diante disso|sendo assim|por conseguinte|por outro lado|no entanto|portanto|por fim)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Three or more in a short text. Join the sentences or drop the empty links; keep real cause and contrast.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "pt-24",
+   "name": "dash density",
+   "pattern": "(?<=[^\\s—–]) [—–] (?=\\S)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Many asides between dashes. Keep the ones that earn it; dialogue and paired asides are native usage.",
+   "min_hits": 4,
+   "max_per_1000": 12.0
+  },
+  {
+   "id": "pt-25",
+   "name": "double hyphen used as a dash",
+   "pattern": "(?<=\\w) -- (?=\\w)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Use one travessão.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-26",
+   "name": "comma before the last item of a simple list",
+   "pattern": "\\b[^\\W\\d_]+, (?:[^\\W\\d_]+ ){0,2}[^\\W\\d_]+, (?:e|ou) (?!(?:se|de|não|é|tudo|\\w+ndo)\\b)[^\\W\\d_]+(?: [^\\W\\d_]+)?(?=[.;!?\\n]|$)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Remove it, unless e joins two clauses or closes an aside."
+  },
+  {
+   "id": "pt-27",
+   "name": "full stop inside a partial quotation",
+   "pattern": "[^\\W\\d_]\\s[\\\"“«][a-zà-ÿ][^\\\"”»\\n]{0,60}\\.[\\\"”»]",
+   "flags": "",
+   "severity": "weak",
+   "note": "Move the stop outside the quotation marks. A full quoted sentence keeps its own."
+  },
+  {
+   "id": "pt-28",
+   "name": "Title Case heading, small words included",
+   "pattern": "^#{1,6}\\s.*[^\\s:.?!–—]\\s(?:De|Da|Do|Das|Dos|Para|Com|Em|No|Na|E)\\s+[A-ZÀ-Ý]",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Sentence case. Names of works and brands stay."
+  },
+  {
+   "id": "pt-29",
+   "name": "capitalised month",
+   "pattern": "\\b(?!25 de Abril|7 de Setembro|1º? de Maio|15 de Novembro|5 de Outubro)\\d{1,2}º? de (?:Janeiro|Fevereiro|Março|Abril|Maio|Junho|Julho|Agosto|Setembro|Outubro|Novembro|Dezembro)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Lower case. Street names and holidays keep it. In a Portugal text first see whether the author uses the older spelling.",
+   "variants": [
+    "br"
+   ]
+  },
+  {
+   "id": "pt-30",
+   "name": "English number format",
+   "pattern": "(?<![\\d.,])\\d{1,3}(?:,\\d{3})+\\.\\d+\\b|(?<![\\d.,])\\d{1,3}(?:,\\d{3}){2,}(?![\\d,])",
+   "flags": "",
+   "severity": "strong",
+   "note": "1,234.50 > 1.234,50 (BR) or 1234,50 (PT). Leave code and versions."
+  },
+  {
+   "id": "pt-31",
+   "name": "decimal point in a percentage",
+   "pattern": "(?<![\\d.,])\\d{1,3}\\.\\d{1,2}\\s?%",
+   "flags": "",
+   "severity": "medium",
+   "note": "Decimal comma: 7,3%."
+  },
+  {
+   "id": "pt-32",
+   "name": "month-first date",
+   "pattern": "(?<![\\d/])(?:0?[1-9]|1[0-2])/(?:1[3-9]|2\\d|3[01])/(?:\\d{4}|\\d{2})(?![\\d/])",
+   "flags": "",
+   "severity": "strong",
+   "note": "Day first. Check the source before changing."
+  },
+  {
+   "id": "pt-33",
+   "name": "am/pm time",
+   "pattern": "\\b\\d{1,2}(?::\\d{2})?\\s?[ap]\\.?m\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "24-hour clock: 14h30."
+  },
+  {
+   "id": "pt-34",
+   "name": "Brazilian word in a Portugal text",
+   "pattern": "\\b(?:usuári[oa]s?|ônibus|caminh(?:ão|ões)|engajamento|gerenci(?:ar|amento)|planejamento|aplicativos?|equipes?|esportes?|esportiv[oa]s?|bilh(?:ão|ões)|mídias?|gêneros?|prêmios?|bebês?|(?-i:[a-zà-ÿ]\\w*[ôê][mn]ic[oa]s?)|registros?|contatos?)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Applies only if the target is Portugal. Names, titles and quotes stay.",
+   "variants": [
+    "pt"
+   ]
+  },
+  {
+   "id": "pt-35",
+   "name": "European word in a Brazil text",
+   "pattern": "\\b(?:utilizador(?:es|as?)?|telemóve(?:l|is)|ecrãs?|autocarros?|cami(?:ão|ões)|equipas?|ficheiros?|contactos?|planeamento|desporto|desportiv[oa]s?|receç(?:ão|ões)|géneros?|prémios?|bebés?|\\w+[óé][mn]ic[oa]s?|registos?|factos?|\\w{2,}ámos)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Applies only if the target is Brazil. Names and quotes stay.",
+   "variants": [
+    "br"
+   ]
+  },
+  {
+   "id": "pt-36",
+   "name": "Brazilian progressive in a Portugal text",
+   "pattern": "\\b(?:estou|estás|está|estamos|estão|estava|estavas|estavam|estávamos) (?!lindo\\b|quando\\b|segundo\\b)\\w+ndo\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "está fazendo > está a fazer. Applies only if the target is Portugal. Names and quotes stay. Southern and island speech keeps the gerund.",
+   "variants": [
+    "pt"
+   ]
+  },
+  {
+   "id": "pt-37",
+   "name": "European progressive in a Brazil text",
+   "pattern": "\\b(?:estou|estás|está|estamos|estão|estava|estavas|estavam|estávamos) a (?!(?:par|bar|mar|lugar|mulher|qualquer|militar|familiar|popular)\\b)\\w{2,}(?:ar|er|ir)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "está a fazer > está fazendo. Applies only if the target is Brazil. Names and quotes stay.",
+   "variants": [
+    "br"
+   ]
+  },
+  {
+   "id": "pt-38",
+   "name": "sentence opening on a pronoun in a Portugal text",
+   "pattern": "(?:^|(?<=[.!?]))[ \\t]*(?:Me|Te|Lhe)\\s+[a-zà-ÿ]+",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Me diga > Diga-me. Applies only if the target is Portugal. Names and quotes stay.",
+   "variants": [
+    "pt"
+   ]
+  },
+  {
+   "id": "pt-39",
+   "name": "mesoclisis in a Brazil text",
+   "pattern": "\\b\\w+-(?:me|te|se|lhes?|nos|l?[oa]s?)-(?:ei|ás|á|emos|ão|ia|iam|íamos)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "enviar-lhe-emos > vamos enviar. Formal and legal text may keep it.",
+   "variants": [
+    "br"
+   ]
+  },
+  {
+   "id": "pt-40",
+   "name": "cluster of prestige words",
+   "pattern": "\\b(?:crucia(?:l|is)|robust[oa]s?|abrangentes?|holístic[oa]s?|inovador(?:a|es|as)?|disruptiv[oa]s?|revolucionári[oa]s?|transformador(?:a|es|as)?|imperdíve(?:l|is)|alavanc(?:ar|a|am|ando)|potencializ(?:ar|a|am|ando)|potenciar|impulsion(?:ar|a|am|ando)|otimiz(?:ar|a|am|ando)|aprimor(?:ar|a|am|ando)|sinergias?|ecossistemas?|jornadas?|multifacetad[oa]s?|significativamente|verdadeiramente|extremamente)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Each is a real word; the density is the problem. Name the feature or cut. Technical senses stay.",
+   "min_hits": 4,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "pt-41",
+   "name": "Brazilian and European forms in one text",
+   "pattern": "\\b(?:usuári[oa]s?|ônibus|planejamento|gerenciamento|bilh(?:ão|ões)|(?:estou|estás|está|estamos|estão|estava|estavas|estavam|estávamos) (?!lindo\\b|quando\\b|segundo\\b)\\w+ndo)\\b(?=[\\s\\S]*\\b(?:utilizador(?:es)?|telemóve(?:l|is)|ecrãs?|autocarros?|equipas|a equipa|ficheiros?|planeamento)\\b)|\\b(?:utilizador(?:es)?|telemóve(?:l|is)|ecrãs?|autocarros?|equipas|a equipa|ficheiros?|planeamento)\\b(?=[\\s\\S]*\\b(?:usuári[oa]s?|ônibus|planejamento|gerenciamento|bilh(?:ão|ões)|(?:estou|estás|está|estamos|estão|estava|estavas|estavam|estávamos) (?!lindo\\b|quando\\b|segundo\\b)\\w+ndo)\\b)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Settle the variety, then unify. Quotes, names and texts about both countries are exempt."
+  },
+  {
+   "id": "pt-42",
+   "name": "pronoun after the verb where it must go before",
+   "pattern": "\\b(?:não|nunca|ninguém|que|quando|também)\\s+\\w+(?<!r)-(?:me|te|se|lhes?|nos)\\b(?!-)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "não permite-me > não me permite, in both varieties. An infinitive (não deixá-lo) is fine."
+  },
+  {
+   "id": "pt-43",
+   "name": "você spelled out in a Portugal text",
+   "pattern": "\\bvocês?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Drop the pronoun and keep the third-person verb. Fine in dialogue.",
+   "min_hits": 2,
+   "variants": [
+    "pt"
+   ]
+  },
+  {
+   "id": "pt-44",
+   "name": "heading with every main word capitalised",
+   "pattern": "^#{1,6}\\s+(?=\\S+.*\\s[A-ZÀ-Ý][a-zà-ÿ]{3,}.*\\s[A-ZÀ-Ý][a-zà-ÿ]{3,})\\S+(?:\\s+(?:[A-ZÀ-Ý][\\w-]*:?|[a-zà-ÿ]{1,4})){3,}[?!]?$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Sentence case, unless the heading is a name."
+  },
+  {
+   "id": "pt-45",
+   "name": "brochure praise",
+   "pattern": "\\bde tirar o fôlego\\b|\\bexperiência (?:única|inesquecível)\\b|\\b(?:sob|à) medida para (?:as )?(?:suas|tuas) necessidades\\b|\\belevar? (?:\\w+ )?a (?:um )?(?:outro|novo) patamar\\b|\\bnão perca (?:a|essa|esta) oportunidade\\b|\\bmarca indelével\\b|\\blegado duradouro\\b|\\bem constante evolução\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Replace with the concrete feature, or cut."
+  },
+  {
+   "id": "pt-46",
+   "name": "permite que você",
+   "pattern": "\\bpermit(?:e|em|indo) que você\\b|\\bvocê pode\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Repeated 'allows you to'. Use the imperative or the plain verb; keep real permissions.",
+   "min_hits": 3,
+   "max_per_1000": 6.0,
+   "variants": [
+    "br"
+   ]
+  },
+  {
+   "id": "pt-47",
+   "name": "o mesmo used as a pronoun",
+   "pattern": "(?:\\be|\\bpois|\\bque|,) [oa]s? mesm[oa]s? (?:será|serão|foi|foram|deve|devem|está|estão|encontra|encontram)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use o, a, ele, or repeat the noun. Quoted rules stay."
+  },
+  {
+   "id": "pt-48",
+   "name": "staged sincerity",
+   "pattern": "\\bvou ser (?:bem |muito )?(?:honest[oa]|sincer[oa])\\b|\\bsejamos honestos\\b|\\bnão vou mentir\\b|\\ba verdade é que\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Cut before something ordinary. Fine for a real admission or in speech.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-49",
+   "name": "slogan fragment",
+   "pattern": "(?:^|(?<=[.!?…]))[ \\t\\n]*(?:Simples assim|E (?:está|tá) tudo bem|E ponto(?: final)?)\\.",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Join it to the sentence before, or cut."
+  },
+  {
+   "id": "pt-50",
+   "name": "bold label on every bullet",
+   "pattern": "^\\s*(?:[-*•]|\\d+\\.)\\s+(?:[^\\w\\s*]+\\s*)?\\*\\*[^*\\n]{2,50}\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Write it as prose or plain bullets. Fine in documentation and comparisons.",
+   "min_hits": 3
+  },
+  {
+   "id": "pt-51",
+   "name": "emoji used as a bullet",
+   "pattern": "^\\s*(?:[-*]\\s+)?[🚀✅💡🔥✨📌👉🎯🌟⚡]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Remove unless the author writes this way.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-52",
+   "name": "series of gerund tails",
+   "pattern": ",\\s+(?:destacando|ressaltando|evidenciando|reforçando|refletindo|demonstrando|consolidando|sublinhando|reafirmando|garantindo|promovendo|proporcionando|permitindo|impulsionando|otimizando|contribuindo para)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Several sentences end on a gerund. Fine for manner or a real result; give the others a finite verb or cut.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "pt-53",
+   "name": "range without a scale",
+   "pattern": "\\b(?:desde|(?:vai|vão|variam?|abrangem?|abordam?) (?:desde |d[eoa]s? ))[^.!?\\n]{3,60} (?:a|à|ao|às|aos|até) [^.!?\\n]{2,60}, passando (?:por|pel[oa]s?)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "List the items, or say what the range measures. Routes, dates and sizes are real ranges."
+  },
+  {
+   "id": "pt-54",
+   "name": "list written out as prose",
+   "pattern": "(?:^|(?<=[.!?] ))(?:O|Um) (?:primeiro|segundo|terceiro|quarto|quinto) (?:aspecto|aspeto|ponto|fator|elemento|pilar|benefício)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Make it a real list, or join the items in one sentence.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-55",
+   "name": "knowledge-gap filler",
+   "pattern": "\\b(?:com base nas informações (?:disponíveis|a que tenho acesso)|não há informações (?:públicas|disponíveis|suficientes) sobre|(?:embora|ainda que) (?:os |as )?(?:detalhes|informações)(?: \\w+){0,6} (?:escass[oa]s|limitad[oa]s)|mantém uma vida discreta)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut the guess or say what the source does not show. A researcher's stated limit stays."
+  },
+  {
+   "id": "pt-56",
+   "name": "insider framing",
+   "pattern": "\\bo que (?:quase ninguém|poucos|poucas pessoas|a maioria não) (?:te |lhe )?(?:contam?|dizem?|sabem?)\\b|\\b(?:poucos|pouca gente|poucas pessoas) sabem?,? mas\\b|\\bo erro que \\d+ ?% d|\\ba verdade que (?:ninguém|a indústria|o mercado) \\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the fact. Keep it if the text shows that others did miss it."
+  },
+  {
+   "id": "pt-57",
+   "name": "staged reveal with a colon",
+   "pattern": "\\beis (?:a questão|o ponto|o detalhe|o segredo|a virada|o problema)\\b|\\b(?:a grande sacada|o grande segredo|o plot twist|o pulo do gato) é\\b|\\b(?:mas )?aqui está o (?:detalhe|ponto|segredo|problema)\\b|\\be é (?:aqui|aí|exatamente aí|justamente aí) que entra\\b|\\baqui mora o perigo\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say the thing itself. One real surprise may stay."
+  },
+  {
+   "id": "pt-58",
+   "name": "invitation to imagine",
+   "pattern": "\\b(?:imagine|imaginem|imagina|visualize) (?:um|uma) (?:mundo|futuro|cenário|realidade|dia) (?:onde|em que|no qual)\\b|\\be se eu (?:te|lhe) (?:dissesse|contasse)\\b|\\bo futuro já chegou\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the hypothesis or start with the subject. Fine when the scene is used later."
+  },
+  {
+   "id": "pt-59",
+   "name": "generic engagement ending",
+   "pattern": "\\b(?:salv[ea]|guard[ea]) (?:este|esse) post\\b|\\b(?:comente|comenta|conte|conta|deixe|deixa)(?: \\w+){0,5} n[oa]s? (?:comentários|caixa de comentários)\\b|\\b(?:compartilhe|compartilha|partilhe|partilha) com (?:quem|alguém)\\b|\\bmarque (?:aqui )?(?:um|aquele|aquela) \\w+\\b(?= que)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Cut, or ask one question the author wants answered. Fine as a requested call to action.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-60",
+   "name": "announced simple truth",
+   "pattern": "\\ba (?:verdade|realidade|resposta) é (?:bem |muito |mais )?simples\\b|\\b(?:no fundo|no fim|no final),? tudo se resume\\b|\\b(?:a verdadeira (?:questão|pergunta)|o que realmente importa) é\\b|\\bem sua essência\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Drop the frame and state the point."
+  },
+  {
+   "id": "pt-61",
+   "name": "benefit with the cost denied",
+   "pattern": "\\bsem (?:abrir mão d|comprometer|sacrificar|perder em) ?(?:[oa]s?|e)? ?(?:sua |seu )?(?:qualidade|segurança|desempenho|performance|conforto|estilo|privacidade|precisão)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Say how it is achieved, or state the claim plainly. Never drop it silently."
+  },
+  {
+   "id": "pt-62",
+   "name": "played down, then inflated",
+   "pattern": "\\b(?:embora|ainda que|apesar de) (?:possa )?pare(?:ça|cer) (?:algo |um \\w+ |uma \\w+ )?(?:simples|óbvi[oa]|básic[oa]|pequen[oa]|banal)\\b|\\bà primeira vista\\b[^.!?\\n]{1,90}\\bmas,? na (?:verdade|realidade)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Keep the half that is true; keep both when the contrast is real."
+  },
+  {
+   "id": "pt-63",
+   "name": "revolution announced",
+   "pattern": "\\bmudanças? de paradigma\\b|\\bredefin(?:e|em|ir|indo|iu|iram) (?:completamente |por completo )?(?:a forma|a maneira|o modo|o conceito|o futuro|os limites|os padrões)\\b|\\b(?:transform|revolucion|reinvent)(?:a|am|ou|aram|ando|ar) (?:\\w+mente |por completo )?(?:a forma|a maneira|o modo) (?:como|de|com que)\\b|\\bmold(?:a|am|ando|ar) o futuro\\b|\\bprepara(?:ndo|r)? o terreno para (?:um|uma)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what changed and for whom. A named author's thesis stays."
+  },
+  {
+   "id": "pt-64",
+   "name": "filler phrase",
+   "pattern": "\\b(?:tem|têm|possui|possuem) a capacidade de\\b|\\b(?:neste|nesse) momento atual\\b|\\bno presente momento\\b|\\bna eventualidade de\\b|\\bdevido ao facto de\\b|\\bdevido ao fato de\\b|\\b(?:com o intuito|com o fito|no sentido|com vistas|com o propósito) (?:de|a) \\w+r\\b|\\bfaz(?:em)?-se necessári[oa]s?\\b|\\bencontra(?:m)?-se disponíve(?:l|is)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "One word does it: pode, agora, se, porque, para, é preciso. Legal wording stays.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-65",
+   "name": "importance stamped on",
+   "pattern": "\\b(?:e|mas) (?:isso|isto|essa diferença|esse detalhe|esta diferença) importa\\b|\\bcada (?:detalhe|minuto|segundo) (?:importa|conta|faz (?:a |toda a )?diferença)\\b|\\be é (?:isso|isto|exatamente isso) que faz (?:toda )?a diferença\\b|\\bas implicações são (?:profundas|enormes|significativas)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Give the consequence or cut the verdict."
+  },
+  {
+   "id": "pt-66",
+   "name": "question used as a bridge",
+   "pattern": "(?:^|(?<=[.!?…] )|(?<=[.!?…]))(?:Mas,? |E,? |Então,? |Afinal,? |Mas afinal,? )?(?:[Oo] que (?:isso|isto|tudo isso) (?:significa|quer dizer|muda)|(?:[Pp]or que|[Pp]orque|[Pp]orque é que) (?:isso|isto) (?:é importante|importa|muda tudo))[^.!?\\n]{0,60}\\?",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Turn it into the answer. Fine in FAQs and headings."
+  },
+  {
+   "id": "pt-67",
+   "name": "countdown of fragments",
+   "pattern": "(?:^|(?<=[.!?…] ))(?:Sem|Nada de|Nenhuma?|Zero) [^.!?,\\n]{2,40}\\.\\s+(?:Sem|Nada de|Nenhuma?|Zero|Só|Apenas) [^.!?\\n]{2,60}[.!]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Join them in one sentence that says what there is."
+  },
+  {
+   "id": "pt-68",
+   "name": "product stepping on stage",
+   "pattern": "\\bdiga adeus (?:a|à|ao|às|aos)\\b|\\b(?:temos|tenho) o (?:enorme |grande )?prazer de (?:anunciar|apresentar)\\b|\\bé com (?:grande |imensa |muita )?(?:satisfação|prazer|alegria|orgulho|entusiasmo) que (?:anunciamos|apresentamos|compartilhamos|partilhamos|lançamos)\\b|\\bconheç[ao] (?:o seu novo|a sua nova|seu novo|sua nova)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what the thing is and does. One warm line in a personal note may stay."
+  },
+  {
+   "id": "pt-69",
+   "name": "common noun capitalised in the sentence",
+   "pattern": "(?:(?<=[a-zà-ÿ,] )|(?<=\\b[AO] ))(?:Inteligência Artificial|Marketing Digital|Transformação Digital|Aprendizado de Máquina|Aprendizagem Automática|Experiência do (?:Cliente|Usuário|Utilizador)|Redes Sociais|Recursos Humanos|Análise de Dados|Segurança da Informação)\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Lower case. Names of departments, courses and laws keep the capital.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-70",
+   "name": "arrow or symbol used as a bullet",
+   "pattern": "^[ \\t]*(?:[-*][ \\t]+)?[→➡➔▸▪►◆](?=\\s)|(?<=\\w) │ (?=\\w)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Plain bullets or commas. An arrow for a real sequence or result may stay.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-71",
+   "name": "bold scattered through prose",
+   "pattern": "(?<=[\\wà-ÿ,] )\\*\\*[^*\\n]{2,40}\\*\\*(?=[,.]? ?[a-zà-ÿ]|[.,])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Plain text. Interface labels, defined terms and warnings may stay.",
+   "min_hits": 4,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "pt-72",
+   "name": "same point restated",
+   "pattern": "\\b(?:em outras palavras|por outras palavras|dito de outr[oa] (?:modo|forma|maneira)|(?:isso|isto) significa que|ou seja|de fato,|trocando em miúdos)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Check whether the second version adds anything. A real definition stays.",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "pt-73",
+   "name": "calque that reads like subtitles",
+   "pattern": "\\baplic(?:ar|ou|ei|aram|am|ando) para (?:a |uma |o |um |as |os )?(?:vagas?|bolsas?|posiç(?:ão|ões)|empregos?|universidades?|estágios?)\\b|\\b(?:isso|isto) (?:ressoa|ressoou)\\b|\\bressoa(?:m|r)? (?:profundamente )?com\\b|\\bacionáve(?:l|is)\\b|\\bcorrer (?:um|o|esse|este) (?:experimento|teste)\\b|\\bcolocar de outra forma\\b|\\bfazer um impacto\\b|\\btomar vantagem d[eao]\\b|\\bpensar fora da caixa\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use the verb a native speaker would: candidatar-se, tocar, prático, rodar, dizer de outro jeito."
+  },
+  {
+   "id": "pt-74",
+   "name": "praise and small talk of a chat reply",
+   "pattern": "\\bvocê (?:está|tem) (?:absolutamente |coberto de |toda a |toda |total )(?:cert[oa]|razão)\\b|\\btens toda a razão[!,.]|\\b(?:excelente|ótima|ótimo|boa) (?:observação|ponto|questão|colocação)!|\\bfico feliz em (?:ajudar|poder ajudar)\\b|\\b(?:fique|sinta-se|esteja) (?:à vontade|livre) para (?:perguntar|adaptar|ajustar|personalizar|me perguntar)\\b|\\b(?:aqui está|aqui vai|segue abaixo|segue) (?:um|uma|o|a) (?:resumo|versão|texto|visão geral|sugestão|rascunho|legenda|panorama)(?: \\w+){0,3}:|\\bposso (?:criar|adaptar|expandir|gerar)(?: \\w+){1,6}\\?",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Delete. In a real message to a person, a short thank-you stays."
+  },
+  {
+   "id": "pt-75",
+   "name": "same opening three sentences running",
+   "pattern": "(?:^|(?<=[.!?] ))([A-ZÀ-Ý][a-zà-ÿ]{3,}) [^.!?\\n]+[.!?] \\1 [^.!?\\n]+[.!?] \\1 ",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Join the sentences or change the subject. Deliberate rhythm stays."
+  },
+  {
+   "id": "pt-76",
+   "name": "reputation in place of facts",
+   "pattern": "\\b(?:presença|atuação) (?:ativa|marcante|forte|constante) nas redes(?: sociais)?\\b|\\bamplamente reconhecid[oa]s?\\b|\\breferência (?:absoluta|incontornável|incontestável)\\b|\\b(?:ampla|grande) cobertura (?:da mídia|da imprensa|na imprensa|na mídia)\\b|\\bdestaque nos principais veículos\\b|\\bum dos (?:maiores|principais) (?:especialistas|nomes) do (?:setor|mercado|país)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what was reported, awarded or said. Named outlets are facts: do not cut them silently."
+  },
+  {
+   "id": "pt-77",
+   "name": "heading that fits any document",
+   "pattern": "^#{1,6}[ \\t]+(?:\\d+\\.?[ \\t]+)?(?:Introdução|Visão geral|Conclusão|Considerações finais|Pontos principais|Benefícios|Vantagens|(?:Principais )?[Dd]esafios(?: e (?:perspectivas|perspetivas|oportunidades|soluções))?(?: futur[oa]s)?|Perspectivas futuras|O futuro d[eoa]s? [^\\n]{2,40})[ \\t]*$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Name what the section says. Papers and reports keep the standard headings.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-78",
+   "name": "answer that does not answer",
+   "pattern": "\\b(?:tudo )?depende (?:muito )?(?:do contexto|de (?:vários|diversos|uma série de|muitos) fatores)\\b|\\bnão existe (?:uma )?(?:resposta|solução|fórmula) (?:única|certa|mágica|pronta|universal)\\b|\\bhá (?:prós e contras|vários fatores a considerar)\\b|\\bcada caso é um caso\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Name the factors or give the answer the text already has.",
+   "min_hits": 2
+  },
+  {
+   "id": "pt-79",
+   "name": "stated moral",
+   "pattern": "(?:^|(?<=[.!?…] )|(?<=[.!?…]))(?:E )?(?:[Aa] (?:grande )?lição|[Oo] aprendizado|[Aa] moral(?: da história)?)(?: (?:que fica|aqui))?(?:\\?|:)|\\bfica a lição\\b|\\bpequen[oa]s (?:mudanças|passos|gestos|hábitos|ajustes|atitudes), grandes \\w+|\\bo que (?:isso|isto) me ensinou sobre\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Stop at the story or the result. Advice and teaching may state the point."
+  },
+  {
+   "id": "pt-80",
+   "name": "stock reaction before the fact",
+   "pattern": "\\bo que mais me (?:surpreendeu|impressionou|chamou a atenção|marcou) foi\\b|\\bfiquei fascinad[oa]\\b|\\bnão consigo parar de pensar\\b|\\b(?:confesso que )?me peguei pensando\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Keep it when the reaction is the author's and says something; otherwise give the fact.",
+   "min_hits": 2
+  }
+ ]
+}

@@ -1,0 +1,832 @@
+{
+ "lang": "ar",
+ "default_variant": "msa",
+ "strip": "ًٌٍَُِّْٰـ",
+ "frozen": {
+  "negation": [
+   "لا",
+   "ولا",
+   "فلا",
+   "لم",
+   "ولم",
+   "فلم",
+   "لن",
+   "ولن",
+   "فلن",
+   "ليس",
+   "وليس",
+   "ليست",
+   "وليست",
+   "غير",
+   "دون",
+   "بدون",
+   "مش",
+   "ومش",
+   "مفيش",
+   "مو"
+  ],
+  "hedges": [
+   "قد",
+   "ربما",
+   "وربما",
+   "لعل",
+   "يبدو",
+   "تبدو",
+   "يحتمل",
+   "يُحتمل",
+   "محتمل",
+   "ممكن",
+   "يمكن",
+   "على الأرجح",
+   "من المتوقع",
+   "يتوقع",
+   "يُتوقع",
+   "تقريبا",
+   "تقريبًا",
+   "تقريباً",
+   "حوالي",
+   "زهاء",
+   "بحسب",
+   "وفقا",
+   "وفقًا",
+   "وفقاً"
+  ],
+  "limits": [
+   "فقط",
+   "إلا",
+   "ما لم",
+   "بشرط",
+   "شريطة",
+   "باستثناء",
+   "على الأقل",
+   "على الأكثر",
+   "بحد أقصى",
+   "كحد أقصى",
+   "لا يزيد",
+   "لا تزيد",
+   "لا يقل",
+   "لا تقل",
+   "إذا",
+   "بس"
+  ]
+ },
+ "rules": [
+  {
+   "id": "ar-01",
+   "name": "Latin comma, semicolon or question mark after Arabic",
+   "pattern": "(?<=[\\u0621-\\u064A])[»\")]?[ ]?[,;?](?=\\s|$)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Use ، ؛ ؟ instead."
+  },
+  {
+   "id": "ar-02",
+   "name": "space before a punctuation mark",
+   "pattern": "(?<=[\\u0621-\\u064A»)])[ \\t]+[،؛؟!.:](?=\\s|$)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Close the gap: the mark follows the word directly. A common typing slip in people's texts too; fix it wherever it occurs."
+  },
+  {
+   "id": "ar-03",
+   "name": "no space after ، ؛ ؟",
+   "pattern": "[،؛؟](?=[\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Add one space after the mark."
+  },
+  {
+   "id": "ar-04",
+   "name": "single dash before a clause, repeated",
+   "pattern": "(?:^|(?<=[.؟!]\\s))(?:[^.؟!\\n—–]|\\.(?=\\S))*(?<=[\\u0621-\\u064A»)،])(?:\\s*—\\s*|\\s–\\s)(?=[\\u0621-\\u064A«(])(?:[^.؟!\\n—–]|\\.(?=\\S))*(?=[.؟!])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Replace a single dramatic dash with a comma, a colon or a full stop. A pair round a parenthetical is native and is not counted.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "ar-05",
+   "name": "Persian or Urdu letters or digits",
+   "pattern": "[\\u06CC\\u06A9\\u06F0-\\u06F9]",
+   "flags": "",
+   "severity": "strong",
+   "note": "Replace with ي ك and Arabic digits, except in Persian or Urdu quotations."
+  },
+  {
+   "id": "ar-06",
+   "name": "both digit sets in one text",
+   "pattern": "\\A(?=[\\s\\S]*[٠-٩])(?=[\\s\\S]*(?<![A-Za-z0-9\\-])[0-9]+(?![A-Za-z0-9]))\\s*\\S+",
+   "flags": "",
+   "severity": "medium",
+   "note": "Reported once at the top of the text. Follow the publication; codes, names and quotations may differ."
+  },
+  {
+   "id": "ar-07",
+   "name": "و written apart from its word",
+   "pattern": "(?<!\\S)و[ \\t]+(?=[\\u0621-\\u064A«])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Attach it: «والبيت». A common typing slip in people's texts too; fix it wherever it occurs. Ignore a list item labelled و."
+  },
+  {
+   "id": "ar-08",
+   "name": "تم / يتم + verbal noun, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:س?[يت]تم|تمت?)(?!\\s+(?:استخدام|نشر|إعادة\\s+نشر|التقاط|الحصول)[^.؟!\\n]{0,60}(?:بإذن|تصريح|ترخيص|رخصة))\\s+(?:ال)?[\\u0621-\\u064A]{3,}",
+   "flags": "",
+   "severity": "medium",
+   "note": "A1: use the active verb or the short passive (أُرسل). Fine when completion is the point.",
+   "min_hits": 3,
+   "max_per_1000": 10.0,
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-08b",
+   "name": "تم / يتم twice in one sentence",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:س?[يت]تم|تمت?)\\s+(?:ال)?[\\u0621-\\u064A]{3,}[^.؟!\\n]{1,80}?(?<![\\u0621-\\u064A])و(?:س?[يت]تم|تمت?)\\s+(?:ال)?[\\u0621-\\u064A]{3,}",
+   "flags": "",
+   "severity": "medium",
+   "note": "A1: one verb or a short passive can carry both actions (نُقل وأُبلغ).",
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-09a",
+   "name": "«قم بـ» imperative",
+   "pattern": "(?<![\\u0621-\\u064A])(?:قم|قومي|قوموا)\\s+ب[\\u0621-\\u064A]{3,}",
+   "flags": "",
+   "severity": "strong",
+   "note": "A2: use the imperative itself (افتح, not قم بفتح)."
+  },
+  {
+   "id": "ar-09b",
+   "name": "قام بـ + verbal noun, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:س?[يتن]قوم|يقومون|قام|قامت|قاموا|قمت|قمنا|القيام)\\s+ب(?!واجب|شيء|(?:ال)?أمر|(?:ال)?أمور|ذلك|تلك|هذا|هذه|(?:شكل|صورة|طريقة)(?![\\u0621-\\u064A])|كل(?![\\u0621-\\u064A])|أي(?![\\u0621-\\u064A])|ما(?![\\u0621-\\u064A])|دور|زيار|جول|عمل|أعمال|مهم|مهام|رحل|أعباء)[\\u0621-\\u064A]{3,}",
+   "flags": "",
+   "severity": "medium",
+   "note": "A2: use the verb itself. Fine for duties and roles.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "ar-10",
+   "name": "بشكل / بصورة / بطريقة + adjective, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:بشكل|بصورة|بطريقة(?!\\s+(?:[يت][\\u0621-\\u064A]*[\\u0621-\\u064A](?<!ة)(?![\\u0621-\\u064A])|لا(?![\\u0621-\\u064A]))))\\s+(?!غير(?![\\u0621-\\u064A]))[\\u0621-\\u064A]{3,}",
+   "flags": "",
+   "severity": "medium",
+   "note": "A3: an adverb, a حال or a more exact verb. One per page is ordinary.",
+   "min_hits": 3,
+   "max_per_1000": 7.0
+  },
+  {
+   "id": "ar-11",
+   "name": "الخاص بك for \"your\"",
+   "pattern": "(?<![A-Za-z] )(?<![\\u0621-\\u064A])(?:ال|لل)خاصة?\\s+ب(?:ك|كم|كن|نا|ي)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "A4: use a possessive suffix, unless خاص means private or a brand name follows."
+  },
+  {
+   "id": "ar-12a",
+   "name": "ليس مجرد X، بل Y",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:ليست?|لا\\s+[يت]عد|لم\\s+[يت]عد)\\s+مجرد(?![\\u0621-\\u064A])[^.؟!\\n]{2,90}(?<![\\u0621-\\u064A])(?:بل|وإنما|إنما)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "C4: say what it is. Fine when it corrects a belief the reader holds."
+  },
+  {
+   "id": "ar-12b",
+   "name": "ليس فقط / لا يقتصر على … بل",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:ليست?\\s+فقط|لا\\s+[يت]قتصر)(?![\\u0621-\\u064A])[^.؟!\\n]{2,90}(?<![\\u0621-\\u064A])(?:بل|وإنما|إنما)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "weak",
+   "note": "C4: often one plain clause with أيضًا does it. Common and fine for a real scope statement."
+  },
+  {
+   "id": "ar-13",
+   "name": "plays a pivotal role",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?[يت]?(?:لعب|ؤدي)ت?\\s+(?:[\\u0621-\\u064A]+\\s+){0,2}دورا\\s+(?:محوريا|حيويا|جوهريا|حاسما|فاعلا|بارزا|هاما|مهما|رئيسيا|أساسيا|كبيرا)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "C5: state the effect."
+  },
+  {
+   "id": "ar-14",
+   "name": "كلما said twice",
+   "pattern": "(?<![\\u0621-\\u064A])كلما(?![\\u0621-\\u064A])[^.؟!\\n]{2,80}(?<![\\u0621-\\u064A])كلما(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "A9: delete the second كلما.",
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-15",
+   "name": "opening that fits any article",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:في\\s+ظل\\s+(?:ال)?تطورات\\s+(?:المتسارعة|السريعة|المتلاحقة|التكنولوجية|التقنية|الرقمية)|في\\s+عالمنا\\s+(?:اليوم|المعاصر|الحديث|المتسارع|الرقمي)|في\\s+عالم\\s+اليوم|في\\s+عالم\\s+(?:سريع|متسارع|يتسارع)|في\\s+عصرنا\\s+(?:الحديث|الحالي|الرقمي)|في\\s+العصر\\s+الرقمي\\s+(?:الحالي|اليوم)|منذ\\s+فجر\\s+التاريخ)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "C1: cut and start with the first real fact."
+  },
+  {
+   "id": "ar-16",
+   "name": "announcing the sentence",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:تجدر\\s+الإشارة|من\\s+الجدير\\s+(?:بالذكر|بالإشارة)|مما\\s+لا\\s+شك\\s+فيه|من\\s+المهم\\s+(?:أن\\s+نلاحظ|أن\\s+نذكر|أن\\s+ندرك|الإشارة))(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "C2: cut the frame, keep the statement. Conventional in legal and academic text."
+  },
+  {
+   "id": "ar-17",
+   "name": "stock closer",
+   "pattern": "(?:^|(?<=[.!؟]\\s))و?(?:في\\s+الختام|ختاما|خلاصة\\s+القول|في\\s+الخلاصة)(?![\\u0621-\\u064A])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "C9: cut unless this is a speech or a study with a real conclusion."
+  },
+  {
+   "id": "ar-18",
+   "name": "moral or visionary ending",
+   "pattern": "(?<![\\u0621-\\u064A])(?:و?(?:يبقى|يظل|تبقى|تظل)\\s+(?:[\\u0621-\\u064A]+\\s+){1,4}(?:هو|هي)\\s+(?:المفتاح|الأساس|السر)|رحلة\\s+لا\\s+تنتهي|المستقبل\\s+(?:يحمل|يبدو\\s+واعدا))",
+   "flags": "",
+   "severity": "strong",
+   "note": "C9: end on the last fact."
+  },
+  {
+   "id": "ar-19",
+   "name": "stock connector at sentence start, repeated",
+   "pattern": "(?:^|(?<=[.!؟]\\s))و?(?:علاوة\\s+على\\s+ذلك|بالإضافة\\s+إلى\\s+ذلك|إضافة\\s+إلى\\s+ذلك|فضلا\\s+عن\\s+ذلك|في\\s+هذا\\s+(?:السياق|الصدد))",
+   "flags": "m",
+   "severity": "medium",
+   "note": "C3: name the real link (و، لكن، لأن) or drop it. Do not rotate synonyms.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "ar-20",
+   "name": "chatbot leftovers",
+   "pattern": "^\\s*(?:بالتأكيد|بالطبع)\\s*!|سؤال\\s+(?:رائع|ممتاز)\\s*!|(?<![\\u0621-\\u064A])(?:آمل|أتمنى)\\s+أن\\s+(?:يكون\\s+هذا|تكون\\s+هذه|أكون\\s+قد)\\s+(?:[\\u0621-\\u064A]+\\s+)?(?:مفيد|أفدت|ساعد)|إليك\\s+(?:النص|المقال|النسخة|الإجابة)(?![\\u0621-\\u064A])|هل\\s+ترغب\\s+في\\s+أن\\s+أ",
+   "flags": "m",
+   "severity": "strong",
+   "note": "C13: cut, unless a person is really replying."
+  },
+  {
+   "id": "ar-21",
+   "name": "translated marketing image",
+   "pattern": "[إأا]طل[اق][\\u0621-\\u064A]{0,3}\\s+العنان\\s+ل(?!خيال)|(?<![\\u0621-\\u064A])تسخير\\s+(?:إمكانات|إمكانيات|قوة)|(?<![\\u0621-\\u064A])المشهد\\s+(?:الرقمي|التقني|التكنولوجي)(?![\\u0621-\\u064A])|(?<![\\u0621-\\u064A])[يت]غير\\s+قواعد\\s+اللعبة|(?<![\\u0621-\\u064A])(?:التنقل|الإبحار)\\s+في\\s+(?:تحديات|التحديات|تعقيدات)|(?:ارتق|الارتقاء|انتقل|خذ)(?![\\u0621-\\u064A])[^.؟!\\n]{0,40}إلى\\s+المستوى\\s+التالي|(?<![\\u0621-\\u064A])(?:دعونا|دعنا)\\s+(?:نتعمق|نستكشف|نغوص)|(?<![\\u0621-\\u064A])(?:نسيج|فسيفساء)\\s+(?:غني|غنية)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "A10: say what the thing does. «أطلق العنان لخياله» is native."
+  },
+  {
+   "id": "ar-22",
+   "name": "two nouns sharing one genitive, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])ت[\\u0621-\\u064A]{2}ي[\\u0621-\\u064A]\\s+وت[\\u0621-\\u064A]{2}ي[\\u0621-\\u064A]\\s+ال[\\u0621-\\u064A]+",
+   "flags": "",
+   "severity": "weak",
+   "note": "A5: accepted usage; «تصميم الموقع وتطويره» is the more eloquent form. Leave names alone.",
+   "min_hits": 2,
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-23",
+   "name": "يجعل من السهل",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?[يت]?جعلت?\\s+من\\s+(?:السهل|الصعب|الممكن|المستحيل)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "A7: يسهّل, or say what the reader can do."
+  },
+  {
+   "id": "ar-24",
+   "name": "يتيح لك / يمكّنك من, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:[يت](?:تيح|سمح)\\s+لك(?:م)?|[يت]مكن(?:ك|كم)\\s+من)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "A7: say what the reader does. Fine when permission is the point.",
+   "min_hits": 2
+  },
+  {
+   "id": "ar-25",
+   "name": "anonymous authority",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:(?:تشير|أثبتت|أظهرت|تؤكد|تظهر)\\s+(?:العديد\\s+من\\s+)?(?:الدراسات|الأبحاث)|(?:يرى|يؤكد|يتفق|يجمع)\\s+(?:العديد\\s+من\\s+)?(?:الخبراء|المختصون))(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "C8: name the source if the text has it; otherwise tell the user. Never invent one."
+  },
+  {
+   "id": "ar-26",
+   "name": "bold label at the head of each bullet",
+   "pattern": "^\\s*(?:[-*•]|\\d+[.)])\\s+\\*\\*[^*\\n]+(?::\\*\\*|\\*\\*\\s*:)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "C12: fine for specifications and steps; otherwise write prose.",
+   "min_hits": 3
+  },
+  {
+   "id": "ar-27",
+   "name": "English-style list «أ، ب، وج»",
+   "pattern": "(?<![\\u0621-\\u064A])(?!و)[\\u0621-\\u064A]+،\\s+(?:(?!و)[\\u0621-\\u064A]+،\\s+)+و[\\u0621-\\u064A]+(?=\\s*(?:[.؛؟!]|$))",
+   "flags": "m",
+   "severity": "weak",
+   "note": "B8: repeat و before every item."
+  },
+  {
+   "id": "ar-28",
+   "name": "hamza on a form VII–X noun or verb",
+   "pattern": "(?<![\\u0621-\\u064A])[\\u0621-\\u064A]{0,4}?إ(?:ستخدا|ستخدم|ستعما|ستثما|ستفاد|ستمرا|ستقبا|ستراح|جتما|قتصا|ختيا|ختبا|نتشا|عتما|نتخا|حتفا|رتفا|نخفا|تفاق|بتكا|تصال|متحا|نتظا|نتها|كتشا)[\\u0621-\\u064A]+",
+   "flags": "",
+   "severity": "medium",
+   "note": "No hamza: استخدام، اجتماع، انتشار.",
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-29",
+   "name": "function word written twice",
+   "pattern": "(?<![\\u0621-\\u064A])(على|إلى|عن|مع|أن|التي|الذي|هذا|هذه)\\s+\\1(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "Delete one."
+  },
+  {
+   "id": "ar-29b",
+   "name": "«في في» written twice",
+   "pattern": "(?<![\\u0621-\\u064A])في\\s+في(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "Delete one. In dialect «في في» can mean \"there is in\".",
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-30a",
+   "name": "11–99 without the accusative singular",
+   "pattern": "(?<![A-Za-z] )(?<![\\d.,٫٬/:\\-])(?:1[1-9]|[2-9]\\d|١[١-٩]|[٢-٩][٠-٩])\\s+(?:دولار|دينار|يوم|شهر|عام|شخص|طالب|كتاب|موظف|مقعد|أيام|أشهر|شهور|أعوام|سنوات|دولارات|دنانير|أشخاص|طلاب|كتب|موظفين|مقاعد|ساعات|دقائق|مرات)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "B9: 15 يومًا، 40 دينارًا، 20 سنة. Labels and tables are exempt.",
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-30b",
+   "name": "3–10 with a singular noun",
+   "pattern": "(?<![\\d.,٫٬/:\\-])(?:[3-9]|10|[٣-٩]|١٠)\\s+(?:دولار|دينار|شهر|سنة|شخص|طالب|موظف|مقعد|ساعة|دقيقة|مرة)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "B9: 3 أشهر، 5 دنانير، 10 سنوات. Labels and tables are exempt.",
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-31",
+   "name": "Egyptian and Levantine markers in one text",
+   "pattern": "\\A(?=[\\s\\S]*(?<![\\u0621-\\u064A])(?:دلوقتي?|إزاي|عايز(?:ة|ين)?|عاوز(?:ة|ين)?|كده|النهارده|النهاردة|ده)(?![\\u0621-\\u064A]))(?=[\\s\\S]*(?<![\\u0621-\\u064A])(?:هلق|هلأ|بدي|بدنا|هيك|هيدا|هيدي|هاد|منيح|شو)(?![\\u0621-\\u064A]))\\s*\\S+",
+   "flags": "",
+   "severity": "medium",
+   "note": "D4: reported once at the top. Fine for two speakers; otherwise ask which dialect."
+  },
+  {
+   "id": "ar-32a",
+   "name": "MSA grammar word beside Egyptian words",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:س?يتم|سوف|لن|ليست|أريد|أود|لماذا|كيف\\s+يمكنني)(?![\\u0621-\\u064A])[^.؟!\\n]{0,100}?(?<![\\u0621-\\u064A])[وف]?(?:دلوقتي?|[إا]زاي|عاي?ز(?:ة|ه|ين)?|عاوز(?:ة|ه|ين)?|كده|كدة|النهارده|النهاردة|مفيش|مش|بتاع(?:ي|ك|ه)?|ده|دي|اللي|ليه|عشان|علشان)(?![\\u0621-\\u064A])|(?<![\\u0621-\\u064A])[وف]?(?:دلوقتي?|[إا]زاي|عاي?ز(?:ة|ه|ين)?|عاوز(?:ة|ه|ين)?|كده|كدة|النهارده|النهاردة|مفيش|مش|بتاع(?:ي|ك|ه)?|ده|دي|اللي|ليه|عشان|علشان)(?![\\u0621-\\u064A])[^.؟!\\n]{0,100}?(?<![\\u0621-\\u064A])[وف]?(?:س?يتم|سوف|لن|ليست|أريد|أود|لماذا|كيف\\s+يمكنني)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "D1, D2: rebuild the clause in dialect. Fine in set phrases, quotations and deliberate mixing.",
+   "variants": [
+    "eg"
+   ]
+  },
+  {
+   "id": "ar-32b",
+   "name": "MSA grammar word beside Levantine words",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:س?يتم|سوف|لن|ليست|أريد|أود|لماذا|كيف\\s+يمكنني)(?![\\u0621-\\u064A])[^.؟!\\n]{0,100}?(?<![\\u0621-\\u064A])[وف]?(?:هلق|هلأ|بدي|بدك|بدو|بدها|بدنا|بدكم|بدكن|هيك|هيدا|هيدي|هاد|هاي|منيح|شو|رح|ليش|مشان)(?![\\u0621-\\u064A])|(?<![\\u0621-\\u064A])[وف]?(?:هلق|هلأ|بدي|بدك|بدو|بدها|بدنا|بدكم|بدكن|هيك|هيدا|هيدي|هاد|هاي|منيح|شو|رح|ليش|مشان)(?![\\u0621-\\u064A])[^.؟!\\n]{0,100}?(?<![\\u0621-\\u064A])[وف]?(?:س?يتم|سوف|لن|ليست|أريد|أود|لماذا|كيف\\s+يمكنني)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "D1, D2: rebuild the clause in dialect. Fine in set phrases, quotations and deliberate mixing.",
+   "variants": [
+    "lev"
+   ]
+  },
+  {
+   "id": "ar-33a",
+   "name": "بـ verb after عايز / عاوز / نفسي",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:عايز|عاوز)(?:ة|ه|ين)?\\s+ب(?!يت|نت|ين|نك|يض|يان|ير[ةه]|ندور|تاع|طيخ)[يتن][\\u0621-\\u064A]{2,}(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "D3: bare verb: عايز أعرف، عايزة تغيّر.",
+   "variants": [
+    "eg"
+   ]
+  },
+  {
+   "id": "ar-33b",
+   "name": "بـ verb after بدّي / رح",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:بد(?:ي|ك|و|ه|ها|نا|كم|كن|هم|هن)|رح)\\s+ب(?:(?!يت|نت|ين|نك|يض|يان|ير[ةه]|ندور|تاع|طيخ)[يتن][\\u0621-\\u064A]{2,}|(?:روح|شوف|عرف|عمل|حكي|شتغل|كون|صير|سأل|حط|جيب|قول|رجع))(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "strong",
+   "note": "D3: bare verb: بدّي روح، رح إحكي.",
+   "variants": [
+    "lev"
+   ]
+  },
+  {
+   "id": "ar-34",
+   "name": "invisible characters",
+   "pattern": "[\\u200B\\u2060\\uFEFF\\u00AD]",
+   "flags": "",
+   "severity": "strong",
+   "note": "Delete. Direction marks and joiners are left alone on purpose."
+  },
+  {
+   "id": "ar-35",
+   "name": "مما tail that comments",
+   "pattern": "(?<![\\u0621-\\u064A])مما\\s+(?:يعكس|يؤكد|يبرز|يجسد|يعزز\\s+(?:مكانة|مكانت|التزام))",
+   "flags": "",
+   "severity": "medium",
+   "note": "B7: cut the comment. Keep a real consequence."
+  },
+  {
+   "id": "ar-36",
+   "name": "inflated significance",
+   "pattern": "(?<![\\u0621-\\u064A])(?:نقلة\\s+نوعية|علامة\\s+فارقة|حجر\\s+(?:ال)?زاوية|(?:يعد|تعد|يعتبر|تعتبر)\\s+بمثابة)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "C5: name the change itself."
+  },
+  {
+   "id": "ar-37",
+   "name": "brochure phrase",
+   "pattern": "(?<![\\u0621-\\u064A])(?:فريدة?\\s+من\\s+نوع|لا\\s+مثيل\\s+ل|(?:ال)?مصمم(?:ة)?\\s+خصيصا|(?:حل|حلا|حلنا|حلول|حلولا)\\s+(?:ال)?(?:شامل|متكامل|مبتكر)|(?:ال)?تجربة\\s+(?:ال)?(?:سلسة|استثنائية|فريدة)|بكل\\s+سهولة\\s+ويسر|نحن\\s+نؤمن\\s+ب)",
+   "flags": "",
+   "severity": "medium",
+   "note": "C6: say what it does, or put the proof beside it."
+  },
+  {
+   "id": "ar-38",
+   "name": "من قِبل + actor, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])من\\s+قبل\\s+(?!أن(?![\\u0621-\\u064A])|ذلك(?![\\u0621-\\u064A])|ما(?![\\u0621-\\u064A])|هذا(?![\\u0621-\\u064A]))[\\u0621-\\u064A]{3,}",
+   "flags": "",
+   "severity": "weak",
+   "note": "B3: make the actor the subject. «من قبل» can also mean \"before\".",
+   "min_hits": 2,
+   "max_per_1000": 4,
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-39",
+   "name": "staged question or reveal",
+   "pattern": "(?<![\\u0621-\\u064A])(?:هل\\s+(?:تساءلت|سبق\\s+أن\\s+تساءلت|فكرت)\\s+يوما|والنتيجة؟|والسبب؟|السر؟|ال(?:جواب|إجابة|حل)\\s+بسيطة?\\s*:)",
+   "flags": "",
+   "severity": "medium",
+   "note": "C10: give the answer. Fine as a columnist's own voice."
+  },
+  {
+   "id": "ar-40",
+   "name": "من خلال, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?من\\s+خلال(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "A6: usually بـ or عبر.",
+   "min_hits": 3,
+   "max_per_1000": 7.0
+  },
+  {
+   "id": "ar-41",
+   "name": "\"many\" and \"a wide range of\", repeated",
+   "pattern": "(?<![\\u0621-\\u064A])(?:و?هناك\\s+العديد\\s+من|العديد\\s+من|مجموعة\\s+(?:واسعة|متنوعة|كبيرة)\\s+من)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "weak",
+   "note": "A12: كثير من، عدة, or the number if the text has it.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "ar-42",
+   "name": "سوف لن",
+   "pattern": "(?<![\\u0621-\\u064A])سوف\\s+لن(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "لن alone already carries the future.",
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-43",
+   "name": "يُعدّ / يُعتبر frames, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?[يت](?:عتبر|عد)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "weak",
+   "note": "B2: a plain nominal sentence, unless someone does consider or classify.",
+   "min_hits": 3,
+   "max_per_1000": 8,
+   "variants": [
+    "msa"
+   ]
+  },
+  {
+   "id": "ar-44",
+   "name": "\"when it comes to\"",
+   "pattern": "(?<![\\u0621-\\u064A])عندما\\s+يتعلق\\s+الأمر\\s+ب",
+   "flags": "",
+   "severity": "strong",
+   "note": "في, or أما … فـ."
+  },
+  {
+   "id": "ar-45",
+   "name": "هيتم / رح يتم + verbal noun",
+   "pattern": "(?<![\\u0621-\\u064A])(?:[هح]يتم|[هح]تتم|بيتم|رح\\s+يتم|عم\\s+يتم)\\s+[\\u0621-\\u064A]{3,}",
+   "flags": "",
+   "severity": "medium",
+   "note": "D1: use the dialect passive: هيتشحن، رح ينشحن.",
+   "min_hits": 2,
+   "variants": [
+    "eg",
+    "lev"
+   ]
+  },
+  {
+   "id": "ar-46",
+   "name": "tail that recommends",
+   "pattern": "(?<![\\u0621-\\u064A])مما\\s+[يت]جعل(?:ه|ها|هم|هما|ك)?\\s+(?:(?:ال)?(?:خيار|وجهة|مكان|حل|أداة|رفيق|بيئة)|من[\\u0621-\\u064A]+?\\s*(?:خيارا|وجهة))",
+   "flags": "",
+   "severity": "medium",
+   "note": "End the sentence at the fact, or say for whom and why."
+  },
+  {
+   "id": "ar-47",
+   "name": "works on / contributes to + improving, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:[يت]عمل\\s+على|[يت]?س[اه]?هم(?:ت)?\\s+في|[يت]ساعد(?:ك)?\\s+(?:على|في)|[يت]سعى\\s+إلى)\\s+(?:تعزيز|تحسين|تطوير|رفع|زيادة|دعم|تمكين|ضمان|توفير|تحقيق|تسهيل|تبسيط|خلق|بناء|إثراء)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Use the verb inside the noun: يحسّن، يسهّل. Keep يساعد where the effect is partial.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "ar-48",
+   "name": "the text announces its plan",
+   "pattern": "(?<![\\u0621-\\u064A])(?:في\\s+هذ[اه]\\s+(?:المقال|المقالة|الدليل|التدوينة|الموضوع|السطور)،?\\s+(?:سوف\\s+)?(?:س?ن(?:تناول|ستعرض|ستكشف|تعرف|ناقش|تحدث|سلط|قدم|شرح|وضح)|سأ(?:تناول|تحدث|شرح))|(?:دعونا|دعنا)\\s+(?:نلقي?|نبدأ|نتعرف|ننظر|نأخذ)|فيما\\s+يلي\\s+نظرة|إليك(?:م)?\\s+(?:كل\\s+ما|أبرز|أهم|أفضل|بعض\\s+النصائح|دليل|نظرة))",
+   "flags": "",
+   "severity": "medium",
+   "note": "Start with the content. A long paper or a lecture may need the map."
+  },
+  {
+   "id": "ar-49",
+   "name": "no longer a luxury but a necessity",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:ليست?|لم\\s+[يت]عد|لم\\s+[يت]كن|ما\\s+عاد(?:ت)?)(?![\\u0621-\\u064A])[^.؟!\\n]{1,70}?(?<![\\u0621-\\u064A])(?:مجرد\\s+)?(?:رفاهية|ترفا|ترف|كماليات|خيارا|خيار)(?![\\u0621-\\u064A])[^.؟!\\n]{0,30}?(?<![\\u0621-\\u064A])(?:بل|وإنما|إنما)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say why it is needed, or cut the sentence."
+  },
+  {
+   "id": "ar-50",
+   "name": "not about X but about Y",
+   "pattern": "(?<![\\u0621-\\u064A])(?:(?:لا\\s+[يت]تعلق|لم\\s+[يت]عد\\s+[يت]تعلق|ليس)\\s+الأمر\\s+(?:هنا\\s+)?(?:متعلقا\\s+)?(?:فقط\\s+)?ب|(?:المشكلة|المسألة|القضية|القصة|الفكرة|السر|التحدي)\\s+(?:هنا\\s+)?(?:ليست?|لا\\s+[يت]كمن)\\s+(?:في\\s+)?)[^.؟!\\n]{2,90}(?:[،؛.] ?)(?:بل|وإنما|إنما|ولكن|إنها|إنه)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Keep the second half, unless someone does believe the first."
+  },
+  {
+   "id": "ar-51",
+   "name": "ليس هذا فحسب، بل",
+   "pattern": "(?<![\\u0621-\\u064A])(?:ليس\\s+(?:هذا|ذلك)\\s+(?:فحسب|فقط|كل\\s+شيء)|(?:و?لا\\s+[يت]توقف|و?لا\\s+[يت]قف)\\s+(?:الأمر\\s+)?(?:عند\\s+هذا\\s+الحد|هنا))،?\\s*(?:بل)?",
+   "flags": "",
+   "severity": "medium",
+   "note": "Join the two facts with و or كما."
+  },
+  {
+   "id": "ar-52",
+   "name": "staccato denials",
+   "pattern": "(?:(?:^|(?<=[.!؟:،]\\s))و?(?:لا|بلا|بدون|دون)\\s+[\\u0621-\\u064A]+(?:\\s+[\\u0621-\\u064A]+)?\\s*[.!](?:\\s+|$)){2,}|(?:(?:^|(?<=[.!؟:،]\\s))و?(?:لا|بلا|بدون|دون)\\s+[\\u0621-\\u064A]+(?:\\s+[\\u0621-\\u064A]+)?\\s*[.،!](?:\\s+|$)){3,}",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Write one sentence with the facts in it."
+  },
+  {
+   "id": "ar-53",
+   "name": "range used to sound wide",
+   "pattern": "(?<![\\u0621-\\u064A])بد[ءأ]ا?\\s+(?:من|ب)[^.؟!\\n]{2,60}(?<![\\u0621-\\u064A])و?(?:وصولا|انتهاء|مرورا)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Name the items; keep the range only if there is a real scale.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "ar-54",
+   "name": "bright future",
+   "pattern": "(?<![\\u0621-\\u064A])(?:[وف]?[يت]?فتح(?:ت)?\\s+(?:(?!باب|أبواب|آفاق)[\\u0621-\\u064A]+\\s+){0,2}(?:ال)?(?:باب|أبواب|آفاق)(?:ا)?\\s+(?:أمام\\s+)?(?:[\\u0621-\\u064A]+\\s+)?(?:جديدة|واسعة|رحبة|غير\\s+مسبوقة|واعدة)|فتح\\s+آفاق\\s+(?:جديدة|واسعة|رحبة)|(?:نحو|إلى|لبناء|من\\s+أجل|بناء)\\s+(?:غد|مستقبل)\\s+(?:أفضل|أكثر\\s+[\\u0621-\\u064A]+|مشرق|واعد|مستدام|أكثر)|آفاقا?\\s+(?:واعدة|لا\\s+حدود\\s+لها|لا\\s+حصر\\s+لها)|إمكانيات\\s+لا\\s+حدود\\s+لها)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "State what becomes possible, or cut."
+  },
+  {
+   "id": "ar-55",
+   "name": "despite the challenges",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:رغم|على\\s+الرغم\\s+من|بالرغم\\s+من)\\s+(?:كل\\s+)?(?:هذه|تلك)\\s+(?:ال)?(?:التحديات|الصعوبات|العقبات|المزايا|الإيجابيات|الفوائد)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Name the difficulty and what was done about it."
+  },
+  {
+   "id": "ar-56",
+   "name": "denied cost",
+   "pattern": "(?<![\\u0621-\\u064A])(?:دون|بدون|من\\s+غير)\\s+(?:أي\\s+)?(?:التضحية|المساومة|التنازل|تقديم\\s+تنازلات|المساس)[^.؟!\\n]{0,25}?(?<![\\u0621-\\u064A])(?:ب|لل|ل|في\\s+)?(?:ال)?(?:جودة|أداء|راحة|أناقة|كفاءة|دقة|طعم|أمان)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say how the quality is kept, or state the claim plainly."
+  },
+  {
+   "id": "ar-57",
+   "name": "insider framing",
+   "pattern": "(?<![\\u0621-\\u064A])(?:ما\\s+لا\\s+(?:[يت]خبرك|[يت]قوله|[يت]قوله\\s+لك|[يت]عرفه)(?:\\s+به|\\s+عنه)?\\s+(?:أحد|الكثيرون|كثيرون|الخبراء|معظم)|السر\\s+الذي\\s+لا|أسرار\\s+لا\\s+[يت]عرفها|الحقيقة\\s+(?:الصادمة|غير\\s+المريحة)|الحقيقة\\s+التي\\s+لا)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Give the fact without the secret."
+  },
+  {
+   "id": "ar-58",
+   "name": "announced candour",
+   "pattern": "(?<![\\u0621-\\u064A])(?:(?:دعني|دعوني|دعنا|دعونا|سأكون|لنكن|لأكن|لأكون)\\s+(?:أكون|نكون|أكن|نكن)?\\s*(?:صريح|واضح|صادق)|بكل\\s+(?:صراحة|شفافية))",
+   "flags": "",
+   "severity": "weak",
+   "note": "Delete it if nothing is lost."
+  },
+  {
+   "id": "ar-59",
+   "name": "product makes an entrance",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:هنا\\s+يأتي\\s+دور|هنا\\s+تأتي\\s+أهمية|(?:قل|قولي|قولوا|قلي)\\s+وداعا\\s+ل|(?:ودع|ودعي|ودعوا)\\s+(?:عناء|متاعب|الفوضى|القلق|[\\u0621-\\u064A]+\\s+إلى\\s+الأبد)|[يت]سرنا\\s+(?:و[يت]شرفنا\\s+)?(?:أن\\s+نعلن|الإعلان|أن\\s+نقدم)|يسعدنا\\s+(?:أن\\s+نعلن|الإعلان|أن\\s+نقدم)|لا\\s+داعي\\s+للبحث\\s+بعد)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say what the thing is and does."
+  },
+  {
+   "id": "ar-60",
+   "name": "opening for every reader",
+   "pattern": "(?:^|(?<=[.!؟:]\\s))(?:سواء\\s+(?:أ)?كن(?:ت|تم)\\s+[^.؟!\\n]{2,60}?(?<![\\u0621-\\u064A])(?:أو|أم)|هل\\s+(?:تبحث|تبحثين|تبحثون|سئمت|تعاني|تحلم)\\s+|تخيل(?:ي|وا)?\\s+(?:أن|لو|عالما)|اكتشف(?:ي|وا)?\\s+(?:(?:المنصة|التطبيق|المنتج|المزيد|الفرق|قوة|كيف|سحر|متعة|أسرار)(?![\\u0621-\\u064A])))",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Open with the thing itself."
+  },
+  {
+   "id": "ar-61",
+   "name": "corporate ceremony",
+   "pattern": "(?<![\\u0621-\\u064A])(?:(?:حرصا|إيمانا)\\s+منا|انطلاقا\\s+من\\s+(?:حرصنا|إيماننا|التزامنا|رؤيتنا|مسؤوليتنا)|في\\s+إطار\\s+(?:سعينا|حرصنا|جهودنا|التزامنا|رؤيتنا)|(?:سعينا|عملنا)\\s+الدؤوب|نفخر\\s+ب(?:تقديم|أن|كوننا)|نسعى\\s+(?:دائما|جاهدين|باستمرار|دوما))",
+   "flags": "",
+   "severity": "medium",
+   "note": "Lead with the decision or the service."
+  },
+  {
+   "id": "ar-62",
+   "name": "question used as a bridge",
+   "pattern": "(?<![\\u0621-\\u064A])ف?(?:(?:ماذا|ما\\s+الذي)\\s+يعني\\s+(?:هذا|ذلك|كل\\s+هذا)(?:\\s+(?:بالنسبة\\s+)?(?:لك|لنا|لل[\\u0621-\\u064A]+|ل[\\u0621-\\u064A]+))?|لماذا\\s+(?:يهم|يعد|تعد|يعتبر|تعتبر)\\s+(?:هذا|ذلك|هذه)(?:\\s+[\\u0621-\\u064A]+){0,2}(?:\\s+(?:مهما|مهمة|الأمر))?|(?:فما|ما)\\s+الذي\\s+يجعل\\s+(?:هذا|هذه)(?:\\s+[\\u0621-\\u064A]+){1,4})\\s*؟",
+   "flags": "",
+   "severity": "medium",
+   "note": "Give the answer without the question."
+  },
+  {
+   "id": "ar-63",
+   "name": "stacked hedges",
+   "pattern": "(?<![\\u0621-\\u064A])(?:ربما\\s+(?:قد\\s+[يت][\\u0621-\\u064A]+|يكون\\s+من\\s+الممكن)|من\\s+(?:المحتمل|الممكن|المرجح)\\s+(?:أن|أنه?ا?)\\s+(?:[\\u0621-\\u064A]+\\s+){0,2}(?:قد\\s+[يت][\\u0621-\\u064A]+|ربما)|يمكن\\s+القول(?:\\s+إلى\\s+حد\\s+ما)?\\s+إنه?ا?\\s+(?:ربما|قد))(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Keep one hedge of the same strength."
+  },
+  {
+   "id": "ar-64",
+   "name": "stamped importance",
+   "pattern": "(?<![\\u0621-\\u064A])(?:و?هذا\\s+(?:أمر|شيء|عنصر|جانب)\\s+(?:بالغ\\s+الأهمية|في\\s+غاية\\s+الأهمية|مهم\\s+للغاية|حاسم)|و?هنا\\s+(?:تكمن|يكمن)\\s+(?:ال)?(?:أهمية|قوة|قيمة|جمال|سحر|سر|فرق|الفارق)|و?هذا\\s+هو\\s+(?:الفرق|الفارق|المكسب|السر)|كل\\s+(?:دقيقة|ثانية|لحظة|تفصيل|تفصيلة)\\s+(?:مهمة|تهم|لها\\s+أهمية|تصنع))",
+   "flags": "",
+   "severity": "medium",
+   "note": "Give the consequence instead of the grade."
+  },
+  {
+   "id": "ar-65",
+   "name": "generic engagement ending",
+   "pattern": "(?<![\\u0621-\\u064A])(?:شارك(?:نا|ونا|ينا)?\\s+(?:رأيك|رأيكم|آراءكم|تجربتك|تجربتكم|تجاربكم|أفكارك)|(?:أخبرنا|أخبرونا|اكتب\\s+لنا|اترك\\s+لنا)[^.؟!\\n]{0,30}(?:التعليقات|تعليقا)|ما\\s+رأي(?:ك|كم)؟\\s+(?:شارك|اكتب|أخبر))",
+   "flags": "",
+   "severity": "medium",
+   "note": "Ask a specific question, or stop."
+  },
+  {
+   "id": "ar-66",
+   "name": "model talking about itself, or an unfilled slot",
+   "pattern": "(?<![\\u0621-\\u064A])(?:بصفتي|كوني|كنموذج|أنا)\\s+(?:نموذجا?\\s*)?(?:لغويا?|ذكاء\\s+اصطناعيا?|لغة)(?![\\u0621-\\u064A])|(?<![\\u0621-\\u064A])(?:حتى|وفق|بحسب)\\s+(?:تاريخ\\s+)?آخر\\s+تحديث\\s+(?:لمعلوماتي|لبياناتي|لي)|\\[(?:اسمك|اسم\\s+(?:الشركة|العميل|المستلم|المرسل|المنتج)|أدخل|أضف|اكتب|ضع)[^\\]\\n]{0,40}\\](?!\\()",
+   "flags": "",
+   "severity": "strong",
+   "note": "Remove the line; ask the user for the missing value."
+  },
+  {
+   "id": "ar-67",
+   "name": "school-essay headings",
+   "pattern": "^\\s*(?:#{1,6}\\s+|\\*\\*)(?:ال)?(?:مقدمة|خاتمة|خلاصة|استنتاج)(?:\\s+عامة)?\\s*:?\\s*(?:\\*\\*)?\\s*$|^#{1,6}\\s+(?:ال)?تحديات\\s+و(?:ال)?(?:آفاق|فرص|حلول).{0,30}$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "A short article needs neither label. Name what the section says."
+  },
+  {
+   "id": "ar-68",
+   "name": "bold scattered through prose",
+   "pattern": "(?<=[\\u0621-\\u064A،؛] )\\*\\*[^*\\n]{1,60}\\*\\*(?=[ ،.؛])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Drop the bold unless it marks defined terms or labels.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "ar-69",
+   "name": "emoji on headings or bullets",
+   "pattern": "^(?:#{1,6}\\s+|\\s*[-*•]\\s+)(?:\\*\\*)?[\\u2190-\\u21ff\\u2600-\\u27bf\\u2b00-\\u2bff\\U0001f300-\\U0001faff]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Remove them unless the site uses them elsewhere.",
+   "min_hits": 3
+  },
+  {
+   "id": "ar-70",
+   "name": "واحد من أهم for \"one of the most\", repeated",
+   "pattern": "(?<![\\u0621-\\u064A])[وفبكل]?واحدا?ة?\\s+من\\s+(?:أهم|أكثر|أفضل|أكبر|أبرز|أقوى|أشهر|أسرع|أجمل)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "weak",
+   "note": "من أهم… already says it.",
+   "min_hits": 3,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "ar-71",
+   "name": "أكثر + noun where one word exists",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:أكثر\\s+(?:سهولة|سرعة|قوة|جمالا|أهمية|صعوبة|وضوحا|عمقا|دقة|ذكاء|بساطة|بطئا|أمانا|كفاءة)|أقل\\s+(?:تكلفة|سعرا))(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "weak",
+   "note": "أسهل، أسرع، أقوى، أوضح، أدق.",
+   "min_hits": 3,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "ar-72",
+   "name": "إجراء + verbal noun, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])(?:ب|ل)?(?:إجراء|أجرى|أجرت|أجرينا|يجري|تجري|نجري)\\s+(?:ال)?(?:تحليلا?|مراجعة|تقييما?|فحصا?|تحديثا?|مقارنة|دراسة|تعديلا?|تعديلات|اختبارا?|بحثا?|تغييرا?|تغييرات|تحسينات)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "weak",
+   "note": "حلّل، راجع، قيّم، فحص، قارن.",
+   "min_hits": 4,
+   "max_per_1000": 3
+  },
+  {
+   "id": "ar-73",
+   "name": "written connector in dialect",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:علاوة\\s+على\\s+ذلك|بالإضافة\\s+إلى\\s+ذلك|بالاضافة\\s+الى\\s+ذلك|في\\s+هذا\\s+السياق|تجدر\\s+الإشارة|من\\s+الجدير\\s+بالذكر|من\\s+المهم\\s+أن\\s+نلاحظ|وبالتالي|بالتالي|لذلك|لذا|ومع\\s+ذلك|مع\\s+ذلك|لكي|حيث\\s+أن|حيث\\s+إن|في\\s+الختام|خلاصة\\s+القول)(?![\\u0621-\\u064A])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Egyptian وكمان، عشان كده، بس؛ Levantine وكمان، لهيك، بس.",
+   "min_hits": 2,
+   "max_per_1000": 8,
+   "variants": [
+    "eg",
+    "lev"
+   ]
+  },
+  {
+   "id": "ar-74",
+   "name": "changes the way you",
+   "pattern": "(?<![\\u0621-\\u064A])[يت]?غي(?:ر|رت|ير)\\s+(?:تماما\\s+)?(?:الطريقة\\s+التي|طريقة\\s+تفكير(?:ك|كم|نا))|(?<![\\u0621-\\u064A])[يت]?عيد(?:ت)?\\s+تعريف|(?<![\\u0621-\\u064A])[يت]?عيد(?:ت)?\\s+(?:تشكيل|رسم)\\s+(?:ملامح|مستقبل|مشهد|خريطة|خارطة)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say what is done differently now."
+  },
+  {
+   "id": "ar-75",
+   "name": "الخاص بـ + noun for possession, repeated",
+   "pattern": "(?<![\\u0621-\\u064A])ال[\\u0621-\\u064A]+\\s+(?:الخاصة?|المتعلقة?)\\s+بال[\\u0621-\\u064A]+",
+   "flags": "",
+   "severity": "weak",
+   "note": "سياسة الشركة، not السياسة الخاصة بالشركة.",
+   "min_hits": 4,
+   "max_per_1000": 5
+  },
+  {
+   "id": "ar-76",
+   "name": "invented objector",
+   "pattern": "(?<![\\u0621-\\u064A])[وف]?(?:قد\\s+(?:يقول|يتساءل|يظن|يعتقد|يرى|يعترض)\\s+(?:البعض|قائل|سائل|كثيرون)|(?:رب|ولعل)\\s+قائل|لا\\s+تفهمني\\s+خطأ|لا\\s+تفهموني\\s+خطأ)",
+   "flags": "",
+   "severity": "weak",
+   "note": "State the point; keep a real objection with its author.",
+   "min_hits": 2
+  }
+ ]
+}

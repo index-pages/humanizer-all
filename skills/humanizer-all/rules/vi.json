@@ -1,0 +1,767 @@
+{
+ "lang": "vi",
+ "frozen": {
+  "negation": [
+   "không",
+   "chưa",
+   "chẳng",
+   "chả",
+   "đừng",
+   "chớ"
+  ],
+  "hedges": [
+   "có thể",
+   "có lẽ",
+   "dường như",
+   "hình như",
+   "khoảng",
+   "chừng",
+   "gần như",
+   "dự kiến",
+   "ước tính",
+   "nhiều khả năng",
+   "theo"
+  ],
+  "limits": [
+   "chỉ",
+   "vẫn",
+   "mới",
+   "ít nhất",
+   "tối thiểu",
+   "nhiều nhất",
+   "tối đa",
+   "không quá",
+   "nếu",
+   "trừ khi",
+   "trừ trường hợp",
+   "với điều kiện",
+   "phải"
+  ]
+ },
+ "rules": [
+  {
+   "id": "vi-r01",
+   "name": "chatbot wrapper",
+   "pattern": "\\b(?:câu hỏi (?:rất |thật )?(?:hay|tuyệt vời)\\s*!|bạn (?:nói )?hoàn toàn đúng\\b|hy vọng (?:những )?(?:thông tin|nội dung|bài viết|điều) (?:này|trên)\\b|bạn có muốn (?:tôi|mình) (?:viết|chỉnh|sửa|bổ sung|tạo|giúp)\\b)|(?:^|(?<=[.!?…]\\s))(?:chắc chắn rồi|tất nhiên rồi)\\s*!|(?:^|(?<=[.!?…]\\s))dưới đây là (?:một )?(?:bài viết|phiên bản|bản (?:viết|dịch|chỉnh|nháp|tóm)|email|đoạn văn|thông báo)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "F1. Delete. Fine in dialogue or a real chat reply."
+  },
+  {
+   "id": "vi-r02",
+   "name": "model talking about its own knowledge",
+   "pattern": "\\b(?:tính đến (?:thời điểm|lần) (?:cập nhật|huấn luyện)|dữ liệu huấn luyện của (?:tôi|mình)|(?:tôi|mình) (?:chỉ )?là (?:một )?mô hình ngôn ngữ)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "F3. Delete the disclaimer; keep any honest uncertainty about the fact itself."
+  },
+  {
+   "id": "vi-r03",
+   "name": "placeholder or tool mark",
+   "pattern": "contentReference|oaicite|turn\\d+search\\d+|\\[cite: ?\\d+\\]|utm_source=(?:chatgpt|openai)|\\[(?:tên|họ tên|họ và tên|chèn|điền|địa chỉ|số điện thoại|chức vụ|chức danh)[^\\]\\n]{0,40}\\](?!\\()|\\bXX+\\s?%",
+   "flags": "im",
+   "severity": "strong",
+   "note": "F2. Remove tool marks. Never fill a blank with a guess: ask. Fine in a template."
+  },
+  {
+   "id": "vi-r04",
+   "name": "không chỉ … mà còn / mà là",
+   "pattern": "\\bkhông (?:chỉ|những|đơn thuần|đơn giản)\\b[^.!?\\n]{1,90}?\\bmà (?:còn|là)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C1. Keep if both halves are news; otherwise state the half that matters."
+  },
+  {
+   "id": "vi-r05",
+   "name": "không phải X mà là Y",
+   "pattern": "\\bkhông (?:phải|nằm ở|còn là)\\b[^.!?\\n]{1,70}?\\bmà (?:là|nằm ở|chính là)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C2. Fine when it corrects a belief the reader really holds. Keep the negation if it is a fact."
+  },
+  {
+   "id": "vi-r06",
+   "name": "generic scene-setting opener",
+   "pattern": "(?:^|(?<=[.!?…]\\s))trong (?:(?:thời đại|kỷ nguyên|kỉ nguyên)(?: công nghệ| kỹ thuật)? (?:số|4\\.0)\\b|(?:thời đại|kỷ nguyên|bối cảnh|thế giới|xã hội|nhịp sống|cuộc sống)\\b[^.,!?\\n]{0,50}?\\b(?:ngày nay|hiện đại|hội nhập|không ngừng|hối hả|vội vã|bận rộn)\\b)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "C4. Cut it. Fine when the context is specific and dated."
+  },
+  {
+   "id": "vi-r07",
+   "name": "announcing instead of saying",
+   "pattern": "\\b(?:hãy cùng (?:tìm hiểu|khám phá|điểm qua)|không thể phủ nhận|điều quan trọng cần (?:lưu ý|nhớ)|bạn đã bao giờ tự hỏi)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "C5. Drop the announcement and start with the content."
+  },
+  {
+   "id": "vi-r08",
+   "name": "stock ending",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:tóm lại|nói tóm lại|kết luận lại)\\b|\\btương lai (?:đầy )?(?:hứa hẹn|tươi sáng)\\b|\\b(?:bắt đầu|hành động)\\b[^.!?\\n]{0,40}\\bngay hôm nay\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C16. Cut if it only repeats. Fine as the summary of a long report or a real call to action."
+  },
+  {
+   "id": "vi-r09",
+   "name": "significance inflation",
+   "pattern": "\\b(?:đánh dấu (?:một )?(?:bước ngoặt|cột mốc|bước tiến)|mở ra (?:một )?(?:kỷ|kỉ) nguyên|khẳng định vị thế|dấu ấn (?:sâu đậm|khó phai)|hơn bao giờ hết|tiềm năng to lớn)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "A2. Keep the event, drop the verdict, unless a named person gives it."
+  },
+  {
+   "id": "vi-r10",
+   "name": "commentary tail after a comma",
+   "pattern": ",\\s*(?:(?:qua đó|từ đó)(?: \\w+){0,2}? (?:góp phần|khẳng định|thể hiện|tạo|nâng cao|thúc đẩy|lan t(?:ỏa|oả))|góp phần|phản ánh|tạo tiền đề|nhấn mạnh tầm quan trọng|mở ra (?:cơ hội|triển vọng))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A3. Cut if it only praises; keep if it states a separate result."
+  },
+  {
+   "id": "vi-r11",
+   "name": "vague authority",
+   "pattern": "\\b(?:(?:các|nhiều|giới|một số) (?:chuyên gia|nhà nghiên cứu|nhà khoa học)(?: hàng đầu)? (?:đều )?(?:cho rằng|nhận định|chỉ ra|đánh giá)|(?:nhiều|các|một số) nghiên cứu (?:gần đây )?(?:đã )?(?:chỉ ra|cho thấy|chứng minh)|nhiều ý kiến cho rằng)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A7. Fine if the source is named nearby. Otherwise ask for it; never invent one."
+  },
+  {
+   "id": "vi-r12",
+   "name": "roundabout là / có",
+   "pattern": "\\b(?:(?:đóng|giữ) vai trò (?:là|như)|được (?:xem|coi) như là|tự hào (?:sở hữu|mang)|mang trong mình)\\b|(?<!quyền )(?<!chủ )(?<!đồng )(?<!hình thức )\\bsở hữu (?:\\d+|không gian|thiết kế|giao diện|đội ngũ|vị trí|vẻ|hệ thống|khả năng|lượng|bộ|màn hình|chất|phong cách)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A4. Usually plain là or có. Fine when it means legal ownership."
+  },
+  {
+   "id": "vi-r13",
+   "name": "một cách + adjective",
+   "pattern": "(?<!là )(?<!theo )\\bmột cách (?!khác|nào|nữa|gọi|nói|làm|để|viết|hiểu|nhìn|thức)\\w+",
+   "flags": "im",
+   "severity": "weak",
+   "note": "B1. Usually the adjective alone works; fine where dropping it changes the grammar.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "vi-r14",
+   "name": "empty verb",
+   "pattern": "\\b(?:tiến hành (?:việc|thực hiện|công tác)|triển khai thực hiện|thực hiện việc|nhằm mục đích|(?:cung cấp|đưa ra) sự (?:hỗ trợ|giúp đỡ))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A5. Use the real verb. Leave fixed wording in official papers."
+  },
+  {
+   "id": "vi-r16",
+   "name": "imported idiom or email formula",
+   "pattern": "\\b(?:ở cuối ngày,|bạn đã đến đúng nơi|cuối cùng nhưng không kém phần quan trọng|đầu tiên và quan trọng nhất|vui lòng tìm (?:thấy )?(?:tệp|file)|email này tìm thấy|xin lỗi vì bất kỳ sự bất tiện|thay đổi cuộc chơi)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "B10. Say it the Vietnamese way or cut."
+  },
+  {
+   "id": "vi-r17",
+   "name": "marketing calque",
+   "pattern": "\\b(?:(?:mở kh(?:óa|oá)|khai phá) (?:tiềm năng|sức mạnh)|tận dụng (?:tối đa )?sức mạnh|trải nghiệm (?:\\w+ ){0,2}liền mạch|điều hướng (?:sự|những) phức tạp|nâng tầm|chìa kh(?:óa|oá) (?:vàng|(?:của |dẫn đến )?(?:sự )?thành công)|mở ra cánh cửa|không còn là xu hướng|lên (?:một )?tầm cao mới|người bạn đồng hành)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "B11. Name the action or the feature; leave an approved slogan."
+  },
+  {
+   "id": "vi-r18",
+   "name": "question answered at once",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:(?:kết quả|lý do|lí do|bí quyết|giải pháp|câu trả lời)[^.!?\\n]{0,20}|vậy (?:lý do|vì sao|tại sao|điều gì|đâu là|làm (?:thế nào|sao))[^.!?\\n]{0,60})\\?\\s+(?=\\S)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C6. Give the answer directly. Fine in an FAQ, an interview or teaching."
+  },
+  {
+   "id": "vi-r19",
+   "name": "two words doing one job",
+   "pattern": "\\b(?:hiện nay đang|đang trong quá trình|hoàn toàn đầy đủ|các những|những các|vẫn còn đang)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A6. Keep one of them. Leave in speech."
+  },
+  {
+   "id": "vi-r20",
+   "name": "additive connector opens sentence after sentence",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:bên cạnh đó|ngoài ra|hơn nữa|hơn thế nữa|thêm vào đó|không những thế|không chỉ vậy|không chỉ dừng lại ở đó)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C10. One or two a page is normal. Use còn, lại, nhưng, nên, or nothing.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "vi-r21",
+   "name": "foreign letter Eth in place of Đ",
+   "pattern": "[ÐðƉɖ]",
+   "flags": "",
+   "severity": "strong",
+   "note": "Encoding error: replace with Đ U+0110 / đ U+0111. Fine in Icelandic names and phonetics."
+  },
+  {
+   "id": "vi-r22",
+   "name": "\"Điều … là\" opener",
+   "pattern": "(?:^|(?<=[.!?…]\\s))điều (?!này|đó|kiện|tra|trị|hành|khoản|lệ|ước|\\d)[^.,!?\\n]{2,45}\\blà\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C3. State the point directly; one real contrast per text is fine."
+  },
+  {
+   "id": "vi-r23",
+   "name": "aphorism marker",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:suy cho cùng|xét cho cùng|(?:và )?đó (?:mới|chính) là (?:điều|chìa khóa|chìa khoá|sức mạnh))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C8. Would the sentence fit any other article? Then cut it."
+  },
+  {
+   "id": "vi-r24",
+   "name": "engagement bait",
+   "pattern": "\\b(?:còn bạn(?: thì sao)?\\s*\\?|bạn nghĩ sao|(?:hãy )?(?:chia sẻ|để lại|bình luận)\\b[^.!?\\n]{0,40}\\b(?:bên dưới|phía dưới|dưới phần bình luận))",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C16. Cut unless the author really wants answers."
+  },
+  {
+   "id": "vi-r25",
+   "name": "bold label on each bullet",
+   "pattern": "^[ \\t]*(?:[-*+•]|\\d+[.)])\\s+(?:\\S+\\s+)?\\*\\*[^*\\n]{1,60}(?::\\*\\*|\\*\\*\\s*:)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "E1. Turn into prose or plain bullets. Fine for specs and reference lists.",
+   "min_hits": 3
+  },
+  {
+   "id": "vi-r26",
+   "name": "emoji at the head of several lines",
+   "pattern": "^[ \\t]*(?:#{1,6}\\s+|[-*+]\\s+)?(?:[0-9]️?⃣|[🌀-🫿☀-➿⭐])",
+   "flags": "im",
+   "severity": "medium",
+   "note": "E2. Remove unless this is how the author posts.",
+   "min_hits": 3
+  },
+  {
+   "id": "vi-r27",
+   "name": "unspaced em dash or double hyphen",
+   "pattern": "(?<=\\w)—(?=\\w)|\\w\\s--\\s\\w",
+   "flags": "im",
+   "severity": "medium",
+   "note": "E3. Comma, full stop, or a spaced dash.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r29",
+   "name": "space before a punctuation mark",
+   "pattern": "(?<=\\w)[ \\t]+[,.;:!?](?=\\s|$)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Typing slip: close it up in edited prose. Leave chat and quoted messages alone."
+  },
+  {
+   "id": "vi-r30",
+   "name": "mặc dù … tuy nhiên",
+   "pattern": "\\bmặc dù\\b[^.!?\\n]{1,120}, tuy nhiên\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Doubled link: mặc dù … nhưng, or two sentences."
+  },
+  {
+   "id": "vi-r31",
+   "name": "doubled function word",
+   "pattern": "\\b(của|và|các|những|với)\\s+\\1\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Usually a typing slip; read it first."
+  },
+  {
+   "id": "vi-r32",
+   "name": "English thousands separator",
+   "pattern": "(?<![\\d.,])[1-9]\\d{0,2}(?:,\\d{3})+(?![\\d,])",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Vietnamese prose writes 1.250.000. Check it is not a three-place decimal; leave data and code."
+  },
+  {
+   "id": "vi-r33",
+   "name": "decimal point before a unit",
+   "pattern": "(?<![\\w.,/-])\\d+\\.\\d{1,2}\\s?(?=%|(?:triệu|tỷ|tỉ|kg|km|độ|lần|USD)\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Vietnamese prose writes 3,5. Leave versions, code and data."
+  },
+  {
+   "id": "vi-r34",
+   "name": "English date order or AM/PM",
+   "pattern": "\\btháng \\d{1,2} \\d{1,2}, ?\\d{4}\\b|\\b\\d{1,2}(?::\\d{2})?\\s?(?:AM|PM)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Day first; sáng, trưa, chiều, tối for the time of day."
+  },
+  {
+   "id": "vi-r35",
+   "name": "đóng vai trò quan trọng",
+   "pattern": "\\bvai trò (?:quan trọng|then chốt|chủ chốt|cốt lõi)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A2. Say what it does. Fine where the text goes on to show it."
+  },
+  {
+   "id": "vi-r36",
+   "name": "translated instruction or framing",
+   "pattern": "\\b(?:hãy (?:chắc chắn|đảm bảo) rằng|cho dù bạn là|trong bài viết này,? (?:chúng ta|chúng tôi|tôi|mình|bạn))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "B9, C5. Nhớ + verb, or just start. A road map in a long paper is fine."
+  },
+  {
+   "id": "vi-r38",
+   "name": "inflated word",
+   "pattern": "\\b(?:kiến tạo|lan t(?:ỏa|oả)|đột phá|vượt trội|hệ sinh thái|bệ phóng|toàn diện|mạnh mẽ|sâu sắc|không ngừng|đẳng cấp|đắm mình|tọa lạc|toạ lạc|trọn vẹn)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A1, A9. One may be literal or fine; three in a paragraph is a cluster. Use facts already in the text."
+  },
+  {
+   "id": "vi-r39",
+   "name": "vague quantity",
+   "pattern": "\\b(?:đáng kể|không ít(?! (?:hơn|nhất))|hàng (?:chục|trăm|nghìn|ngàn|triệu)|vô vàn)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A8. Give the figure if the text or author has it. Do not delete an honest approximation."
+  },
+  {
+   "id": "vi-r41",
+   "name": "both tone-mark conventions in one text",
+   "pattern": "\\b\\w*(?:[òóỏõọ][ae]|(?<!q)[ùúủũụ]y)\\b(?=[\\s\\S]*?\\b\\w*(?:o[àáảãạèéẻẽẹ]|(?<!q)u[ỳýỷỹỵ])\\b)|\\b\\w*(?:o[àáảãạèéẻẽẹ]|(?<!q)u[ỳýỷỹỵ])\\b(?=[\\s\\S]*?\\b\\w*(?:[òóỏõọ][ae]|(?<!q)[ùúủũụ]y)\\b)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "hòa/hoà, khỏe/khoẻ, thúy/thuý: keep the majority form. Leave names and quotes."
+  },
+  {
+   "id": "vi-r42",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}\\s+(?:[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][^\\W\\d_]*[,:]?\\s+){4,}[A-ZĐÀÁẢÃẠĂẰẮẲẴẶÂẦẤẨẪẬÈÉẺẼẸÊỀẾỂỄỆÌÍỈĨỊÒÓỎÕỌÔỒỐỔỖỘƠỜỚỞỠỢÙÚỦŨỤƯỪỨỬỮỰỲÝỶỸỴ][^\\W\\d_]*\\s*$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "E2. Vietnamese headings take sentence case. Fine for names."
+  },
+  {
+   "id": "vi-r43",
+   "name": "hedge on top of a hedge",
+   "pattern": "\\b(?:có thể phần nào|có lẽ (?:có khả năng|có thể)|có khả năng (?:có thể|sẽ có thể)|dường như có vẻ|có vẻ (?:như )?dường như|có thể có khả năng|ở một mức độ nào đó,? có (?:thể|lẽ)|có thể nói một cách khách quan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A11. Keep exactly one hedge; never turn the doubt into a fact."
+  },
+  {
+   "id": "vi-r44",
+   "name": "tone announced before the point",
+   "pattern": "\\b(?:về cơ bản mà nói|cần phải thừa nhận (?:một điều )?rằng|phải thừa nhận rằng|(?:công bằng|thành thật|thật lòng|thẳng thắn|nghiêm túc) mà nói|nói một cách (?:đơn giản|ngắn gọn|dễ hiểu|thẳng thắn|khách quan)|có thể nói rằng)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C5, C24. Cut it and start with the point; one in a spoken text is fine."
+  },
+  {
+   "id": "vi-r45",
+   "name": "tone label before a colon or comma",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:(?:mình|tôi|xin|cứ) )?(?:nói (?:cho )?(?:thật|thẳng|gọn|rõ|ngắn gọn|đơn giản|nhanh|công bằng)(?: ra| thì| là| luôn| nhé)?|thú thật(?: là)?)\\s*[:,]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C24. Fine once, or before a real admission."
+  },
+  {
+   "id": "vi-r46",
+   "name": "colon reveal",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:và )?(?:điều|điểm|cái|bí quyết|kết quả|sự thật|vấn đề|lý do|lí do|câu trả lời|mấu chốt|bài học|tin vui|nghịch lý|bất ngờ)(?: (?!là\\b|sau\\b|như\\b)[^\\s:.,!?]+){0,4}\\s*: *(?=[^\\W\\d_])",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C7. Join the fact to the sentence before it. Fine for labels in forms, minutes and recipes.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r47",
+   "name": "negated list before the point",
+   "pattern": "(?:^|(?<=[.!?…]\\s))không (?:phải )?[^.,!?\\n]{2,35}[.,] không (?:phải )?[^.,!?\\n]{2,35}[.,] (?:mà là|chỉ|chỉ là|đơn giản)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C2. State the point; keep a negation that is a fact."
+  },
+  {
+   "id": "vi-r48",
+   "name": "contrast across two sentences",
+   "pattern": "\\bkhông (?:chỉ |đơn thuần )?(?:là|phải là|phải|có nghĩa là) [^.!?\\n]{2,80}\\.\\s+(?:đây|đó|nó|mà|điều đó|điều này) (?:chính )?(?:là|có nghĩa là)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C2. Keep the half that carries the fact. Fine when it corrects a real belief."
+  },
+  {
+   "id": "vi-r49",
+   "name": "from appearance to truth",
+   "pattern": "\\btưởng (?:chừng|như)[^.!?\\n]{2,70}, nhưng (?:thực chất|thực ra|thật ra)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C2. Once is style; state the fact if it repeats."
+  },
+  {
+   "id": "vi-r50",
+   "name": "arguing with nobody",
+   "pattern": "\\b(?:nhiều người (?:lầm tưởng|vẫn nghĩ|thường nghĩ|cho) rằng|(?:có thể )?bạn (?:có thể )?(?:sẽ )?nghĩ rằng|đừng hiểu lầm|(?:tôi|mình) không (?:có ý )?nói rằng|có người sẽ (?:bảo|nói))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C15. Fine when the mistake is common and matters."
+  },
+  {
+   "id": "vi-r51",
+   "name": "balance that decides nothing",
+   "pattern": "\\b(?:(?:mỗi|cả hai|cả|từng)\\b[^.!?\\n]{0,40}đều có (?:những )?(?:ưu|điểm mạnh)[^.!?\\n]{0,30}(?:nhược điểm|hạn chế|điểm yếu)|có ưu (?:điểm )?và nhược điểm riêng|không có câu trả lời (?:nào )?(?:đúng |chung |duy nhất )|(?:tùy|tuỳ) (?:thuộc )?(?:vào )?nhu cầu (?:của )?(?:mỗi|từng)|con dao hai lưỡi|vừa là cơ hội,? vừa là thách thức)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C14. Say what the choice depends on; do not pick for the author."
+  },
+  {
+   "id": "vi-r52",
+   "name": "stock challenges sentence",
+   "pattern": "\\b(?:dù|mặc dù|tuy) (?:vẫn )?(?:còn |phải |đang )?(?:nhiều|không ít|đối mặt|gặp)[^.!?\\n]{0,70}(?:thách thức|khó khăn)[^.!?\\n]{0,80}(?:không ngừng|vươn lên|tiếp tục phát triển|vẫn phát triển|khẳng định)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A2. Name the difficulty or cut."
+  },
+  {
+   "id": "vi-r53",
+   "name": "slogan",
+   "pattern": "\\b(?:tương lai (?:thuộc về|nằm trong tay)|(?:mới )?chỉ là (?:sự |bước )?khởi đầu|không bao giờ là quá muộn|chưa bao giờ là quá muộn|bắt đầu từ những (?:bước|điều|việc) nhỏ|(?:bước )?ra khỏi vùng an toàn|phiên bản tốt (?:hơn|nhất) của|hãy cùng nhau (?:chung tay|xây dựng|lan)|chỉ khi đó,? chúng ta mới|(?:hành trình|chặng đường|con đường) phía trước còn|đang chờ (?:đón )?(?:ở )?phía trước|biến (?:ước mơ|tầm nhìn|ý tưởng) thành hiện thực)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C16. Cut unless it is a campaign or an official closing call."
+  },
+  {
+   "id": "vi-r54",
+   "name": "healing vocabulary",
+   "pattern": "\\b(?:hành trình (?:chinh phục|tìm kiếm bản ngã|khám phá bản thân|trưởng thành|chữa lành|tìm lại chính mình)|giữa (?:một )?(?:thế giới|dòng đời|nhịp sống)[^.,!?\\n]{0,15} (?:vội vã|hối hả|xô bồ)|đứa trẻ bên trong|ôm lấy (?:những )?(?:tổn thương|chính mình)|năng lượng tích cực|yêu thương bản thân|lắng nghe (?:chính mình|bản thân|tiếng nói)|chậm lại một (?:nhịp|chút)|khoảng lặng)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A13. Say what happened. Fine as a term in psychology.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r55",
+   "name": "clickbait and hype",
+   "pattern": "\\b(?:thả bom|cú sốc|quái vật|cực khủng|điên rồ|đập nát|càn quét|hất cẳng|bỏ lại phía sau|gây bão|làm mưa làm gió|định nghĩa lại|thay đổi (?:hoàn toàn )?(?:cuộc|luật) chơi|thay đổi mọi thứ|sự thật tàn khốc|không thể tin nổi|ít ai (?:biết|dám nói)|không ai nói cho)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A12. Say what is new. Fine in sports, games and quoted reactions.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r56",
+   "name": "praise that fits any product",
+   "pattern": "\\b(?:xứng đáng (?:từng|đến từng) đồng|đáng (?:từng )?đồng tiền bát gạo|(?:một )?kiệt tác thực sự|lựa chọn (?:hoàn hảo|lý tưởng|tuyệt vời)|không thể bỏ (?:qua|lỡ) (?:đối với|dành cho|với)|đáp ứng mọi nhu cầu|điểm (?:đến|dừng chân|hẹn) (?:lý tưởng|hấp dẫn|không thể bỏ qua)|trải nghiệm (?:khó quên|tuyệt vời|đáng nhớ|trọn vẹn))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A9. Keep the verdict, let the reason carry it.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r57",
+   "name": "tool lets the user",
+   "pattern": "\\b(?:tính năng|công cụ|nền tảng|hệ thống|giải pháp|ứng dụng|giao diện|phiên bản|phần mềm|mô hình)(?: \\w+){0,4}? cho phép (?:người dùng|bạn|nhóm|doanh nghiệp|khách hàng|chúng ta|đội ngũ|nhân viên)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "B5. Có thể + verb. Fine when it is about access rights."
+  },
+  {
+   "id": "vi-r58",
+   "name": "rằng after every reporting verb",
+   "pattern": "\\b(?:cho thấy|chỉ ra|lưu ý|đảm bảo|xác nhận|nhận thấy|nhấn mạnh|chứng minh|tin|biết|nghĩ|hiểu) rằng\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "B9. Drop most of them; keep one that opens a long clause.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "vi-r59",
+   "name": "translated relative clause",
+   "pattern": "\\b(?:nơi mà|(?<!lý do )thời điểm mà|cái cách mà|theo cách mà|lý do mà|bởi vì rằng|trong tâm trí|càng nhiều [^.,!?\\n]{1,30} mà (?:nó|bạn|chúng ta))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "B9. Drop mà or recast. One is ordinary.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r60",
+   "name": "translated opener",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:khi nói đến|với tư cách là một|là một (?:\\w+ ){1,4}?, |bằng cách \\w+[^.!?\\n]{3,60}, (?:bạn|chúng ta|chúng tôi)|để [^.!?\\n,]{3,60}, (?:bạn|chúng ta) (?:cần|nên|phải|có thể|hãy))",
+   "flags": "im",
+   "severity": "weak",
+   "note": "B9, B13. Start with the topic; check that the opener belongs to the subject.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r61",
+   "name": "translated set phrase",
+   "pattern": "\\b(?:đóng một vai trò|tạo (?:nên|ra) sự khác biệt|tạo ra tác động có ý nghĩa|tác động có ý nghĩa|(?:ở|tại) (?:cấp độ )?cốt lõi|như một quy tắc chung|tiến về phía trước,|điều đó nói rằng|hãy nghĩ về (?:nó|điều này) như|không phải là không có (?:những )?(?:hạn chế|nhược điểm|thách thức)|cảm thấy tự do|nếu vấn đề (?:vẫn )?(?:còn )?tồn tại|kẻ thù (?:lớn nhất|tồi tệ nhất) của (?:bạn|chúng ta)|(?:câu hỏi|thắc mắc) hoặc (?:mối )?quan (?:tâm|ngại) nào|mong (?:chờ |đợi )?(?:được )?nghe (?:tin )?từ|không có gì (?:đáng )?ngạc nhiên khi|có một cái nhìn (?:sâu|tổng|rõ)\\w*)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "B10, B11. Say it the Vietnamese way or cut."
+  },
+  {
+   "id": "vi-r62",
+   "name": "một sự + verb or adjective",
+   "pattern": "\\bmột sự (?!(?:kiện|cố|thật|việc|vật|nghiệp|sống)\\b)\\w+",
+   "flags": "im",
+   "severity": "weak",
+   "note": "B2. Use the verb or adjective itself.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r63",
+   "name": "English gloss after an ordinary word",
+   "pattern": "\\b(?:trải nghiệm|chiến lược|hiệu suất|hiệu quả|chất lượng|giải pháp|kỹ năng|mục tiêu|thói quen|động lực|cảm xúc|sáng tạo|đổi mới|lãnh đạo|giao tiếp|cộng đồng|giá trị|tư duy|quản lý|năng suất|tự động hóa|bộ nhớ|dữ liệu|khách hàng|sản phẩm|thị trường|niềm tin|sự đồng cảm|kiên nhẫn)(?: \\w+){0,2} \\([a-z][a-z -]{3,30}\\)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "D6. Drop it. Fine for the first use of a real term.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r64",
+   "name": "trade word forced into Vietnamese",
+   "pattern": "\\b(?:yêu cầu kéo|máy (?:dò|quét) (?:ai|đạo văn|văn bản ai))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "D6. Use the word the trade says."
+  },
+  {
+   "id": "vi-r65",
+   "name": "customer-care boilerplate",
+   "pattern": "\\b(?:vô cùng thấu hiểu|(?:sự )?hài lòng của (?:quý khách|khách hàng|bạn) (?:luôn )?là (?:ưu tiên|niềm|động lực)|(?:những )?trải nghiệm chưa (?:được )?trọn vẹn|phản hồi (?:vô cùng |hết sức )?quý (?:báu|giá)|chân thành xin lỗi vì (?:sự|những)|trong thời gian sớm nhất)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "D3. Say what went wrong. Never add an apology or a deadline.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r66",
+   "name": "office formula in ordinary mail",
+   "pattern": "\\b(?:xin (?:được )?trình bày(?: chi tiết)? như sau|(?<!rất )kính mong (?:anh|chị|quý)[^.!?\\n]{0,30}(?:xem xét|tạo điều kiện)|rất mong nhận được sự (?:quan tâm|xem xét|ủng hộ|phê duyệt|hợp tác)|tôi viết (?:thư|email) này (?:để|nhằm))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "D2, D8. Start with the request. Correct in an official paper."
+  },
+  {
+   "id": "vi-r67",
+   "name": "promise with no owner or date",
+   "pattern": "\\b(?:chi tiết (?:sẽ được|sẽ) (?:trao đổi|gửi|cập nhật|trình bày|làm rõ)(?: thêm)? sau|sẽ (?:tiếp tục )?(?:nghiên cứu|xem xét|cân nhắc|cập nhật|bổ sung)[^.!?\\n]{0,30} trong thời gian (?:tới|sớm nhất))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C20. Ask who and when; never supply it."
+  },
+  {
+   "id": "vi-r68",
+   "name": "text about itself",
+   "pattern": "\\b(?:bài (?:viết )?này (?:sẽ|gồm|được chia|chia)|(?:cuối|đầu) bài (?:có|là|sẽ)|bài viết (?:dưới đây|sau đây) sẽ|như đã (?:đề cập|nói|trình bày) (?:ở trên|trước đó)|như chúng ta (?:có thể |đã )?thấy|phần này (?:sẽ )?(?:trình bày|tổng hợp))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C18. Cut. Fine as a road map in a long document."
+  },
+  {
+   "id": "vi-r69",
+   "name": "definition or assignment as opener",
+   "pattern": "\\A\\W*(?:theo yêu cầu (?:của )?đề|để trả lời câu hỏi (?:này|trên)|[^.!?\\n]{2,40} là (?:viết tắt của|một khái niệm|quá trình|lĩnh vực|thuật ngữ))",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C19. Start with the news. Fine for an encyclopedia entry or an unfamiliar term."
+  },
+  {
+   "id": "vi-r70",
+   "name": "agreement taken for granted",
+   "pattern": "\\bchúng ta (?:đều|ai cũng|hẳn đều) (?:biết|hiểu|thừa nhận|đồng ý)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C15. State the point."
+  },
+  {
+   "id": "vi-r71",
+   "name": "things that speak",
+   "pattern": "\\b(?:(?:những )?con số biết nói|dữ liệu lên tiếng|(?:con số|số liệu|kết quả) (?:tự )?nói lên (?:tất cả|điều|một)|(?:con số|báo cáo|dữ liệu|kết quả)[^.!?\\n]{0,20} (?:kể (?:một |cho )?|đặt ra (?:một )?)câu (?:chuyện|hỏi)|thời gian sẽ trả lời)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "A14. Give the figure, or name who concluded it."
+  },
+  {
+   "id": "vi-r72",
+   "name": "hollow limitations",
+   "pattern": "\\b(?:(?:còn|có) (?:một số )?hạn chế nhất định|cần (?:có )?(?:thêm )?(?:các |những )?nghiên cứu (?:thêm|sâu hơn|tiếp theo)[^.!?\\n]{0,20}(?:trong tương lai)?|mở rộng phạm vi nghiên cứu)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "D7. Name the limit; ask if there is none in the text."
+  },
+  {
+   "id": "vi-r73",
+   "name": "explaining the example",
+   "pattern": "\\b(?:(?:đây|điều này)[^.!?\\n]{0,15} là (?:một )?tình huống dở khóc dở cười|điều (?:này|đó) (?:cho thấy|nói lên|thể hiện|chứng minh) (?:rõ )?(?:tầm quan trọng|sức mạnh|tất cả|sự)|bài học (?:ở đây|rút ra)(?: rất rõ)?(?: là|:)|hãy suy ngẫm|điều (?:này|đó) thay đổi tất cả)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C8, C23. The example already said it."
+  },
+  {
+   "id": "vi-r74",
+   "name": "labelled closing section",
+   "pattern": "^\\s*(?:#{1,6}\\s+|\\*\\*)(?:kết|kết luận|lời kết|kết bài|tóm lại|tổng kết|thay lời kết)(?:\\*\\*)?\\s*:?\\s*(?:\\*\\*)?$",
+   "flags": "im",
+   "severity": "weak",
+   "note": "E4. Fine in a long report or a required outline."
+  },
+  {
+   "id": "vi-r75",
+   "name": "restating marker",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:nói (?:một )?cách khác|(?:điều (?:này|đó) )?có nghĩa là|điều (?:này|đó) có nghĩa là|tức là|nghĩa là|hay nói (?:một )?cách (?:khác|đơn giản))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C13. Fine when it explains a term or a figure.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r76",
+   "name": "ready-made narrator",
+   "pattern": "\\b(?:(?:hai|ba|bốn|năm) mươi(?: (?:mốt|hai|ba|bốn|tư|lăm|sáu|bảy|tám|chín))? tuổi|(?:viết|gõ) (?:những |mấy )?dòng này|nhìn (?:từ )?(?:bên )?ngoài(?: vào)?, ai cũng|không rượu chè, không|im lặng (?:một )?(?:lúc|hồi|lát)(?: lâu)?(?:,)? rồi)\\b|(?:^|(?<=[.!?…]\\s))(?:câu hỏi|cảm giác|khoảnh khắc|câu nói|nỗi \\w+) ấy\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C17. Ask the author for the real detail; never invent one.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r77",
+   "name": "school-essay praise",
+   "pattern": "\\b(?:giàu sức gợi|lay động (?:lòng người|trái tim|người đọc)|biết trân trọng|để lại (?:trong lòng )?(?:người đọc|độc giả)|khép lại (?:trang|tác phẩm|bài)|ngòi bút tài hoa|góp phần làm nên thành công)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A13. Say what the line or scene does.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r78",
+   "name": "capitals for stress",
+   "pattern": "(?<=[a-zà-ỹđ] )(?:CỰC KỲ|RẤT|DUY NHẤT|KHÔNG BAO GIỜ|HOÀN TOÀN)(?= [a-zà-ỹđ])",
+   "flags": "m",
+   "severity": "weak",
+   "note": "E5. Lower case. Fine on warnings.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r79",
+   "name": "common noun with capitals",
+   "pattern": "(?<=[a-zà-ỹđ,] )(?:Khách Hàng|Sản Phẩm|Giải Pháp|Dịch Vụ|Người Dùng|Đối Tác|Công Nghệ|Chất Lượng)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "E5. Lower case, unless a contract defines the term."
+  },
+  {
+   "id": "vi-r80",
+   "name": "common misspelling",
+   "pattern": "\\b(?:chuẩn đoán|sát nhập|sáng lạng|xán lạng|bổ xung|chỉnh chu|vô hình chung)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Sáp nhập, chẩn đoán, xán lạn, bổ sung, chỉn chu, vô hình trung."
+  },
+  {
+   "id": "vi-r81",
+   "name": "không chỉ … nhưng còn",
+   "pattern": "\\bkhông (?:chỉ|những)\\b[^.!?\\n]{1,120}\\bnhưng còn\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "The pair is không chỉ … mà còn."
+  },
+  {
+   "id": "vi-r82",
+   "name": "plain label on each bullet",
+   "pattern": "^[ \\t]*[-*+•]\\s+(?!\\*\\*)[^\\W\\d_][^:\\n*]{0,30}: (?!https?:)\\S+(?:[ \\t]+\\S+){4,}",
+   "flags": "im",
+   "severity": "weak",
+   "note": "E1. The labels are the pattern, bold or not. Fine for specs.",
+   "min_hits": 3
+  },
+  {
+   "id": "vi-r83",
+   "name": "advice closes the paragraph",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:vì vậy|do đó|vì thế|chính vì vậy|bởi vậy),? (?:\\w+ ){1,4}(?:cần|nên|hãy)\\b[^.!?\\n]*[.!]\\s*$",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C21. Cut if the advice is general; keep a concrete one.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r84",
+   "name": "one sentence per paragraph",
+   "pattern": "(?:(?:^|\\n)[ \\t]*(?![-*+•#>|–—\\d])[^\\n.!?]{8,70}[.!?…][ \\t]*\\n[ \\t]*(?=\\n)){4,}",
+   "flags": "i",
+   "severity": "weak",
+   "note": "C22. Join what belongs together. Fine in news, dialogue and poetry."
+  },
+  {
+   "id": "vi-r85",
+   "name": "vague link",
+   "pattern": "\\b(?:gắn liền với|có mối liên hệ (?:mật thiết|chặt chẽ)|gắn bó mật thiết)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A15. Say how. Do not turn a link into a cause.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r86",
+   "name": "chain of của",
+   "pattern": "\\bcủa\\b[^.,;:!?\\n]{1,50}\\bcủa\\b[^.,;:!?\\n]{1,50}\\bcủa\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "B6. Drop the ones that ownership does not need."
+  },
+  {
+   "id": "vi-r87",
+   "name": "Điều này opens sentence after sentence",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:điều này|điều đó)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "B4. Join with nên, nhờ vậy, or name the thing.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "vi-r88",
+   "name": "stock phrase",
+   "pattern": "\\b(?:bức tranh toàn cảnh|giá trị cốt lõi|muôn màu|góp (?:một )?phần không nhỏ|bài học quý (?:giá|báu)|đa dạng và phong phú|phong phú và đa dạng|yếu tố then chốt|minh chứng (?:sống động |rõ nét |rõ ràng )?cho|làm nổi bật|trong bối cảnh hiện nay|mang tính lịch sử|đặt nền móng|bước tiến (?:vững chắc|quan trọng|lớn)|hiện thực h(?:óa|oá))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A1, A2. Name the thing, or cut. One is ordinary in a formal text."
+  },
+  {
+   "id": "vi-r89",
+   "name": "question hook",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:nghe (?:thì |có vẻ )?(?:vô lý|khó tin|quen không|điên rồ)|bạn có biết|có bao giờ bạn|đã bao giờ bạn|liệu chúng ta có đang|điều gì sẽ xảy ra)\\b[^.!?\\n]{0,80}\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "C5. Start with the answer."
+  },
+  {
+   "id": "vi-r90",
+   "name": "postcard scenery",
+   "pattern": "\\b(?:(?:nằm )?(?:nép|ẩn) mình (?:bên|giữa|dưới|trong)|thơ mộng|hùng vĩ|cổ kính|bề dày lịch sử|chinh phục (?:du khách|thực khách|trái tim)|đẹp như tranh|bức tranh thiên nhiên)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A9. Keep the place and what can be seen there. One word may be plain description.",
+   "min_hits": 2
+  },
+  {
+   "id": "vi-r91",
+   "name": "vì vậy, nên + subject",
+   "pattern": "\\b(?:vì vậy|vì thế|do đó|do vậy), nên (?:nhóm|công ty|chúng tôi|tôi|mình|em|anh|chị|họ|đơn vị|khách|dự án)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Two links for one result: drop one. Fine when nên means should."
+  }
+ ]
+}

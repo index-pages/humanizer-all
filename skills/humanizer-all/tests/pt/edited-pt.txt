@@ -1,0 +1,1 @@
+A nossa equipa está a desenvolver uma aplicação para os utilizadores do ginásio. Pode marcar aulas até 2 horas antes e recebe a confirmação no telemóvel. Diga-me o que acha: o formulário demora cerca de 3 minutos e não lhe permite alterar a morada. O preço é de 24,90 € por mês.

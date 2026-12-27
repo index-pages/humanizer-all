@@ -1,0 +1,41 @@
+{
+ "lang": "common",
+ "rules": [
+  {
+   "id": "x-chat-utm",
+   "name": "link carries a chatbot tracking parameter",
+   "pattern": "[?&]utm_source=(?:chatgpt\\.com|openai|copilot\\.com|perplexity(?:\\.ai)?|claude\\.ai|gemini)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "raw": true,
+   "note": "Remove the parameter from the link; the address itself stays."
+  },
+  {
+   "id": "x-chat-cite",
+   "name": "leftover citation marker from a chat export",
+   "pattern": ":?contentReference\\[oaicite:\\d+\\](?:\\{index=\\d+\\})?|\\boaicite\\b|\\bturn\\d+(?:search|view|news|image|file)\\d+\\b|【\\d+(?::\\d+)?†[^】\\n]*】",
+   "flags": "",
+   "severity": "strong",
+   "raw": true,
+   "note": "Delete the marker. If it stood for a source, ask the author for the real reference."
+  },
+  {
+   "id": "x-chat-residue",
+   "name": "leftover placeholder or tool marker from a chat export",
+   "pattern": "</?think>|\\bINSERT_[A-Z_]*URL\\b|\\bPASTE_[A-Z_]*_HERE\\b|\\b20\\d\\d-XX-XX\\b|sandbox:/mnt/data/[^\\s)]*|\\[cite: ?\\d+(?:, ?\\d+)*\\]",
+   "flags": "",
+   "severity": "strong",
+   "raw": true,
+   "note": "Delete the marker. A placeholder for a link or a date needs the real value from the author; a sandbox file link points nowhere for the reader."
+  },
+  {
+   "id": "x-invisible",
+   "name": "invisible character inside the text",
+   "pattern": "[\\u200b\\u2060]|(?<=.)\\ufeff",
+   "flags": "",
+   "severity": "weak",
+   "raw": true,
+   "note": "Zero-width space, word joiner or a stray byte-order mark. Site software and copy-paste leave them in anyone's text; remove unless the layout needs it. U+200C and U+200D are never touched: Persian and Indic spelling use them."
+  }
+ ]
+}

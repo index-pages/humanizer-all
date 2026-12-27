@@ -1,0 +1,21 @@
+# Pencatatan Stok Digital untuk Toko Kelontong
+
+Banyak pemilik toko masih mencatat stok di buku tulis dan menghabiskan sekitar 2 jam setiap malam. Dengan StokKita, pemula maupun pedagang berpengalaman bisa memindai barang lewat kamera ponsel. Aplikasi ini gratis untuk maksimal 300 jenis barang; di atas itu, biayanya Rp45.000 per bulan.
+
+StokKita juga membantu mencegah kehabisan barang karena memberi peringatan ketika stok tinggal 5 unit. Dalam uji coba di 12 toko di Semarang, kehabisan barang turun 3,5 persen dalam dua bulan. Angka ini belum tentu berlaku untuk semua toko.
+
+Laporan penjualan bisa diunduh setiap minggu dan menunjukkan barang yang paling laku. Laporan itu dikirim setiap Senin pukul 07.00.
+
+StokKita belum bisa dipakai tanpa koneksi internet. Tim kami sedang mengembangkan fitur luring dan berharap bisa merilisnya pada Maret 2027.
+
+## Pencahayaan
+
+Pemindaian menghemat waktu dan catatannya tetap baik, tetapi kios yang gelap memperlambatnya. Lampu 5 watt sudah cukup.
+
+## Pendaftaran
+
+Pendaftaran mudah dan gratis, tanpa antre dan tanpa formulir. Setelah akun dibuat, layar menampilkan pesan bahwa pendaftaran berhasil. Data toko bisa Anda hapus kapan saja.
+
+Wahyu Pranoto mendirikan StokKita pada 2021.
+
+Pendaftaran dibuka di https://stokkita.example/daftar.

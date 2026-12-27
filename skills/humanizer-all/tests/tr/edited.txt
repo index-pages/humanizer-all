@@ -1,0 +1,29 @@
+# Küçük işletmeler için bulut tabanlı ön muhasebe
+
+Dijitalleşme küçük işletmeler için önemli, çünkü doğru araç işletmenizi geliştirir.
+
+Kasa Defteri, esnafın gelir ve gider takibini kolaylaştırır. Uygulamayla hem fatura kesersiniz hem stoklarınızı takip edersiniz. Programı kendi ekibimiz geliştirdi. Kullanımı kolay, kurulum da gerektirmiyor.
+
+## Öne çıkan özellikler
+
+Faturalar hızla hazırlanıyor, veriler her gece güvenli biçimde yedekleniyor. Destek hattımız hafta içi 09.00-18.00 arasında açık.
+
+Programın 3 farklı paketi var. Başlangıç paketi aylık 249 TL ve en fazla 2 kullanıcıyı destekliyor. Yıllık ödemelerde %20 indirim uygulanıyor. Şu ana kadar birçok işletme bu kampanyadan yararlandı. Deneme süresi 14 gün, kredi kartı bilgisi istenmiyor.
+
+Program, e-fatura sistemine geçişte yaşanan sorunları azaltabilir. Verilerinizi Excel'den de aktarabilirsiniz, aktarım yaklaşık 10 dakika sürüyor. Eski kayıtları silmemek önemli: Mart 2023'te getirilen düzenleme gereği bu kayıtların saklanması gerekiyor.
+
+Muhasebecinizin ayrı bir giriş ekranı var. Bu ekrandan yalnızca faturaları görür, kasa hareketlerine erişemez. Kasa hareketlerini paylaşmak isterseniz ayrıca izin vermeniz gerekiyor.
+
+Her program her işletmeye uygun değildir. Uzmanlara göre stok takibi yapmayan işletmeler için basit bir tablo yeterli olabilir.
+
+## Güncellemeler
+
+3.2 sürümüyle gelen toplu tahsilat ekranında kimin ödediğini, kimin ödemediğini görürsünüz. Bu ekranı 1500'ün üzerinde işletme kullanıyor.
+
+Fatura iptalini aynı gün yapın, geç kalan iptaller cezaya yol açabilir.
+
+Evrak ve telefon azalır, her ay yaklaşık 6 saat kazanırsınız, işin kalitesi de düşmez. İptal kaydedildiğinde ekranda "İşlem tamam" yazar. Slack'te bildirim almak için ayarları açın.
+
+Programın Mac sürümü henüz yok. Eğitim ofisimizin bulunduğu şehir: [Şehir adı].
+
+Kasa Defteri'ni hemen deneyebilirsiniz. Sorunuz olursa destek@kasadefteri.example adresine yazın.

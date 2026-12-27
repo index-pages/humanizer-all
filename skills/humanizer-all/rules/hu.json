@@ -1,0 +1,661 @@
+{
+ "lang": "hu",
+ "frozen": {
+  "negation": [
+   "nem",
+   "ne",
+   "sem",
+   "se",
+   "nincs",
+   "nincsenek",
+   "sincs",
+   "soha",
+   "senki",
+   "semmi",
+   "sehol",
+   "nélkül"
+  ],
+  "hedges": [
+   "talán",
+   "valószínűleg",
+   "esetleg",
+   "feltehetően",
+   "vélhetően",
+   "állítólag",
+   "körülbelül",
+   "nagyjából",
+   "mintegy",
+   "általában",
+   "gyakran",
+   "néha",
+   "többnyire",
+   "várhatóan",
+   "úgy tűnik"
+  ],
+  "limits": [
+   "legfeljebb",
+   "legalább",
+   "maximum",
+   "minimum",
+   "csak",
+   "kizárólag",
+   "kivéve",
+   "feltéve",
+   "hacsak",
+   "amennyiben",
+   "több mint",
+   "kevesebb mint"
+  ]
+ },
+ "rules": [
+  {
+   "id": "hu-emdash",
+   "name": "em dash",
+   "pattern": "(?<![\\u0400-\\u04ff] )—(?! [^\\n(]{1,40}\\(@)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Hungarian uses the spaced en dash, a colon or a comma."
+  },
+  {
+   "id": "hu-quote",
+   "name": "English opening quotation mark",
+   "pattern": "(?<![\\w.,!?…])“(?=[^\\W\\u0400-\\u04ff])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "People type it too, but the norm is firm. Open low: „…”. Inner quotation: »…«."
+  },
+  {
+   "id": "hu-percent",
+   "name": "space before the percent sign",
+   "pattern": "\\d\\s+%",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Write 25%, 25%-os."
+  },
+  {
+   "id": "hu-thousand",
+   "name": "comma as thousands separator",
+   "pattern": "\\b(?!0)\\d{1,3}(?:,\\d{3})+\\b(?!(?<!00)\\s?(?:millió|milliárd|ezer|százalék|%|pont))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Group with a space from five digits (20 611). Check that it is not a decimal with three places."
+  },
+  {
+   "id": "hu-decimal",
+   "name": "point as decimal mark",
+   "pattern": "\\b\\d{1,3}\\.\\d{1,2}\\s?(?:millió|milliárd|ezer|százalék|%)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Hungarian uses a decimal comma: 3,5 millió."
+  },
+  {
+   "id": "hu-currency",
+   "name": "currency sign before the amount",
+   "pattern": "(?:[€$£]|\\bFt|\\bHUF|\\bEUR)\\s?\\d",
+   "flags": "",
+   "severity": "weak",
+   "note": "The amount normally comes first: 2500 Ft."
+  },
+  {
+   "id": "hu-month-cs",
+   "name": "month name with a capital after the year",
+   "pattern": "\\b\\d{4}\\. (?:Január|Február|Március|Április|Május|Június|Július|Augusztus|Szeptember|Október|November|December)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Months are lower case in Hungarian."
+  },
+  {
+   "id": "hu-date-en",
+   "name": "English date order",
+   "pattern": "\\b(?:Január|Február|Március|Április|Május|Június|Július|Augusztus|Szeptember|Október|November|December) \\d{1,2}, \\d{4}\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Write 2026. december 25."
+  },
+  {
+   "id": "hu-title-cs",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}[ \\t]+\\S+(?:(?:[ \\t]+[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]+){2,}[ \\t]*[?!]?$|(?:[ \\t]+[A-ZÁÉÍÓÖŐÚÜŰ][a-záéíóöőúüű]+){3,})",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Hungarian headings use sentence case. Fine for names of institutions and periodicals."
+  },
+  {
+   "id": "hu-kerul",
+   "name": "\"kerül\" passive",
+   "pattern": "\\b(?!\\w*(?:ülésre|mérk[őõ]zésre))\\w{2,}(?:ásra|ésre) (?:(?!sor )\\w+ )?(?:fog(?:nak)? )?kerül(?!et)\\w*\\b(?!(?: a)? sor\\b)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Use the verb: kiállítják, bevezették. Fine in law and for \"on display\"."
+  },
+  {
+   "id": "hu-kerul2",
+   "name": "\"kerül\" passive, reversed order",
+   "pattern": "(?<!sor )\\bkerül(?:nek|t|tek|ne|nének|jön|jenek|het|hetnek)? (?:\\w+ )?(?!\\w*(?:ülésre|mérk[őõ]zésre))\\w{2,}(?:ásra|ésre)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use the verb if \"kerül\" adds nothing."
+  },
+  {
+   "id": "hu-tortenik",
+   "name": "action noun + \"történik\"",
+   "pattern": "\\b\\w{3,}(?:ás|és)(?:a|e|ok|ek|ai|ei)? (?:\\w+ ){1,3}(?<!nem )történi?k\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use the verb: átutaljuk, not \"a kifizetés ... történik\". Fine for real events."
+  },
+  {
+   "id": "hu-altal",
+   "name": "\"által\" phrases piling up",
+   "pattern": "\\báltal (?:\\w+ ){0,2}\\w+(?:ott|ett|ött|t)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One is normal. Several: use active verbs.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "hu-ezegy",
+   "name": "\"Ez egy\" as copied \"this is a\"",
+   "pattern": "\\bez(?:ek)? egy\\b(?! (?:ik|év|hét|hónap|nap))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Usually without \"egy\": Ez fontos lépés.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "hu-egy-job",
+   "name": "\"egy\" before a profession or quality in a predicate",
+   "pattern": "\\begy (?:tapasztalt|kiváló|elismert|ismert|megbízható|vezető) \\w+(?=[.,])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Predicates take no article: Anna tapasztalt ügyvéd. Fine when a new person is introduced."
+  },
+  {
+   "id": "hu-erdek",
+   "name": "\"annak érdekében, hogy\"",
+   "pattern": "\\b(?:annak|ennek) érdekében,? hogy\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Usually just \"hogy\". Fine in contracts."
+  },
+  {
+   "id": "hu-enable",
+   "name": "\"enables\" repeated",
+   "pattern": "\\blehetővé (?:te(?:szi|szik|tte|tték|gye)|vál\\w*)\\b|\\blehetőséget (?:biztosít|kínál|nyújt|ad)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One is normal. Repeated: -hat/-het or \"lehet\".",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "hu-biztosit",
+   "name": "\"biztosít\" for every benefit",
+   "pattern": "\\bbiztosít(?:ja|ják|anak|va|ani|ott|ottak|unk|juk)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name what actually happens. Fine for insurance, rights and funding.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "hu-wrapper",
+   "name": "importance wrapper",
+   "pattern": "\\b(?:fontos|érdemes|lényeges|szükséges) (?:itt |azt |azonban |még )?(?:is )?(?:megjegyezni|kiemelni|megemlíteni|hangsúlyozni|megjegyeznünk|kiemelnünk)\\b|\\bfontos tudni,? hogy\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Drop the wrapper and state the point. Keep safety warnings."
+  },
+  {
+   "id": "hu-overall",
+   "name": "summing-up formula",
+   "pattern": "\\b(?:összességében|összegzésként|általánosságban|összefoglalva)(?: tehát| is)? (?:elmondható|megállapítható|kijelenthető|elmondhatjuk|megállapíthatjuk)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it and give the conclusion."
+  },
+  {
+   "id": "hu-notonly",
+   "name": "\"nem csupán ... hanem\" repeated",
+   "pattern": "\\bnem ?(?:csak|csupán|pusztán|egyszerűen)\\b[^.!?\\n]{1,90}\\bhanem\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One with two real facts is fine. Repeated, state the facts.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "hu-notjust",
+   "name": "\"nem csupán egy X, hanem Y\"",
+   "pattern": "\\bnem ?(?:csak|csupán|pusztán|egyszerűen) egy\\b(?!-| \\d)[^.!?\\n]{1,60}\\bhanem\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Usually nobody believed the denied half: say what it is."
+  },
+  {
+   "id": "hu-world",
+   "name": "\"in today's world\" opener",
+   "pattern": "\\b(?:a )?mai (?:rohanó|modern|digitális|felgyorsult|gyorsan változó) világ\\w*|\\ba (?:mai )?digitális (?:kor|korban|korszakban|világban)\\b|\\bnapjaink (?:rohanó|digitális|felgyorsult) világ\\w*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it and start with the point."
+  },
+  {
+   "id": "hu-key",
+   "name": "\"key role\", \"key importance\"",
+   "pattern": "\\bkulcsszerep\\w*|\\bkulcsfontosságú\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what it does or why it matters.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "hu-level",
+   "name": "\"to a new level\"",
+   "pattern": "\\b(?:új|magasabb|következő) szintre (?:\\w+ )?(?:emel|hoz|vi(?:sz|gy|nn))\\w*|\\b(?:emel|vi(?:dd|gye|sz))\\w* (?:\\w+ ){0,4}(?:új|magasabb|következő) szintre\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say what gets better."
+  },
+  {
+   "id": "hu-most",
+   "name": "\"make the most of\", \"unlock\"",
+   "pattern": "\\b(?:hozd|hozza|hozzák|hozzuk|hozni|hozhatod|hozhatja|hozhatjuk) ki (?:\\w+ )?a (?:legtöbbet|maximumot|legjobbat)\\b|\\bki(?:hozni|hozd|hozhatod|hozhatja|hozhatjuk|hozzuk) (?:\\w+ )?a (?:legtöbbet|maximumot|legjobbat)\\b|\\bszabadíts\\w* fel\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it, or say what the reader gets."
+  },
+  {
+   "id": "hu-discover",
+   "name": "\"discover\", \"dive into\"",
+   "pattern": "\\bfedez(?:d|ze|zük|zétek) fel\\b|\\bmerül(?:j|jön|jünk|jetek) el\\b|\\b(?:vágjunk|vágj) bele\\b|\\bnézzük meg közelebbről\\b|\\bnézzük(?: meg)?,? (?:hogyan|mi(?:t|k|ért|lyen)?|közelebbről)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut the invitation and give the information. Fine in speech and for real discovery."
+  },
+  {
+   "id": "hu-announce",
+   "name": "announcement of what follows",
+   "pattern": "\\baz? (?:alábbiakban|következőkben|cikkben|cikkünkben) (?:\\w+ ){0,2}(?:bemutat|áttekint|megvizsgál|megnéz|összegyűjt|ismertet|végigvesz|sorra vesz)\\w*|\\bmielőtt (?:belemennénk|belevágnánk|rátérnénk|elmerülnénk)\\b|\\bkezdjük (?:is )?az alapok\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Start with the content. Fine as the roadmap of a long paper."
+  },
+  {
+   "id": "hu-milestone",
+   "name": "\"milestone\", \"exciting times\"",
+   "pattern": "\\bmérföldk(?:ő|öv)\\w*|\\bizgalmas idők\\b|\\búj korszak(?:ot|a)? (?:nyit|kezdőd)\\w*|\\bizgalmas jövő\\w*|\\bfényes jövő\\w*|\\ba jövő fényes\\b|\\bszélesebb (?:folyamat|tendenci|trend)\\w* tükröz\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State what happened. Fine as a project term."
+  },
+  {
+   "id": "hu-tail",
+   "name": "\"-va/-ve\" tail copied from \"-ing\"",
+   "pattern": ",\\s+(?:ezzel (?:is )?|így |ezáltal )?(?:biztosítva|elősegítve|lehetővé téve|hozzájárulva|támogatva|garantálva|(?:hangsúlyozva|kiemelve)(?!,? hogy|\\s*:)|növelve|csökkentve|javítva|erősítve|megkönnyítve|elérhetővé téve|tükrözve|megteremtve|minimalizálva|maximalizálva|optimalizálva|szimbolizálva|megőrizve|ösztönözve)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Start a new clause: így ..., ezzel ... + verb. Fine for manner with the same subject and for reported speech."
+  },
+  {
+   "id": "hu-plural",
+   "name": "plural noun after a quantifier or numeral",
+   "pattern": "\\b(?:számos|sok|néhány|több|kevés|két|három|négy|öt|hat|hét|nyolc|tíz|száz|\\d+) (?:(?:napok|hetek|hónapok|évek)|(?:(?!\\w*helyes )\\w+ )?(?:ügyfelek|emberek|cégek|vállalatok|termékek|lehetőségek|előnyök|felhasználók|szolgáltatások|eszközök|funkciók|megoldások|országok|városok|kérdések|tanulók|vendégek|szobák))(?:et|at|ot|nek|nak|kel|kal|ben|ban|ből|ból|re|ra)?\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Singular after numerals and quantifiers: számos ügyfél, tíz nap."
+  },
+  {
+   "id": "hu-advcomma",
+   "name": "comma after an opening adverb",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Továbbá|Emellett|Ezenkívül|Ezen felül|Jelenleg|Ezért|Végül|Így|Ezáltal|Mindemellett|Napjainkban|Manapság|Ma|Tavaly), (?!(?:ha|hogy|mint|bár|amikor|ami|aki|mivel|miután|mert)\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Normally no comma. Fine when a parenthesis follows."
+  },
+  {
+   "id": "hu-chat",
+   "name": "chat residue",
+   "pattern": "\\b(?:remélem,? (?:ez |hogy |tudtam )?segít\\w*|(?:nagyszerű|remek|kiváló|jó) kérdés!|ne habozz\\w*|segíthetek még|mesterséges intelligenciaként|íme (?:a|az|egy) (?:átírt|javított|átdolgozott))|(?:^|(?<=[.!?] ))(?:Természetesen!|Ahogy kért(?:ed|e),|Íme egy rövid|Elkészítettem (?:a|az|egy)\\b)|\\bszeretn(?:éd|é),? (?:ha|hogy) (?:elkészít|átír|kidolgoz|részletez)\\w*|\\bkérdezz\\w* bátran\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut it. Fine in a real letter between people."
+  },
+  {
+   "id": "hu-experts",
+   "name": "nameless authority",
+   "pattern": "(?<!\\w )\\b(?:szakértők|kutatások|tanulmányok|kutatók) (?:szerint|(?:azt )?(?:bizonyítják|igazolják|kimutatták|mutatják))\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Fine if the source is named nearby; otherwise tell the user. Do not turn it into a fact."
+  },
+  {
+   "id": "hu-rendelkezik",
+   "name": "\"rendelkezik\" for \"has\"",
+   "pattern": "\\b(?:rendelkez(?:ik|nek|ünk|ett|tek|het\\w*)|büszkélked\\w*)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Usually \"van valamije\" or a suffix. Fine in law.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "hu-szolgal",
+   "name": "\"serves as\"",
+   "pattern": "\\b(?!ala(?:pul|pjául) |bizonyítékul |\\w+l[ea]nül )\\w+(?:ként|ul|ül) (?:szolgál(?!tat)|funkcionál)\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Often a plain \"ez a ...\" or a verb is enough."
+  },
+  {
+   "id": "hu-support",
+   "name": "action noun + empty verb",
+   "pattern": "\\b\\w{3,}(?:ás|és)(?:t|okat|eket) (?:hajt\\w* végre|végre\\w*|végez\\w*|végz\\w*|foganatosít\\w*|eszközöl\\w*)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use the single verb: ellenőrizzük. Fine for \"kutatást végez\" and terms.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "hu-inflated",
+   "name": "cluster of inflated words",
+   "pattern": "\\b(?:átfogó|zökkenőmentes|innovatív|robusztus|holisztikus|kiemelkedő|elengedhetetlen|forradalmi|páratlan|lenyűgöző|élvonalbeli(?! (?:bajnok|csapat|klub|mérk))|kulcsfontosságú|mélyreható|egyedülálló|világszínvonalú|piacvezető|intuitív|letisztult|kihagyhatatlan|felejthetetlen|prémium\\b)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One with a reason is fine; several in one passage need facts instead.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "hu-whether",
+   "name": "\"whether X or Y\" in copy",
+   "pattern": "\\blegyen (?:az )?(?:szó\\b|ön |akár )[^.!?\\n]{1,90}\\bvagy\\b|\\bakár (?:kezdő|profi|tapasztalt)[^.!?\\n]{1,60}\\bakár\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name them directly: X-hez és Y-hoz is."
+  },
+  {
+   "id": "hu-whenit",
+   "name": "\"when it comes to\"",
+   "pattern": "\\b(?:amikor|ha) (?!ar\\w+ )[^.!?,\\n]{3,50}(?<! ar)(?:ról|ről) van szó,",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Restructure: X-nél, X esetén."
+  },
+  {
+   "id": "hu-cimez",
+   "name": "calque of \"address the problem\"",
+   "pattern": "\\b(?:meg)?címez\\w* (?:\\w+ ){0,2}(?:problém|kihívás)\\w*|\\b(?:problém|kihívás)\\w* (?:\\w+ )?(?:meg)?cím(?:ez|zi|zé)\\w*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Use megoldani, foglalkozni vele."
+  },
+  {
+   "id": "hu-hedge",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:esetleg|adott esetben|talán|akár(?! (?:\\d|egy|két|több|milliós))|valószínűleg)\\b(?: \\w+){0,3} \\w{2,}(?:hat|het)(?:nak|nek|ja|i|ják|ik|ott|ett|juk|jük)?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "The verb suffix -hat/-het already hedges. Keep one hedge.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "hu-address",
+   "name": "formal and informal address in one paragraph",
+   "pattern": "\\b(?:ön|önnek|önt|önnel|kattintson|adja meg|töltse|válassza|írja|kérjük)\\b[^\\n]{0,250}?\\b(?:neked|téged|veled|nálad|tied|kattints|töltsd|válaszd|nézd|próbáld|írj|fedezd)\\b|\\b(?:neked|téged|veled|nálad|tied|kattints|töltsd|válaszd|nézd|próbáld|írj|fedezd)\\b[^\\n]{0,250}?\\b(?:ön|önnek|önt|önnel|kattintson|adja meg|töltse|válassza|írja)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Choose te or ön, and check every verb ending. Fine in dialogue."
+  },
+  {
+   "id": "hu-closer",
+   "name": "one-line closer",
+   "pattern": "(?<=[.!?] )(?:Ennyi|Ilyen egyszerű|Ez a lényeg|Ennyire egyszerű)[.!]",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut it unless it adds a fact."
+  },
+  {
+   "id": "hu-boldlist",
+   "name": "list items that open with a bold label",
+   "pattern": "^\\s*(?:[-*•]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,60}\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Often better as plain sentences; fine for reference lists.",
+   "min_hits": 4
+  },
+  {
+   "id": "hu-deep",
+   "name": "saying that sounds deep",
+   "pattern": "\\ba (?:valódi|igazi) kérdés az\\b|\\ba dolog lényege\\b|\\bami igazán számít\\b|\\ba mélyebb probléma\\b|\\bnem (?:csupán |csak )?eszköz, hanem\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the claim underneath. Fine in a quotation or proverb."
+  },
+  {
+   "id": "hu-candour",
+   "name": "performed candour",
+   "pattern": "(?:^|(?<=[.!?] ))(?:Őszintén\\?|Legyünk őszinték|Az igazság az,? hogy|Valljuk be|Mondjuk ki)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut the announcement. Fine in the author's own loose voice or before a real admission."
+  },
+  {
+   "id": "hu-strawman",
+   "name": "argument with no one",
+   "pattern": "\\bcsábító (?:lehet|lenne|volna|megoldás lenne)\\b|\\bkönnyű (?:lenne|volna) azt (?:gondolni|hinni)\\b|\\bfélreértés ne essék\\b|\\belsőre úgy tűnhet\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Give the position itself. Fine if someone in the text holds the other view."
+  },
+  {
+   "id": "hu-reveal",
+   "name": "staged reveal",
+   "pattern": "(?:^|(?<=[.!?] ))(?:És a|És az|A|Az) (?:titok|titka|végeredmény|eredmény|csavar|bökkenő|megoldás|jó hír|legjobb rész|legjobb az egészben|tanulság|lényeg)\\? |\\bitt jön a (?:csavar|lényeg)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Join the two halves in one sentence."
+  },
+  {
+   "id": "hu-bridge",
+   "name": "question as a bridge",
+   "pattern": "(?:^|(?<=[.!?] ))(?:De |És |Szóval |Tehát )?(?:mit jelent (?:ez|mindez)|miért (?:fontos|számít) (?:ez|mindez))[^.!?\\n]{0,50}\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the answer. Fine in FAQs, interviews and teaching."
+  },
+  {
+   "id": "hu-staccato",
+   "name": "run of clipped denials",
+   "pattern": "\\bNincs(?:enek)? [^.!?,\\n]{1,40}[.!] Nincs|\\bNincs [^.!?,\\n]{1,30}, nincs [^.!?,\\n]{1,30}, nincs\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "One sentence: \"X és Y nélkül\"."
+  },
+  {
+   "id": "hu-which-means",
+   "name": "\"which means that\" as a hinge",
+   "pattern": "\\bami azt jelenti,? hogy\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Usually \"így\", \"ezért\" or a colon.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "hu-olyan",
+   "name": "\"egy olyan X, amely\" copied from \"a tool that\"",
+   "pattern": "\\begy olyan (?:\\w+ ){0,3}\\w+, (?:amely|ami|aki|ahol)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State it directly: Az alkalmazás ... Fine when a type is picked out.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "hu-capable",
+   "name": "\"is able to\", \"helps you to\"",
+   "pattern": "\\bképes(?:ek)?(?: \\w+)? arra,? hogy\\b|\\bsegít(?:enek|het)? (?:\\w+ ){0,3}abban, hogy\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use the verb, \"tud\" or -hat/-het.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "hu-nounchain",
+   "name": "chained action nouns",
+   "pattern": "\\b\\w+(?:ás|és)(?:ának|ének) (?:\\w+ )?\\w+(?:ás|és)(?:át|ét|a|e) (?:követően|után|során|érdekében)\\b|\\b\\w+(?:ás|és)(?:át|ét) követően\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use verbs: miután bejelentkezett, bejelentkezés után. Normal in law and once in news.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "hu-mint-user",
+   "name": "\"Mint felhasználó, szeretném\"",
+   "pattern": "(?:^|(?<=[.!?] ))Mint (?:egy )?\\w+(?: \\w+)?, szeretn\\w*",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Use -ként: Felhasználóként szeretném."
+  },
+  {
+   "id": "hu-recap",
+   "name": "recap or outlook heading",
+   "pattern": "^#{1,6} (?:Összegzés|Összefoglalás|Konklúzió|Záró ?gondolatok|Végszó|Kitekintés)\\s*$",
+   "flags": "im",
+   "severity": "weak",
+   "note": "In a short piece cut the section, keep any new fact. Fine in reports."
+  },
+  {
+   "id": "hu-engage",
+   "name": "stock call to readers",
+   "pattern": "\\bírd meg (?:nekünk )?(?:a )?(?:komment|hozzászólás)\\w*|\\b(?:te|ti) mit gondol\\w*\\?|\\bne várj(?:on)? tovább\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Ask something specific or stop at the last fact. Keep a call to action that was asked for."
+  },
+  {
+   "id": "hu-guest",
+   "name": "product introduced like a guest",
+   "pattern": "\\börömmel (?:jelentjük be|mutatjuk be|osztjuk meg|tudatjuk)\\b|\\bitt (?:jön|lép|kerül)(?: be)? (?:a )?képbe\\b|\\bbúcsúzz\\w* el (?:a|az) \\w+(?:tól|től)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what the thing is or does."
+  },
+  {
+   "id": "hu-tradeoff",
+   "name": "benefit with the cost denied",
+   "pattern": "\\bkompromisszumok nélkül\\b|\\banélkül,? hogy (?:közben )?(?:le kellene mond|feláldoz|a minőség)\\w*|\\brovására menne\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the claim plainly, or ask how it is achieved."
+  },
+  {
+   "id": "hu-despite",
+   "name": "despite-the-challenges formula",
+   "pattern": "\\b(?:a|ezen|ezek a|ezeknek a|mindezen|minden) (?:kihívás(?:ok)?|nehézség(?:ek)?) (?:ellenére|dacára)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the problem and the result."
+  },
+  {
+   "id": "hu-cutoff",
+   "name": "knowledge-gap phrase",
+   "pattern": "\\ba rendelkezésre álló (?:információk|adatok|források) (?:alapján|szerint)\\b|\\bnyelvi modellként\\b|\\blegutóbbi frissítésemig\\b|\\ba részletek (?:nem ismertek|korlátozott)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "If a guess follows, cut the guess and tell the user. Fine for a real limit of the evidence."
+  },
+  {
+   "id": "hu-insider",
+   "name": "insider framing",
+   "pattern": "\\bamit (?:senki|kevesen)(?: \\w+)? (?:nem|sem|mond|árul|tud)\\w*|\\bkevesen tudják\\b|\\bjól őrzött tit\\w+",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Give the fact. Fine if the text shows it is little known."
+  },
+  {
+   "id": "hu-connective",
+   "name": "sentence after sentence opening with a connective",
+   "pattern": "(?:^|(?<=[.!?] ))(?:Emellett|Továbbá|Ráadásul|Ezenkívül|Ezenfelül|Ezen felül|Mindemellett|Ezáltal|Mindezek mellett)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Keep the words that mark a real turn; drop the rest.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "hu-morethan",
+   "name": "\"more than a X\"",
+   "pattern": "\\bez (?:sokkal |jóval )?több,? mint (?:egy|csupán|csak|pusztán|egyszerű)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what it is or has."
+  },
+  {
+   "id": "hu-stamp",
+   "name": "importance stamped on afterwards",
+   "pattern": "\\bés ez (?:számít|nem mindegy|nem véletlen)\\b|\\bnem túlzás (?:azt )?(?:állítani|kijelenteni)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Cut the grade, keep the fact."
+  },
+  {
+   "id": "hu-significance",
+   "name": "turning point, revolution",
+   "pattern": "\\bfordulópont\\w*|\\balapjaiban (?:változtat|formál|alakít|határoz)\\w*|\\bforradalmasít\\w*|\\bmegnyit\\w* az utat\\b|\\btárház\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Say what changed. Fine when the text gives the reason."
+  },
+  {
+   "id": "hu-headmark",
+   "name": "emoji or arrow in a heading or list item",
+   "pattern": "^\\s*(?:#{1,6}|[-*•]|\\d+\\.) .*[\\U0001F300-\\U0001FAFF\\u2190-\\u21FF\\u2600-\\u27BF]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Drop it unless the site uses them everywhere."
+  },
+  {
+   "id": "hu-headdash",
+   "name": "dash in a heading",
+   "pattern": "^#{1,6} .* – \\S",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Hungarian headings take a colon: Nyitás: mikor és hol."
+  },
+  {
+   "id": "hu-boldprose",
+   "name": "bold scattered through sentences",
+   "pattern": "(?<=[^\\W\\d_][ ,])\\*\\*[^*\\n]{2,50}\\*\\*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Keep bold for interface labels, terms and warnings.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "hu-onmix",
+   "name": "\"Ön\" and \"ön\" in one text",
+   "pattern": "(?<=[a-záéíóöőúüű,] )Ön(?:nek|t|nel|höz|től)?\\b[^\\n]{0,600}?(?<=[a-záéíóöőúüű,] )ön(?:nek|t|nel|höz|től)?\\b|(?<=[a-záéíóöőúüű,] )ön(?:nek|t|nel|höz|től)?\\b[^\\n]{0,600}?(?<=[a-záéíóöőúüű,] )Ön(?:nek|t|nel|höz|től)?\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Both forms are correct; keep one."
+  },
+  {
+   "id": "hu-dblhyphen",
+   "name": "double hyphen as a dash",
+   "pattern": "(?<=\\w) -- (?=\\w)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Use a comma, a colon or a spaced –."
+  }
+ ]
+}

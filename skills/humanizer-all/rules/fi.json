@@ -1,0 +1,718 @@
+{
+ "lang": "fi",
+ "frozen": {
+  "negation": [
+   "ei",
+   "en",
+   "et",
+   "emme",
+   "ette",
+   "eivät",
+   "eikä",
+   "eivätkä",
+   "älä",
+   "älkää",
+   "ilman",
+   "ettei",
+   "etteivät",
+   "etten",
+   "koskaan"
+  ],
+  "hedges": [
+   "ehkä",
+   "kenties",
+   "mahdollisesti",
+   "todennäköisesti",
+   "luultavasti",
+   "ilmeisesti",
+   "saattaa",
+   "saattavat",
+   "saattaisi",
+   "noin",
+   "arviolta",
+   "saattoi",
+   "lienee",
+   "lienevät",
+   "suunnilleen",
+   "lähes",
+   "melkein",
+   "yleensä",
+   "usein",
+   "joskus"
+  ],
+  "limits": [
+   "enintään",
+   "korkeintaan",
+   "vähintään",
+   "ainakin",
+   "vain",
+   "ainoastaan",
+   "ellei",
+   "jollei",
+   "paitsi",
+   "edellyttäen",
+   "viimeistään",
+   "aikaisintaan",
+   "elleivät",
+   "kunhan",
+   "kunnes"
+  ]
+ },
+ "rules": [
+  {
+   "id": "fi-emoji",
+   "name": "emoji as a bullet or heading marker",
+   "pattern": "^(?:#{1,6}\\s+|[-*]\\s+)?[🌀-🫿☀-➿]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F3: drop it unless the author habitually uses them.",
+   "min_hits": 2
+  },
+  {
+   "id": "fi-boldlabel",
+   "name": "list where every item opens with a bold label",
+   "pattern": "^\\s*(?:[-*]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,60}\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F3: fine in a real definition list.",
+   "min_hits": 3
+  },
+  {
+   "id": "fi-dashes",
+   "name": "many dashes in running text",
+   "pattern": "(?<=\\S) – (?=\\S)",
+   "flags": "",
+   "severity": "weak",
+   "note": "F2: the short dash with spaces is correct; only the density is a question.",
+   "min_hits": 4,
+   "max_per_1000": 12
+  },
+  {
+   "id": "fi-emdash",
+   "name": "long dash",
+   "pattern": "—",
+   "flags": "",
+   "severity": "medium",
+   "note": "F2: use a short dash with spaces, a comma or two sentences."
+  },
+  {
+   "id": "fi-percent",
+   "name": "no space before %",
+   "pattern": "\\d%",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: write 25 %. Ignore in code and tables."
+  },
+  {
+   "id": "fi-thousand",
+   "name": "comma as thousands separator",
+   "pattern": "\\b[1-9]\\d{0,2}(?:,\\d{3})+\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: group with a non-breaking space. A three-digit decimal is a false hit."
+  },
+  {
+   "id": "fi-quote",
+   "name": "foreign opening quote",
+   "pattern": "[“„]",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: ” on both sides, or » in books."
+  },
+  {
+   "id": "fi-euro",
+   "name": "euro sign before the number",
+   "pattern": "(?<!\\d)(?<!\\d[\\s\\u00a0])€\\s?\\d",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: 15 €."
+  },
+  {
+   "id": "fi-clock",
+   "name": "colon or leading zero in a time",
+   "pattern": "\\b(?:klo|kello) (?:\\d{1,2}:\\d{2}|0[1-9]\\b)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Typography: klo 9.15. The colon is fine in technical contexts."
+  },
+  {
+   "id": "fi-title-cs",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}\\s+\\S+(?:\\s+[A-ZÅÄÖ][a-zåäö]+){2,}\\s*$",
+   "flags": "m",
+   "severity": "strong",
+   "note": "F1: capital on the first word and names only."
+  },
+  {
+   "id": "fi-month-cs",
+   "name": "capitalised month",
+   "pattern": "\\b\\d{1,2}\\. (?:Tammi|Helmi|Maalis|Huhti|Touko|Kesä|Heinä|Elo|Syys|Loka|Marras|Joulu)kuu\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: months are lowercase."
+  },
+  {
+   "id": "fi-monthcase",
+   "name": "month not in the partitive",
+   "pattern": "\\b\\d{1,2}\\. (?:tammi|helmi|maalis|huhti|touko|kesä|heinä|elo|syys|loka|marras|joulu)kuu\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Typography: 25. joulukuuta."
+  },
+  {
+   "id": "fi-advcomma-cs",
+   "name": "comma after a fronted adverbial",
+   "pattern": "(?:^|[.!?]\\s+)(?:Lisäksi|Tämän lisäksi|Kuitenkin|Siksi|Tästä syystä|Nykyään|Lopuksi|Yhteenvetona|Näin ollen|Siitä huolimatta|Tänään|Valitettavasti),\\s(?!(?:jos|kun|että|koska|kuten|vaikka|mikäli|mitä|joka|jotta)\\b)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "S6: no comma after a fronted adverbial. Fine for a deliberately stressed stance word."
+  },
+  {
+   "id": "fi-future",
+   "name": "tulee-future",
+   "pattern": "\\b(?:tulee|tulevat|tulemme|tulet|tulen|tulette|tullaan)\\s+(?:\\w+\\s+){0,2}(?!voimaan\\b)\\w+[aeiouyäö]m(?:aan|ään)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S1: the present is usually enough. Keep it where the present would mean \"now\".",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "fi-toimesta",
+   "name": "agent with toimesta",
+   "pattern": "\\b(?!viran)\\w+n toimesta\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S3: active clause. Fine for the body that commissioned the work."
+  },
+  {
+   "id": "fi-huomata",
+   "name": "filler lead-in",
+   "pattern": "\\bon (?:syytä|tärkeää|hyvä|olennaista|huomionarvoista) (?:huomata|huomioida|ymmärtää|todeta|mainita)\\b(?=,|:| (?:että|myös|kuitenkin|ettei|miten|kuinka)\\b)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R1: delete it, keep the statement."
+  },
+  {
+   "id": "fi-todeta",
+   "name": "filler lead-in",
+   "pattern": "\\b(?:voidaan|voimme|voi) (?:siis |myös )?todeta,? että\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: delete it, keep the statement."
+  },
+  {
+   "id": "fi-omata",
+   "name": "omata",
+   "pattern": "\\b(?:omaat|omaavat|omaava\\w*|omaavi\\w*|omaa \\w+n \\w+n)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V4: jollakin on. Stiff rather than wrong."
+  },
+  {
+   "id": "fi-kyseinen",
+   "name": "kyseinen",
+   "pattern": "\\bkysei(?:nen|se\\w*|st\\w+|si\\w+)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V4: tämä, se.",
+   "min_hits": 3,
+   "max_per_1000": 2
+  },
+  {
+   "id": "fi-mikali",
+   "name": "mikäli",
+   "pattern": "\\bmikäli\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V4: jos. A normal word; only repetition matters.",
+   "min_hits": 3,
+   "max_per_1000": 2
+  },
+  {
+   "id": "fi-mahdollistaa",
+   "name": "enable, or offer the possibility",
+   "pattern": "\\bmahdollista(?:a|v\\w+|n|t|mme|nut|neet|m\\w+|isi\\w*)\\b|\\btarjo(?:aa|avat|amme|si|sivat|aisi|ten|ama\\w*)\\s+(?:\\w+\\s+){0,3}mahdollisuu\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V3: voi + verb. One is normal; the two phrasings are counted together. Fine for a law or grant.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "fi-role",
+   "name": "key role",
+   "pattern": "\\b(?:keskeise|merkittäv|ratkaiseva|tärkeä|olennaise)\\w* (?:roolissa|asemassa|roolin?)\\b|\\bavainasemassa\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V1: on tärkeä, or say what it does. Common in news."
+  },
+  {
+   "id": "fi-weight",
+   "name": "cluster of weight words",
+   "pattern": "\\b(?:merkittäv\\w*|keskei(?:nen|s\\w*|st\\w*)|ratkaisev\\w*|olennai\\w*|elintärke\\w*|kriitti\\w*)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V1: one is fine, a cluster is not.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "fi-hype",
+   "name": "stock praise word",
+   "pattern": "\\b(?:saumat(?:on|ont|tom)\\w*(?! (?:\\w+ )?(?:wifi|wlan|verko|verkko|putk|sukk|pinta|pinna|teräs))|uraauurtav\\w*|vallankumouksellis\\w*|vallankumouksellinen|vertaansa vailla|huippuluokan|maailmanluokan)\\b|\\bseuraavalle tasolle\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V2: keep the fact, drop the praise. Fine when literal."
+  },
+  {
+   "id": "fi-hype2",
+   "name": "cluster of praise words",
+   "pattern": "\\b(?:ainutlaatui\\w*|kattav\\w*|innovatiivi\\w*|räätälöi\\w*|räätälöidy\\w*|kokonaisvaltai\\w*|vaivatto\\w*|optimaali\\w*)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V2: one is fine, a cluster is not.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "fi-notonly",
+   "name": "not only X but also Y",
+   "pattern": "\\b(?:ei|eivät|emme|et) (?:\\w+ ){0,3}(?:pelkästään|ainoastaan|vain|pelkkä\\w*)\\b[^.!?\\n]{1,90}\\bvaan\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R2: once is grammar, twice is a habit.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "fi-whether",
+   "name": "\"whether you are\"",
+   "pattern": "\\b(?:olitpa|oletpa) (?:sitten )?\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R3: name what is offered to whom."
+  },
+  {
+   "id": "fi-world",
+   "name": "empty opener",
+   "pattern": "\\b(?:nykypäivän|tämän päivän|nykyajan) (?:\\w+ ){0,3}maailmassa\\b|\\bdigitaalisella aikakaudella\\b|\\b(?:yhä|jatkuvasti|alati|nopeasti) (?:\\w+ )?\\w+vassa maailmassa\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R5: start with the point."
+  },
+  {
+   "id": "fi-despite",
+   "name": "despite challenges",
+   "pattern": "\\b(?:haasteista|vastoinkäymisistä) huolimatta\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R4: name the problems or ask which ones."
+  },
+  {
+   "id": "fi-ending",
+   "name": "bright ending",
+   "pattern": "\\btulevaisuus näyttää (?:\\w+ )?(?:valoisa\\w*|lupaava\\w*)|\\btämä on vasta alkua\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R5, R10: end on the last fact."
+  },
+  {
+   "id": "fi-chat",
+   "name": "chat residue",
+   "pattern": "\\b(?:hyvä|loistava|erinomainen) kysymys!|\\btoivottavasti (?:tästä|tämä) (?:on|oli|auttaa)(?: \\w+)? ?apua\\b|\\btoivottavasti tämä auttaa\\b|\\btekoälymallina\\b|\\btässä on (?:muokattu|paranneltu|korjattu) versio\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T2: delete."
+  },
+  {
+   "id": "fi-hesitate",
+   "name": "\"do not hesitate\"",
+   "pattern": "\\bäl(?:ä|kää) epärö(?:i|ikö)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T2: ota yhteyttä, kysy lisää."
+  },
+  {
+   "id": "fi-mail",
+   "name": "mail runway",
+   "pattern": "\\btoivottavasti (?:tämä )?(?:viesti\\w*|sähköposti\\w*) (?:tavoittaa|löytää) (?:sinut|teidät)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T2: delete and state the errand."
+  },
+  {
+   "id": "fi-dive",
+   "name": "\"let us dive in\"",
+   "pattern": "\\bsukelletaan\\b(?: \\w+)? \\w+(?:lle|an|en|in|ön|än)\\b|\\bsukella (?:syvemmälle|kanssamme)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Word list: go straight to the subject. Fine for real diving."
+  },
+  {
+   "id": "fi-mewe",
+   "name": "redundant me",
+   "pattern": "\\bme \\w+mme\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S4: the ending already says it. Fine for contrast.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "fi-sinun",
+   "name": "redundant sinun",
+   "pattern": "\\bsinun \\w+si\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S4: the ending already says it. Fine for contrast.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "fi-sina",
+   "name": "generic sinä",
+   "pattern": "\\b(?:kun|jos) sinä \\w+t\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "S5: zero person, or just the verb form."
+  },
+  {
+   "id": "fi-koskien",
+   "name": "koskien as a preposition",
+   "pattern": "\\bkoskien \\w+(?:aa|ää|ta|tä|ja|jä|ia|iä|ua|sia|siä)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "S10: -sta/-stä, a compound or koskeva. Rivers and rapids are false hits."
+  },
+  {
+   "id": "fi-suorittaa",
+   "name": "noun plus support verb",
+   "pattern": "\\bsuorit(?:taa|tavat|amme|etaan|ettiin|imme) (?:\\w+ )?\\w+(?:uksen|yksen|nnin|ukset|ykset|nnit)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S2: use the verb inside the noun. Fine for terms such as degrees."
+  },
+  {
+   "id": "fi-hedges",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:saatta(?:a|isi|vat|isivat)|voi(?:si|vat|sivat)?) (?:mahdollisesti|ehkä|kenties)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R7: keep one hedge, not none."
+  },
+  {
+   "id": "fi-polite",
+   "name": "over-politeness",
+   "pattern": "\\bpyydämme (?:ystävällisesti|kohteliaimmin)\\b|\\bvoisitteko ystävällisesti\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T1: Vastaattehan. Fine in formal invitations."
+  },
+  {
+   "id": "fi-experts",
+   "name": "nameless authority",
+   "pattern": "\\basiantuntijoiden mukaan\\b|\\b(?:lukuisat |monet )?tutkimukset osoittavat\\b|\\btutkimusten mukaan\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T4: ask for the source; do not delete the attribution."
+  },
+  {
+   "id": "fi-summary-cs",
+   "name": "summary label",
+   "pattern": "(?:^|[.!?]\\s+)(?:Yhteenvetona|Lopuksi)\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Word list: cut in a short text; fine in reports."
+  },
+  {
+   "id": "fi-split",
+   "name": "split compound with an abbreviation",
+   "pattern": "\\b(?:AI|IT|SEO|HR) (?:työkalu|pohjai|ratkaisu|strategi|asiantuntij|järjestelm|avustaj|osasto)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: one word with a hyphen, AI-työkalu."
+  },
+  {
+   "id": "fi-copula",
+   "name": "dressed-up \"is\"",
+   "pattern": "\\b(?:toimii|toimivat|toimien) (?:\\w+ ){0,2}(?:työkaluna|perustana|kulmakivenä|ytimenä|lähtökohtana|osoituksena|muistutuksena|esimerkkinä|alustana|siltana)\\b|\\b(?:muodostaa|muodostavat|luo|luovat) (?:\\w+ ){0,3}(?:perustan|pohjan)\\b|\\bedusta(?:a|vat) (?:\\w+ ){0,2}(?:lähestymistapaa|ajattelua|askelta)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V6: on, or a plain verb. Fine where something is used as something else for a time."
+  },
+  {
+   "id": "fi-designed",
+   "name": "\"is designed to\"",
+   "pattern": "\\bon (?:suunniteltu|kehitetty|luotu|rakennettu) (?:\\w+ ){0,1}(?:tarjoamaan|auttamaan|varmistamaan|parantamaan|tehostamaan|helpottamaan|vastaamaan|tukemaan|mahdollistamaan|tekemään|antamaan)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S12: say what it does. Fine when the purpose is the news."
+  },
+  {
+   "id": "fi-factthat",
+   "name": "padded clause",
+   "pattern": "\\bse tosiasia,? että\\b|\\b(?:johtuen|huolimatta) siitä(?: tosiasiasta)?,? että\\b|\\bsiitä syystä,? että\\b|\\bsiinä tapauksessa,? että\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V8: koska, vaikka, jos, or että alone."
+  },
+  {
+   "id": "fi-wayin",
+   "name": "\"the way in which\"",
+   "pattern": "\\b(?:tapaa|tavan|tapoja|tapa),? jo(?:lla|illa) (?:\\w+ ){0,3}\\w+(?:mme|vat|vät|taan|tään|daan|dään|aan|ään)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S13: miten.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "fi-cleft",
+   "name": "cleft sentence",
+   "pattern": "(?:^|[.!?]\\s+)(?:Se on (?:juuri )?(?:tämä|tämän|nämä)\\b[^.!?\\n]{0,30}, jo(?:ka|tka|nka|ta)|Juuri tämä on se, (?:mikä|joka))\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S13: word order carries the emphasis: Juuri tämä …"
+  },
+  {
+   "id": "fi-their",
+   "name": "heidän for one person or a company",
+   "pattern": "\\b(?:käyttäjä|asiakas|jokainen|työntekijä|opiskelija|lukija|potilas|kirjoittaja|yritys|yhtiö|organisaatio|tiimi)\\b (?:\\w+ ){1,3}heidän\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S4: the possessive suffix alone, or sen for a company. Fine when heidän points to other people."
+  },
+  {
+   "id": "fi-tail",
+   "name": "trailing -en clause",
+   "pattern": ", (?:avaten|tarjoten|korostaen|varmistaen|mahdollistaen|luoden|parantaen|vahvistaen|edistäen|heijastaen|osoittaen|tukien|auttaen|tehden|lisäten|antaen|rikastuttaen)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S14: cut an empty tail; give a real result its own verb.",
+   "min_hits": 2,
+   "max_per_1000": 0.5
+  },
+  {
+   "id": "fi-ranges",
+   "name": "range without a scale",
+   "pattern": "\\b(?:kaike[nta]\\w*|kaikkea|kaikki|aina) (?:\\w+ ){0,2}\\w{4,}(?:sta|stä) (?:\\w+ ){0,2}\\w{4,}(?:oon|een|iin|ään|aan|öön|yyn|uun|hin|hyn|hun)\\b(?! asti| saakka)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R9: name the things. Fine for a real scale or route.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "fi-opens",
+   "name": "vague upside",
+   "pattern": "\\b(?:avaa|avaavat|avaten) (?:\\w+,? ){0,4}(?:mahdollisuuksia|ovia|näköaloja|ulottuvuuksia)\\b|\\bjatka(?:a|vat) (?:\\w+ ){0,2}(?:kehittymistään|kehitystään|kasvuaan)\\b|\\bvapaut\\w+ (?:\\w+ ){0,2}(?:potentiaali\\w*)\\b|\\btäy(?:den|tta) potentiaali\\w*\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R10: say what becomes possible, or cut."
+  },
+  {
+   "id": "fi-cutoff",
+   "name": "knowledge-gap filler",
+   "pattern": "\\b(?:viimeisimpien|minun|käytettävissäni olevien) tietoje(?:ni|mme) mukaan\\b|\\bsaatavilla olevien tietojen (?:perusteella|mukaan)\\b|\\btietoni (?:ulottuvat|päättyvät|rajoittuvat)\\b|\\bvaikka (?:tarkkoja |yksityiskohtaisia )?tietoja on (?:vain )?(?:rajallisesti|niukasti)\\b|\\bviimeisimmän päivitykseni\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T5: delete the disclaimer; a limit of the evidence stays."
+  },
+  {
+   "id": "fi-chat2",
+   "name": "chat residue",
+   "pattern": "\\b(?:erinomainen|loistava|hyvä) (?:huomio|havainto|pointti)!|(?:^|[.!?]\\s+)(?:Ehdottomasti|Totta kai|Toki|Tietysti)!|\\btässä (?:on|tulee) (?:\\w+ ){0,3}(?:yhteenveto|luonnos|ehdotus|versio|teksti)[^.!?\\n]{0,40}:\\s*$|\\bkerro,? jos (?:haluat|haluaisit),? että\\b|\\bhaluatko,? että (?:muokkaan|teen|laadin|kirjoitan|lyhennän)\\b|\\[(?:nimesi|nimi|päivämäärä|yrityksen nimi|lisää [^\\]\\n]{2,40})\\]",
+   "flags": "im",
+   "severity": "strong",
+   "note": "T2: delete; ask for a missing name instead of leaving a slot."
+  },
+  {
+   "id": "fi-signpost",
+   "name": "signposting",
+   "pattern": "\\btässä (?:artikkelissa|kirjoituksessa|oppaassa|blogikirjoituksessa|tekstissä|postauksessa) (?:käsittelemme|tarkastelemme|tutustumme|käymme|kerromme|perehdymme|sukellamme|käsitellään|tarkastellaan|tutustutaan|perehdytään|käydään)\\b|\\b(?:tarkastellaan|katsotaan|käydään)(?:pa|han)? (?:tätä |asiaa |nyt )?(?:tarkemmin|lähemmin)\\b|\\bkuten (?:aiemmin|edellä|jo) (?:on )?(?:mainit\\w+|tode\\w+)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R8: start with the subject. A long manual or paper may need one map."
+  },
+  {
+   "id": "fi-reveal-cs",
+   "name": "staged question or reveal",
+   "pattern": "(?:^|[.!?]\\s+)(?:Lopputulos|Tulos|Ratkaisu|Ongelma|Syy|Parasta tässä|Paras osa|Opetus|Miksi|Totuus|Yllätys)(?:\\?|: )|(?:^|[.!?]\\s+)(?:Mitä tämä (?:sitten )?(?:tarkoittaa|merkitsee)|Miksi (?:tämä|tällä) on (?:tärkeää|merkitystä|väliä))\\b[^.!?\\n]{0,50}\\?|\\b(?:tässä tulee|mutta tässä on) (?:se )?(?:juju|koukku)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R11: give the answer straight away. Fine in an FAQ, an interview or a form.",
+   "min_hits": 2
+  },
+  {
+   "id": "fi-staged",
+   "name": "staged contrast",
+   "pattern": "\\bkyse ei ole (?:enää |vain |pelkästään )?[^.!?\\n]{2,60}[.,;–] ?(?:vaan |se on |kyse on )|\\bei(?:vät)? ole (?:vain|pelkkä|pelkkää|pelkästään) [^.!?\\n]{2,50}\\. (?:Se|Ne|Kyseessä) (?:on|ovat)\\b|\\bei siksi,? että\\b[^.!?\\n]{2,70}(?:vaan siksi|\\. Vaan)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R2: state the second half. Fine when the first half is a real misunderstanding."
+  },
+  {
+   "id": "fi-staccato-cs",
+   "name": "run of clipped negatives",
+   "pattern": "(?:^|[.!?]\\s+)Ei \\w+(?: \\w+)?[.,] [Ee]i \\w+(?: \\w+)?[.,]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R12: one normal sentence. Fine in quoted speech and ads that talk like that."
+  },
+  {
+   "id": "fi-connect-cs",
+   "name": "connective at every door",
+   "pattern": "(?:^|[.!?]\\s+)(?:Lisäksi|Tämän lisäksi|Näin ollen|Tästä syystä|Tämän vuoksi|Tämän seurauksena|Toisaalta|Kaiken kaikkiaan|Ennen kaikkea|Siitä huolimatta|Tästä huolimatta)\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R13: one is fine; keep the ones that mark a real turn.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "fi-factors",
+   "name": "empty count",
+   "pattern": "\\bon (?:olemassa )?(?:useita|monia|lukuisia) (?:\\w+ )?(?:tekijöitä|seikkoja|asioita|näkökohtia|syitä)\\b|\\b(?:useat|monet) (?:eri )?(?:tekijät|seikat) vaikuttavat\\b|\\briippuu (?:monesta|useista|monista|useasta) (?:eri )?(?:tekijä|seika|asia)\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R14: go to the factors.",
+   "min_hits": 2
+  },
+  {
+   "id": "fi-candour",
+   "name": "performed candour or insider talk",
+   "pattern": "\\b(?:ollaan|olen|ollakseni) (?:nyt )?(?:täysin |aivan )?rehelli(?:siä|nen)\\b|\\brehellisesti sanottuna\\b|\\bmitä kukaan ei (?:\\w+ )?kerro\\b|\\b(?:harva|harvat) (?:\\w+ )?(?:tietää|tietävät), että\\b|\\btotuus on,? että\\b|\\bkaru totuus\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T6: delete the phrase if the statement stands without it. Natural in a personal text.",
+   "min_hits": 2
+  },
+  {
+   "id": "fi-saying",
+   "name": "saying that sounds deep",
+   "pattern": "\\b(?:ytimessään|pohjimmiltaan) (?:\\w+ )?(?:kyse|on|kysymys)\\b|\\bloppujen lopuksi kyse on\\b|\\bon uusi (?:normaali|musta|öljy|valuutta)\\b|\\btodellinen kysymys (?:on|kuuluu)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V9: state the claim underneath."
+  },
+  {
+   "id": "fi-calque",
+   "name": "calqued figure of speech",
+   "pattern": "\\b(?:näyttel|pela)\\w+ (?:\\w+ )?(?:rooli|osa)(?:a|n)\\b|\\btekee järkeä\\b|\\bpeliä muuttav\\w+\\b|\\bpelin ?muuttaja\\w*|\\bon todiste (?:sitoutumise|omistautumise)\\w+|\\b(?:digitaali|kilpailu|liiketoiminta|media)\\w* maisema(?:ssa|n|a)?\\b|\\btodistus (?:sitoutumise|omistautumise)\\w+|\\bparadigman ?muuto\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V7: use the Finnish expression. Real acting and games are false hits."
+  },
+  {
+   "id": "fi-assoc",
+   "name": "vague association",
+   "pattern": "\\b(?:heijasta|kuvasta|ilment|osoitta)\\w* (?:\\w+ ){0,3}sitoutumis(?:ta|taan|tamme|en)\\b|\\bon osoitus (?:\\w+ ){0,3}(?:sitoutumise|omistautumise|intohimo)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V10: keep the fact, cut the interpretation."
+  },
+  {
+   "id": "fi-compromise",
+   "name": "benefit with the cost denied",
+   "pattern": "\\btinkimättä (?:\\w+ ){0,2}\\w+(?:sta|stä)\\b|\\b(?:laadusta|turvallisuudesta|mukavuudesta) tinkimättä\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V11: it is a claim: ask how, or put it plainly.",
+   "min_hits": 2
+  },
+  {
+   "id": "fi-launch",
+   "name": "product introduced like a guest star",
+   "pattern": "(?:^|[.!?]\\s+)Esittelyssä\\b|\\bolemme (?:\\w+ )?(?:innoissamme|ylpeitä|iloisia) (?:voidessamme|saadessamme|ilmoittaessamme|esitellessämme|esitellä|julkaista)\\b|\\b(?:on ilo|meillä on ilo) (?:ilmoittaa|esitellä|julkistaa)\\b|\\btässä kohtaa \\w+ astuu kuvaan\\b|\\btervehdi (?:uutta|uusinta)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T7: say what the thing is and does."
+  },
+  {
+   "id": "fi-engage",
+   "name": "generic engagement ending",
+   "pattern": "\\b(?:kerro|jaa) (?:\\w+ ){0,3}kommenteissa\\b|\\bkommentoi alle\\b|\\bmitä mieltä (?:sinä )?olet\\?\\s*(?:kerro|kommentoi|jaa)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T8: cut, or ask one specific thing."
+  },
+  {
+   "id": "fi-expert-advice",
+   "name": "routine caveat",
+   "pattern": "\\bon aina (?:hyvä|suositeltavaa|syytä|viisasta) (?:kääntyä|konsultoida|neuvotella|keskustella|kysyä)\\b|\\btulokset voivat vaihdella\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T9: cut when nothing is at stake; keep for health, law, money and safety."
+  },
+  {
+   "id": "fi-grateful",
+   "name": "over-politeness",
+   "pattern": "\\bolisi(?:n|mme) (?:\\w+ )?kiitolli(?:nen|sia),? (?:mikäli|jos)\\b|\\bhaluaisi(?:n|mme) (?:nöyrästi|kohteliaasti|ystävällisesti)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T1: a plain request."
+  },
+  {
+   "id": "fi-hedge2",
+   "name": "stacked hedges",
+   "pattern": "\\bsaattaisi olla mahdollista\\b|\\bvoitaneen (?:\\w+ )?todeta\\b|\\blienee (?:\\w+ )?(?:perusteltua|mahdollista) (?:todeta|olettaa|sanoa)\\b|\\bmahdollisesti (?:saatta|ehkä|voisi)\\w*|\\behkä mahdollisesti\\b|\\bvoisi potentiaalisesti\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R7: keep one hedge, not none."
+  },
+  {
+   "id": "fi-intens",
+   "name": "empty intensifiers",
+   "pattern": "\\b(?:erittäin|todella|äärimmäisen|aidosti|uskomattoman|poikkeuksellisen|ehdottomasti)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V12: cut where the sentence stands without it.",
+   "min_hits": 4,
+   "max_per_1000": 6
+  },
+  {
+   "id": "fi-hype3",
+   "name": "stock praise phrase",
+   "pattern": "\\bjännittäv\\w+ (?:mahdollisuu|uutuu|tulevaisuu|matka)\\w*|\\b(?:laaja|kattava|monipuolinen) kirjo\\b|\\bviimeisintä teknologiaa\\b|\\b(?:mullista(?:a|vat|nut|neet|v\\w+)|vie (?:\\w+ ){1,3}uudelle tasolle|uusiin korkeuksiin)\\b|\\b(?:tehokkuuden|laadun|tuottavuuden|innovaatioiden) saralla\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V2: keep the fact, drop the praise. Fine when literal.",
+   "min_hits": 2
+  },
+  {
+   "id": "fi-recap",
+   "name": "recap ending",
+   "pattern": "^(?:#{1,6} )?(?:Yhteenveto|Loppusanat|Lopuksi|Lopuksi voidaan|Johtopäätökset|Keskeiset opit)\\s*:?\\s*$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R5: a short piece needs no recap section."
+  },
+  {
+   "id": "fi-moral",
+   "name": "stated moral or stamped importance",
+   "pattern": "\\bpien(?:i|et|illä) (?:teko|teot|teoilla|muutos|muutokset|muutoksilla|askel|askele\\w+)[,:]? (?:on )?(?:suuri|iso|suuret|isot)\\w* (?:vaikutu|merkity|muuto)\\w*|\\bja (?:juuri )?(?:sillä|tällä|se) (?:erolla )?on (?:merkitystä|väliä|ratkaisevaa)\\b|\\b(?:tarinan|tämän) opetus\\b|\\btämä (?:osoittaa|muistuttaa)(?: meitä)?,? (?:kuinka|miten) tärkeää\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R15: stop at the last fact."
+  },
+  {
+   "id": "fi-headcolon",
+   "name": "label heading with a colon",
+   "pattern": "^#{1,6}\\s+[^:\\n]{2,40}: \\S.{8,}$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F4: one plain heading is enough.",
+   "min_hits": 3
+  },
+  {
+   "id": "fi-boldmid",
+   "name": "bold scattered through prose",
+   "pattern": "(?<=[a-zåäö,] )\\*\\*[^*\\n]{2,60}\\*\\*(?=[ ,.])",
+   "flags": "",
+   "severity": "weak",
+   "note": "F3: bold only what the reader must find.",
+   "min_hits": 4
+  }
+ ]
+}

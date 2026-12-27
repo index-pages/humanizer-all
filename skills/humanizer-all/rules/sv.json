@@ -1,0 +1,744 @@
+{
+ "lang": "sv",
+ "frozen": {
+  "negation": [
+   "inte",
+   "ej",
+   "icke",
+   "aldrig",
+   "ingen",
+   "inget",
+   "inga",
+   "varken"
+  ],
+  "hedges": [
+   "kanske",
+   "eventuellt",
+   "möjligen",
+   "troligen",
+   "sannolikt",
+   "förmodligen",
+   "antagligen",
+   "knappast",
+   "verkar",
+   "tycks",
+   "ungefär",
+   "cirka"
+  ],
+  "limits": [
+   "högst",
+   "minst",
+   "som mest",
+   "endast",
+   "enbart",
+   "bara",
+   "upp till",
+   "om inte",
+   "såvida",
+   "förutsatt att",
+   "tidigast",
+   "senast"
+  ]
+ },
+ "rules": [
+  {
+   "id": "sv-emoji",
+   "name": "emoji as a bullet or heading marker",
+   "pattern": "^(?:#{1,6}\\s+|[-*]\\s+)?[🌀-🫿☀-➿]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F4: drop it unless the author habitually uses them.",
+   "min_hits": 2
+  },
+  {
+   "id": "sv-boldlabel",
+   "name": "list where every item opens with a bold label",
+   "pattern": "^\\s*(?:[-*]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,60}\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F3: fine in a real definition list.",
+   "min_hits": 3
+  },
+  {
+   "id": "sv-dashes",
+   "name": "many dashes in running text",
+   "pattern": "(?<=\\S) – (?=\\S)",
+   "flags": "",
+   "severity": "weak",
+   "note": "F1: the short dash with spaces is correct; only the density is a question.",
+   "min_hits": 4,
+   "max_per_1000": 12
+  },
+  {
+   "id": "sv-emdash",
+   "name": "long dash",
+   "pattern": "(?<=[^\\s\\d—]) ?— ?(?=[^\\s—])|(?<=\\d) ?— ?(?=[^\\s\\d—])",
+   "flags": "",
+   "severity": "medium",
+   "note": "F1: use a short dash with spaces, a comma or two sentences."
+  },
+  {
+   "id": "sv-percent",
+   "name": "no space before %",
+   "pattern": "\\d%(?![ \\t|/–-]*\\d)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Typography: write 30 %. A common slip in human text too; fix it and move on. Ignore in code and tables."
+  },
+  {
+   "id": "sv-thousand",
+   "name": "comma as thousands separator",
+   "pattern": "\\b\\d{1,3}(?:,\\d{3})+\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: group with a non-breaking space. A three-digit decimal is a false hit."
+  },
+  {
+   "id": "sv-quote-en",
+   "name": "English or German opening quote",
+   "pattern": "[“„]",
+   "flags": "",
+   "severity": "weak",
+   "note": "Typography: Swedish uses ” on both sides. A common slip in human text too; fix it and move on."
+  },
+  {
+   "id": "sv-date-cs",
+   "name": "month before day",
+   "pattern": "\\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\\s\\d{1,2}(?:,|\\b)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: write 15 april 2026."
+  },
+  {
+   "id": "sv-month-cs",
+   "name": "capitalised month",
+   "pattern": "\\b\\d{1,2} (?:Januari|Februari|Mars|April|Maj|Juni|Juli|Augusti|September|Oktober|November|December)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: months are lowercase."
+  },
+  {
+   "id": "sv-daydot",
+   "name": "full stop after the day",
+   "pattern": "\\b\\d{1,2}\\. (?:januari|februari|mars|april|maj|juni|juli|augusti|september|oktober|november|december)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Typography: no full stop after the day before a month name; a sentence break is a false hit."
+  },
+  {
+   "id": "sv-title-cs",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}\\s+\\S+(?:\\s+[A-ZÅÄÖ][a-zåäö]+){2,}\\s*$",
+   "flags": "m",
+   "severity": "strong",
+   "note": "F2: capital on the first word and names only."
+  },
+  {
+   "id": "sv-apos-cs",
+   "name": "apostrophe genitive",
+   "pattern": "\\b[A-ZÅÄÖ][a-zåäö]{2,}['’]s\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Typography: Annas, not Anna’s. English names are false hits."
+  },
+  {
+   "id": "sv-advcomma-cs",
+   "name": "comma after a fronted adverbial",
+   "pattern": "(?:^|[.!?]\\s+)(?:Dessutom|Däremot|Därför|Idag|I dag|Vidare|Slutligen|Emellertid|Således|Följaktligen|Sammanfattningsvis|Avslutningsvis|Tyvärr|Ändå|Istället|I stället),\\s(?!(?:som|om|när|då|där|efter|trots|enligt|för|i|på|utan|liksom|precis|menar|säger|tror|skriver|den|det vill|med)\\b)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "S1: delete the comma and put the verb second. Fine before an inserted phrase."
+  },
+  {
+   "id": "sv-oxford",
+   "name": "comma before och in a list",
+   "pattern": "\\b\\w+, [\\w-]+, och [\\w-]+",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Typography: no comma before och in a list. Before a full clause it is right."
+  },
+  {
+   "id": "sv-gallande",
+   "name": "officialese preposition",
+   "pattern": "(?:\\b(?:beträffande)\\b|(?<!med )(?<!detta )(?<!vissa )(?<!många )(?<!alla )(?<!flera )(?<!annat )\\bavseende\\b|(?<!göra )(?<!gör )(?<!gjorde )(?<!gjort )(?<!den )(?<!de )(?<!det )(?<!är )(?<!nu )(?<!var )(?<!enligt )(?<!mot )\\bgällande\\b(?! (?:lag|rätt|regel|regler|bestämm|avtal|norm|praxis|pris|tax|villkor|ordning|plan|detaljplan|krav|föreskrift|direktiv|rekommendation|att\\b)))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V1: om, på, för or till. Fine in legal text, as an adjective and now and then in a long text.",
+   "max_per_1000": 3
+  },
+  {
+   "id": "sv-stiff",
+   "name": "officialese verb",
+   "pattern": "\\b(?:erhåll(?:a|er|it|en|its)|erhöll|tillhandahåll(?:a|er|it)|erforderlig\\w*|ombesörj\\w*|föreligger)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V1: få, ge, ha, finnas. Fine in legal text and now and then in a long text.",
+   "max_per_1000": 3
+  },
+  {
+   "id": "sv-syfte",
+   "name": "padded purpose",
+   "pattern": "\\bi syfte att\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V1: usually för att. Fine now and then in a long text.",
+   "max_per_1000": 3
+  },
+  {
+   "id": "sv-faktum",
+   "name": "padded cause",
+   "pattern": "\\bpå grund av det faktum att\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Word list: eftersom."
+  },
+  {
+   "id": "sv-kommer-till",
+   "name": "\"when it comes to\"",
+   "pattern": "\\bnär det kommer till\\b(?! (?:kritan|stycket|att))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S2: när det gäller, or restructure. Spreading in newspapers, so not an error."
+  },
+  {
+   "id": "sv-adressera",
+   "name": "address a problem",
+   "pattern": "\\badressera(?:r|de|t|s)?\\s+(?:\\w+\\s+){0,3}(?:problem|fråg|utmaning|behov|brist|risk)\\w*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "S2: ta itu med, lösa, ta upp."
+  },
+  {
+   "id": "sv-basis",
+   "name": "\"on a daily basis\"",
+   "pattern": "\\bpå (?:en )?(?:daglig|regelbunden|årlig|månatlig|veckovis) basis\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "S2: varje dag, regelbundet."
+  },
+  {
+   "id": "sv-difference",
+   "name": "\"make a difference\"",
+   "pattern": "\\bgör(?:a|)? en (?:verklig |stor )?skillnad\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Word list: göra skillnad, or say what changes."
+  },
+  {
+   "id": "sv-business",
+   "name": "business calque",
+   "pattern": "\\b(?:i slutet av dagen|i termer av|ta(?:r)? ägarskap|(?:leverera|skapa)r? (?:verkligt |mer |mätbart )?värde)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S2: say it in plain words. \"I slutet av dagen\" is fine for the evening."
+  },
+  {
+   "id": "sv-notera",
+   "name": "empty importance wrapper",
+   "pattern": "\\b(?:det är (?:viktigt|värt|avgörande) att (?:notera|nämna|uppmärksamma|betona|poängtera|understryka)|(?:det är )?värt att (?:nämna|notera)|det (?:kan|bör|ska) (?:även |också )?(?:konstateras|påpekas|noteras|nämnas|understrykas|betonas) att)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "S7: delete the wrapper, keep the statement."
+  },
+  {
+   "id": "sv-landscape",
+   "name": "empty opener",
+   "pattern": "(?:\\bi (?:dagens (?:\\w+ ){0,2}(?:värld|landskap|tidsålder)|en (?:allt mer |alltmer |ständigt |snabbt )\\w+ (?:\\w+ )?värld|den digitala (?:tids)?åldern)|(?:^|[.!?]\\s+)i (?:dagens (?:\\w+ ){0,2}samhälle|en värld där))\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "R2: start with the point. Fine when the change is the dated topic."
+  },
+  {
+   "id": "sv-roll",
+   "name": "inflated role",
+   "pattern": "\\bspelar? (?:en )?(?:\\w+ )?(?:avgörande|central|viktig|nyckel|betydande)\\w* ?roll\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V5: say what it does. Common in human prose too.",
+   "min_hits": 1
+  },
+  {
+   "id": "sv-notx",
+   "name": "\"it is not about X\"",
+   "pattern": "\\bdet handlar inte (?:bara |enbart |längre )?om\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: fine when it corrects something the reader believes."
+  },
+  {
+   "id": "sv-notonly",
+   "name": "not only X but also Y",
+   "pattern": "\\binte (?:bara|enbart|endast)\\b[^.!?\\n]{1,80}\\butan\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: once is grammar, twice is a habit.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "sv-whether",
+   "name": "\"whether you are\"",
+   "pattern": "\\boavsett om du (?:är|vill|har|söker|behöver)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S3: name what is offered to whom."
+  },
+  {
+   "id": "sv-dive",
+   "name": "\"let us dive in\"",
+   "pattern": "\\b(?:låt oss (?:dyka|utforska|ta en (?:närmare )?titt|titta närmare)|(?:vi )?dyker (?:vi )?(?:djupare )?ner i (?:hur|vad|varför))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R4: go straight to the subject."
+  },
+  {
+   "id": "sv-staged",
+   "name": "staged announcement",
+   "pattern": "(?:\\bhär är (?:grejen|sanningen)\\b|\\btänk på det så här\\b|(?:^|[.!?]\\s+)(?:Resultatet|Lösningen|Hemligheten|Haken|Slutsatsen|Lärdomen|Läxan|Det bästa)\\?\\s)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R4: make it a plain sentence. Fine in speech or a columnist’s voice."
+  },
+  {
+   "id": "sv-enable",
+   "name": "enabling construction",
+   "pattern": "\\b(?:möjliggör(?:a)? för \\w+ att|gör det möjligt för (?:dig|er|användar\\w*|företag\\w*|kund\\w*|team\\w*) att|(?:ger|får) (?:dig|du|er) möjlighet(?:en)? att)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S4: du kan, X kan."
+  },
+  {
+   "id": "sv-nouns",
+   "name": "noun plus support verb",
+   "pattern": "\\b(?:genomför(?:a|andet av)?|implementering(?:en)? av|genomförde) (?:en |ett )?\\w+(?:ning|ering|ande)(?:en|ar|et)?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "S5: use the verb inside the noun. Fine when the noun is a term.",
+   "min_hits": 2
+  },
+  {
+   "id": "sv-hype",
+   "name": "stock praise word",
+   "pattern": "\\b(?:banbrytande|sömlös\\w*|revolutionerande|transformativ\\w*|state of the art|i världsklass|holistisk\\w*|framtidssäk(?:er|ra|rad|rat|rade)|oöverträffa\\w+)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V2: keep the fact, drop the praise. Fine when literal."
+  },
+  {
+   "id": "sv-hype2",
+   "name": "cluster of praise words",
+   "pattern": "\\b(?:kraftful\\w+|robusta?|skräddarsy\\w+|heltäckande|oumbärlig\\w*|avgörande|innovativ\\w*|optimal\\w*|unika?|smidig\\w*|vitala?|fascinerande|genomgripande|imponerande)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V2: one is fine, a cluster is not.",
+   "min_hits": 4,
+   "max_per_1000": 6
+  },
+  {
+   "id": "sv-chat",
+   "name": "chat residue",
+   "pattern": "(?:\\bvilken bra fråga\\b|\\bbra fråga!|\\bhoppas (?:att )?det(?:ta| här)? hjälper\\b|\\bsom (?:en )?(?:AI|stor)[- ]?språkmodell\\b|\\bhär är en (?:omarbetad|reviderad|förbättrad) (?:version|text)\\b|\\btack för en (?:bra|spännande|intressant) fråga\\b|\\bmin kunskap sträcker sig\\b|\\bjag har inte tillgång till (?:\\w+ )?information i realtid\\b)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T1: delete."
+  },
+  {
+   "id": "sv-tveka",
+   "name": "\"do not hesitate\"",
+   "pattern": "\\btveka inte att\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T1: hör gärna av dig."
+  },
+  {
+   "id": "sv-mail",
+   "name": "mail runway",
+   "pattern": "\\bfinner (?:dig|er) (?:väl|vid god hälsa)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T2: delete and state the errand."
+  },
+  {
+   "id": "sv-ending",
+   "name": "generic ending",
+   "pattern": "\\b(?:spännande tider väntar|(?:detta|det här) är bara början|framtiden ser ljus ut|(?:bara )?(?:tiden|framtiden) (?:kan|får) utvisa)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R3: end on the last fact."
+  },
+  {
+   "id": "sv-summary-cs",
+   "name": "summary label",
+   "pattern": "(?:^|[.!?]\\s+)(?:Sammanfattningsvis|Avslutningsvis|Sammantaget|Allt som allt|För att (?:sammanfatta|knyta ihop))\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R3: cut in a short text; fine in reports."
+  },
+  {
+   "id": "sv-spendera",
+   "name": "spend time",
+   "pattern": "\\bspendera(?:r|de|t)?\\s+(?:\\w+\\s+){0,2}(?:tid|tiden|timmar|dagar|veckor)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V3: ägna, tillbringa. Common in casual text."
+  },
+  {
+   "id": "sv-vilket",
+   "name": "vilket chain",
+   "pattern": ", vilket\\b[^.!?\\n]*, vilket\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S6: split into sentences, keep the claims."
+  },
+  {
+   "id": "sv-hedges",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:skulle|kan|kunde) (?:\\w+ )?(?:eventuellt|möjligen|kanske|potentiellt) (?:kunna|komma att)\\b|\\btenderar (?:ofta|vanligtvis|generellt|i regel) att\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R6: keep one hedge, not none."
+  },
+  {
+   "id": "sv-experts",
+   "name": "nameless authority",
+   "pattern": "\\b(?:(?:studier|forskning) visar(?! på)|experter (?:menar|säger|är överens)|många (?:experter )?anser)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T3: ask for the source; do not delete the attribution."
+  },
+  {
+   "id": "sv-article",
+   "name": "article before a profession",
+   "pattern": "\\b(?:(?:hon|han|hen|jag) (?:är|var)|(?:jobba|arbeta)(?:r|de|t)? som) en (?:jurist|läkare|lärare|ingenjör|advokat|student|journalist|författare|sjuksköterska|konsult|arkitekt|utvecklare)(?=[.,!]| och\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S8: no article before a bare profession."
+  },
+  {
+   "id": "sv-split",
+   "name": "split compound with an abbreviation",
+   "pattern": "\\b(?:AI|IT|SEO|HR) (?:relatera\\w+|basera\\w+|driv(?:en|na|et)|verktyg\\w*|lösning\\w*|strategi\\w*|system\\w*|assistent\\w*|avdelning\\w*)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "S9: one word with a hyphen, SEO-strategi."
+  },
+  {
+   "id": "sv-job",
+   "name": "application cliché",
+   "pattern": "\\b(?:driven (?:och \\w+ )?lagspelare|(?:många )?bollar i luften|trivs (?:både|såväl) (?:med att arbeta )?(?:självständigt|i team)|brinner för att (?:skapa|leverera)|snabblärd, |driven och motiverad)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T4: replace with the example the author has."
+  },
+  {
+   "id": "sv-milestone",
+   "name": "promoted to a turning point",
+   "pattern": "\\b(?:markerar (?:en|ett) (?:\\w+ ){0,2}(?:milstolpe|vändpunkt|skifte|steg|början|kapitel)|(?:viktig|avgörande|betydande|historisk) (?:milstolpe|vändpunkt)|(?:ett|en) (?:tydligt |levande )?(?:bevis|testamente|vittnesbörd) (?:på|om) (?:vår|vårt|deras|dess|hur))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V7: state the event; keep the significance only if the text argues for it."
+  },
+  {
+   "id": "sv-tail",
+   "name": "tail that interprets the fact",
+   "pattern": ", (?:vilket|något som) (?:(?:i sin tur|tydligt|även|också) )?(?:understryker|speglar|återspeglar|symboliserar|vittnar om|belyser|visar på|signalerar|förstärker bilden)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S11: cut the interpretation, keep any fact inside it."
+  },
+  {
+   "id": "sv-allows",
+   "name": "\"allows you to\"",
+   "pattern": "\\btillåter (?:dig|er|oss|användar\\w+|kund\\w+|företag\\w*|team\\w*) att\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S4: med X kan du. Fine when permission is meant."
+  },
+  {
+   "id": "sv-helps",
+   "name": "\"helps to\"",
+   "pattern": "\\bhjälper (?:till|dig|er) att\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "S4: often the plain verb, bidrar till or gör att. Fine when someone helps.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "sv-filler",
+   "name": "padded phrase",
+   "pattern": "\\b(?:i händelse av att|ha(?:r|de)? förmågan att|(?:orsaken|anledningen) till [^.,\\n]{2,60} (?:beror|berodde) på)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V9: om, kan, beror på."
+  },
+  {
+   "id": "sv-calque2",
+   "name": "calqued phrase",
+   "pattern": "\\b(?:byt(?:a|er|te|t) ut (?:(?! mot )[^.,\\n]){2,30} med (?!\\w+ av)(?=\\w)|familjära? med\\b(?! \\w+r\\b)|(?:ta(?:r)?|lyft(?:a|er)) [^.,\\n]{2,40} till nästa nivå)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S2: byta ut mot, van vid; say what improves."
+  },
+  {
+   "id": "sv-thatsaid",
+   "name": "\"that said\"",
+   "pattern": "(?:^|[.!?]\\s+)(?:Det sagt|Med det sagt|Med detta sagt),?\\s",
+   "flags": "m",
+   "severity": "weak",
+   "note": "S2: men, samtidigt or nothing."
+  },
+  {
+   "id": "sv-nocost",
+   "name": "benefit with the cost denied",
+   "pattern": "\\butan att (?:kompromissa (?:med|på|om)|göra avkall på|tumma på)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T10: state the claim plainly, or ask how it is achieved."
+  },
+  {
+   "id": "sv-announce",
+   "name": "announced feelings before the news",
+   "pattern": "\\b(?:(?:glad|stolt|ödmjuk|entusiastisk)a? (?:och \\w+ )?(?:över )?(?:att )?(?:kunna |få )?(?:meddela|presentera|introducera|lansera|tillkännage)|stolt(?:a)? och ödmjuka?|med (?:stor )?(?:glädje|stolthet) (?:kan|som) vi)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T9: say the news first."
+  },
+  {
+   "id": "sv-ever",
+   "name": "\"more than ever\"",
+   "pattern": "\\b(?:mer|viktigare|större|svårare|enklare) än någonsin\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R2: cut, or give the change and its date."
+  },
+  {
+   "id": "sv-ahead",
+   "name": "open question instead of an ending",
+   "pattern": "\\b(?:det )?återstår att se(?=[.!])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R3: end on the last fact, or name what is undecided."
+  },
+  {
+   "id": "sv-wonder",
+   "name": "question or daydream as an opener",
+   "pattern": "(?:^|[.!?]\\s+)(?:Har du någonsin (?:undrat|funderat|känt|drömt)|Föreställ dig (?:en värld|att)|Tänk om det fanns)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R2: start with the answer."
+  },
+  {
+   "id": "sv-bridge",
+   "name": "question as a bridge",
+   "pattern": "\\b(?:(?:så |men )?vad (?:betyder|innebär) (?:detta|det(?: här)?)(?: då)?(?: egentligen| i praktiken| för [^.?\\n]{2,40})?|(?:så |men )?varför är (?:detta|det(?: här)?) (?:så )?(?:viktigt|relevant))\\?",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R12: make it a statement. Fine in an FAQ or interview."
+  },
+  {
+   "id": "sv-factors",
+   "name": "list announced instead of given",
+   "pattern": "\\bfinns (?:det )?(?:flera|många|ett antal|en rad|en mängd) (?:olika |viktiga )*(?:faktorer|saker|aspekter|fördelar|anledningar|skäl) (?:att (?:ta hänsyn till|tänka på|beakta|överväga)|som (?:påverkar|spelar in|avgör)|till (?:att|varför)|med att)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R11: go straight to the items."
+  },
+  {
+   "id": "sv-insider",
+   "name": "insider framing",
+   "pattern": "\\b(?:(?:det|vad) (?:som )?(?:ingen|få|nästan ingen) (?:berättar|pratar om|talar om|säger)|(?:den|en) obekväma? sanning(?:en)?|hemligheten bakom (?:framgång|ett|en lyckad))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R15: state the point without the secret."
+  },
+  {
+   "id": "sv-less-more",
+   "name": "less about X, more about Y",
+   "pattern": "\\bhandlar (?:egentligen )?mindre om [^.,\\n]{2,50},? (?:och|än|utan|men) (?:desto )?mer om\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: say what it is."
+  },
+  {
+   "id": "sv-muchmore",
+   "name": "\"so much more than\"",
+   "pattern": "\\b(?:är|blir) (?:så )?mycket mer än (?:bara |en |ett )",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: name what more it is. Fine before a figure."
+  },
+  {
+   "id": "sv-negrun",
+   "name": "run of clipped negatives",
+   "pattern": "(?:^|[.!?]\\s+)(?:Inget|Inga|Ingen) (?:\\w+ ){0,2}\\w+[.,] (?:inget|inga|ingen) (?:\\w+ ){0,2}\\w+[.,]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R8: one full sentence."
+  },
+  {
+   "id": "sv-challenge",
+   "name": "challenges formula",
+   "pattern": "\\b(?:trots (?:dessa|de här|alla|sina|vissa|utmaningarna)(?: \\w+)? ?utmaningar(?:na)?|(?:både |såväl )?(?:utmaningar (?:och|som) möjligheter|möjligheter (?:och|som) utmaningar))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R14: name the problem and what is done about it."
+  },
+  {
+   "id": "sv-openers",
+   "name": "connective opens sentence after sentence",
+   "pattern": "(?:^|[.!?]\\s+)(?:Dessutom|Vidare|Därutöver|Därtill|Ytterligare|Utöver detta|Emellertid|Följaktligen|Således|Därmed|Samtidigt)\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R9: keep the ones that mark a real turn.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "sv-moral",
+   "name": "moral or importance stamped on",
+   "pattern": "(?:\\blåt det (?:där |här )?sjunka in\\b|\\bläs det igen\\b|\\boch det (?:spelar roll|gör (?:hela|all) skillnad(?:en)?)\\b|\\bdet är (?:här|där) (?:som )?(?:magin|den verkliga (?:skillnaden|styrkan))\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R13: delete; stop at the fact."
+  },
+  {
+   "id": "sv-candour",
+   "name": "performed candour",
+   "pattern": "\\b(?:ärligt talat|handen på hjärtat|(?:om )?jag (?:ska|måste) vara (?:helt )?(?:ärlig|uppriktig)|låt (?:mig|oss) vara (?:ärlig|tydlig)a?)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T6: delete if nothing is lost."
+  },
+  {
+   "id": "sv-gap",
+   "name": "knowledge-gap filler",
+   "pattern": "\\b(?:baserat på (?:den )?tillgänglig(?:a)? (?:information|data|uppgifter)(?:en)?|(?:då|eftersom) jag saknar (?:aktuell|tillgång)|(?:även om|trots att) (?:uppgifterna|detaljerna|informationen) är (?:begränsa(?:de|d)|knapphändiga?))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T5: cut the guess and tell the author; keep a real limit of the evidence."
+  },
+  {
+   "id": "sv-yes",
+   "name": "chat reply left at the start",
+   "pattern": "^(?:Självklart|Absolut|Givetvis|Visst|Javisst|Gärna|Utmärkt)!",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T1: delete. Fine in dialogue or a real reply."
+  },
+  {
+   "id": "sv-slot",
+   "name": "unfilled template slot",
+   "pattern": "\\[(?:ditt|din|dina|ert|er|namn|företag|datum|ange|infoga|fyll i|lägg till|mottagar)\\w*(?: [^\\]\\n]{0,40})?\\](?!\\()",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T1: ask for the missing detail. Fine in a template."
+  },
+  {
+   "id": "sv-comments",
+   "name": "engagement ending",
+   "pattern": "\\b(?:vad (?:tänker|är dina tankar)(?: du| ni)?(?: om (?:detta|det här))?\\?|(?:dela|berätta|skriv)(?: gärna)? (?:med dig av )?(?:dina|din) (?:tankar|åsikt|erfarenheter|syn)[^.!?\\n]{0,30} i kommentar\\w+|håller du med\\?)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T12: ask something specific, or stop."
+  },
+  {
+   "id": "sv-hashtags",
+   "name": "pile of hashtags",
+   "pattern": "(?:#[^\\W\\d]\\w+[ \\t]*){6,}",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T12: keep the few that name the subject."
+  },
+  {
+   "id": "sv-caveat",
+   "name": "caveat nobody asked for",
+   "pattern": "\\b(?:kontakta|rådfråga|rådgör med|konsultera) alltid (?:med )?(?:en |ett )?(?:\\w+ )?(?:specialist|expert|fackman|professionell|jurist|läkare|rådgivare)\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T11: keep it if it concerns safety, health, law or money."
+  },
+  {
+   "id": "sv-quality",
+   "name": "self-graded quality",
+   "pattern": "\\b(?:av (?:absolut )?högsta (?:möjliga )?kvalitet|välrenommera\\w+|uppmärksammats i (?:flera |ett antal )?(?:ledande|stora|välkända)|branschledande|i absolut toppklass)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V12: give the evidence the text has.",
+   "min_hits": 2
+  },
+  {
+   "id": "sv-intens",
+   "name": "empty intensifiers",
+   "pattern": "\\b(?:verkligen|på riktigt|genuin\\w*|otroligt|oerhört|faktiskt)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V10: cut the ones that contrast with nothing.",
+   "min_hits": 4,
+   "max_per_1000": 7
+  },
+  {
+   "id": "sv-stock",
+   "name": "cluster of stock abstractions",
+   "pattern": "\\b(?:främja\\w*|belys(?:a|er)|understryk(?:a|er)|ekosystem\\w*|synergi\\w*|mångfacettera\\w+|genomsyra\\w*|lyft(?:a|er) fram|stärk(?:a|er)|möjliggör\\w*|omfamna\\w*|föränderlig\\w*)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V8: one is a choice, a cluster is a default.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "sv-means",
+   "name": "\"this means that\" as glue",
+   "pattern": "\\b(?:detta|det) (?:innebär|betyder) (?:i sin tur )?att\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "S7: join the sentences with så, or cut.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "sv-teknologi",
+   "name": "teknologi for teknik",
+   "pattern": "\\bteknologi(?:n|er|erna|ns)?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V3: usually teknik. Fine for the academic field and in names.",
+   "min_hits": 2
+  },
+  {
+   "id": "sv-judesto",
+   "name": "ju … ju",
+   "pattern": "\\bju \\w+(?:re|mer|fler|mindre)\\b[^.,\\n]{0,50}, ju \\w+(?:re|r)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V4: ju … desto in neutral prose."
+  },
+  {
+   "id": "sv-mellan",
+   "name": "mellan with a range dash",
+   "pattern": "\\bmellan (?:kl\\. ?)?\\d+(?:[.:]\\d\\d)? ?[–-] ?\\d+",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Typography: mellan 9 och 13, or 9–13."
+  },
+  {
+   "id": "sv-sokallad",
+   "name": "quotation marks after så kallad",
+   "pattern": "\\bså kallad(?:e|t)? [”\"“\\'’]\\w",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Typography: så kallad already does the job of the marks."
+  },
+  {
+   "id": "sv-boldprose",
+   "name": "bold scattered through prose",
+   "pattern": "(?<=[a-zåäö,] )\\*\\*[^*\\n]{2,50}\\*\\*(?=[ ,.])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "F6: keep defined terms, interface labels and warnings.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  }
+ ]
+}

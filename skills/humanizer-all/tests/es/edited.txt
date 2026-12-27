@@ -1,0 +1,33 @@
+# Organiza tu taller con TallerFácil
+
+TallerFácil es una plataforma para gestionar un taller mecánico. De la gestión depende en buena parte que los clientes queden satisfechos.
+
+## Por qué importa la organización
+
+Un taller repara coches y también tiene que generar confianza. Según nuestra encuesta de marzo de 2025 a 140 talleres, el 38 % pierde al menos una cita por semana, y eso supone clientes insatisfechos, tiempo perdido y menos facturación.
+
+## Qué incluye
+
+En la agenda ves las citas de cada mecánico y reduces los huecos. El sistema envía recordatorios por SMS, con lo que mejora la comunicación con el cliente, y el módulo de facturación emite las facturas en PDF para que las tengas controladas.
+
+Hay soporte por teléfono de 9:00 a 18:00. La aplicación no funciona sin conexión.
+
+No hay instalaciones, permanencia ni sorpresas.
+
+## Precios
+
+El plan básico cuesta 29 € al mes para un máximo de tres usuarios. El plan completo, pensado para talleres medianos, cuesta 59 € al mes e incluye usuarios ilimitados. La prueba gratuita dura 14 días y no requiere tarjeta. Si cancelas antes del día 14, no pagas nada.
+
+Hay numerosos estudios según los cuales la digitalización puede aumentar la productividad de forma rápida y eficaz. Nadie quiere pasar la tarde buscando papeles.
+
+## Cómo funciona la agenda
+
+Cada elevador del taller cuenta como una plaza, igual que en un aparcamiento de 12 plazas. Si la hora está ocupada, el sistema propone otra. El mecánico recibe un aviso y tiene 30 minutos para aceptarlo; si no contesta, la cita pasa al siguiente.
+
+El taller Rueda Libre, de Soria, recuperó 9 citas en abril gracias al aviso, no a la publicidad ni al precio.
+
+Antes de activar la función, conviene revisar los horarios, comprobar que cada mecánico tiene su correo dado de alta y probarla primero con un solo elevador. La ayuda está en https://tallerfacil.example/agenda.
+
+Puedes mantener la agenda de papel hasta el 31 de diciembre.
+
+Si quieres más información, escríbenos a hola@tallerfacil.example.

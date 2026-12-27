@@ -1,0 +1,464 @@
+{
+ "lang": "kk",
+ "frozen": {
+  "negation": [
+   "емес",
+   "жоқ",
+   "ешқандай",
+   "ешқашан",
+   "ешкім",
+   "ешнәрсе"
+  ],
+  "hedges": [
+   "мүмкін",
+   "шамамен",
+   "бәлкім",
+   "ықтимал"
+  ],
+  "limits": [
+   "тек",
+   "ғана",
+   "қана",
+   "кем дегенде",
+   "дейін",
+   "егер",
+   "кемінде",
+   "көп дегенде"
+  ]
+ },
+ "rules": [
+  {
+   "id": "kk-r01",
+   "name": "copula calque болып табылады",
+   "pattern": "\\bболып\\s+табыл(?:ады|атын|маған|майды|амын|амыз)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Use a dash or nothing. People write it too, mostly in official and encyclopaedia text: leave in laws, only suggest in encyclopaedias."
+  },
+  {
+   "id": "kk-r02",
+   "name": "Latin letter inside a Cyrillic word",
+   "pattern": "[а-яёәғқңөұүһіa-z]*[а-яёәғқңөұүһі](?:[A-Za-z]+[а-яёәғқңөұүһі][а-яёәғқңөұүһіa-z]*|(?-i:i)\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Usually a keyboard slip (Latin i for і): an error whoever made it. Reported once per word. Check brand names."
+  },
+  {
+   "id": "kk-r03",
+   "name": "plural after a number",
+   "pattern": "(?<![\\d-])\\d+[^\\S\\n]+(?!(?:қатар|қаңтар|пәтер|дәптер|компьютер|принтер|сканер|гектар|доллар|отар|жылдар|лидер|дилер|тендер|сервер|картер)\\b)[а-яёәғқңөұүһі]{2,}(?:лар|лер|дар|дер|тар|тер)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "The noun stays singular after a number."
+  },
+  {
+   "id": "kk-r04",
+   "name": "wrapper verb жүзеге асыру",
+   "pattern": "\\bжүзеге\\s+асыр\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Use the verb itself. Fine for plans and policies; reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "kk-r05",
+   "name": "\"allows you to\"",
+   "pattern": "\\bмүмкіндік\\s+(?:береді|ұсынады|жасайды)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "-а аласыз. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "kk-r06",
+   "name": "passive with тарапынан",
+   "pattern": "\\bтарапынан\\s+(?:\\w+\\s+)?\\w+(?:ыл|іл|ын|ін|л)(?:ады|еді|ды|ді)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Make the actor the subject. Fine when it means \"from the side of\"."
+  },
+  {
+   "id": "kk-r07",
+   "name": "\"plays an important role\"",
+   "pattern": "\\b(?:маңызды|шешуші|басты)\\s+рөл(?:ді)?\\s+атқар",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the action."
+  },
+  {
+   "id": "kk-r08",
+   "name": "repeated \"not only\"",
+   "pattern": "\\bтек\\b[^.!?\\n]{1,80}?\\b[ғқ]ана\\s+емес\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Ordinary once; reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "kk-r09",
+   "name": "\"in the fast-changing world\" opener",
+   "pattern": "(?:қарқынды|жылдам)\\s+(?:дамып|өзгеріп)\\s+(?:келе\\s+)?(?:жатқан|бара\\s+жатқан)\\s+(?:әлемде|заманда|дәуірде)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut, or name the period."
+  },
+  {
+   "id": "kk-r10",
+   "name": "stock conclusion",
+   "pattern": "\\bқорыт(?:ындылай\\s+келе|а\\s+айтқанда|а\\s+келгенде)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut when nothing new follows. Fine in academic text."
+  },
+  {
+   "id": "kk-r11",
+   "name": "chatbot opener",
+   "pattern": "^\\s*(?:әрине|керемет\\s+сұрақ|тамаша\\s+сұрақ|жақсы\\s+сұрақ)\\s*!",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut unless it is dialogue."
+  },
+  {
+   "id": "kk-r12",
+   "name": "chatbot closer",
+   "pattern": "пайдалы\\s+бол\\w*\\s+деп\\s+үміттен|\\bтартынбаңыз",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut, or write the contact plainly."
+  },
+  {
+   "id": "kk-r13",
+   "name": "hyphen before the word for year or a month",
+   "pattern": "\\b\\d{4}-жыл(?!дар)\\w*|\\b\\d{1,2}-(?:қаңтар|ақпан|наурыз|сәуір|мамыр|маусым|шілде|тамыз|қыркүйек|қазан|қараша|желтоқсан)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Current Cyrillic spelling has no hyphen here: 2026 жыл, 25 желтоқсан."
+  },
+  {
+   "id": "kk-r14",
+   "name": "connector density",
+   "pattern": "(?:^|[.!?]\\s+)(?:сонымен\\s+қатар|бұдан\\s+бөлек|сондай-ақ|осылайша|өз\\s+кезегінде)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Join the sentences. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 7
+  },
+  {
+   "id": "kk-r15",
+   "name": "no Kazakh letters in a long text",
+   "pattern": "\\A[^әғқңөұүһі]{400,}\\Z",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Either the text is in another language or the Kazakh letters were lost: settle that first."
+  },
+  {
+   "id": "kk-r16",
+   "name": "жұмыс жасау",
+   "pattern": "\\bжұмыс\\s+жаса\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Editors recommend жұмыс істеу."
+  },
+  {
+   "id": "kk-r17",
+   "name": "\"not just X, but Y\"",
+   "pattern": "\\bжай\\s+ғана\\s+[^.!?\\n]{1,60}?\\s+емес\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say what the thing is or does."
+  },
+  {
+   "id": "kk-r18",
+   "name": "\"X – this is Y\"",
+   "pattern": "(?<=[а-яәғқңөұүһіё»\\d])[^\\S\\n]+[–—-][^\\S\\n]+бұл\\b",
+   "severity": "medium",
+   "note": "The dash is already the copula: drop бұл. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "kk-r19",
+   "name": "comment tail \", бұл … етеді\"",
+   "pattern": ",\\s+бұл\\s+[^.!?\\n]{0,90}?(?:мүмкіндік\\s+береді|қамтамасыз\\s+етеді|көрсетеді|айғақтайды|дәлелдейді|ықпал\\s+етеді|септігін\\s+тигізеді|арттырады)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut the comment, or keep it when it states a fact."
+  },
+  {
+   "id": "kk-r20",
+   "name": "authority without a source",
+   "pattern": "\\bсарапшылар(?:дың)?\\s+(?:айтуынша|пікірінше|деп\\s+санайды)|\\b(?:мамандар|ғалымдар)\\s+бірауыздан|\\bзерттеулер(?:дің)?\\s+(?:көрсеткендей|көрсетіп\\s+отыр|көрсетеді|нәтижесі\\s+көрсет)|\\bкөпшілік\\s+мойындаған|\\bбаршаға\\s+(?:мәлім|белгілі)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Ask for the source. Do not delete only the attribution: that makes the claim the author's own."
+  },
+  {
+   "id": "kk-r21",
+   "name": "ordinary event announced as history",
+   "pattern": "\\bмаңызды\\s+(?:кезең|белес|бетбұрыс)|\\bбетбұрыс(?:ты)?\\s+(?:кезең|сәт|нүкте)|\\bжаңа\\s+(?:дәуір|белес)\\w*\\s+(?:баст|аш)|\\bайқын\\s+(?:дәлелі|айғағы|көрінісі)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep the event, cut the verdict. Fine when the text argues it."
+  },
+  {
+   "id": "kk-r22",
+   "name": "promise with no mechanism",
+   "pattern": "\\bжаңа\\s+деңгейге\\s+(?:шығар|көтер|жеткіз)\\w*|\\bжаңа\\s+мүмкіндіктер(?:ге|дің)?\\s+(?:жол\\s+аш|есі(?:к|гін)\\s+аш|аш)\\w*|\\bкөкжиег\\w+\\s+кеңейт\\w*|\\bәлеует\\w*\\s+(?:толық\\s+)?аш\\w*|\\bжарқын\\s+болашақ\\w*|\\bболашағы\\s+жарқын",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what changes for the reader."
+  },
+  {
+   "id": "kk-r23",
+   "name": "praise adjectives piled up",
+   "pattern": "\\b(?:инновациялық|бірегей|мінсіз|заманауи|теңдесі\\s+жоқ|теңдессіз|озық|кешенді\\s+шешім|жоғары\\s+сапалы|таптырмас)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the feature or cut. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "kk-r24",
+   "name": "staged run-up",
+   "pattern": "\\b(?:мәселе|гәп|құпиясы?|сыры?)\\s+мынада\\s*[:.]|\\bжауабы?\\s+(?:өте\\s+)?(?:қарапайым|оңай)\\s*[:.]|\\bелестетіп\\s+көріңіз|(?:^|[.!?]\\s+)(?:нәтижесі?|шешімі?|қорытындысы?)\\s*\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Start with the point itself."
+  },
+  {
+   "id": "kk-r25",
+   "name": "question used as a bridge",
+   "pattern": "\\bбұл\\s+(?:неліктен|неге|не\\s+үшін)\\s+маңызды|\\b(?:неліктен|неге)\\s+бұл\\s+(?:соншалықты\\s+)?маңызды|\\bбұл\\s+(?:[а-яәғқңөұүһі]+\\s+үшін\\s+)?нені\\s+білдіреді",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Give the answer as a statement. Fine in an FAQ."
+  },
+  {
+   "id": "kk-r26",
+   "name": "text announcing itself",
+   "pattern": "\\bбұл\\s+(?:мақалада|мақаламызда|нұсқаулықта|шолуда|жазбада)\\s+[^.!?\\n]{0,90}?(?:қарастырамыз|талдаймыз|тоқталамыз|айтамыз|айтып\\s+береміз|білесіз|таныстырамыз)|\\b(?:жақынырақ|толығырақ|тереңірек)\\s+қарастырайық",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Begin with the subject. Fine in a long paper or manual."
+  },
+  {
+   "id": "kk-r27",
+   "name": "staged product entrance",
+   "pattern": "\\b(?:хабарлауға|ұсынуға|таныстыруға|жариялауға)\\s+қуаныштымыз|(?:^|[.!?]\\s+)танысыңыз(?:дар)?\\s*[:–—-]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what the thing is and what it does."
+  },
+  {
+   "id": "kk-r28",
+   "name": "generic call for reactions",
+   "pattern": "\\bсіз(?:дер)?\\s+қалай\\s+ойлайсыз(?:дар)?\\s*\\?|\\bпікір(?:лер)?іңізді\\s+(?:төменде\\s+|төменге\\s+|комментарийде\\s+)?(?:қалдырыңыз|жазыңыз)|\\bпікірлерде\\s+(?:жазыңыз|бөлісіңіз)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut, or ask one specific question if a call to action was wanted."
+  },
+  {
+   "id": "kk-r29",
+   "name": "\"despite the challenges\"",
+   "pattern": "\\b(?:қиындықтар|сын-қатерлер|кедергілер)(?:ға|ге)\\s+қарамастан",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the difficulty and the result, or cut."
+  },
+  {
+   "id": "kk-r30",
+   "name": "two hedges on one claim",
+   "pattern": "\\bықтимал\\w*\\s+(?:болуы\\s+)?мүмкін\\b|\\b(?:мүмкін|бәлкім),\\s[^.!?\\n]{0,70}?\\b[а-яәғқңөұүһі]+[уы][ыі]?\\s+(?:мүмкін|ықтимал)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep one hedge of the same strength."
+  },
+  {
+   "id": "kk-r31",
+   "name": "\"to possess\" where Kazakh says бар",
+   "pattern": "\\b(?:мүмкіндік|қабілет|функция|артықшылық|интерфейс|дизайн|жүйе)[а-яәғқңөұүһі]*(?:ге|ға|ке|қа|не|на)\\s+ие\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use бар or -а алады. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "kk-r32",
+   "name": "spelled-out Сіз in clause after clause",
+   "pattern": "\\bсіз(?:дің|ге|ді|ден|бен)?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "The verb and possessive endings already say it. Reported only when dense.",
+   "min_hits": 5,
+   "max_per_1000": 25
+  },
+  {
+   "id": "kk-r33",
+   "name": "plural after бірнеше or әр",
+   "pattern": "\\b(?:бірнеше|әрбір|әр)\\s+(?!(?:қатар|пәтер|дәптер|компьютер|гектар|доллар|лидер|сервер)\\b)[а-яәғқңөұүһі]{2,}(?:лар|лер|дар|дер|тар|тер)(?:ы|і|ға|ге|да|де|дың|дің|ды|ді)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "The noun stays singular after a quantity word."
+  },
+  {
+   "id": "kk-r34",
+   "name": "voiced suffix after a voiceless consonant",
+   "pattern": "\\b[а-яәғқңөұүһі]{2,}[пткқсшщфхцч](?:да|де|дан|ден|дың|дің|ды|ді|ға|ге)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Assimilation: мектепте, кітаптан, достың."
+  },
+  {
+   "id": "kk-r35",
+   "name": "suffix breaks vowel harmony",
+   "pattern": "\\b(?!(?:календар|легенда|аренда|халде)\\b)[а-яәғқңөұүһі]*(?:[әеөүі][бгғджзйкқлмнңпрстхш]{1,2}(?:лар|дар|ға|қа|да|дан|нан|ның|дың)|[аоұы][бгғджзйкқлмнңпрстхш]{1,2}(?:лер|ге|де|ден|нен|нің|дің)|[еі](?:лар|ға|ның))\\b(?!-)",
+   "severity": "medium",
+   "note": "Back stem, back suffix; front stem, front suffix. Check names and loanwords."
+  },
+  {
+   "id": "kk-r36",
+   "name": "assistant talking about itself",
+   "pattern": "\\bжасанды\\s+интеллект(?:\\s+моделі)?\\s+ретінде\\s+(?:мен|менің)|\\bтілдік\\s+модель\\s+ретінде|\\bмен\\s+(?:жасанды\\s+интеллектпін|тілдік\\s+модельмін)|\\bсоңғы\\s+(?:жаңартуым|білім\\s+жаңартуым)|\\bқолжетімді\\s+(?:ақпарат|деректер)\\w*\\s+(?:шектеулі|аз)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut. If a fact is missing, ask for it outside the text."
+  },
+  {
+   "id": "kk-r37",
+   "name": "unfilled slot",
+   "pattern": "\\[(?:сіздің\\s+)?(?:атыңыз|аты-жөн\\w*|есіміңіз|компания\\w*(?:\\s+\\w+)?|ұйым\\s+атауы|күні|мерзімі?|сілтеме|мекенжай\\w*|телефон\\w*|лауазым\\w*)\\]",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Ask for the detail; do not fill it in yourself."
+  },
+  {
+   "id": "kk-r38",
+   "name": "assistant handing over the text",
+   "pattern": "(?:^|!\\s+)міне,\\s+[^.!?\\n]{0,90}?(?:нұсқа|мәтін|мақала|жоспар|тізім|хат)\\w*|\\bқаласаңыз,\\s+[^.!?\\n]{0,80}?(?:бере|жаза|қысқарта|өзгерте|дайындай)\\s+аламын|\\b(?:тағы|басқа)\\s+сұрақтарыңыз\\s+(?:болса|туындаса)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut the wrapper. The last form is normal in a real support reply."
+  },
+  {
+   "id": "kk-r39",
+   "name": "bold label on every item",
+   "pattern": "^[^\\S\\n]*(?:[-*•]|\\d+[.)])[^\\S\\n]+\\*\\*[^*\\n]{2,50}(?::\\*\\*|\\*\\*\\s*[:–—-])",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Join the points, or keep the list and drop labels that repeat the line.",
+   "min_hits": 3
+  },
+  {
+   "id": "kk-r40",
+   "name": "emoji as list or heading marker",
+   "pattern": "^[^\\S\\n]*(?:[-*•#]+[^\\S\\n]+)?[\\U0001F300-\\U0001FAFF\\u2600-\\u265F\\u2668-\\u27BF]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Drop unless the channel uses them.",
+   "min_hits": 3
+  },
+  {
+   "id": "kk-r41",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}[^\\S\\n]+[А-ЯӘҒҚҢӨҰҮҺІ][а-яәғқңөұүһі]+(?:[^\\S\\n]+(?:мен|пен|бен|және|әрі|үшін))?(?:[^\\S\\n]+[А-ЯӘҒҚҢӨҰҮҺІ][а-яәғқңөұүһі]+){1,}[^\\S\\n]*$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Kazakh headings use sentence case. Check names. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "kk-r42",
+   "name": "officialese in a letter",
+   "pattern": "\\bосы\\s+(?:хат\\s+)?арқылы\\s+(?:[а-яәғқңөұүһі]+\\s+){0,3}(?:хабарлаймыз|хабарлаймын|хабардар)|\\bжоғарыда\\s+(?:аталған|көрсетілген|баяндалған)|\\bтиісті\\s+шаралар|\\bқажеттілігі\\s+туында|\\bжүргізу\\s+жүзеге",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Plain words in letters and posts. Fine in orders and contracts. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "kk-r43",
+   "name": "three praise words in a row",
+   "pattern": "\\b(?:жылдам|сенімді|тиімді|қауіпсіз|заманауи|сапалы|ыңғайлы|қарапайым|қолжетімді|икемді|оңай),\\s+[а-яәғқңөұүһі]+(?:,)?\\s+(?:әрі|және)\\s+[а-яәғқңөұүһі]+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep the words the text supports."
+  },
+  {
+   "id": "kk-r44",
+   "name": "row of denials for effect",
+   "pattern": "(?:(?<=[.!?]\\s)|^)(?:[А-ЯӘҒҚҢӨҰҮҺІ][^\\s.!?\\n]*(?:\\s+[^\\s.!?\\n]+)?\\s+(?:жоқ|емес)[.!]\\s+){2,}",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Join into one sentence and keep every denial."
+  },
+  {
+   "id": "kk-r45",
+   "name": "borrowed collocation",
+   "pattern": "\\bқоңырау\\s+жаса\\w*|\\bдуш\\s+қабылда\\w*|\\b(?:екеніне|екендігіне|болғанына)\\s+көз\\s+жеткізіңіз|\\bкүн\\s+соңында,",
+   "flags": "i",
+   "severity": "medium",
+   "note": "қоңырау шалу, душқа түсу, тексеріңіз, ақыр соңында."
+  },
+  {
+   "id": "kk-r46",
+   "name": "copula calque in other words",
+   "pattern": "\\bболып\\s+(?:саналады|есептеледі|келеді)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "A dash is enough. Fine for opinion or status. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "kk-r47",
+   "name": "\"this means that\"",
+   "pattern": "\\b(?:керек|болады|аласыз|алады|емес|жоқ|екенін)\\s+(?:дегенді\\s+)?білдіреді\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use яғни or демек."
+  },
+  {
+   "id": "kk-r48",
+   "name": "case ending does not match the number",
+   "pattern": "(?:(?:[1278])-(?:да|та|те|ға|қа|ке|дан|тан|тен)|(?:[345])-(?:да|де|та|ға|ге|қа|дан|ден|тан)|(?:[69])-(?:де|та|те|ге|қа|ке|ден|тан|тен)|(?:10)-(?:де|та|те|ге|қа|ке|дан|ден|тан|тен)|(?:[23]0)-(?:де|та|те|ге|қа|ке|ден|тан|тен)|(?:[46]0)-(?:да|де|те|ға|ге|ке|дан|ден|тен)|(?:50)-(?:да|та|те|ға|қа|ке|дан|тан|тен)|(?:70)-(?:да|де|та|ға|ге|қа|дан|ден|тан)|(?:80)-(?:да|та|те|ға|қа|ке|дан|ден|тан|тен)|(?:90)-(?:де|та|те|ге|қа|ке|дан|ден|тан|тен)|(?:[1-9]00)-(?:да|та|те|ға|қа|ке|дан|тан|тен)|(?:(?<=[1-9])000|(?<=\\d[^\\S\\n])000)-(?:де|та|те|ге|қа|ке|дан|ден|тан|тен))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "The ending follows the spoken number: 3-ке, 16-да, 40-қа, 80-нен."
+  },
+  {
+   "id": "kk-r49",
+   "name": "announced importance",
+   "pattern": "\\b(?:айта\\s+кету|атап\\s+өту|ескеру|есте\\s+(?:сақтау|ұстау)|түсіну)\\s+(?:өте\\s+)?маңызды|\\bатап\\s+өт(?:у\\s+(?:керек|қажет|лазым)|кен\\s+жөн)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say it directly. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "kk-r50",
+   "name": "decimal point",
+   "pattern": "(?<![\\d.])\\d+\\.\\d+(?=\\s*(?:%|пайыз|теңге|млн|млрд|миллион|миллиард))",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Decimal comma: 2,5 пайыз."
+  },
+  {
+   "id": "kk-r51",
+   "name": "comma as thousands separator",
+   "pattern": "(?<![\\d,])\\d{1,3}(?:,\\d{3}){2,}\\b|(?<![\\d,])\\d{1,3},000\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "A space between thousands: 12 500."
+  },
+  {
+   "id": "kk-r52",
+   "name": "full ordinal ending after a digit",
+   "pattern": "\\b\\d+-(?:шы|ші|ыншы|інші|нші|ншы)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "The hyphen replaces the ending: 5-сынып. Reported from two hits.",
+   "min_hits": 2
+  }
+ ]
+}

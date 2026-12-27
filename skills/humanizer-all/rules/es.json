@@ -1,0 +1,896 @@
+{
+ "lang": "es",
+ "default_variant": "es",
+ "frozen": {
+  "negation": [
+   "no",
+   "ni",
+   "nunca",
+   "jamás",
+   "nadie",
+   "nada",
+   "ningún",
+   "ninguno",
+   "ninguna",
+   "tampoco",
+   "sin"
+  ],
+  "hedges": [
+   "quizá",
+   "quizás",
+   "tal vez",
+   "a lo mejor",
+   "probablemente",
+   "posiblemente",
+   "seguramente",
+   "aproximadamente",
+   "alrededor de",
+   "casi",
+   "puede",
+   "pueden",
+   "podría",
+   "podrían",
+   "suele",
+   "suelen",
+   "parece",
+   "parecen",
+   "según"
+  ],
+  "limits": [
+   "solo",
+   "sólo",
+   "solamente",
+   "únicamente",
+   "al menos",
+   "por lo menos",
+   "como mínimo",
+   "como máximo",
+   "a lo sumo",
+   "hasta",
+   "más de",
+   "menos de",
+   "a partir de",
+   "salvo",
+   "excepto",
+   "a menos que",
+   "siempre que",
+   "siempre y cuando",
+   "si",
+   "la mayoría"
+  ]
+ },
+ "rules": [
+  {
+   "id": "es-chat-self",
+   "name": "assistant talking about itself",
+   "pattern": "\\bcomo (?:un |una )?(?:modelo de lenguaje|asistente de IA|inteligencia artificial),",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T5: delete, unless the text is about AI."
+  },
+  {
+   "id": "es-chat-cutoff",
+   "name": "training cut-off remark",
+   "pattern": "\\b(?:hasta mi última actualización|mis datos de entrenamiento)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T5: delete."
+  },
+  {
+   "id": "es-chat-close",
+   "name": "assistant sign-off",
+   "pattern": "\\bespero que (?:esto )?(?:te|le|les|os) (?:ayude|sirva|resulte útil)\\b|¿(?:quieres|quiere|te gustaría) que (?:te |le )?(?:lo |la )?(?:reescriba|amplíe|resuma|adapte)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T5: delete; fine in a real letter between people."
+  },
+  {
+   "id": "es-chat-open",
+   "name": "assistant opener",
+   "pattern": "^\\s*¡(?:claro(?: que sí)?|por supuesto|excelente pregunta|gran pregunta|buena pregunta|desde luego)!",
+   "flags": "im",
+   "severity": "strong",
+   "note": "T5: delete; fine in dialogue."
+  },
+  {
+   "id": "es-chat-deliver",
+   "name": "\"here is the version\" lead-in",
+   "pattern": "\\baquí (?:tienes|tiene|te dejo) (?:el|la|una?) (?:versión|texto|artículo|borrador|resumen)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T5: delete; fine in a message that delivers a file."
+  },
+  {
+   "id": "es-chat-limits",
+   "name": "assistant listing what it cannot do",
+   "pattern": "\\bno (?:tengo acceso|puedo acceder) (?:a (?:internet|la web|información en tiempo real|datos en tiempo real)|en tiempo real)\\b|\\bmi conocimiento (?:llega|alcanza) hasta\\b|\\bhasta donde (?:llega|alcanza) mi (?:entrenamiento|conocimiento)\\b|\\bsoy una (?:IA|inteligencia artificial)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T5: delete, unless the text is about AI."
+  },
+  {
+   "id": "es-chat-draft-note",
+   "name": "note about the draft left in the text",
+   "pattern": "\\bnota: el (?:texto|guion|guión|artículo|post) (?:tiene|ronda|cuenta con)\\b|\\b(?:tags|etiquetas|hashtags|títulos?) (?:alternativos? )?sugerid[oa]s?\\b|\\bronda las [\\d.]+ palabras\\b|\\bsi (?:quieres|prefieres|lo prefieres), (?:lo (?:guardo|adapto|cambio|ajusto|preparo)|puedo (?:adaptar|ajustar|preparar|convertir|guardar|cambiar|acortar))\\w*\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T5: delete; it belongs to the exchange with the writer, not to the text."
+  },
+  {
+   "id": "es-chat-slot",
+   "name": "unfilled slot",
+   "pattern": "\\[(?:(?:tu|su) (?:nombre|empresa|correo|cargo|ciudad|teléfono|producto)|nombre(?: d(?:e|el) [^\\]\\n]{2,30})?|insert(?:ar|a|e) [^\\]\\n]{2,40}|fecha|empresa|cargo)\\](?!\\()",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T5: ask what goes there; fine in a template."
+  },
+  {
+   "id": "es-era",
+   "name": "stock opener about the modern world",
+   "pattern": "\\ben (?:(?:el mundo|el panorama|la época) (?:actual|moderna?|acelerad[oa])|(?:la|plena) era digital|un mundo (?:cada vez más|donde|en el que))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R8: cut and start with the subject; fine when a real contrast with the past follows."
+  },
+  {
+   "id": "es-sumergir",
+   "name": "dive / delve / embark calque",
+   "pattern": "\\b(?:sum[eé]rgete|sumerj[aá]monos|ad[eé]ntrate|adentr[eé]monos|emb[aá]rcate)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "V3: name the topic; fine for water, forests and ships."
+  },
+  {
+   "id": "es-potencial",
+   "name": "unlock the potential / the power",
+   "pattern": "\\b(?:desbloque|liber)(?:a|ar|e) (?:todo )?(?:el|tu|su) (?:verdadero |máximo )?(?:potencial|poder)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "C14: say what the reader gets."
+  },
+  {
+   "id": "es-idiom",
+   "name": "calqued idiom",
+   "pattern": "\\b(?:un cambio de juego|navegar (?:por )?(?:los|estos) (?:desafíos|retos)|aquí es donde entran?|lo cambia todo|y si te dijera que)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "C14: say it directly."
+  },
+  {
+   "id": "es-nivel",
+   "name": "to the next level",
+   "pattern": "\\bal (?:siguiente|próximo) nivel\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "C14: name the improvement; fine for games, courses and exams."
+  },
+  {
+   "id": "es-futuro",
+   "name": "empty optimistic close",
+   "pattern": "\\bel futuro (?:es|parece|se presenta) (?:prometedor|brillante)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R9: cut, or say what is planned."
+  },
+  {
+   "id": "es-nadie-cuenta",
+   "name": "fake secret",
+   "pattern": "\\blo que (?:casi )?nadie te (?:dice|cuenta)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T3: cut the tease and give the information."
+  },
+  {
+   "id": "es-expertos",
+   "name": "authority with no name",
+   "pattern": "\\b(?:los expertos|(?:diversos|numerosos|varios|múltiples|muchos) (?:estudios|expertos))\\s+(?:coinciden|afirman|demuestran|muestran|sugieren|señalan|indican)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T4: ask for the source; fine when it is cited nearby."
+  },
+  {
+   "id": "es-tapiz",
+   "name": "woven-fabric metaphor",
+   "pattern": "\\b(?:rico|intrincado|vibrante|complejo) tapiz\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V6: name the parts; fine for textiles and art."
+  },
+  {
+   "id": "es-erige",
+   "name": "inflated verb for \"es\"",
+   "pattern": "\\bse (?:erige|alza|yergue|posiciona) como\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V4: usually \"es\"; keep it when a change of position is the news."
+  },
+  {
+   "id": "es-papel",
+   "name": "plays a key role",
+   "pattern": "\\b(?:juega|juegan|desempeña|desempeñan) un (?:papel|rol) (?:crucial|fundamental|clave|primordial|vital|esencial)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V5: say what it does; fine when the role is specified."
+  },
+  {
+   "id": "es-antes-despues",
+   "name": "a before and an after",
+   "pattern": "\\bmarc(?:a|ó|an|aron|ar|ará) un antes y un después\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V5: name the change if the text has it."
+  },
+  {
+   "id": "es-prestige",
+   "name": "cluster of prestige adjectives",
+   "words": [
+    "innovador",
+    "innovadora",
+    "innovadores",
+    "innovadoras",
+    "integral",
+    "robusto",
+    "robusta",
+    "robustos",
+    "robustas",
+    "holístico",
+    "holística",
+    "disruptivo",
+    "disruptiva",
+    "revolucionario",
+    "revolucionaria",
+    "de vanguardia",
+    "de última generación",
+    "sin precedentes",
+    "de primer nivel",
+    "transformador",
+    "transformadora",
+    "inigualable",
+    "a medida"
+   ],
+   "flags": "i",
+   "severity": "medium",
+   "note": "V1: replace with the property; ignore literal and technical uses.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "es-inflated-verb",
+   "name": "cluster of inflated verbs",
+   "words": [
+    "potenciar",
+    "potencia",
+    "potenciando",
+    "impulsar",
+    "impulsa",
+    "impulsando",
+    "fomentar",
+    "fomenta",
+    "fomentando",
+    "optimizar",
+    "optimiza",
+    "optimizando",
+    "maximizar",
+    "maximiza",
+    "maximizando",
+    "empoderar",
+    "empodera",
+    "empoderando",
+    "elevar",
+    "eleva"
+   ],
+   "flags": "i",
+   "severity": "medium",
+   "note": "V2: say what was done; one of these alone is normal.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "es-necesidades",
+   "name": "adapted to your needs",
+   "pattern": "\\badaptad[oa]s? a (?:tus|sus|vuestras) necesidades\\b|\\bsoluci(?:ón|ones) integral(?:es)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V1: say what adapts or what the product does."
+  },
+  {
+   "id": "es-unete",
+   "name": "join thousands of happy customers",
+   "pattern": "\\búnete a (?:los |las )?(?:más de )?(?:miles|cientos|millones)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T6: keep the number if it is real, drop the call."
+  },
+  {
+   "id": "es-gerundio",
+   "name": "comment or result added with a gerund",
+   "pattern": ",\\s+(?:(?:así|de este modo|de esta manera)\\s+)?(?:garantizando|permitiendo(?:te|le|nos)?|logrando|destacando|subrayando|resaltando|reflejando|demostrando|evidenciando|consolidando|consolidándose|reforzando|asegurando|convirtiéndose|mejorando|reduciendo|facilitando|creando|ofreciendo|fomentando|potenciando|impulsando|brindando)(?:\\s+así)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "C1: correct Spanish when the link is real; edit repeated or empty ones.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "es-conteniendo",
+   "name": "gerund used as an adjective",
+   "pattern": "\\b(?:correo|caja|archivo|documento|lista|mensaje|carpeta|paquete|carta)s? (?:conteniendo|incluyendo|indicando|explicando)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "C2: \"con\" or a relative clause."
+  },
+  {
+   "id": "es-ger-heading",
+   "name": "heading that starts with a gerund",
+   "pattern": "^#{1,6}\\s+(?!(?:cuando|cuándo|comando|segundo|fernando|orlando|armando|hernando|rolando)\\b)\\w+(?:ando|iendo|yendo)(?:te|lo|la|los|las|se|nos)?\\b(?!\\s*:)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C3: infinitive, noun or \"cómo\"; people write these too, above all in tech tutorials.",
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "es-porque-importa",
+   "name": "English word order after \"por qué\"",
+   "pattern": "\\bpor qué (?:el|la|los|las|tu|su|tus|sus|una?)\\s[^?¿.:\\n]{2,50}\\simportan?\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "C4: put the verb first, \"por qué importa…\"."
+  },
+  {
+   "id": "es-pronombre",
+   "name": "repeated \"nosotros\" as subject",
+   "pattern": "\\bnosotr[oa]s\\s+(?:lo |la |los |las |le |les |nos |no )?\\w+(?:amos|emos|imos)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "C6: drop the pronoun unless it marks a contrast.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "es-permite",
+   "name": "chain of \"te permite\"",
+   "pattern": "\\b(?:te|le|les|os|nos) permit(?:e|en|irá|irán)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "C10: make the reader the subject.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "es-mente-pair",
+   "name": "two coordinated -mente adverbs",
+   "pattern": "\\b(?!frecuentemente\\b)\\w{3,}mente (?:y|e|o|pero) \\w{3,}mente\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "C15: the first one can drop -mente."
+  },
+  {
+   "id": "es-mente",
+   "name": "high density of -mente adverbs",
+   "pattern": "\\b\\w{3,}(?<!\\baparta)(?<!\\btrata)(?<!\\bdocu)mente\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "C15: check for rhyme and for empty intensifiers.",
+   "min_hits": 5,
+   "max_per_1000": 15
+  },
+  {
+   "id": "es-estaremos",
+   "name": "future progressive",
+   "pattern": "\\bestar(?:é|ás|á|emos|éis|án) (?:\\w+ando|\\w+iendo|\\w+yendo)(?:te|le|les|lo|la)?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "C9: simple future unless the action is under way at that moment."
+  },
+  {
+   "id": "es-false-friend",
+   "name": "possible false friend",
+   "pattern": "\\b(?:eventualmente|dramáticamente)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "C13: check the sense; \"eventualmente\" is not \"al final\"."
+  },
+  {
+   "id": "es-consistente",
+   "name": "\"consistente con\" for \"coherente con\"",
+   "pattern": "\\bconsistentes? con\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "C13: \"coherente con\", \"compatible con\"; common in scientific prose."
+  },
+  {
+   "id": "es-hace-sentido",
+   "name": "\"hacer sentido\"",
+   "pattern": "\\b(?:hace|hacen|hacía|hará) (?:mucho |todo el |más )?sentido\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "\"tener sentido\" in general Spanish; usual in some American countries."
+  },
+  {
+   "id": "es-por-eso-que",
+   "name": "\"es por eso que\"",
+   "pattern": "\\bes por (?:eso|esto|ello) que\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "\"por eso\" is shorter; the long form is normal in America.",
+   "variants": [
+    "es"
+   ]
+  },
+  {
+   "id": "es-hecho-que",
+   "name": "\"debido al hecho de que\"",
+   "pattern": "\\bdebido al? (?:el )?hecho de que\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "\"porque\"."
+  },
+  {
+   "id": "es-cabe",
+   "name": "announcing the statement",
+   "pattern": "\\bcabe (?:destacar|mencionar|señalar|resaltar|recordar|subrayar)\\b|\\bes (?:importante|fundamental|necesario) (?:destacar|señalar|mencionar|subrayar|resaltar|tener en cuenta)\\b|\\b(?:vale|merece) la pena (?:mencionar|destacar|señalar)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R7: keep the statement, drop the announcement; one in a long text is ordinary.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "es-candor",
+   "name": "staged candour",
+   "pattern": "\\b(?:seamos (?:honestos|sinceros|claros)|no nos engañemos|que quede claro)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T3: cut in impersonal copy; fine in columns and speech."
+  },
+  {
+   "id": "es-contacto",
+   "name": "\"no dude en contactarnos\"",
+   "pattern": "\\bno dud(?:e|es|en|éis) en (?:contactar|ponerse|ponerte|escribir|consultar)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T6: \"escríbanos\", \"llámenos\"; accepted in formal letters."
+  },
+  {
+   "id": "es-complace",
+   "name": "\"nos complace\" formula",
+   "pattern": "\\b(?:nos complace|tenemos el placer de|nos enorgullece)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T6: give the news; fine in institutional letters."
+  },
+  {
+   "id": "es-no-solo",
+   "name": "\"no solo… sino también\"",
+   "pattern": "\\bno (?:s[oó]lo|solamente|únicamente)\\b[^.?!\\n]{1,120}?\\bsino\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: state both plainly; one with two real facts is normal.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "es-no-se-trata",
+   "name": "\"no se trata solo de…\"",
+   "pattern": "\\bno se trata (?:s[oó]lo|solamente|únicamente|simplemente) de\\b|\\bno se trata de [^.;\\n]{2,60}(?:, sino|[.;:] se trata)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: state the point; fine when readers do hold the denied idea."
+  },
+  {
+   "id": "es-no-es-es",
+   "name": "\"no es X, es Y\"",
+   "pattern": "\\bno (?:es|son) (?:s[oó]lo |solamente |simplemente )?(?:una? )?[^.,;:?!\\n]{2,50}[.,;:] ?(?:es|son) (?:una?|el|la|los|las|tu|su) \\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: keep the positive half if the denial adds nothing."
+  },
+  {
+   "id": "es-mas-que",
+   "name": "\"más que un X, es Y\"",
+   "pattern": "\\bmás que una? [^.,;:\\n]{2,40}, (?:es|somos|son) una?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R1: state what it is."
+  },
+  {
+   "id": "es-sin-run",
+   "name": "run of \"Sin X. Sin Y.\"",
+   "pattern": "\\bsin [^.,?!\\n]{2,40}\\.\\s+sin [^.,?!\\n]{2,40}\\.",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R2: one sentence; fine as the owner's slogan."
+  },
+  {
+   "id": "es-q-reveal",
+   "name": "question answered at once",
+   "pattern": "¿(?:y )?(?:el resultado|la clave|lo mejor|la solución|el problema|la razón|el secreto|el truco)\\?",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R3: give the answer as a statement; fine as a FAQ heading."
+  },
+  {
+   "id": "es-colon-reveal",
+   "name": "staged colon",
+   "pattern": "\\b(?:la (?:verdad|realidad|clave|lección)|el (?:secreto|truco|problema)) es (?:simple|sencilla?|clar[oa]):",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R4: drop the frame."
+  },
+  {
+   "id": "es-connector",
+   "name": "sentences that open with a connector",
+   "pattern": "(?:^|(?<=[.!?] ))(?:además|asimismo|por otro lado|por otra parte|sin embargo|en este sentido|por lo tanto|por ende|dicho esto|en definitiva|en conclusión|en resumen),",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R6: keep the ones that state a real relation.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "es-close",
+   "name": "summary formula",
+   "pattern": "^(?:#{1,6}\\s+)?(?:\\*\\*)?en (?:conclusión|resumen|definitiva)[,:]|^(?:#{1,6}\\s+)?(?:\\*\\*)?conclusión: ",
+   "flags": "im",
+   "severity": "weak",
+   "note": "R9: cut if it repeats the text; fine in papers and long guides.",
+   "max_per_1000": 0.6
+  },
+  {
+   "id": "es-comments",
+   "name": "call to the comments section",
+   "pattern": "\\b(?:cuént[ae](?:me|nos)(?:l[oa]s?)?|cont[aá](?:me|nos)(?:l[oa]s?)?|d[eé]j[aáe](?:me|nos)?(?:l[oa]s?)?|d[ií]me(?:lo)?|compárte(?:lo|la|me)|comparte|coméntame(?:lo)?)\\b[^.?!\\n]{0,60}?\\ben (?:los )?comentarios\\b|\\b(?:te|os|los) leo(?: en (?:los )?comentarios)?(?=\\s*[.!)\\n*]|$)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "T8: cut, or ask for one specific thing; bloggers and video scripts close this way too."
+  },
+  {
+   "id": "es-points-at",
+   "name": "pointing at the point",
+   "pattern": "\\b(?:aquí|ahí|ahora) (?:viene|está|empieza) (?:lo (?:más )?(?:interesante|bueno|importante|curioso|sorprendente|divertido|raro|mejor|fascinante)|el (?:truco|problema|detalle|secreto|quid)|la (?:clave|trampa|gracia|magia|parte (?:interesante|clave|divertida|importante)))\\b|\\blo (?:importante|interesante|esencial) es esto\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R16: give the point itself."
+  },
+  {
+   "id": "es-graded",
+   "name": "the text grades its own point",
+   "pattern": "\\b(?:no es (?:un detalle menor|casualidad|poca cosa|cosa menor)|y (?:eso|esa diferencia|ese detalle) (?:importa|lo cambia todo))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R16: give the consequence, or cut."
+  },
+  {
+   "id": "es-label-colon",
+   "name": "label and colon before a plain statement",
+   "pattern": "\\b(?:la (?:idea|lógica|razón|regla(?: práctica)?|respuesta|diferencia|conclusión|recomendación)|el (?:planteamiento|principio|motivo|resultado|consejo)) (?:es|era) (?:muy |bastante |en realidad )?(?:muy )?(?:sencill[oa]|simple|clar[oa]|est[ae]|direct[oa]|fácil):|(?:^|(?<=[.!?] ))(?:un|una|otro|otra) (?:detalle|matiz|nota|apunte|advertencia|precisión|consejo)(?: (?:importante|útil|clave|rápid[oa]|práctic[oa]|final|fascinante|menor|más))?:",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R4: drop the label; fine before a real list."
+  },
+  {
+   "id": "es-colon-habit",
+   "name": "colon as the usual joint",
+   "pattern": "(?<=[a-záéíóúñ)]): (?=[a-záéíóúñ¿])(?![^\\n]{0,30}\\n[ \\t]*[-*\\d])",
+   "flags": "",
+   "severity": "weak",
+   "note": "R13: a colon in most paragraphs; use porque, así que, a relative clause or a full stop.",
+   "min_hits": 6,
+   "max_per_1000": 10
+  },
+  {
+   "id": "es-conviene",
+   "name": "\"conviene\" as the default advice",
+   "pattern": "\\bconviene (?:\\w+(?:ar|er|ir)(?:l[oae]s?|se|te)?|que|no \\w+(?:ar|er|ir)\\w*)\\b|\\b(?:vale|merece) la pena \\w+(?:ar|er|ir)(?:l[oae]s?|se)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R14: say it once for the group; do not turn it into an obligation.",
+   "min_hits": 2,
+   "max_per_1000": 1.2
+  },
+  {
+   "id": "es-no-hace-falta",
+   "name": "repeated \"you do not need\"",
+   "pattern": "\\bno (?:hace falta|necesitas|tienes que|hay que)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R14: say what to do; keep the ones that state a fact.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "es-doubt",
+   "name": "doubt raised in order to dismiss it",
+   "pattern": "\\b(?:puede|podría) (?:parecer|sonar)(?: \\w+){1,6}, pero\\b|\\b(?:parece|suena(?: a)?) (?:un detalle|poca cosa|complicado|difícil|obvio|trivial|una tontería)\\b[^.?!\\n]{0,40}\\bpero\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R17: state what follows \"pero\"; keep it if readers do have the doubt."
+  },
+  {
+   "id": "es-imagina",
+   "name": "sentence that asks the reader to imagine",
+   "pattern": "(?:^|(?<=[.!?] ))¡?(?:imagina|imaginá|imagínate|piensa en|pensá en)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "R18: explain directly; fine in teaching and when the image is used again."
+  },
+  {
+   "id": "es-wondered",
+   "name": "\"have you ever wondered\" opener",
+   "pattern": "¿alguna vez (?:te has|te habías|se ha|os habéis|te) (?:preguntado|preguntaste|parado a pensar)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R8: start with the answer."
+  },
+  {
+   "id": "es-bridge-q",
+   "name": "question used as a bridge",
+   "pattern": "¿(?:y |entonces, |pero )?(?:qué (?:significa|implica|supone) (?:esto|eso|todo esto)(?: para (?:ti|usted|nosotros|vosotros|ustedes))?|por qué (?:importa|debería importar(?:te|le|nos))(?: (?:esto|eso|todo esto))?(?: ahora)?)\\?",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R19: state the answer; fine as a FAQ heading."
+  },
+  {
+   "id": "es-next-time",
+   "name": "\"next time you…\" send-off",
+   "pattern": "(?:^|(?<=[.!?] ))(?:así que,? |por eso,? )?la próxima vez que\\b[^.\\n]{5,120}?\\b(?:recuerda|recordá|recuerde|acuérdate|piensa|pensá|pregúntate|fíjate|ya sabes|sabrás)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R20: cut, or keep only the new instruction."
+  },
+  {
+   "id": "es-tail-no",
+   "name": "clipped negative tail",
+   "pattern": ", no (?:un|una|el|la|los|las|en|de|por|para|con|al) [^,.;:?!\\n]{2,50}[.;]",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R1: keep the denial only if someone may believe it."
+  },
+  {
+   "id": "es-countdown",
+   "name": "countdown of denials",
+   "pattern": "\\bno (?:es|era|fue|son) [^.?!\\n]{2,40}\\. (?:tampoco|no) (?:es|era|fue|son) [^.?!\\n]{2,40}\\. (?:es|era|fue|son)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R1: one sentence with what it was."
+  },
+  {
+   "id": "es-concl-heading",
+   "name": "heading \"Conclusión\" or \"Resumen\"",
+   "pattern": "^#{1,6}\\s+(?:\\*\\*)?(?:conclusión|en resumen|para (?:terminar|cerrar|concluir)|reflexi(?:ón|ones) final(?:es)?|palabras finales|cierre)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "R9: cut the section if it repeats a short piece; fine in papers and long guides.",
+   "max_per_1000": 0.6
+  },
+  {
+   "id": "es-despite",
+   "name": "despite-the-challenges formula",
+   "pattern": "\\ba pesar de (?:estos|estas|tales|dichos) (?:desafíos|retos|obstáculos|dificultades|limitaciones)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R10: name the difficulty and what was done."
+  },
+  {
+   "id": "es-no-single",
+   "name": "disclaimer before the answer",
+   "pattern": "\\bno (?:existe|hay) una (?:única |sola )?(?:fórmula (?:mágica|única)|receta (?:mágica|única)|(?:solución|respuesta) (?:única|universal|correcta|mágica))\\b|\\bdepende de (?:varios|muchos|diversos|múltiples|numerosos) factores\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R7: give the answer, or the factors."
+  },
+  {
+   "id": "es-meaning",
+   "name": "meaning read into a plain fact",
+   "pattern": "\\b(?:refleja|reflejan|demuestra|demuestran|evidencia|evidencian|subraya|reafirma) (?:el|su|nuestro|un) (?:\\w+ )?compromiso\\b|\\b(?:profundamente|hondamente) (?:arraigad|enraizad)[oa]s? en\\b|\\bun (?:claro |verdadero |auténtico |vivo )?testimonio de(?:l)? (?!(?:un|una|los|las|el|la) (?:testigo|víctima)s?)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V11: keep the fact; a testimony given by a witness is literal."
+  },
+  {
+   "id": "es-images",
+   "name": "ready-made image",
+   "pattern": "\\b(?:las piezas encajan|encaja[n]? (?:todas )?las piezas|bajo el capó|navaja suiza|punta del iceberg|abr(?:e|en|ió|ir) (?:la|las) puertas? a|(?:el|al) corazón (?:de|del) (?:nuestr[oa]|este|esta|la aplicación|el sistema|proyecto|sistema|juego|programa)|caja de herramientas|columna vertebral|punto de inflexión|telón de fondo)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V12: say what it does; one is normal."
+  },
+  {
+   "id": "es-vouch",
+   "name": "cluster of words that vouch for the sentence",
+   "pattern": "\\b(?:exactamente|precisamente|de verdad|realmente|verdaderamente|absolutamente|sin duda|sin lugar a dudas|(?:un|una) (?:único|única|solo|sola) (?:clic|lugar|sitio|vez|golpe|vistazo|línea))\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V10: delete each one and see whether anything is lost.",
+   "min_hits": 4,
+   "max_per_1000": 3
+  },
+  {
+   "id": "es-welcome",
+   "name": "staged welcome",
+   "pattern": "\\bdi(?:le|ga|gan)? adiós a\\b|\\b(?:ha|han) llegado para quedarse\\b|(?:^|(?<=[.!?] ))¡?bienvenid[oa]s? al? (?:mundo|futuro|universo|era|nueva)\\b|\\btu nuevo (?:mejor )?(?:aliado|amigo)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T9: say what it is and does."
+  },
+  {
+   "id": "es-no-cost",
+   "name": "benefit with the cost denied",
+   "pattern": "\\bsin (?:renunciar a|sacrificar|comprometer) (?:la|el|su|tu|las|los|ni)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T10: say how, or state the claim plainly; keep contractual wording."
+  },
+  {
+   "id": "es-self-grade",
+   "name": "mark the text gives itself",
+   "pattern": "\\bde la más alta calidad\\b|\\b(?:riguros[oa]|exhaustiv[oa]) y (?:riguros[oa]|exhaustiv[oa]|objetiv[oa]|detallad[oa])\\b|\\bcumple con todos los requisitos\\b|\\b(?:prestigios[oa]s|reconocid[oa]s) (?:medios|publicaciones|revistas)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T11: give the evidence; a named norm or outlet is a fact."
+  },
+  {
+   "id": "es-gap",
+   "name": "guess in place of a fact",
+   "pattern": "\\b(?:aunque|si bien) (?:hay|existe|se dispone de|no hay|no se dispone de) (?:poca|mucha|escasa|muchos|pocos|escasos) (?:información|datos|detalles)\\b|\\b(?:según) la información disponible\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T12: cut the guess and tell the user; keep a real limit of the sources."
+  },
+  {
+   "id": "es-manera-en-que",
+   "name": "\"is transforming the way in which\"",
+   "pattern": "\\b(?:est(?:á|án) )?(?:transforma(?:ndo|n)?|revoluciona(?:ndo|n)?|redefin(?:iendo|e|en)|cambiando) la (?:manera|forma) en (?:la )?que\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V5: name the change."
+  },
+  {
+   "id": "es-basado",
+   "name": "\"basado en\" opening a sentence",
+   "pattern": "(?:^|(?<=[.!?] ))basad[oa]s? en\\b[^.\\n]{3,80},",
+   "flags": "im",
+   "severity": "weak",
+   "note": "C13: \"según\", \"a partir de\"; fine when it describes the subject."
+  },
+  {
+   "id": "es-ventaja",
+   "name": "calqued verb phrase",
+   "pattern": "\\b(?:tom(?:a|ar|e|en|ando) ventaja de|en orden a (?:\\w+(?:ar|er|ir))|tom(?:a|ó|ar|ará) lugar|(?:al final del día),)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "C14: aprovechar, para, tener lugar, al final; fine when literal."
+  },
+  {
+   "id": "es-colon-verb",
+   "name": "colon between verb and complement",
+   "pattern": "\\b(?:son|incluyen?|como|contienen?|abarcan?): (?=[a-záéíóúñ][^\\n]*,[^\\n]* [ye] )",
+   "flags": "",
+   "severity": "weak",
+   "note": "No colon after a verb or preposition in running text."
+  },
+  {
+   "id": "es-bold-label",
+   "name": "bold label on list items",
+   "pattern": "^\\s*(?:[-*•]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,40}(?::\\*\\*|\\*\\*:)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F1: people do this too in guides; edit when the label only repeats its line. Fine in specs and glossaries.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "es-emoji",
+   "name": "emoji in headings or as bullets",
+   "pattern": "^\\s*(?:#{1,6}|[-*•])?\\s*[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F4: remove; fine in social posts.",
+   "min_hits": 2
+  },
+  {
+   "id": "es-title-case",
+   "name": "capitals on heading words",
+   "pattern": "^#{1,6}[ \\t]+\\S+(?:[ \\t]+\\S+)*?(?<![:.?!–—|])[ \\t](?:Para|Tu|Tus|Su|Sus|Con|Sin|Por|Que|En|Del|De|Y|Como|Cómo)[ \\t]+[A-ZÁÉÍÓÚÑ]\\w+",
+   "flags": "m",
+   "severity": "strong",
+   "note": "F2: capital on the first word and proper names only."
+  },
+  {
+   "id": "es-open-q",
+   "name": "question without ¿",
+   "pattern": "(?:\\A|\\?|^(?=[ \\t]*(?:[#>*|-]|\\d+[.)]))|(?<=\\n\\n)(?![ \\t*_]*[a-záéíóúñ]))(?![^¿¡?!\\n]{0,300}(?i:\\b(?:that['’]s|the|you|your|we|let['’]s|what|why|how|who|where|when|is|are|does|happy|enjoy|cheers|thanks|level up|game over)\\b))(?:(?!\\n[ \\t]*(?:\\n|[#>*|-]|\\d+[.)]))[^¿\\?]){0,300}\\w\\?",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Add ¿ where the question starts; people drop it online, the norm requires it. Leave chat style and foreign quotes."
+  },
+  {
+   "id": "es-open-excl",
+   "name": "exclamation without ¡",
+   "pattern": "(?:\\A|!|^(?=[ \\t]*(?:[#>*|-]|\\d+[.)]))|(?<=\\n\\n)(?![ \\t*_]*[a-záéíóúñ]))(?![^¿¡?!\\n]{0,300}(?i:\\b(?:that['’]s|the|you|your|we|let['’]s|what|why|how|who|where|when|is|are|does|happy|enjoy|cheers|thanks|level up|game over)\\b))(?:(?!\\n[ \\t]*(?:\\n|[#>*|-]|\\d+[.)]))[^¡!]){0,300}\\w!(?![=,;])",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Add ¡ where the exclamation starts; people drop it online, the norm requires it. Leave chat style and brand names."
+  },
+  {
+   "id": "es-raya-space",
+   "name": "dash with a space on both sides",
+   "pattern": "\\w[»”)]?[ \\u00a0]—[ \\u00a0][«“(]?\\w",
+   "flags": "i",
+   "severity": "medium",
+   "note": "F3: Spanish sets the raya against the aside: \"la tienda —cerrada— reabre\"."
+  },
+  {
+   "id": "es-month-cap",
+   "name": "month with a capital letter",
+   "pattern": "\\b\\d{1,2} de (?:Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Setiembre|Octubre|Noviembre|Diciembre)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Months are lower case; leave holidays and street names."
+  },
+  {
+   "id": "es-date-order",
+   "name": "English date order",
+   "pattern": "\\b(?:enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|setiembre|octubre|noviembre|diciembre) \\d{1,2},? (?:de |del )?\\d{4}\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Day first: \"3 de mayo de 2026\"."
+  },
+  {
+   "id": "es-letter-comma",
+   "name": "comma after a letter greeting",
+   "pattern": "^(?:estimad[oa]s?|querid[oa]s?|apreciad[oa]s?)(?:/[oa]s?)? [^\\n,:]{2,40},[ \\t]*$",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Colon, then a new paragraph with a capital; a comma is tolerated in casual mail."
+  },
+  {
+   "id": "es-quote-dot",
+   "name": "full stop or comma inside the closing quote",
+   "pattern": "\\w[.,][”»]",
+   "flags": "i",
+   "severity": "weak",
+   "note": "In Spanish the closing quote comes first, then the stop."
+  },
+  {
+   "id": "es-acronym-s",
+   "name": "acronym with a plural s",
+   "pattern": "\\b(?:ONG|DVD|CD|PDF|URL|API|GPU|CPU|PC|SMS)[\\'’]?s\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "\"las ONG\", \"varios PDF\"; common in informal tech copy."
+  },
+  {
+   "id": "es-mix-address",
+   "name": "\"vosotros\" and \"ustedes\" in one text",
+   "pattern": "\\A(?=.*?\\b(?:vosotr[oa]s|vuestr[oa]s?)\\b)(?=.*?\\bustedes\\b)\\s*\\S+",
+   "flags": "is",
+   "severity": "medium",
+   "note": "T1: check who is addressed; quotes and dialogue may differ."
+  },
+  {
+   "id": "es-mix-tu-usted",
+   "name": "\"tú\" and \"usted\" in one text",
+   "pattern": "\\A(?=.*?\\b(?:tú|tus?|contigo)\\b)(?=.*?\\b(?:usted|no dude|póngase)\\b)\\s*\\S+",
+   "flags": "is",
+   "severity": "weak",
+   "note": "T1: one address per reader; quotes and dialogue may differ."
+  },
+  {
+   "id": "es-mix-region",
+   "name": "vocabulary of Spain and America in one text",
+   "pattern": "\\A(?=.*?\\b(?:vosotr[oa]s|vuestr[oa]s?|ordenador(?:es)?|zumos?)\\b)(?=.*?\\b(?:computador(?:as?|es)|(?:tu|su|mi|el|un|los) celular(?:es)?|jugos?)\\b)\\s*\\S+",
+   "flags": "is",
+   "severity": "medium",
+   "note": "T2: settle the country; pan-Hispanic texts may mix on purpose."
+  },
+  {
+   "id": "es-mix-decimal",
+   "name": "decimal comma and decimal point in one text",
+   "pattern": "\\A(?=.*?(?<![\\d.,])\\d+,\\d{1,2}(?:[  ]?%|[  ]?(?:€|km|kg|cm|m|millones|puntos)\\b))(?=.*?(?<![\\d.,])\\d+\\.\\d{1,2}(?:[  ]?%|[  ]?(?:€|km|kg|cm|m|millones|puntos)\\b))\\s*\\S+",
+   "flags": "is",
+   "severity": "weak",
+   "note": "Settle the country, then unify; never convert a figure you cannot read safely."
+  }
+ ]
+}

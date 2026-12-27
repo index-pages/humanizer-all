@@ -1,0 +1,623 @@
+{
+ "lang": "fa",
+ "strip": "ـَُِّْ‎‏",
+ "frozen": {
+  "negation": [
+   "نه",
+   "نیست",
+   "نیستند",
+   "نیستیم",
+   "نیستم",
+   "ندارد",
+   "ندارند",
+   "نداریم",
+   "ندارم",
+   "نمی",
+   "هیچ",
+   "هرگز",
+   "بدون",
+   "نباید",
+   "نشد",
+   "نشده",
+   "نکنید",
+   "نبود"
+  ],
+  "hedges": [
+   "شاید",
+   "ممکن",
+   "احتمالا",
+   "احتمال",
+   "ظاهرا",
+   "گویا",
+   "به نظر",
+   "معمولا",
+   "گاهی",
+   "اغلب",
+   "تقریبا",
+   "حدود",
+   "می‌تواند",
+   "می‌توانند"
+  ],
+  "limits": [
+   "فقط",
+   "حداقل",
+   "حداکثر",
+   "دست‌کم",
+   "مگر",
+   "به شرط",
+   "به‌جز",
+   "به جز",
+   "اگر"
+  ]
+ },
+ "rules": [
+  {
+   "id": "fa-o01",
+   "name": "Arabic yeh or kaf in Persian text",
+   "severity": "strong",
+   "pattern": "[\\u064A\\u0643\\u0649]",
+   "flags": "",
+   "note": "Use ی U+06CC and ک U+06A9. Fix these first and rescan: phrase rules miss words with Arabic letters. Quoted Arabic stays."
+  },
+  {
+   "id": "fa-o02",
+   "name": "Arabic-Indic digits",
+   "severity": "strong",
+   "pattern": "[\\u0660-\\u0669]+",
+   "flags": "",
+   "note": "Persian digits are U+06F0–06F9 (۴ ۵ ۶ differ). Quoted Arabic stays."
+  },
+  {
+   "id": "fa-o03",
+   "name": "Persian and Latin digits inside one number",
+   "severity": "strong",
+   "pattern": "[۰-۹][.,/٫٬]?[0-9]|[0-9][.,/٫٬]?[۰-۹]",
+   "flags": "",
+   "note": "One digit system per number."
+  },
+  {
+   "id": "fa-o04",
+   "name": "presentation-form letters from a PDF",
+   "severity": "strong",
+   "pattern": "[\\uFB50-\\uFDFB\\uFE70-\\uFEFC]+",
+   "flags": "",
+   "note": "Retype with normal letters."
+  },
+  {
+   "id": "fa-o05",
+   "name": "می / نمی split by a full space",
+   "severity": "strong",
+   "pattern": "(?<![\\w\\u200c])ن?می +[آ-ی]{2,}",
+   "flags": "",
+   "note": "Join with a half-space (U+200C): می‌شود. A frequent typing slip, always worth fixing. می \"wine\" in verse is fine."
+  },
+  {
+   "id": "fa-o06",
+   "name": "می joined solid",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])ن?می(?:شود|شوند|کند|کنند|کنم|کنیم|کنید|توان|تواند|توانید|توانند|باشد|دهد|دهند|گوید|خواهد|رود|آید|شه|کنه|خوام|دونم|تونم)(?![\\w\\u200c])",
+   "flags": "",
+   "note": "Standard spelling has a half-space: می‌شود. In a chat text only make it consistent."
+  },
+  {
+   "id": "fa-o07",
+   "name": "ها split by a full space",
+   "severity": "strong",
+   "pattern": "(?<!\\w)(?!(?:نه|آره|بله|باشه) )[آ-ی]+ +ها(?:ی|یی|یم|یت|یش|یمان|یتان|یشان)?(?![\\w\\u200c])",
+   "flags": "",
+   "note": "Join with a half-space: کتاب‌ها. A frequent typing slip, always worth fixing."
+  },
+  {
+   "id": "fa-o08",
+   "name": "ترین split by a full space",
+   "severity": "strong",
+   "pattern": "[آ-ی]+ +ترین(?![\\w\\u200c])",
+   "flags": "",
+   "note": "Join with a half-space: مهم‌ترین."
+  },
+  {
+   "id": "fa-o09",
+   "name": "stray half-space",
+   "severity": "weak",
+   "pattern": "\\u200c{2,}|\\u200c(?=[\\s.,،؛؟!:»])|(?<=[\\s«،])\\u200c",
+   "flags": "",
+   "note": "Doubled, or next to a space or a mark: remove that one only. People leave these too, unseen. Never strip U+200C across the text.",
+   "min_hits": 3
+  },
+  {
+   "id": "fa-o10",
+   "name": "Latin comma, semicolon or question mark",
+   "severity": "strong",
+   "pattern": "(?<=[آ-ی»])[ \\u200c]*[,;?]",
+   "flags": "",
+   "note": "Use ، ؛ ؟."
+  },
+  {
+   "id": "fa-o11",
+   "name": "space before punctuation",
+   "severity": "medium",
+   "pattern": "(?<=[آ-ی»]) +[،؛؟!.:](?=\\s|$)",
+   "flags": "m",
+   "note": "Close the gap, one space after."
+  },
+  {
+   "id": "fa-o12",
+   "name": "straight quotes",
+   "severity": "weak",
+   "pattern": "\"[^\"\\n]*[آ-ی][^\"\\n]*\"",
+   "flags": "",
+   "note": "Edited Persian uses « ». Leave a house style alone.",
+   "min_hits": 2
+  },
+  {
+   "id": "fa-o13",
+   "name": "teh marbuta",
+   "severity": "weak",
+   "pattern": "\\u0629",
+   "flags": "",
+   "note": "Persian writes ه or ت. Arabic titles and quotations stay."
+  },
+  {
+   "id": "fa-v01",
+   "name": "throat-clearing",
+   "severity": "strong",
+   "pattern": "(?:شایان|لازم به|قابل) ذکر است|(?:باید|لازم است) (?:به این نکته )?توجه داشت|حقیقت (?:امر )?این است که|نکته(?:\\u200cی|\\u0654)? (?:جالب|مهم|قابل توجه)(?: توجه)? این ?(?:جا)?ست که|(?<![\\w\\u200c])بگذارید (?:واضح|رک|صریح|صادقانه|ساده) بگوی",
+   "flags": "",
+   "note": "Cut the label, keep the fact. Fine in official letters."
+  },
+  {
+   "id": "fa-v02",
+   "name": "empty time frame",
+   "severity": "strong",
+   "pattern": "در (?:دنیای (?:پرشتاب |پرسرعت |مدرن |پرمشغله |رقابتی )?(?:امروز|امروزی)|عصر (?:حاضر|دیجیتال|اطلاعات|هوش مصنوعی)(?![\\w\\u200c])(?! ?(?:و|یا) ))|(?:امروزه|اکنون) بیش از هر زمان",
+   "flags": "",
+   "note": "Cut and start with the claim."
+  },
+  {
+   "id": "fa-v03",
+   "name": "inflated importance",
+   "severity": "strong",
+   "pattern": "نقش (?:بسیار )?(?:مهمی|بسزایی|به[\\u200c ]?سزایی|کلیدی|حیاتی|پررنگی|بی[\\u200c ]?بدیلی)[^.؟!\\n]{0,40}ایفا|اهمیت (?:ویژه|بسزا|بالا|فراوان|خاص)[^.؟!\\n]{0,15}برخوردار|گامی (?:مهم|بلند|مؤثر) در (?:راستای|جهت)|حائز اهمیت",
+   "flags": "",
+   "note": "Say what it does, or just مهم است. Do not invent the mechanism."
+  },
+  {
+   "id": "fa-v03b",
+   "name": "milestones and legacies",
+   "severity": "medium",
+   "pattern": "نقطه(?:\\u200cی|\\u0654)? عطف|سنگ بنای|میراثی? ماندگار|تحولی? (?:شگرف|عظیم|بنیادین)|(?<![\\w\\u200c])گواهی (?:بر|روشن)|مهر تأیید\\S* بر|انقلابی (?:در|بزرگ)",
+   "flags": "",
+   "note": "Name the change itself. Fine when the text argues the significance.",
+   "min_hits": 2,
+   "max_per_1000": 0.6
+  },
+  {
+   "id": "fa-v04",
+   "name": "stacked brochure adjectives",
+   "severity": "medium",
+   "pattern": "بی[\\u200c ]?نظیر|خیره[\\u200c ]?کننده|منحصر[\\u200c ]?به[\\u200c ]?فرد|فراموش[\\u200c ]?نشدنی|چشم[\\u200c ]?نواز|در دل طبیعت|نفس[\\u200c ]?گیر|شگفت[\\u200c ]?انگیز|حیرت[\\u200c ]?انگیز|بی[\\u200c ]?بدیل|(?:فرهنگ|تاریخ|تجربه|میراث|بافت)(?:\\u200cی|\\u200cای|ی)? (?:\\S+ )?غنی|(?<![\\w\\u200c])دنیایی از",
+   "flags": "",
+   "note": "Keep the detail, drop the adjective. One is not a finding.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "fa-v05",
+   "name": "abstract business cluster",
+   "severity": "weak",
+   "pattern": "(?<![\\w\\u200c])(?:راهکار|رویکرد|بستر|جامع|نوین|پویا|بهینه|هم[\\u200c ]?افزایی|ارتقا|ارتقای|پتانسیل|کلیدی|محوری|یکپارچه)(?:ی|\\u200cها|\\u200cهای|\\u200cای|ی\\u200cها)?(?![\\w\\u200c])",
+   "flags": "",
+   "note": "Name the thing or the action. Each word alone is normal.",
+   "min_hits": 4,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "fa-v06",
+   "name": "source without a name",
+   "severity": "weak",
+   "pattern": "(?:کارشناسان|متخصصان|پژوهشگران|محققان)(?: بسیاری)? (?:معتقدند|بر این باورند|بر این عقیده)|(?:تحقیقات|مطالعات|پژوهش(?:\\u200cها|ها)|بررسی(?:\\u200cها|ها)) نشان (?:می[\\u200c ]?ده|داده)|(?:بسیاری از )?صاحب[\\u200c ]?نظران (?:معتقد|بر این|می)|آمار(?:ها)? (?:حاکی|نشان می[\\u200c ]?ده)|(?<![\\w\\u200c])(?:بسیاری|برخی|عده[\\u200c ]?ای) (?:معتقدند|بر این باورند|بر این عقیده)",
+   "flags": "",
+   "note": "Keep the attribution, ask the author for the source. People write this too; fine when the source is named next to it."
+  },
+  {
+   "id": "fa-v07",
+   "name": "tanvin on a Persian word",
+   "severity": "weak",
+   "pattern": "(?<![\\w\\u200c])(?:گاها|دوما|سوما|ناچارا|تلفنا|زبانا|خواهشا)\\u064B?(?![\\w\\u200c])",
+   "flags": "",
+   "note": "گاهی، دوم، ناچار، تلفنی. Leave in dialogue."
+  },
+  {
+   "id": "fa-v08",
+   "name": "empty intensifiers",
+   "severity": "weak",
+   "pattern": "(?<![\\w\\u200c])(?:قطعا|مسلما|یقینا|بی[\\u200c ]?شک|بدون شک|بی[\\u200c ]?تردید|کاملا|حقیقتا|واقعا|به[\\u200c ]?شدت|اساسا|بسیار)\\u064B?(?![\\w\\u200c])",
+   "flags": "",
+   "note": "Delete it; if the claim is the same, leave it out. A real degree or a hedge stays.",
+   "min_hits": 4,
+   "max_per_1000": 9.0
+  },
+  {
+   "id": "fa-v09",
+   "name": "comment with no content",
+   "severity": "medium",
+   "pattern": "پیچیدگی(?:\\u200cها|ها)ی خاص خود|ابعاد (?:مختلف|گوناگون|متعدد)ی دارد|جای بحث (?:بسیار|فراوان|زیاد)|پیامدهای (?:آن )?(?:بسیار )?گسترده(?:\\u200cای)?(?: است| دارد| به همراه)|عوامل (?:مختلف|متعدد|گوناگون|زیاد)ی (?:در [^.؟!\\n]{2,40} )?(?:نقش|دخیل|م[ؤو]ثر|تأثیر|بستگی)|به عوامل (?:مختلف|متعدد|گوناگون)ی بستگی",
+   "flags": "",
+   "note": "Say what the consequence or factor is if the text has it; otherwise cut."
+  },
+  {
+   "id": "fa-v11",
+   "name": "insider framing",
+   "severity": "strong",
+   "pattern": "(?:هیچ[\\u200c ]?کس|کسی|کمتر کسی) (?:به شما|بهتان|بهتون|درباره(?:\\u200cی|\\u0654)?\\S* به شما) ?(?:نمی[\\u200c ]?|می[\\u200c ]?)گوی|راز(?:ی|هایی)(?: است)? که (?:کمتر کسی|هیچ[\\u200c ]?کس|دیگران|کسی)|آنچه (?:دیگران|هیچ[\\u200c ]?کس|کسی) به شما نمی[\\u200c ]?گو",
+   "flags": "",
+   "note": "State the fact. Fine when the text shows others missed it."
+  },
+  {
+   "id": "fa-v12",
+   "name": "benefit with the cost denied",
+   "severity": "medium",
+   "pattern": "بدون (?:آن[\\u200c ]?که |اینکه )?(?:کاهش|افت|به خطر انداختن|فدا کردن|قربانی کردن|از دست دادن|به خطر|لطمه|آسیب)[^.؟!،\\n]{0,12} ?(?:کیفیت|امنیت|سرعت|دقت|کارایی|عملکرد|راحتی)|بدون آن[\\u200c ]?که (?:از )?(?:کیفیت|امنیت|سرعت|دقت)[^.؟!،\n]{0,15} (?:فدا|کم|کاسته|قربانی)",
+   "flags": "",
+   "note": "Keep the claim, say it plainly, or ask how it is achieved."
+  },
+  {
+   "id": "fa-v13",
+   "name": "product introduced like a guest",
+   "severity": "medium",
+   "pattern": "خوشحالیم که (?:اعلام|معرفی|به اطلاع)|(?:با افتخار|مفتخریم)[^.؟!\\n]{0,20} (?:معرفی|اعلام)|اینجاست که [^.؟!\\n]{2,30} وارد (?:عمل|میدان|صحنه|بازی) می[\\u200c ]?شو|(?:همراه|دستیار|دوست) (?:همیشگی|جدید|هوشمند|وفادار) شما|آمده است تا",
+   "flags": "",
+   "note": "Say what the thing is and does."
+  },
+  {
+   "id": "fa-v14",
+   "name": "stock metaphor",
+   "severity": "medium",
+   "pattern": "قلب (?:تپنده|تپندهٔ)|ستون فقرات (?!انسان|بیمار|و|خود|او|را|حیوان)|موتور (?:محرک|محرکه|پیشران)(?!\\S* خودرو)|(?<![\\w\\u200c])سفر (?:یادگیری|تحول|مشتری|دیجیتال|کارآفرینی)|پلی (?:میان|بین) (?:گذشته|سنت|دیروز)|(?:دروازه|پنجره)(?:\\u200cای|ای) (?:به سوی|رو به|به روی)|نفس تازه[\\u200c ]?ای",
+   "flags": "",
+   "note": "Say the literal meaning. An image the author develops stays."
+  },
+  {
+   "id": "fa-s01",
+   "name": "می‌باشد for است",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])(?:ن?می[\\u200c ]?)باش(?:د|ند|یم|م)(?![\\w\\u200c])",
+   "flags": "",
+   "note": "است / هستند. People write it too, above all in reference and administrative text; there and in legal text it can stay.",
+   "min_hits": 2,
+   "max_per_1000": 3.4
+  },
+  {
+   "id": "fa-s01b",
+   "name": "گردید, نمود and relatives",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])(?:گردید(?:ه|ند)?|ن?می[\\u200c ]?گرد(?:د|ند)|نمود(?:ند|ه|م|یم)|نمایید|ن?می[\\u200c ]?نمای(?:د|ند|یم|م)|نماید|نمایند)(?![\\w\\u200c])",
+   "flags": "",
+   "note": "شد، کرد، کنید. Leave گشتن/گردیدن meaning \"turn, search\" and official text.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "fa-s02",
+   "name": "مورد … قرار",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])مورد (?!حمله|هدف|اصابت|ضرب|تجاوز|غضب|خشم|تمسخر|انتقاد|آزار|بی[\\u200c ]?(?:توجهی|مهری))[^.،؛؟!\\n]{2,30}? قرار (?:ن?می[\\u200c ]?|ب|ن)?(?:گرف|گیر|داد|ده)",
+   "flags": "",
+   "note": "One verb: بررسی شد. One in a long text is ordinary; مورد حمله، مورد انتقاد and the like stay.",
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "fa-s02b",
+   "name": "اقدام به … for one verb",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])اقدام به [^.،؛؟!\\n]{2,30}? (?:ن?می[\\u200c ]?)?(?:کرد|نمود|نمای|کن)",
+   "flags": "",
+   "note": "Use the verb itself."
+  },
+  {
+   "id": "fa-s03",
+   "name": "توسط with an agent",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])توسط(?![\\w\\u200c])",
+   "flags": "",
+   "note": "Make the agent the subject; keep the object first with را. Fine in credits and legal text.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "fa-s04",
+   "name": "action noun with an empty verb",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])(?:صورت (?:می[\\u200c ]?)?(?:گرف|گیر|پذیر)|به عمل (?:آ|می[\\u200c ]?آ))",
+   "flags": "",
+   "note": "Use the verb: صادر می‌شود.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "fa-s05",
+   "name": "swollen prepositions",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])(?:(?<!یک )(?<!این )(?<!آن )(?<!هر )(?<!همان )(?<!دو )(?<!چهار )(?<!مایل به )جهت(?! و| گیری|\\u200cگیری| ساعت| عقربه| جغرافیایی| مخالف| باد)|به[\\u200c ]?منظور|در راستای|در خصوص|در رابطه با|بر روی)(?![\\w\\u200c])",
+   "flags": "",
+   "note": "برای، درباره‌ی، روی. جهت \"direction\" is fine.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "fa-s06",
+   "name": "یک at high density",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])یک(?![\\w\\u200c])(?! (?:بار|روز|شب|سال|ماه|هفته|ساعت|نفر|کیلو|میلی|درصد|چهارم|سوم|دیگر))",
+   "flags": "",
+   "note": "Persian often needs a bare noun or ـی instead of an English-style article.",
+   "min_hits": 5,
+   "max_per_1000": 16.0
+  },
+  {
+   "id": "fa-s07",
+   "name": "خود at high density",
+   "severity": "weak",
+   "pattern": "(?<![\\w\\u200c])خود(?!ش|م|ت|مان|تان|شان)(?![\\w\\u200c])",
+   "flags": "",
+   "note": "A possessive suffix or nothing is often enough: سفارشتان. \"Own\" with a real contrast stays.",
+   "min_hits": 5,
+   "max_per_1000": 16.0
+  },
+  {
+   "id": "fa-s08",
+   "name": "\"can help you to\"",
+   "severity": "medium",
+   "pattern": "به (?:شما|کاربران|مشتریان|کسب[\\u200c ]?وکارها) (?:این امکان را (?:می[\\u200c ]?)?ده\\S*|کمک (?:ن?می[\\u200c ]?)?کن\\S*) (?:تا|که)",
+   "flags": "",
+   "note": "State the action: با این جدول مقایسه کنید. A hedge that matters stays."
+  },
+  {
+   "id": "fa-s08b",
+   "name": "\"allows you to\"",
+   "severity": "medium",
+   "pattern": "(?:به (?:شما|کاربران?|مشتریان|افراد|تیم\\S*) )(?:این )?اجازه(?: را)? می[\\u200c ]?ده\\S* ?(?:تا|که)|(?:شما را|کاربران را|افراد را) قادر می[\\u200c ]?ساز",
+   "flags": "",
+   "note": "Let the person be the subject: می‌توانید، می‌توانند."
+  },
+  {
+   "id": "fa-s09",
+   "name": "translated set phrase",
+   "severity": "strong",
+   "pattern": "پتانسیل (?:\\S+ ){0,3}(?:را )?آزاد کن|به سطح بعدی (?:ب|می)|وقتی (?:که )?نوبت به [^.؟!\\n]{2,40} می[\\u200c ]?رسد|(?:بیایید|بیا) (?:شیرجه|غوطه)|تفاوت (?:بزرگی )?(?:را )?ایجاد می[\\u200c ]?کند|بازی را عوض می[\\u200c ]?کند|(?:داده|یافته|نتایج|شواهد|پژوهش|مطالعه)\\S*(?: \\S+){0,2} پیشنهاد می[\\u200c ]?(?:کن|ده)|(?<![\\w\\u200c])(?:فرایند|فرآیند|سفر)\\S* را سفر|در (?:انتهای|پایان) روز،",
+   "flags": "",
+   "note": "Restate from the meaning. Literal turns and game levels are fine."
+  },
+  {
+   "id": "fa-s10",
+   "name": "را after a whole relative clause",
+   "severity": "weak",
+   "pattern": "که [^.،؛؟!\\n]{2,80}(?:است|نیست|بودند|دارد|دارند|داشتند|شدند|کردند|کردم|کردیم|گرفتند|می\\u200c[آ-ی]+|دادند|دادید|کردید|خریدم|گفتم) را(?![\\w\\u200c])",
+   "flags": "",
+   "note": "Move را before که: فایلی را که فرستادید. People do this too, and late را is normal in speech."
+  },
+  {
+   "id": "fa-s14",
+   "name": "این امر as a hinge",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])(?:این|همین) (?:امر|مهم)(?![\\w\\u200c])",
+   "flags": "",
+   "note": "Join with و, or name the thing.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "fa-s15",
+   "name": "commentary tail",
+   "severity": "strong",
+   "pattern": "، ?(?:که|امری که|موضوعی که) (?:این (?:امر|موضوع) )?(?:نشان[\\u200c ]?دهنده|بیانگر|حاکی از|گویای|نشان از)|، ?(?:که|امری که|موضوعی که) (?:خود |به[\\u200c ]?خوبی )?(?:اهمیت|تعهد|ارزش|نقش)[^.؟!،\\n]{2,50}(?:برجسته|نشان|نمایان|آشکار|منعکس)",
+   "flags": "",
+   "note": "Cut from the comma if no information is lost. Fine when the tail interprets data."
+  },
+  {
+   "id": "fa-s16",
+   "name": "plural after a numeral",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])(?<!هر )(?<!از )(?:دو|سه|چهار|پنج|شش|هفت|هشت|ده) (?!این|آن|تا )[آ-ی]{2,}\\u200cها(?![\\w\\u200c])",
+   "flags": "",
+   "note": "The counted noun stays singular: پنج کتاب. Names of known groups are fine."
+  },
+  {
+   "id": "fa-s17",
+   "name": "decision or need with nobody behind it",
+   "severity": "weak",
+   "pattern": "(?:این |چنین )?تصمیم(?:ی)? شکل گرفت|نیاز(?: به [^.؟!\\n]{2,40})? احساس (?:شد|می[\\u200c ]?شو)|ضرورت [^.؟!\\n]{2,40} احساس (?:شد|می[\\u200c ]?شو)",
+   "flags": "",
+   "note": "Name the actor if the text has one; otherwise ask, do not supply one."
+  },
+  {
+   "id": "fa-s18",
+   "name": "dressed-up \"is\"",
+   "severity": "medium",
+   "pattern": "به[\\u200c ]?عنوان [^.؟!،\\n]{2,40} (?:عمل می[\\u200c ]?کن|خدمت می[\\u200c ]?کن|ایفای نقش)|به[\\u200c ]?مثابه|(?<![\\w\\u200c])به[\\u200c ]?شمار می[\\u200c ]?(?:رو|آی)|(?<![\\w\\u200c])محسوب می[\\u200c ]?(?:شو|گرد)",
+   "flags": "",
+   "note": "است does the job. Fine for a temporary role, a law or a classification.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "fa-s19",
+   "name": "stacked hedges",
+   "severity": "medium",
+   "pattern": "ممکن است (?:احتمالا\\u064B?|شاید)|(?<![\\w\\u200c])شاید (?:احتمالا\\u064B?|ممکن است|بتوان گفت که احتمال)|احتمالا\\u064B? (?:ممکن است|شاید|می[\\u200c ]?توان)",
+   "flags": "",
+   "note": "Keep one hedge of the same strength, never none."
+  },
+  {
+   "id": "fa-s20",
+   "name": "range without a scale",
+   "severity": "weak",
+   "pattern": "(?<![\\w\\u200c])از [^.؟!،\\n]{2,40} گرفته تا ",
+   "flags": "",
+   "note": "Fine for a real scale or route. Otherwise name the things.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "fa-r01",
+   "name": "connector opening a paragraph",
+   "severity": "medium",
+   "pattern": "^(?:همچنین|هم[\\u200c ]?چنین|علاوه بر این|افزون بر این|از سوی دیگر|از طرف دیگر|در همین راستا)(?![\\w\\u200c])",
+   "flags": "m",
+   "note": "Join the sentences, or cut the connector.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "fa-r02",
+   "name": "نه تنها … بلکه, repeated",
+   "severity": "weak",
+   "pattern": "(?<![\\w\\u200c])نه[\\u200c ]?تنها[^.؟!\\n]{2,120}?بلکه",
+   "flags": "",
+   "note": "Say both halves plainly. One is fine.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "fa-r02b",
+   "name": "\"this is not just X\"",
+   "severity": "medium",
+   "pattern": "(?:فقط|صرفاً|تنها) یک [^.؟!،\\n]{2,40} نیست[،؛.]",
+   "flags": "",
+   "note": "State the second half. Fine when a real belief is corrected."
+  },
+  {
+   "id": "fa-r08",
+   "name": "staged denial",
+   "severity": "strong",
+   "pattern": "(?:مسئله|موضوع|مشکل|بحث|داستان|هدف) [^.؟!،\\n]{2,40} نیست[،؛.] ?(?:بلکه |مسئله |موضوع |مشکل )?[^.؟!\\n]{2,40} است|س[ؤو]ال (?:اصلی )?این نیست که|دیگر (?:فقط |صرفا\\u064B? )?(?:یک )?[^.؟!،\\n]{2,40} نیست[،؛.] ?(?:بلکه )?(?:به )?[^.؟!\\n]{2,40} (?:تبدیل|بدل) شده",
+   "flags": "",
+   "note": "Give the second half. Fine when a real misunderstanding is corrected."
+  },
+  {
+   "id": "fa-r09",
+   "name": "quotable closer",
+   "severity": "medium",
+   "pattern": "تغییر(?:ات)?(?:\\u200cهای)? کوچک،? (?:اثر|تأثیر|نتیج|نتایج)\\S* بزرگ|(?:و )?(?:این|همین)،? (?:است )?قدرت واقعی|(?:درس|پیام) (?:این )?(?:ماجرا|داستان|قصه)(?: چیست)?[؟:]|(?:و )?(?:همین|این) (?:است که )?(?:همه چیز را|تفاوت را|تفاوت واقعی را) (?:عوض|رقم|می[\\u200c ]?ساز|ایجاد)",
+   "flags": "",
+   "note": "Stop at the fact before it. Fine when the line adds something new."
+  },
+  {
+   "id": "fa-r05",
+   "name": "article scaffolding",
+   "severity": "medium",
+   "pattern": "در این (?:مقاله|مطلب|نوشتار)[^.؟!\\n]{0,20}(?:قصد داریم|می[\\u200c ]?خواهیم|به بررسی|می[\\u200c ]?پردازیم)|(?:با|تا انتها با) ما همراه باشید|آیا تا[\\u200c ]?(?:به[\\u200c ]?)?حال (?:به این )?(?:فکر|از خود)|در ادامه(?: این (?:مقاله|مطلب))?،? (?:به (?:بررسی|معرفی)|با هم)|(?<![\\w\\u200c])(?:بیایید|بیاییم)(?: با هم)? (?:نگاهی|به بررسی|ببینیم|بررسی کنیم|عمیق[\\u200c ]?تر)|(?<![\\w\\u200c])چه (?:\\S+ ){1,5}باشید[،]? (?:و )?چه ",
+   "flags": "",
+   "note": "Start with the content."
+  },
+  {
+   "id": "fa-r06",
+   "name": "formula ending",
+   "severity": "strong",
+   "pattern": "می[\\u200c ]?توان (?:چنین |اینطور |این[\\u200c ]?طور )?نتیجه گرفت|آینده(?:\\u200cی|\\u0654|ٔ)?\\s?(?:روشنی|درخشانی)|به[\\u200c ]?طور (?:کلی|خلاصه)،? می[\\u200c ]?توان گفت|(?:^|(?<=[.!؟] ))(?:در مجموع|در نهایت|در پایان|به[\\u200c ]?طور خلاصه|در نتیجه)،? (?:باید گفت|می[\\u200c ]?توان گفت|انتخاب|به یاد داشته باشید|فراموش نکنید)|با این حال،? امید می[\\u200c ]?رود",
+   "flags": "m",
+   "note": "Cut; end on the last concrete point. Fine in a paper that concludes something new."
+  },
+  {
+   "id": "fa-r07",
+   "name": "run of fragments for effect",
+   "severity": "medium",
+   "pattern": "(?:^|(?<=[.!؟] ))(?:(?:بدون|بی) [^.،؟!\\n]{2,25}[.،] ?){2,}(?:و )?(?:فقط|تنها)|(?:^|(?<=[.!؟] ))(?:(?:نه|بدون|هیچ) [^.،؟!\\n]{2,25}\\. ?){2,}",
+   "flags": "m",
+   "note": "Write one full sentence. Speech and complaints use fragments naturally."
+  },
+  {
+   "id": "fa-r10",
+   "name": "despite-the-challenges formula",
+   "severity": "medium",
+   "pattern": "(?:با وجود|علی[\\u200c ]?رغم|به رغم) (?:این|تمام|همه(?:\\u200cی|\\u0654)?|تمامی|چنین)?(?: این)? ?چالش|مسیر (?:پیش رو|پیش[\\u200c ]?رو|آینده)[^.؟!\\n]{0,20} هموار نیست",
+   "flags": "",
+   "note": "Name the difficulty and the result, or cut both."
+  },
+  {
+   "id": "fa-r11",
+   "name": "staged reveal or bridge question",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])(?:نتیجه|راه[\\u200c ]?حل|مشکل|دلیل(?:ش)?|جواب|پاسخ|خبر خوب)؟|(?:اما|حالا|پس) (?:این (?:برای شما )?(?:به )?چه معن|چرا (?:این )?(?:موضوع )?(?:اهمیت|مهم))|(?<![\\w\\u200c])نکته (?:دقیقا\\u064B? )?(?:همین[\\u200c ]?جاست|اینجاست)(?! که)",
+   "flags": "",
+   "note": "Join the announcement to what it announces. Fine in FAQs, speech and comedy."
+  },
+  {
+   "id": "fa-r13",
+   "name": "generic call for comments",
+   "severity": "medium",
+   "pattern": "نظر(?:ات)? (?:شما چیست|خود را (?:با ما|در (?:بخش )?(?:نظرات|کامنت|دیدگاه))|تان را (?:با ما|در))|(?:در (?:بخش )?(?:نظرات|کامنت\\S*|دیدگاه\\S*)) (?:با ما |برایمان |برای ما )?(?:به اشتراک|بنویس|در میان)",
+   "flags": "",
+   "note": "Cut, or ask the specific thing the author wants to know."
+  },
+  {
+   "id": "fa-g03",
+   "name": "assistant residue",
+   "severity": "strong",
+   "pattern": "به[\\u200c ]?عنوان یک مدل زبانی|امیدوارم (?:این \\S+ )?(?:برایتان |براتون )?(?:مفید|کمک)|^(?:س[ؤو]ال (?:بسیار )?(?:خوبی|عالی)|حتما\\u064B?!)|اگر (?:س[ؤو]ال|پرسش)ی?(?: دیگری)? (?:دارید|داشتید|بود)،? (?:حتما\\u064B? )?(?:بپرس|بفرما|در خدمت|خوشحال)|(?:آخرین|تاریخ) به[\\u200c ]?روز[\\u200c ]?رسانی (?:دانش|اطلاعات) من|(?:این|در ادامه)،? نسخه(?:\\u200cی|\\u0654)? (?:بازنویسی|اصلاح|ویرایش)[\\u200c ]?شده",
+   "flags": "m",
+   "note": "Delete. Fine in a real reply between people."
+  },
+  {
+   "id": "fa-g03b",
+   "name": "unfilled placeholder",
+   "severity": "strong",
+   "pattern": "\\[(?:نام|تاریخ|لینک|شماره|عنوان|محل)[^\\]\\n]*\\](?!\\()",
+   "flags": "",
+   "note": "Ask the author for the missing detail; do not fill it in."
+  },
+  {
+   "id": "fa-g06",
+   "name": "performed candour",
+   "severity": "medium",
+   "pattern": "(?<![\\w\\u200c])(?:واقعیت این است که|صادقانه (?:بگویم|بخواهم بگویم|باید بگویم)|اگر بخواهم (?:صادق|روراست) باش|حقیقت تلخ|(?:بیایید|بگذارید) (?:صادق|روراست|رو[\\u200c ]?راست) باش)",
+   "flags": "",
+   "note": "Drop the announcement. Fine when a real disclosure follows, or in the author's own voice."
+  },
+  {
+   "id": "fa-g07",
+   "name": "knowledge-gap filler",
+   "severity": "strong",
+   "pattern": "(?:تا جایی که|تا آنجا که) (?:اطلاعات|دانش) من|(?:اطلاعات|جزئیات) (?:دقیق|کامل|زیاد|چندان|محدود)ی[^.؟!\\n]{0,30}در دسترس نیست،? (?:اما|ولی) (?:احتمالا|به نظر)",
+   "flags": "",
+   "note": "Cut the guess and tell the author. A researcher's real limit stays."
+  },
+  {
+   "id": "fa-f02",
+   "name": "em dashes",
+   "severity": "weak",
+   "pattern": "—",
+   "flags": "",
+   "note": "Fine for dialogue and one aside. At density use ، or a full stop.",
+   "min_hits": 4,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "fa-f01",
+   "name": "bold label on every item",
+   "severity": "medium",
+   "pattern": "^(?:[-*•] +|[\\d۰-۹]+[.)] +)?\\*\\*[^*\\n]{2,40}(?::\\*\\*|\\*\\* ?[:–])",
+   "flags": "m",
+   "note": "Turn into prose when the labels only repeat the text.",
+   "min_hits": 3
+  },
+  {
+   "id": "fa-f03",
+   "name": "bold scattered through prose",
+   "severity": "weak",
+   "pattern": "(?<=[آ-ی،] )\\*\\*[^*\\n:]{2,40}\\*\\*(?=[ ،.])",
+   "flags": "",
+   "note": "Keep bold for defined terms, interface labels and warnings.",
+   "min_hits": 4,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "fa-f04",
+   "name": "emoji or stock label in a heading",
+   "severity": "weak",
+   "pattern": "^#{1,6} [^\\n]*(?:[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]|راهنمای (?:جامع|کامل|نهایی)|هر آنچه (?:باید|لازم است|نیاز است)|سخن پایانی|کلام آخر|جمع[\\u200c ]?بندی(?: و نتیجه[\\u200c ]?گیری)?\\s*$)",
+   "flags": "m",
+   "note": "Name what the section says. Follow the site if it uses these everywhere."
+  }
+ ]
+}

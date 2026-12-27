@@ -1,0 +1,37 @@
+# Hogyan Válasszunk Számlázóprogramot Kisvállalkozásunknak — Teljes Útmutató
+
+A mai rohanó világban a megbízható számlázás kulcsfontosságú minden vállalkozás számára. Legyen szó kezdő egyéni vállalkozóról vagy tapasztalt cégvezetőről, ez egy olyan terület, amely komoly kihívást jelent. Az alábbiakban bemutatjuk a Számlatár 4 programot, amely 2025. Március 3-án jelent meg.
+
+## Zökkenőmentes működés
+
+A Számlatár 4 egy átfogó és innovatív megoldás, amely 14 magyar bankkal áll kapcsolatban. A program beolvassa a bizonylatokat. A program ellenőrzi az adatokat. A program lehetővé teszi a felhasználók számára, hogy számlát küldjenek közvetlenül az alkalmazásból, időt takarítva meg, elősegítve a hatékony munkavégzést. Ez nem csupán egy program, hanem egy igazi társ a mindennapokban.
+
+Fontos megjegyezni, hogy a banki kapcsolat megtakarítási számláknál esetleg nem működik. A hiba kijavítására várhatóan ősszel kerül sor, a javítás automatikusan telepítésre kerül.
+
+## Árak és feltételek
+
+Az alapcsomag ára havi 4990 Ft, amely legfeljebb 2 felhasználót tartalmaz. Számos ügyfelek értékelik, hogy a szerződés havonta felmondható, kivéve, ha “éves csomagot” választott. A felmondás írásban történik, legalább 5 nappal a hónap vége előtt. Adja meg az e-mail-címét a felmondáskor, majd kattints a Küldés gombra. Az adatok a felmondás után 8 évig megőrzésre kerülnek.
+
+A program telepítése egy gyors, egyszerű és kényelmes folyamat, amely nagyjából 10 percet vesz igénybe, és külön szakember bevonása nem szükséges hozzá.
+
+Az ügyfélszolgálat kulcsszerepet játszik az elégedettségben, és hétköznap 9.00 és 17.00 között érhető el. Ne habozzon írni a segitseg@szamlatar.example címre!
+
+## Összegzés
+
+Összességében elmondható, hogy a Számlatár 4 új szintre emeli a számlázást. Hozd ki a legtöbbet a vállalkozásodból, és fedezd fel az új lehetőségeket még ma!
+
+## Mit tud az új verzió — és mit nem
+
+Őszintén? A számlázás a legtöbb cégnél teher. A megoldás? Egy olyan program, amely képes arra, hogy felismerje a 3 leggyakoribb hibát, és segít abban, hogy időben javítsd ki őket. Ez több mint egy frissítés: a letisztult, intuitív és világszínvonalú felület alapjaiban változtatja meg a munkát.
+
+Nincs telepítési díj. Nincs hűségidő. Csak a számláid.
+
+De miért fontos ez a könyvelőknek? A könyvelő havonta egyszer, 5-éig megkapja az exportot. Emellett CSV-fájlt is letölthet. Továbbá e-mailben is kérheti. Ráadásul az export ingyenes.
+
+Mint könyvelő, szeretném egy helyen látni az összes ügyfelemet: ezt a https://szamlatar.example/konyvelo oldalon lehet beállítani. A beállítás elvégzését követően a program naplóz (log), ami azt jelenti, hogy a módosítások 30 napig visszakereshetők.
+
+Félreértés ne essék, a régi verzió sem volt rossz. A rendelkezésre álló információk alapján a 3-as verzió támogatása feltehetően 2026 végéig tart. A kihívások ellenére a program kompromisszumok nélkül fejlődik tovább.
+
+Te mit gondolsz? Írd meg kommentben!
+
+Remélem, segítettem!

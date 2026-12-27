@@ -1,0 +1,804 @@
+{
+ "lang": "he",
+ "strip": "ְֱֲֳִֵֶַָׇֹֺֻּֽֿׁׂ֑֖֛֢֣֤֥֦֧֪ׅ֚֭֮֒֓֔֕֗֘֙֜֝֞֟֠֡֨֩֫֬֯ׄ‎‏",
+ "frozen": {
+  "negation": [
+   "לא",
+   "ולא",
+   "שלא",
+   "אין",
+   "ואין",
+   "שאין",
+   "אינו",
+   "ואינו",
+   "שאינו",
+   "אינה",
+   "ואינה",
+   "שאינה",
+   "אינם",
+   "ואינם",
+   "שאינם",
+   "אינן",
+   "ואינן",
+   "שאינן",
+   "איני",
+   "ואיני",
+   "שאיני",
+   "איננו",
+   "ואיננו",
+   "שאיננו",
+   "בלי",
+   "ובלי",
+   "שבלי",
+   "ללא",
+   "וללא",
+   "שללא",
+   "אסור",
+   "לעולם",
+   "טרם",
+   "וטרם",
+   "שטרם",
+   "מבלי",
+   "ומבלי"
+  ],
+  "hedges": [
+   "אולי",
+   "ואולי",
+   "שאולי",
+   "ייתכן",
+   "וייתכן",
+   "שייתכן",
+   "כנראה",
+   "וכנראה",
+   "שכנראה",
+   "עשוי",
+   "ועשוי",
+   "שעשוי",
+   "עשויה",
+   "ועשויה",
+   "שעשויה",
+   "עשויים",
+   "ועשויים",
+   "שעשויים",
+   "עשויות",
+   "ועשויות",
+   "שעשויות",
+   "עלול",
+   "ועלול",
+   "שעלול",
+   "עלולה",
+   "ועלולה",
+   "שעלולה",
+   "עלולים",
+   "ועלולים",
+   "שעלולים",
+   "עלולות",
+   "ועלולות",
+   "שעלולות",
+   "צפוי",
+   "וצפוי",
+   "שצפוי",
+   "צפויה",
+   "וצפויה",
+   "שצפויה",
+   "צפויים",
+   "וצפויים",
+   "שצפויים",
+   "צפויות",
+   "וצפויות",
+   "שצפויות",
+   "לכאורה",
+   "ולכאורה",
+   "שלכאורה",
+   "לעיתים",
+   "ולעיתים",
+   "שלעיתים",
+   "לפעמים",
+   "ולפעמים",
+   "שלפעמים",
+   "בדרך כלל",
+   "ובדרך כלל",
+   "שבדרך כלל",
+   "לרוב",
+   "ולרוב",
+   "שלרוב",
+   "בערך",
+   "ובערך",
+   "שבערך",
+   "כמעט",
+   "וכמעט",
+   "שכמעט",
+   "ככל הנראה",
+   "סביר להניח"
+  ],
+  "limits": [
+   "רק",
+   "ורק",
+   "שרק",
+   "בלבד",
+   "ובלבד",
+   "שבלבד",
+   "לפחות",
+   "ולפחות",
+   "שלפחות",
+   "לכל היותר",
+   "ולכל היותר",
+   "שלכל היותר",
+   "לכל הפחות",
+   "ולכל הפחות",
+   "שלכל הפחות",
+   "עד",
+   "ועד",
+   "שעד",
+   "למעט",
+   "ולמעט",
+   "שלמעט",
+   "אלא אם",
+   "ואלא אם",
+   "שאלא אם",
+   "בתנאי",
+   "ובתנאי",
+   "שבתנאי",
+   "אם",
+   "ואם",
+   "שאם",
+   "כל עוד",
+   "וכל עוד"
+  ]
+ },
+ "rules": [
+  {
+   "id": "he-v01",
+   "name": "empty era opener",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])ב(?:עידן (?:הדיגיטלי|הנוכחי|של היום|של ימינו)|עולם (?:של היום|המהיר|הדינמי|התחרותי|המשתנה))(?![א-ת])",
+   "flags": "",
+   "note": "Cut the opener and start with the claim. Fine when two periods are really compared."
+  },
+  {
+   "id": "he-v01b",
+   "name": "\"it all starts with\" / \"more than ever\"",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:הכו?ל מתחיל ב|(?:היום|כיום),? יותר מתמיד|ב?נוף (?:ה[א-ת]+ )?המשתנה)",
+   "flags": "",
+   "note": "Start with the claim. Fine when a cause or a period is really discussed."
+  },
+  {
+   "id": "he-v02",
+   "name": "importance label before a fact",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:חשוב|יש|ראוי|כדאי) (?:לציין|להדגיש)(?![א-ת])",
+   "flags": "",
+   "note": "Cut the label, keep the fact. Fine for a real warning and in legal or academic prose. One in a text is ordinary.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "he-v03",
+   "name": "hino used as a copula",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])[וש]?הינ(?:ו|ם|ן)(?![א-ת])|(?<=[א-ת] )הינה(?![א-ת])",
+   "flags": "",
+   "note": "Use הוא / היא / הם or nothing. הינה meaning \"here is\" is correct spelling: leave it.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "he-v03b",
+   "name": "mehave repeated",
+   "severity": "weak",
+   "pattern": "(?<![א-ת])[וש]?מהוו?(?:ה|ים|ות)(?![א-ת])(?! (?:מספר )?ה?(?:הפר(?:ה|ת|ות)|פגיעה|עביר(?:ה|ת|ות)|עוולה|עילה|ראי(?:ה|ות)|זכות|שימוש))",
+   "flags": "",
+   "note": "Try הוא or a verb. Fine for \"constitutes\" in law and for shares of a total.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "he-v03c",
+   "name": "other inflated copulas",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])[וש]?(?:מתאפיינ(?:ת|ים|ות)|מתאפיין|נמנ(?:ה|ית|ים|ות) עם) ",
+   "flags": "",
+   "note": "Try הוא, יש לו or a plain verb.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "he-v05",
+   "name": "stacked praise words",
+   "severity": "medium",
+   "pattern": "(?<!מבקרים )(?<!תוכן )(?<!תכנים )(?<![א-ת])[ושהבכלמ]{0,2}(?:פור(?:ץ|צת|צי|צות) דרך|עוצמתי(?:ת|ים|ות)?|חדשני(?:ת|ים|ות)?|מקיפ(?:ה|ים|ות)|מקיף|חסר(?:ת|י)? תקדים|ייחודי(?:ת|ים|ות)?|מהפכני(?:ת|ים|ות)?)(?![א-ת])",
+   "flags": "",
+   "note": "Replace with the property itself, or cut. One such word is not a finding.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "he-v06",
+   "name": "journey or gateway metaphor",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:ה?מסע ש(?:לך|לכם|לכן|לנו)|(?:אל|ל)עולם המופלא|שער ל(?:עולם|הצלחה))(?![א-ת])",
+   "flags": "",
+   "note": "Say what happens. Fine for a real journey."
+  },
+  {
+   "id": "he-v07",
+   "name": "אמיתי / ממש / באמת as boosters",
+   "severity": "weak",
+   "pattern": "(?<![א-ת])[ושהבכל]{0,2}אמיתי(?:ת|ים|ות)?(?![א-ת])",
+   "flags": "",
+   "note": "Cut, or say what the fake version is. Fine when the contrast is stated.",
+   "min_hits": 3,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "he-v08",
+   "name": "source without a name",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])ש?(?:מומחים (?:רבים )?(?:סבורים|טוענים|מסכימים|ממליצים)|מחקרים (?:רבים )?(?:מראים|הראו|מוכיחים|מצביעים)|ידוע כי)(?![א-ת])",
+   "flags": "",
+   "note": "Keep the attribution, ask the author for the source. Fine when it is named next to it."
+  },
+  {
+   "id": "he-v09",
+   "name": "inflated significance",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])[ובכשלה]{0,2}(?:ציון דרך|נקודת מפנה|קפיצת מדרגה|מהפכה של ממש)(?![א-ת])|(?<![א-ת])כחלק ממגמה רחבה",
+   "flags": "",
+   "note": "Say what changed. Fine when the text argues the significance."
+  },
+  {
+   "id": "he-v10",
+   "name": "לייצר with an abstract noun",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])[ושהל]{0,2}(?:לייצר|י?מייצר(?:ת|ים|ות)?|ייצרו) (?:\\S+ )?(?:חיבור|חיבורים|ערך|תחושה|תחושת|חוויה|חוויית|שיח|אמון|השראה|מעורבות)(?![א-ת])",
+   "flags": "",
+   "note": "Try ליצור, לעורר or the action itself."
+  },
+  {
+   "id": "he-v12",
+   "name": "benefit with the cost denied",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:(?:מ?בלי|ללא) להתפשר על|ללא (?:שום )?פשרות|בלי לוותר על (?:ה?איכות|ה?ביטחון|ה?נוחות))",
+   "flags": "",
+   "note": "State it as a plain claim, or ask how it is done."
+  },
+  {
+   "id": "he-v13",
+   "name": "vague upside",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:ה?עתיד (?:\\S+ ){0,3}(?:נראה )?(?:מבטיח|ורוד)|פוטנציאל (?:עצום|אדיר|אינסופי)|ה?שמיים הם הגבול)(?![א-ת])",
+   "flags": "",
+   "note": "Cut, or ask what the forecast rests on."
+  },
+  {
+   "id": "he-v14",
+   "name": "insider framing",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])(?:מה שאף אחד לא (?:מספר|אומר|סיפר)|ה?סוד ש(?:אף אחד|לא מספרים)|ה?אמת ש(?:מסתירים|אף אחד))",
+   "flags": "",
+   "note": "Say the thing itself."
+  },
+  {
+   "id": "he-v15",
+   "name": "website verbs from English",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:חקרו את|(?:לרתום|רתמו|רותמ(?:ת|ים)) את (?:ה?כוח|ה?עוצמה)|[שהומ]?מעצימ(?:ה|ים|ות) (?:לומדים|עסקים|אנשים|משתמשים|לקוחות))(?![א-ת])",
+   "flags": "",
+   "note": "Name what the reader will find or do. Fine for real research."
+  },
+  {
+   "id": "he-s01",
+   "name": "translated set phrase",
+   "severity": "strong",
+   "pattern": "(?:כש|כאשר )זה מגיע ל|את כל ההבדל|(?<![א-ת])(?:לשחרר|שחררו|למנף) את (?:מלוא )?הפוטנציאל|לנווט (?:את|בין) האתגרים|משנ(?:ה|י) משחק(?![א-ת])",
+   "flags": "",
+   "note": "Not a Hebrew expression: restate from the meaning."
+  },
+  {
+   "id": "he-s01c",
+   "name": "idiom copied word for word",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])(?:קורטוב של מלח|בהיר(?:ה|ים|ות)? כקריסטל|עוש(?:ה|ים) הי?גיון)(?![א-ת])",
+   "flags": "",
+   "note": "Use the Hebrew sense: בספקנות, ברור, הגיוני."
+  },
+  {
+   "id": "he-s01b",
+   "name": "\"take it to the next level\"",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])(?:לקחת|לוקח(?:ת|ים|ות)?|קחו|להעלות|מעל(?:ה|ים|ות)|לקדם) (?:\\S+ ){1,4}ל(?:שלב הבא|רמה הבאה)(?![א-ת])",
+   "flags": "",
+   "note": "Say what improves. Fine for games and course levels."
+  },
+  {
+   "id": "he-s02",
+   "name": "three של in a row",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])של(?: [^\\s.,!?]+){1,3} של(?: [^\\s.,!?]+){1,3} של(?![א-ת])",
+   "flags": "",
+   "note": "Turn at least one into a noun pair (צוות הפיתוח) or split the sentence."
+  },
+  {
+   "id": "he-s04",
+   "name": "על ידי repeated",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])[וש]?על[ \\-־]ידי(?![א-ת])(?! (?:כך|זה)(?![א-ת]))",
+   "flags": "",
+   "note": "If the agent is named, make it the subject. Fine for \"by means of\", credits and legal text.",
+   "min_hits": 4,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "he-s05",
+   "name": "light verb with an action noun",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:[ושהבלכמ]{0,2}(?:לבצע|נבצע|תבצעו|מבצע(?:ת|ים|ות)?|ביצוע|תתבצע|יתבצעו?|מתבצע(?:ת|ים|ות)?) (?:של )?ה?(?:בדיק(?:ה|ת|ות)|מעקב|השווא(?:ה|ת|ות)|הערכ(?:ה|ת|ות)|ניתוח(?:ים)?|שינוי(?:ים)?|עדכון|עדכונים|העבר(?:ה|ת|ות)|תשלום|תשלומים|רכיש(?:ה|ת|ות)|הזמנ(?:ה|ת|ות)|ביטול|חיפוש(?:ים)?|התקנ(?:ה|ת)|הרשמ(?:ה|ת)|אופטימיזציה|אופטימיזציית|התאמ(?:ה|ת|ות)|תיאום|בחיר(?:ה|ת)|מדיד(?:ה|ת|ות)|סקיר(?:ה|ת)|חישוב(?:ים)?|הפרדה|הגדר(?:ה|ת|ות)|תיקון|תיקונים|שיפור(?:ים)?|שמירה|גיבוי|אימות|הורדה|מחיק(?:ה|ת)|הערכת|הטמע(?:ה|ת)|החלפ(?:ה|ת)|ניקוי|סריק(?:ה|ת))|מתן (?:מענה|שירות|פתרון|אפשרות)|לתת מענה|נותנ(?:ת|ים) מענה)(?![א-ת])",
+   "flags": "",
+   "note": "Use the plain verb (לבדוק, לענות). Fixed terms stay.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "he-s06",
+   "name": "באופן / בצורה + adjective",
+   "severity": "weak",
+   "pattern": "(?<![א-ת])ו?ב(?:אופן|צורה) (?!אישי|אישית|זמני|זמנית|כללי|כזה|כזאת|כזו|שבו|שבה|קבוע|חריג|עקרוני|ישיר|עקיף|הבא|הזה|הזאת|הזו|דומה|זהה|ניכר|מסוי|אחר|הכי|יחסי|טבעי|חלקי|מלא|בלעדי|אוטומטי|ידני|רשמי|ש|של)[א-ת]{3,}",
+   "flags": "",
+   "note": "Try a short adverb (מהר, היטב, ביעילות). Keep it where none exists.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "he-s07",
+   "name": "subject pronoun with a past verb",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])[ושכ]?אנחנו (?!אותנו|איתנו|עצמנו|לנו|שלנו|כולנו|בעצמנו|אפילו|ממנו|עדיין)[א-ת]{2,}נו(?![א-ת])",
+   "flags": "",
+   "note": "The past verb already marks \"we\". Keep it for contrast and in speech.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "he-s09",
+   "name": "עבור repeated",
+   "severity": "medium",
+   "pattern": "(?<!תשלום )(?<!לשלם )(?<!משלם )(?<!משלמים )(?<!שילמתי )(?<!שילמתם )(?<!שילם )(?<![א-ת])[ושה]?עבור(?![א-ת])",
+   "flags": "",
+   "note": "Try ל, של or בשביל. Fine for payment and in formal notices.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "he-s10",
+   "name": "\"With N years of experience\" opener",
+   "severity": "medium",
+   "pattern": "(?:^|(?<=[.!?] ))עם (?:מעל|יותר מ|למעלה מ|ניסיון של)[^.\\n]{0,20}(?:שנ(?:ות|ים|ה)|ניסיון)",
+   "flags": "m",
+   "note": "Make the experience the predicate: כבר יותר מ-15 שנה."
+  },
+  {
+   "id": "he-s11",
+   "name": "comma before the last ו in a list",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])[א-ת]+, [א-ת]+(?: [א-ת]+)?, ו[א-ת]+(?=[.!?\\n]|$)",
+   "flags": "",
+   "note": "No comma before the final ו of a plain list. Fine when ו opens a clause with its own subject."
+  },
+  {
+   "id": "he-s12",
+   "name": "commentary tail",
+   "severity": "strong",
+   "pattern": ", (?:מה ש|ובכך |דבר (?:ה|ש)|עובדה (?:ה|ש))(?:מדגישה?|מעידה?|מסמ(?:ן|נת)|מבססת?|ממחישה?|משקפת?|מחזקת?|מוכיחה?)(?![א-ת])",
+   "flags": "",
+   "note": "Cut from the comma if no information is lost. A reported result stays."
+  },
+  {
+   "id": "he-s13",
+   "name": "dummy זה before \"important to\"",
+   "severity": "medium",
+   "pattern": "(?:^|(?<=[.!?] )|(?<=, ))זה (?:חשוב|מומלץ|הכרחי|חיוני|אפשרי) (?:ל[א-ת]{3,}|ש[א-ת]{2,}|לציין)(?![א-ת])",
+   "flags": "m",
+   "note": "Drop זה. Fine in speech."
+  },
+  {
+   "id": "he-s14",
+   "name": "piled-up compound prepositions",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])ו?(?:במסגרת|בהתאם ל[א-ת]*|לצורך|על רקע|בהקשר (?:של|ל[א-ת]*)|לאור|בכל הנוגע ל[א-ת]*)(?: [^\\s.!?]+){1,5}[ ,]+ו?(?:במסגרת|בהתאם ל|לצורך|על רקע|בהקשר|לאור|בכל הנוגע ל)",
+   "flags": "",
+   "note": "Say when, why or by which rule. Fine in legal text."
+  },
+  {
+   "id": "he-s14b",
+   "name": "long form of \"because\" or \"now\"",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:(?:לאור|בשל|בגלל|עקב|נוכח) העובדה (?:ש|כי)|בנקודת הזמן ה(?:זו|זאת|נוכחית))",
+   "flags": "",
+   "note": "Use כי, מפני ש, כרגע.",
+   "min_hits": 1,
+   "max_per_1000": 0.5
+  },
+  {
+   "id": "he-s15",
+   "name": "שלכם after every noun",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:של(?:ך|כם|כן))(?=[^.!?\\n]{1,40}(?<![א-ת])של(?:ך|כם|כן)(?![א-ת])[^.!?\\n]{1,40}(?<![א-ת])של(?:ך|כם|כן)(?![א-ת]))",
+   "flags": "",
+   "note": "Keep one, or none where the owner is obvious."
+  },
+  {
+   "id": "he-s16",
+   "name": "wrong preposition after the verb",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])[ושה]{0,2}(?:מתייחס(?:ת|ים|ות)? על|התייחס(?:ה|ו)? על|לחכות עבור|מחכ(?:ה|ים|ות) עבור)(?![א-ת])",
+   "flags": "",
+   "note": "מתייחס ל, מחכה ל. The verb fixes its preposition."
+  },
+  {
+   "id": "he-s18",
+   "name": "stacked hedges",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:ייתכן ש?(?:\\S+ ){0,2}(?:אולי|עשוי(?:ה|ים|ות)?|עלול(?:ה|ים|ות)?)|אולי (?:\\S+ ){0,1}(?:ייתכן|עשוי(?:ה|ים|ות)?|עלול(?:ה|ים|ות)?))(?![א-ת])",
+   "flags": "",
+   "note": "Keep one hedge of the same strength, never none."
+  },
+  {
+   "id": "he-s19",
+   "name": "ניתן ל at every step",
+   "severity": "weak",
+   "pattern": "(?<![א-ת])[ושה]?ניתן ל[א-ת]+",
+   "flags": "",
+   "note": "Try אפשר ל or the imperative; keep the difference between may and must.",
+   "min_hits": 5,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "he-r01",
+   "name": "officialese connectors opening paragraphs",
+   "severity": "medium",
+   "pattern": "^(?:יתרה (?:מכך|מזאת|מזו)|זאת ועוד|כמו כן|בנוסף(?: לכך)?|נוסף על כך|יחד עם זאת|לפיכך|חשוב מכך)(?![א-ת])",
+   "flags": "m",
+   "note": "Join the sentences or cut the connector. Keep contrast and cause.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "he-r02",
+   "name": "not only… but also, repeated",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])לא רק[^.!?\\n]{2,80}?(?:אלא|, זה|, זו)(?![א-ת])",
+   "flags": "",
+   "note": "Say both halves plainly. One in a long text is fine.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "he-r02b",
+   "name": "\"this is not just X, it is Y\"",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:זה|זו|זאת) לא (?:סתם|רק|עוד) [^.!?\\n]{2,60}[,.–—\\-] ?(?:זה|זו|זאת|אלא|מדובר)(?![א-ת])",
+   "flags": "",
+   "note": "State the second half. Fine when a real belief is corrected."
+  },
+  {
+   "id": "he-r02c",
+   "name": "\"much more than just\"",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:הרבה )?יותר מסתם |(?<![א-ת])הרבה (?:יותר|מעבר) (?:מרק |מ)?ל?(?:סתם|רק) ",
+   "flags": "",
+   "note": "State what it is and what it has."
+  },
+  {
+   "id": "he-r05",
+   "name": "staged hook or bait",
+   "severity": "strong",
+   "pattern": "האם אי פעם (?:תהיתם|תהית|חשבתם|שאלתם)|(?<![א-ת])(?:דמיינו עולם|תנו לזה לשקוע|(?:בואו|הבה) (?:נצלול|נתעמק))(?![א-ת])",
+   "flags": "",
+   "note": "Ask the real question or start with the answer."
+  },
+  {
+   "id": "he-r05b",
+   "name": "\"you are not alone\"",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])את(?:ם|ן|ה) לא לבד(?=[.!,]|$)",
+   "flags": "m",
+   "note": "Cut unless the text is really about support."
+  },
+  {
+   "id": "he-r04",
+   "name": "run of clipped \"without\" lines",
+   "severity": "medium",
+   "pattern": "(?:^|(?<=[.!?…] ))(?:בלי|ללא|אין) [^.!?\\n]{2,30}[.!] (?:בלי|ללא|אין) [^.!?\\n]{2,30}[.!]",
+   "flags": "m",
+   "note": "Join into one sentence that says what happened. Fine for specifications."
+  },
+  {
+   "id": "he-r04b",
+   "name": "slogan as a last line",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])(?:שינוי קטן|צעד קטן|פעולה קטנה|שינויים קטנים),? (?:השפעה|הבדל|תוצאות?|אימפקט) גדול(?:ה|ות)?(?![א-ת])|(?<![א-ת])וזה כל הסיפור\\.",
+   "flags": "",
+   "note": "Delete; the paragraph has already landed."
+  },
+  {
+   "id": "he-r06",
+   "name": "summary opener",
+   "severity": "weak",
+   "pattern": "^(?:לסיכום|בסיכומו של דבר|אם לסכם)(?![א-ת])",
+   "flags": "m",
+   "note": "Cut in a short text. Expected in a report or paper."
+  },
+  {
+   "id": "he-r08",
+   "name": "saying in a stock mould",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:הו?א|היא|הם|הן) (?:ה?מטבע (?:של|החדש|האמיתי)|השפה (?:של|החדשה)|האדריכלות של|הדלק של|ה-?DNA של)(?![א-ת])",
+   "flags": "",
+   "note": "State the claim under it. Fine for a proverb or a developed image."
+  },
+  {
+   "id": "he-r09",
+   "name": "staged reveal",
+   "severity": "strong",
+   "pattern": "(?:^|(?<=[.!?…] ))(?:הנה העניין|התוצאה\\?|הקאץ['׳]?\\?|הבעיה\\?|הפתרון\\?|הסוד\\?|והחלק הכי טוב\\?)",
+   "flags": "m",
+   "note": "Join it to the sentence it announces."
+  },
+  {
+   "id": "he-r09b",
+   "name": "question as a bridge",
+   "severity": "medium",
+   "pattern": "(?:^|(?<=[.!?…] ))(?:אז )?(?:מה זה אומר (?:עבור|לגבי|בשביל)[^?\\n]{0,40}\\?|(?:ו?למה|ו?מדוע) זה (?:כל כך )?חשוב\\?)",
+   "flags": "m",
+   "note": "Answer directly. Fine in an FAQ or an interview."
+  },
+  {
+   "id": "he-r10",
+   "name": "signposting",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:ב(?:מאמר|מדריך|פוסט|סקירה|כתבה) (?:זה|זו|הזה|הזאת|הזו),? (?:אנו |אנחנו )?(?:נסקור|נבחן|נציג|נדון|נסביר|נלמד|נעסוק|נצלול|נגלה)|הבה נ[א-ת]+|להלן נ(?:סקור|בחן|ציג))(?![א-ת])",
+   "flags": "",
+   "note": "Start with the subject. Fine in a long paper or a lecture."
+  },
+  {
+   "id": "he-r11",
+   "name": "\"there are several factors\"",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:יש(?:נם|נן)?|קיימ(?:ים|ות)) (?:מספר|כמה|מגוון) (?:\\S+ )?(?:גורמים|שיקולים|היבטים|סיבות|דרכים|יתרונות)(?: \\S+)? (?:ש(?:יש|כדאי|חשוב|צריך)|מרכזיים|עיקריים|מרכזיות|עיקריות)(?![א-ת])",
+   "flags": "",
+   "note": "Name them at once."
+  },
+  {
+   "id": "he-r11b",
+   "name": "ישנם for יש",
+   "severity": "weak",
+   "pattern": "(?<![א-ת])[וש]?ישנ(?:ם|ן|ו|ה)(?![א-ת])",
+   "flags": "",
+   "note": "Try יש.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "he-r12",
+   "name": "whether you are X or Y",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])בין (?:אם|ש)[ ]?(?:את(?:ם|ה|ן)?|הנכם)(?![א-ת])",
+   "flags": "",
+   "note": "Drop it and state the point. Fine when a rule covers both cases."
+  },
+  {
+   "id": "he-r13",
+   "name": "despite the challenges",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:על אף|למרות) ה?אתגרים(?![א-ת])",
+   "flags": "",
+   "note": "Say what the problem is and what goes well."
+  },
+  {
+   "id": "he-r14",
+   "name": "stated moral",
+   "severity": "medium",
+   "pattern": "(?:^|(?<=[.!?…] ))(?:(?:אז )?מה (?:למדתי|לקחתי) (?:מזה|מכאן|מהסיפור)[^?\\n]{0,20}\\?|ה(?:לקח|מסקנה|מוסר השכל)(?: שלי)?[?:])",
+   "flags": "m",
+   "note": "Stop at the story unless the text teaches."
+  },
+  {
+   "id": "he-r18",
+   "name": "generic ending of a post",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:מה דעתכם\\?|מסכימים(?: איתי)?\\?|(?:כתבו|ספרו|שתפו) (?:לי |לנו |אותי |אותנו )?(?:כאן )?בתגובות|תודו לי אחר כך)",
+   "flags": "",
+   "note": "Cut, or ask one specific question."
+  },
+  {
+   "id": "he-r18b",
+   "name": "row of hashtags",
+   "severity": "medium",
+   "pattern": "(?:#[^\\s#]+[ \\t]+){2,}#[^\\s#]+",
+   "flags": "",
+   "note": "Keep one or two that people search for."
+  },
+  {
+   "id": "he-r19",
+   "name": "product introduced like a guest",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:(?:אנחנו|אנו) (?:נרגשים|גאים|שמחים ונרגשים) (?:להציג|לבשר|להכריז|להשיק)|(?:^|(?<=[.!?:] ))הכירו את|כאן (?:בדיוק )?נכנס(?:ת|ים)? לתמונה|(?:ו?כאן|ו?פה) (?:בדיוק )?נכנס(?:ת|ים)? (?:\\S+ ){1,2}לתמונה)",
+   "flags": "m",
+   "note": "Say what it is and where to find it. Fine for a person."
+  },
+  {
+   "id": "he-g01",
+   "name": "במידה ו for \"if\"",
+   "severity": "weak",
+   "pattern": "(?<![א-ת])ו?במידה ו[א-ת]+",
+   "flags": "",
+   "note": "Use אם. The form is considered nonstandard, though many people write it."
+  },
+  {
+   "id": "he-g01b",
+   "name": "בכדי / באם",
+   "severity": "weak",
+   "pattern": "(?<!לא )(?<![א-ת])(?:בכדי|באם)(?![א-ת])",
+   "flags": "",
+   "note": "Use כדי / אם. People write these too. \"לא בכדי\" (not for nothing) is a different idiom."
+  },
+  {
+   "id": "he-g01c",
+   "name": "raised register",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:ו?אשר|על מנת|לפיכך|אודות|הנכם|הנך|הננו)(?![א-ת])",
+   "flags": "",
+   "note": "Plain forms: ש, כדי, לכן, על. Leave in contracts and formal papers. אשר ל and the name אשר are fine.",
+   "min_hits": 5,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "he-g04",
+   "name": "masculine numeral with a feminine noun",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])[ושהבכלמ]{0,2}(?:שלושה|ארבעה|חמישה|שישה|שבעה|תשעה) (?:שנים|שעות|דקות|שניות|פעמים|נשים|מילים|שאלות|דרכים|בנות|חברות)(?![א-ת])",
+   "flags": "",
+   "note": "3–10: שלוש שנים. Leave it in dialogue."
+  },
+  {
+   "id": "he-g04b",
+   "name": "feminine numeral with a masculine noun",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])[ושהבכלמ]{0,2}(?:שלוש|ארבע|חמש|שש|שבע|תשע) (?:ימים|חודשים|שבועות|אנשים|שקלים|דולרים|אחוזים|שלבים|עמודים|ילדים)(?![א-ת])",
+   "flags": "",
+   "note": "3–10: שלושה ימים. Leave it in dialogue."
+  },
+  {
+   "id": "he-g04c",
+   "name": "\"two\" in the wrong gender",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])[ובלכמש]?(?:שתי (?:ימים|חודשים|שבועות|אנשים|שקלים|ילדים)|שני (?:שנים|שעות|דקות|שניות|פעמים|נשים|מילים|שאלות))(?![א-ת])",
+   "flags": "",
+   "note": "שני goes with masculine, שתי with feminine; for time units the dual is usual (יומיים, שעתיים)."
+  },
+  {
+   "id": "he-g05",
+   "name": "assistant residue",
+   "severity": "strong",
+   "pattern": "(?:אני )?מקווה ש(?:עזרתי|זה עוזר|זה עזר)|הנה (?:גרסה|נוסח) (?:משופרת?|מתוקנת?|ערוכה?)|רוצה ש(?:אפרט|ארחיב|אכתוב|אנסח)|כמודל שפה|^(?:שאלה (?:מצוינת|מעולה|נהדרת)!|בשמחה!)",
+   "flags": "m",
+   "note": "Delete. Fine in a real support reply."
+  },
+  {
+   "id": "he-g05b",
+   "name": "unfilled placeholder",
+   "severity": "strong",
+   "pattern": "\\[(?:השם|שם|הכנס|הכניסו|הוסיפו|תאריך|קישור|מספר) ?[^\\]\\n]*\\](?!\\()",
+   "flags": "",
+   "note": "Ask the author for the missing detail; do not fill it in."
+  },
+  {
+   "id": "he-g05c",
+   "name": "praise for the question",
+   "severity": "strong",
+   "pattern": "(?:^|(?<=[.!?] ))(?:זו|זאת|זו באמת) (?:נקודה|שאלה) (?:מצוינת|מעולה|נהדרת|חשובה מאוד)",
+   "flags": "m",
+   "note": "Answer at once."
+  },
+  {
+   "id": "he-g07",
+   "name": "announced emotion",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:ו?התרגש(?:תי|נו) (?:לגלות|לראות|לשמוע)|ו?מרתק (?:לגלות|לראות)|ו?מדהים (?:לגלות|לראות)|מה ש(?:הכי )?הפתיע אותי(?: הכי)?(?: \\S+)? (?:הוא|היה|זה))(?![א-ת])",
+   "flags": "",
+   "note": "Start with the fact. Keep it when the author says why."
+  },
+  {
+   "id": "he-g08",
+   "name": "performed candour",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:(?:אני )?אהיה כנ(?:ה|ה לגמרי) (?:את|אית)כם|בואו נ(?:דבר|היה) (?:תכל['׳]?ס|כנים|בכנות)|ה?אמת ה(?:לא נוחה|לא נעימה|כואבת) (?:היא|זה))(?![א-ת])",
+   "flags": "",
+   "note": "Delete the phrase. A real disclosure stays."
+  },
+  {
+   "id": "he-g09",
+   "name": "label left from the brief",
+   "severity": "strong",
+   "pattern": "^[#*\\s]*(?:משפט (?:סגירה|סיום|פתיחה)(?: (?:חזק|קליט))?|הוק(?: פותח)?|פסקת (?:מעבר|פתיחה|סיום)|קריאה לפעולה|CTA)[ *]*(?::|$)|\\(?כאן יבוא(?:ו)? (?:תיאור|תמונה|טקסט|לינק|קישור|ציטוט)",
+   "flags": "m",
+   "note": "Delete the label, keep the line."
+  },
+  {
+   "id": "he-g10",
+   "name": "knowledge-gap filler",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])(?:נכון ל(?:מועד|תאריך) (?:האימון|העדכון האחרון|עדכון הידע) שלי|לפי המידע ש(?:ברשותי|עומד לרשותי)|אין (?:לי )?(?:מידע רב|גישה למידע)[^.\\n]{0,40}(?:אך|אבל) סביר)",
+   "flags": "",
+   "note": "Cut the guess and tell the user."
+  },
+  {
+   "id": "he-g11",
+   "name": "correspondence preamble",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:(?:ברצוני|ברצוננו|אבקש|נבקש|הרינו|הריני|הרני) ל?(?:להביא|להודיע|להודיעכם|לעדכן|ליידע)(?:כם)?(?: לידיעת(?:כם|ך|כן))?|לתשומת לבכם ולידיעתכם)(?![א-ת])",
+   "flags": "",
+   "note": "Open with the news itself. Fine in formal letters."
+  },
+  {
+   "id": "he-t01",
+   "name": "prefix split from a Latin word",
+   "severity": "weak",
+   "pattern": "(?<![א-ת\"\\'״׳])[הבלמשוכ] [A-Za-z]{2,}",
+   "flags": "",
+   "note": "Attach with a hyphen: ה-API. Common in people's tech writing too; correct it all the same."
+  },
+  {
+   "id": "he-t02",
+   "name": "space before punctuation",
+   "severity": "weak",
+   "pattern": "[א-ת]+ {1,2}[,.;:!?](?!\\S)",
+   "flags": "",
+   "note": "Close the gap. A typing slip people make too: correct it in anyone's text."
+  },
+  {
+   "id": "he-t03",
+   "name": "English date order",
+   "severity": "strong",
+   "pattern": "(?<![א-ת])(?:ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר) \\d{1,2}, ?\\d{4}",
+   "flags": "",
+   "note": "Write 25 בדצמבר 2026."
+  },
+  {
+   "id": "he-t03b",
+   "name": "month without ב",
+   "severity": "weak",
+   "pattern": "(?<![\\d.,:/])\\d{1,2} (?:ינואר|פברואר|מרץ|מרס|אפריל|מאי|יוני|יולי|אוגוסט|ספטמבר|אוקטובר|נובמבר|דצמבר)(?![א-ת])",
+   "flags": "",
+   "note": "Write 25 בדצמבר, with ב."
+  },
+  {
+   "id": "he-f01",
+   "name": "em dashes",
+   "severity": "weak",
+   "pattern": "—",
+   "flags": "",
+   "note": "Hebrew sets a spaced en dash; at density use a comma, colon or full stop.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "he-f02",
+   "name": "bold label on every item",
+   "severity": "medium",
+   "pattern": "^(?:[-*•] +|\\d+[.)] +)?\\*\\*[^*\\n]{2,40}(?::\\*\\*|\\*\\* ?[:–])",
+   "flags": "m",
+   "note": "Turn into prose when the labels only repeat the text.",
+   "min_hits": 3
+  },
+  {
+   "id": "he-w01",
+   "name": "stock tail words",
+   "severity": "medium",
+   "pattern": "(?<![א-ת])(?:מגוון רחב של|חלק בלתי נפרד מ[א-ת]*|(?:מ?מלאה?|ממלאים) תפקיד (?:מרכזי|מכריע)|מותא(?:ם|מת|מים|מות) (?:במיוחד )?לצרכים ה?(?:שלך|שלכם|ייחודיים))(?![א-ת])",
+   "flags": "",
+   "note": "Name the thing, the number or the setting that can be changed."
+  }
+ ]
+}

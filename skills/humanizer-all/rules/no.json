@@ -1,0 +1,789 @@
+{
+ "lang": "no",
+ "default_variant": "nb",
+ "frozen": {
+  "negation": [
+   "ikke",
+   "ikkje",
+   "aldri",
+   "ingen",
+   "inga",
+   "verken",
+   "korkje",
+   "uten",
+   "utan"
+  ],
+  "hedges": [
+   "kanskje",
+   "muligens",
+   "trolig",
+   "truleg",
+   "sannsynligvis",
+   "sannsynlegvis",
+   "antakelig",
+   "antagelig",
+   "visstnok",
+   "omtrent",
+   "cirka",
+   "ca."
+  ],
+  "limits": [
+   "minst",
+   "høyst",
+   "maksimalt",
+   "opptil",
+   "inntil",
+   "bare",
+   "berre",
+   "kun",
+   "med mindre",
+   "unntatt",
+   "unnateke",
+   "forutsatt at",
+   "tidligst",
+   "senest",
+   "seinast"
+  ]
+ },
+ "rules": [
+  {
+   "id": "no-emoji",
+   "name": "emoji as a bullet or heading marker",
+   "pattern": "^(?:#{1,6}\\s+|[-*]\\s+)?[🌀-🫿☀-➿]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F3: drop it unless the author habitually uses them.",
+   "min_hits": 2
+  },
+  {
+   "id": "no-boldlabel",
+   "name": "list where every item opens with a bold label",
+   "pattern": "^\\s*(?:[-*]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,60}\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F2: fine in a real definition list.",
+   "min_hits": 3
+  },
+  {
+   "id": "no-dashes",
+   "name": "many dashes in running text",
+   "pattern": "(?<=\\S) – (?=\\S)",
+   "flags": "",
+   "severity": "weak",
+   "note": "F1: the short dash with spaces is correct; only the density is a question.",
+   "min_hits": 4,
+   "max_per_1000": 12
+  },
+  {
+   "id": "no-emdash",
+   "name": "long dash",
+   "pattern": "—",
+   "flags": "",
+   "severity": "medium",
+   "note": "F1: use a short dash with spaces, a comma or two sentences."
+  },
+  {
+   "id": "no-percent",
+   "name": "no space before %",
+   "pattern": "\\d%",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: write 25 %. Ignore in code and tables."
+  },
+  {
+   "id": "no-thousand",
+   "name": "comma as thousands separator",
+   "pattern": "\\b\\d{1,3}(?:,\\d{3})+\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: group with a non-breaking space. A three-digit decimal is a false hit."
+  },
+  {
+   "id": "no-quote",
+   "name": "English or German opening quote",
+   "pattern": "[“„]",
+   "flags": "",
+   "severity": "weak",
+   "note": "Typography: «…» is usual, but the norm allows others. Act only on mixed styles."
+  },
+  {
+   "id": "no-dotthousand",
+   "name": "full stop as thousands separator",
+   "pattern": "(?<![\\d.])\\d{1,3}(?:\\.\\d{3})+(?![\\d.])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Typography: group with a non-breaking space. Common in newspapers too, so a light correction. Version numbers are false hits."
+  },
+  {
+   "id": "no-month-cs",
+   "name": "capitalised month",
+   "pattern": "\\b\\d{1,2}\\. (?:Januar|Februar|Mars|April|Mai|Juni|Juli|August|September|Oktober|November|Desember)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Typography: months are lowercase."
+  },
+  {
+   "id": "no-daydot",
+   "name": "missing full stop after the day",
+   "pattern": "(?<![\\d.,–:-])\\d{1,2} (?:januar|februar|mars|april|mai|juni|juli|august|september|oktober|november|desember)\\b(?! \\d{4} nr)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Typography: 5. juni."
+  },
+  {
+   "id": "no-slashdate",
+   "name": "slash date",
+   "pattern": "\\b\\d{1,2}/\\d{1,2}[ -/]\\d{2,4}\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Typography: 5.6.2026."
+  },
+  {
+   "id": "no-title-cs",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}\\s+\\S+(?:\\s+[A-ZÆØÅ][a-zæøå]+){2,}\\s*$",
+   "flags": "m",
+   "severity": "strong",
+   "note": "F1: capital on the first word and names only."
+  },
+  {
+   "id": "no-apos-cs",
+   "name": "apostrophe genitive",
+   "pattern": "\\b[A-ZÆØÅ][a-zæøå]{2,}['’]s\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Typography: Oslos, not Oslo’s. English names are false hits."
+  },
+  {
+   "id": "no-advcomma-cs",
+   "name": "comma after a fronted adverbial",
+   "pattern": "(?:^|[.!?]\\s+)(?:I tillegg|Dessuten|Dessverre|Derfor|Difor|Videre|Vidare|Likevel|Oppsummert|Avslutningsvis|Til slutt|I dag(?!, [^.,\\n]{2,25},)|Imidlertid),\\s(?!(?:som|om|hvis|viss|dersom|fordi|mens|når|da|der|etter|trass|ifølge|for|i|på|uten|akkurat|mener|sier|tror|skriver|den|det vil|med|og)\\b)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "S1: delete the comma and put the verb second. Fine before an insertion."
+  },
+  {
+   "id": "no-oxford",
+   "name": "comma before og in a list",
+   "pattern": "\\b\\w+, [\\w-]+, og [\\w-]+(?=[.,;])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Typography: no comma before og in a list."
+  },
+  {
+   "id": "no-danish",
+   "name": "Danish spelling in Bokmål",
+   "pattern": "\\b(?:nu|efter|mellem|hvad|sprog|nogle|noget|blevet)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "V4: etter, mellom, hva, språk. Fine in names, Danish quotes and deliberate riksmål.",
+   "variants": [
+    "nb"
+   ]
+  },
+  {
+   "id": "no-vennligst",
+   "name": "vennligst",
+   "pattern": "\\b(?:vennligst|venlegast)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V2: bare imperative. Fine on signs and in firm reminders."
+  },
+  {
+   "id": "no-nol",
+   "name": "\"do not hesitate\"",
+   "pattern": "\\bikk(?:e|je) nøl(?: med å|e med å)?\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "V2: ta gjerne kontakt."
+  },
+  {
+   "id": "no-kommer-til",
+   "name": "\"when it comes to\"",
+   "pattern": "\\bnår det (?:kommer|kjem) til\\b(?! (?:stykket|å))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V5: når det gjelder. Fine for something that actually happens."
+  },
+  {
+   "id": "no-basis",
+   "name": "\"on a daily basis\"",
+   "pattern": "\\bpå (?:en )?(?:daglig|dagleg|ukentlig|regelmessig|månedlig|årlig) basis\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "V5: hver dag, jevnlig."
+  },
+  {
+   "id": "no-adresser",
+   "name": "address a problem",
+   "pattern": "\\badresser(?:e|er|te|t|es)\\s+(?:\\w+\\s+){0,3}(?:problem|utfordring|behov|spørsmål|risiko|mangl)\\w*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "V5: ta opp, ta tak i, gjøre noe med."
+  },
+  {
+   "id": "no-business",
+   "name": "business calque",
+   "pattern": "\\b(?:på slutten av dagen|tar? eierskap (?:til|for)|(?:levere|skape)r? (?:reell |mer |målbar )?verdi)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V5: say it in plain words. \"På slutten av dagen\" is fine for the evening."
+  },
+  {
+   "id": "no-merke",
+   "name": "empty importance wrapper",
+   "pattern": "\\b(?:det er (?:viktig|verdt|verd) å (?:merke seg|nevne|nemne|understreke|påpeke|bemerke)|(?:man|du) bør huske (?:på )?at|det (?:må|bør) (?:understrekes|nevnes|påpekes|bemerkes) at)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R1: delete the wrapper, keep the statement."
+  },
+  {
+   "id": "no-world",
+   "name": "empty opener",
+   "pattern": "\\bi (?:dagens (?:\\w+ ){0,2}(?:verden|verd|samfunn|landskap|hverdag|kvardag|tidsalder)|en (?:stadig (?:mer )?)(?:\\w+ )?verden|ei? (?:stadig meir )(?:\\w+ )?verd|en verden (?:der|hvor)|den digitale tidsalder(?:en)?)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R2: start with the point. Fine when the change is the dated topic."
+  },
+  {
+   "id": "no-dive",
+   "name": "\"let us dive in\"",
+   "pattern": "\\b(?:la|lat) oss (?:dykke?|utforske?|ta (?:en|ein) (?:titt|nærmere titt|kikk))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R6: go straight to the subject."
+  },
+  {
+   "id": "no-notx",
+   "name": "\"it is not about X\"",
+   "pattern": "\\bdet handl(?:er|ar) ikk(?:e|je) (?:bare |kun |berre |lenger )?om\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R3: fine when it corrects something the reader believes."
+  },
+  {
+   "id": "no-notonly",
+   "name": "not only X but also Y",
+   "pattern": "\\bikk(?:e|je) (?:bare|kun|berre)\\b[^.!?\\n]{1,80}\\bmen\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R3: once is grammar, twice is a habit.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "no-whether",
+   "name": "\"whether you are\"",
+   "pattern": "\\benten du (?:er|vil|har|ønsker|trenger)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R4: name what is offered to whom."
+  },
+  {
+   "id": "no-role",
+   "name": "inflated role",
+   "pattern": "\\bspill?er (?:en |ei )?(?:\\w+ )?(?:avgjørende|sentral|viktig|vesentlig|nøkkel)\\w* ?rolle\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Word list: say what it does. Common in human prose too."
+  },
+  {
+   "id": "no-enable",
+   "name": "enabling construction",
+   "pattern": "\\b(?:gjør det mulig for (?:deg|dere|brukere?\\w*|bedrift\\w*|kunde\\w*|team\\w*) å|gir (?:deg|dere) mulighet(?:en)? til å|bidrar til å sikre)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S5: du kan, X kan."
+  },
+  {
+   "id": "no-foreta",
+   "name": "officialese",
+   "pattern": "\\b(?:foreta(?:r|s|tt)?|foretok|besørge\\w*|inneha(?:r|dde|tt)?)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V3: gjøre, vurdere, ha. One is ordinary formal prose. Fine in legal text.",
+   "min_hits": 2
+  },
+  {
+   "id": "no-vedr",
+   "name": "vedrørende",
+   "pattern": "\\bvedrørende\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V3: om. Fine in legal text."
+  },
+  {
+   "id": "no-henhold",
+   "name": "i henhold til",
+   "pattern": "\\bi henhold til\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V3: etter, ifølge. Fine in legal text.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "no-finnested",
+   "name": "noun chain with a support verb",
+   "pattern": "\\b(?:gjennomføring(?:en)? av \\w+(?:ing|else)(?:en|a)?|(?:vil |skal )?finne(?:r)? sted)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S6: use the verb inside the noun. \"Finner sted\" alone is fine for events.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "no-vil",
+   "name": "vil on every verb",
+   "pattern": "\\b(?:vi|du|dere|kundene|kunden|de) vil (?:også |da |snart )?(?!ha\\b|gjerne|ikke|heller|si\\b)\\w+e\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "S7: present tense or skal. Keep it for predictions and wishes.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "no-possessive",
+   "name": "row of preposed possessives",
+   "pattern": "\\b(?:vårt|våre|vår|din|ditt|dine) (?!egen\\b|eget\\b|egne\\b|del\\b|tid\\b|mening\\b)[a-zæøå]{3,}",
+   "flags": "i",
+   "severity": "weak",
+   "note": "S2: put some after the noun, teamet vårt. One is normal.",
+   "min_hits": 4,
+   "max_per_1000": 10
+  },
+  {
+   "id": "no-hype",
+   "name": "stock praise word",
+   "pattern": "\\b(?:banebrytende|sømløs\\w*|revolusjonerende|transformativ\\w*|i verdensklasse|holistisk\\w*|uovertruff\\w+)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V1: keep the fact, drop the praise. Fine when literal."
+  },
+  {
+   "id": "no-hype2",
+   "name": "cluster of praise words",
+   "pattern": "\\b(?:robuste?|helhetlige?|fremtidsrette\\w*|framtidsretta|skreddersy\\w+|innovativ\\w*|kraftfull\\w*|avgjørende|essensiell\\w*|optimal\\w*|unike?|intuitiv\\w*|smidige?|dynamiske?|imponerende|enestående|fantastiske?)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V1: one is fine, a cluster is not.",
+   "min_hits": 4,
+   "max_per_1000": 6
+  },
+  {
+   "id": "no-hedges",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:vil|kan|kunne) (?:muligens|potensielt|eventuelt|kanskje) (?:kunne|komme til å|bidra til å)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R8: keep one hedge, not none."
+  },
+  {
+   "id": "no-chat",
+   "name": "chat residue",
+   "pattern": "(?:\\b(?:flott|godt|bra) spørsmål!|\\bhåp(?:er|ar) (?:at )?dette hjelp(?:er)?\\b|\\bsom ein? (?:KI|AI|stor)[- ]?språkmodell\\b|^(?:selvfølgelig|absolutt|klart det)! her (?:er|kommer|har du)\\b|\\bper min siste (?:oppdatering|kunnskapsoppdatering)\\b|\\bikke tilgang til sanntidsinformasjon\\b|\\bher er en (?:omarbeidet|revidert|forbedret) versjon\\b)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "T2: delete."
+  },
+  {
+   "id": "no-mail",
+   "name": "mail runway",
+   "pattern": "\\bfinner (?:deg|dere) (?:vel|vel og bra|i god behold)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T3: delete and state the errand."
+  },
+  {
+   "id": "no-noesom",
+   "name": "noe som chain",
+   "pattern": ", no(?:e|ko) som\\b[^.!?\\n]*, no(?:e|ko) som\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S8: split into sentences, keep the claims."
+  },
+  {
+   "id": "no-ending",
+   "name": "generic ending",
+   "pattern": "\\b(?:fremtiden|framtiden|framtida|framtiden) ser lys(?:ere)? ut\\b|\\bspennende tider (?:venter|i vente)\\b|\\bdette er bare begynnelsen\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R5: end on the last fact."
+  },
+  {
+   "id": "no-summary-cs",
+   "name": "summary label",
+   "pattern": "(?:^|[.!?]\\s+)(?:Oppsummert|Avslutningsvis|Alt i alt|Kort oppsummert)\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R5: cut in a short text; fine in reports."
+  },
+  {
+   "id": "no-article",
+   "name": "article before a profession",
+   "pattern": "\\b(?:hun|han|hen|jeg) (?:er|var) en (?:advokat|lege|lærer|ingeniør|student|journalist|forfatter|sykepleier|konsulent|arkitekt|utvikler)(?=[.,!]| og\\b)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "S9: no article before a bare profession."
+  },
+  {
+   "id": "no-split",
+   "name": "split compound with an abbreviation",
+   "pattern": "\\b(?:AI|KI|IT|SEO|HR) (?:relater\\w+|baser\\w+|drev(?:et|ne)|verktøy\\w*|løsning\\w*|strategi\\w*|system\\w*|assistent\\w*|avdeling\\w*)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "S4: one word with a hyphen, AI-verktøy."
+  },
+  {
+   "id": "nn-mix",
+   "name": "Bokmål word in a Nynorsk paragraph",
+   "pattern": "\\b(?:ikke|jeg|hva|fra|hvordan|hvorfor|hvilken|hvilket|hvilke|hvem|hvis|hun|noe|noen|dere|gjøre|kommer|være|vært|ble|flere|hverandre)\\b(?=[^\\n]*\\b(?:ikkje|eg|ein|eit|frå|kva|dei|vere|vera|vore|nokon|noko|nokre|berre|korleis|kvifor|mykje|meir|fleire|òg)\\b)|\\b(?:ikkje|eg|ein|eit|frå|kva|dei|vere|vera|vore|nokon|noko|nokre|berre|korleis|kvifor|mykje|meir|fleire|òg)\\b[^\\n]{0,80}?\\b(?:ikke|jeg|hva|fra|hvordan|hvorfor|hvilken|hvilket|hvilke|hvem|hvis|hun|noe|noen|dere|gjøre|kommer|være|vært|ble|flere|hverandre)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "N1: ikkje, eg, kva, frå, korleis, noko. Fine in quotations and names.",
+   "variants": [
+    "nn"
+   ]
+  },
+  {
+   "id": "nn-mix2",
+   "name": "bare or mye in a Nynorsk paragraph",
+   "pattern": "\\b(?:mye|bare)\\b(?=[^\\n]*\\b(?:ikkje|eg|ein|eit|frå|kva|dei|vere|vera|vore|nokon|noko|nokre|berre|korleis|kvifor|mykje|meir|fleire|òg)\\b)|\\b(?:ikkje|eg|ein|eit|frå|kva|dei|vere|vera|vore|nokon|noko|nokre|berre|korleis|kvifor|mykje|meir|fleire|òg)\\b[^\\n]{0,80}?\\b(?:mye|bare)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "N1: berre, mykje. A spelling error, but Nynorsk writers make it too.",
+   "variants": [
+    "nn"
+   ]
+  },
+  {
+   "id": "nn-spassive",
+   "name": "present s-passive in a Nynorsk paragraph",
+   "pattern": "\\b(?:\\w{2,}eres|sendes|brukes|gjøres|gjennomføres|behandles|kreves|finnes|benyttes|tilbys|(?<!skal )(?<!kan )(?<!må )(?<!bør )(?<!vil )(?<!og )(?<!å )(?:behandlast|gjennomførast))\\b(?=[^\\n]*\\b(?:ikkje|eg|ein|eit|frå|kva|dei|vere|vera|vore|nokon|noko|nokre|berre|korleis|kvifor|mykje|meir|fleire|òg)\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "N2: blir/vert + participle, or active. The form in -ast is right after a modal verb.",
+   "variants": [
+    "nn"
+   ]
+  },
+  {
+   "id": "no-significance",
+   "name": "inflated significance",
+   "pattern": "\\bmarker(?:er|te|ar) (?:et|en|eit|ein) (?:\\w+ )?(?:vendepunkt|milepæl|milepel|skifte|epoke|æra)\\b|\\bet vitnesbyrd om\\b|\\beit vitnemål om\\b|\\bunderstrek(?:er|ar) (?:viktigheten|betydningen|viktigheita|betydninga) av\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "V7: say what happened. Fine when the text argues for it."
+  },
+  {
+   "id": "no-copula",
+   "name": "dressed-up er or har",
+   "pattern": "\\b(?:kan (?:også )?(?:skilte med|by på)|fungerer som en? (?:viktig |sentral |naturlig )(?:\\w+ )?\\w+)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V8: er, har. Fine for a temporary role."
+  },
+  {
+   "id": "no-growth",
+   "name": "borrowed growth talk",
+   "pattern": "\\btil (?:et helt nytt|et nytt|neste|eit heilt nytt) nivå\\b|\\b(?:lås(?:e|er)? opp|frigjør(?:e)?|utløs(?:e|er)?|forløs(?:e|er)?) (?:\\w+ ){0,3}potensial\\w*|\\b(?:gjøre?|utgjøre?) en (?:\\w+ )?forskjell\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V5: name the result."
+  },
+  {
+   "id": "no-intens",
+   "name": "empty intensifiers",
+   "pattern": "\\b(?:virkelig|genuint?|genuine|utrolig|rett og slett|ekte|reelle?)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V9: usually cut. Normal in speech and personal posts.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "no-saying",
+   "name": "saying that sounds deep",
+   "pattern": "\\ber (?:selve )?(?:nøkkelen|nykelen) til\\b|\\bhandl(?:er|ar) (?:\\w+ )?om (?:mer|meir) enn\\b|\\bi bunn og grunn\\b|\\bnår alt kommer til alt\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "V11: state the claim itself."
+  },
+  {
+   "id": "no-billion",
+   "name": "billion for milliard",
+   "pattern": "\\b(?:\\d+(?:,\\d+)?|en|to|tre|fire|fem|ti) billion(?:er)?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V12: English billion is milliard. Check the source; a true billion is 1 000 milliarder."
+  },
+  {
+   "id": "no-eventually",
+   "name": "eventuelt for \"eventually\"",
+   "pattern": "\\b(?:ble|blei|fikk|kom|klarte|endte|førte|vant|måtte|begynte) (?:\\w+ ){0,2}eventuelt\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "V12: til slutt, etter hvert. Fine when it means \"possibly\"."
+  },
+  {
+   "id": "no-tail",
+   "name": "interpretive tail",
+   "pattern": ", no(?:e|ko) som (?:understreker|understrekar|vitner|vitnar|viser hvor|gjenspeiler|speglar|illustrerer|demonstrerer|fremhever|bidrar til å|sikrer)\\b|, og (?:viser|understreker|demonstrerer|sikrer) dermed\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S8: cut the interpretation, keep any fact in it."
+  },
+  {
+   "id": "no-infcomma",
+   "name": "comma after a fronted ved å phrase",
+   "pattern": "(?:^|[.!?]\\s+)(?:Ved|For|Uten|Utan) å (?:(?!(?:som|når|hvis|om|at|der|dersom|hvor|hva|fordi|mens|viss|kva|kor|korleis|hvordan|er|har|kan|vil|må|skal|bør|var)\\b)[\\w%-]+ ){1,9}(?!(?:som|når|hvis|om|at|der|dersom|hvor|hva|fordi|mens|viss|kva|kor|korleis|hvordan|er|har|kan|vil|må|skal|bør|var)\\b)[\\w%-]+, (?:kan|vil|får|sikrer|sikrar|blir|gir|har|oppnår|unngår|bidrar|sparer|sparar|slipper|slepp|skaper|må|bør|er)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S10: no comma; the phrase has no finite verb."
+  },
+  {
+   "id": "no-somcomma",
+   "name": "comma after a fronted som phrase",
+   "pattern": "(?:^|[.!?]\\s+)Som (?:(?:en|et|ein|eit|ei) )(?:(?!(?:som|når|hvis|om|at|der|dersom|hvor|hva|fordi|mens|viss|kva|kor|korleis|hvordan|er|har|kan|vil|må|skal|bør|var)\\b)[\\w-]+ ){0,5}(?!(?:som|når|hvis|om|at|der|dersom|hvor|hva|fordi|mens|viss|kva|kor|korleis|hvordan|er|har|kan|vil|må|skal|bør|var)\\b)[\\w-]+, (?:tilbyr|kan|vil|får|er|har|må|bør|leverer|hjelper)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S10: no comma after som + noun. Fine after a full som clause."
+  },
+  {
+   "id": "no-dette",
+   "name": "Dette opening sentence after sentence",
+   "pattern": "(?:^|[.!?]\\s+)Dette (?:gir|sikrer|sikrar|betyr|gjør|gjer|bidrar|bidreg|innebærer|skaper|sørger|hjelper|muliggjør|fører)\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "S11: use det or da, or join it to the sentence before.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "no-deres",
+   "name": "deres after a company or an institution",
+   "pattern": "\\b(?:selskapet|bedriften|firmaet|kommunen|organisasjonen|regjeringen|banken|merket|klubben|stiftelsen) (?:har |vil |skal |ønsker å )?(?!og\\b|eller\\b)\\w+(?:er|te|et|de|e) deres \\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "S12: sin, si, sitt, sine when the owner is the subject."
+  },
+  {
+   "id": "no-imagine",
+   "name": "imagined scene or wondering reader",
+   "pattern": "(?:^|[.!?]\\s+)(?:Har du (?:noen gang|noensinne|nokon gong) (?:lurt|tenkt|undret|undra|drømt)|Forestill deg|(?:Se|Sjå) for deg)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R2: start with the point. Fine in a story that uses the scene."
+  },
+  {
+   "id": "no-ever",
+   "name": "more than ever",
+   "pattern": "\\b(?:viktigere|viktigare|mer aktuelt?|større|mer relevant) enn (?:noen gang|noensinne|nokon gong)\\b|\\bi takt med at \\w+ (?:\\w+ )?(?:utvikler seg|fortsetter å)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R2: cut unless the text shows the change."
+  },
+  {
+   "id": "no-lessmore",
+   "name": "less about X and more about Y",
+   "pattern": "\\bmindre om [^.,\\n]{3,40} (?:og|enn) (?:mer )?om\\b|\\b(?:er|blir) (?:så mye )?(?:mer|meir) enn (?:bare|berre) ein?t?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R3: state what it is."
+  },
+  {
+   "id": "no-signpost",
+   "name": "text describing itself",
+   "pattern": "\\bi denne (?:artikkelen|guiden|veiledningen|bloggposten|teksten|rettleiinga) (?:skal|vil|ser|går|tar|får|skal vi|finner)\\b|\\bnedenfor (?:finner|får) du en (?:oversikt|komplett)\\b|\\bdet (?:er|finnes|finst) (?:flere|mange|fleire|en rekke) (?:\\w+ )?faktorer?\\w* (?:som )?(?:å|spill?er|du)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R6: go straight to the subject. Fine in a long report."
+  },
+  {
+   "id": "no-range",
+   "name": "wide range and open tail",
+   "pattern": "\\balt fra [^.,\\n]{3,50} til\\b|\\bog (?:mye|mykje) (?:mer|meir)(?=[.!])|\\bog alt i ?mellom\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "R7: keep the examples, drop the scale.",
+   "min_hits": 2
+  },
+  {
+   "id": "no-closer",
+   "name": "quotable closer or stated moral",
+   "pattern": "\\b(?:små|enkle) (?:grep|steg|endringer|endringar),? (?:stor(?:e|t)? )\\w+|\\b(?:Lærdommen|Moralen|Konklusjonen)\\?|\\bog det er (?:nettopp )?(?:det|her) (?:som er )?(?:magien|poenget)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "R9: delete it, do not polish it."
+  },
+  {
+   "id": "no-reveal",
+   "name": "staged reveal",
+   "pattern": "(?:^|[.!?]\\s+)(?:(?:Og )?(?:resultatet|haken|løsningen|løysinga|problemet|fordelen|grunnen|det beste(?: av alt)?|svaret)\\?|(?:Men |Så |Og )?hva betyr dette (?:for|i praksis)\\b|(?:Kvifor|Hvorfor) er dette viktig\\?)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "R10: join it to the next sentence. Fine in an FAQ or speech."
+  },
+  {
+   "id": "no-staccato",
+   "name": "run of fragments",
+   "pattern": "\\bIngen [^.!?\\n]{2,30}\\. (?:Ingen|Bare|Kun) [^.!?\\n]{2,40}[.!]|\\bInga? [^.!?\\n]{2,30}\\. (?:Inga?|Ingen|Berre) [^.!?\\n]{2,40}[.!]|\\bDet var ikke [^.!?\\n]{2,30}\\. Det var ikke\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "R11: one full sentence with the same facts."
+  },
+  {
+   "id": "no-connect",
+   "name": "connective at every door",
+   "pattern": "(?:^|[.!?]\\s+)(?:I tillegg|Videre|Vidare|Dessuten|Dessutan|Samtidig|Dermed|Følgelig|Imidlertid)\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R12: one is fine; a row is not.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "no-despite",
+   "name": "despite the challenges",
+   "pattern": "\\btil tross for (?:disse|desse|sine|slike) (?:\\w+ )?(?:utfordring\\w+|problem\\w*|hindring\\w*)|\\bstår overfor (?:\\w+ )?utfordringer(?=[.,]| som\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "R13: name the trouble, keep every real limitation."
+  },
+  {
+   "id": "no-cost",
+   "name": "benefit with the cost denied",
+   "pattern": "\\buten (?:at det går (?:på bekostning av|ut over|utover)|å (?:gå på (?:kompromiss|akkord)|ofre|kompromisse))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T1: a claim; state it plainly or ask how."
+  },
+  {
+   "id": "no-slot",
+   "name": "unfilled slot",
+   "pattern": "\\[(?:ditt|navn|navnet|bedrift\\w*|firma\\w*|dato|sett inn|fyll inn|mottaker\\w*|kunde\\w*|legg til|namn|set inn)[^\\]\\n]{0,40}\\](?!\\()",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T2: ask for the value; do not fill it in."
+  },
+  {
+   "id": "no-gap",
+   "name": "guess covering a gap",
+   "pattern": "\\bselv om (?:detaljene|informasjonen|opplysningene) (?:er|om \\w+ er) (?:begrens\\w+|sparsom\\w*|få)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "T2: cut the guess, keep the known fact, tell the user."
+  },
+  {
+   "id": "no-attrib",
+   "name": "vague attribution",
+   "pattern": "\\b(?:eksperter|ekspertar|fagfolk|forskere|forskarar) (?:er (?:enige|samde) om|mener at|hevder at|meiner at|peker på)|\\b(?:studier|studiar|forskning|undersøkelser) (?:har vist|viser|syner|tyder på) at\\b|\\b(?:anses|regnes) av mange som\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T4: name the source or ask. Never drop only the attribution."
+  },
+  {
+   "id": "no-meet",
+   "name": "product as a guest star",
+   "pattern": "\\b(?:stolte?|glade?|begeistret|begeistrede) (?:av|over|for) å (?:kunne )?(?:presentere|lansere|kunngjøre|introdusere|annonsere)\\b|\\bdet er her [^.,\\n]{2,40} kommer inn(?: i bildet)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T5: say what it is and what it does."
+  },
+  {
+   "id": "no-gesture",
+   "name": "imperative that only gestures",
+   "pattern": "(?:^|[.!?]\\s+)(?:Utforsk|Oppdag|Opplev|Nyt|Velkommen til en verden)\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "T5: say what the reader gets. Fine on buttons and in travel copy.",
+   "min_hits": 2
+  },
+  {
+   "id": "no-engage",
+   "name": "generic engagement ending",
+   "pattern": "\\bhva (?:tenker|synes|er dine tanker)\\b[^.?\\n]{0,40}\\?[^\\n]{0,20}\\b(?:del|skriv|kommenter|legg)\\b|\\b(?:del|skriv|legg igjen)\\b[^.!?\\n]{0,40}\\bi kommentarfeltet\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T6: cut, or ask one specific question."
+  },
+  {
+   "id": "no-candour",
+   "name": "performed candour",
+   "pattern": "\\bla oss være (?:helt )?ærlige?\\b|\\bdet (?:mange|de fleste|få|ingen) (?:ikke )?(?:vet|forteller deg|snakker om),? er\\b|(?:^|[.!?]\\s+)sannheten er at\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T7: delete the phrase; keep a real disclosure."
+  },
+  {
+   "id": "no-sympathy",
+   "name": "stock line in a reply",
+   "pattern": "\\btakk for at du (?:tar opp|deler|løfter)\\b|\\b(?:jeg|vi) forstår (?:godt )?(?:at det (?:kan være|er) frustrerende|frustrasjonen)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "T8: answer first. One specific sentence is enough for a complaint."
+  },
+  {
+   "id": "no-decpoint",
+   "name": "decimal point",
+   "pattern": "(?<![\\d.])\\d{1,3}\\.\\d{1,2} ?(?:%|(?:millioner|millionar|milliarder|milliardar|prosent|kg|km|meter|kroner|kr|grader|liter)\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "F1: 3,5 millioner. A version number is a false hit."
+  },
+  {
+   "id": "no-currency",
+   "name": "currency sign before the amount",
+   "pattern": "[$€£] ?\\d",
+   "flags": "i",
+   "severity": "weak",
+   "note": "F1: 20 dollar, 20 euro in running text."
+  },
+  {
+   "id": "no-weekday",
+   "name": "capitalised weekday",
+   "pattern": "(?<=[a-zæøå,] )(?:Mandag|Tirsdag|Onsdag|Torsdag|Fredag|Lørdag|Søndag|Måndag|Tysdag|Laurdag|Sundag)(?:er|en|s|ar)?\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "F1: weekdays are lowercase. Names (Svarte Mandag) are false hits."
+  },
+  {
+   "id": "no-headtemplate",
+   "name": "template heading",
+   "pattern": "^#{1,6}[^\\n]*\\b(?:alt du trenger å vite|en komplett guide|den ultimate|alt du treng å vite|hvorfor er dette viktig|viktige punkter|utfordringer og muligheter)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "F3: name what the section says. Keep a marked search phrase."
+  },
+  {
+   "id": "no-boldrun",
+   "name": "bold scattered through a sentence",
+   "pattern": "^(?!\\s*(?:[-*|#]|\\d+\\.))[^\\n*]*[\\wæøå,] \\*\\*[^*\\n]{2,40}\\*\\*[^\\n*]+\\*\\*[^*\\n]{2,40}\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F2: unbold, unless they are terms or interface labels."
+  },
+  {
+   "id": "nn-endings",
+   "name": "Bokmål inflection in a Nynorsk paragraph",
+   "pattern": "\\b(?:snakker|kaster|jobber|bilene|guttene|muligheter|muligheten|kundene|dagene|prisene|elevene|endringer|løsninger|løsning|skrevet|sier|kjærlighet|allerede)\\b(?=[^\\n]*\\b(?:ikkje|eg|ein|eit|frå|kva|dei|vere|vera|vore|nokon|noko|nokre|berre|korleis|kvifor|mykje|meir|fleire|òg)\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "N4: snakkar, bilane, gutane, løysing. Check the dictionary, never replace every -er.",
+   "variants": [
+    "nn"
+   ]
+  },
+  {
+   "id": "nb-nynorsk",
+   "name": "Nynorsk word in a Bokmål paragraph",
+   "pattern": "\\b(?:ikkje|eg|frå|kva|korleis|kvifor|nokon|noko|mykje|berre|dei|vere|vore)\\b(?=[^\\n]*\\b(?:ikke|jeg|hva|fra|hvordan|hvorfor|noen|noe|mye|bare|være|vært)\\b)|\\b(?:ikke|jeg|hva|hvordan|hvorfor|noen|noe|mye|bare|være|vært)\\b[^\\n]{0,80}?\\b(?:ikkje|eg|frå|kva|korleis|kvifor|nokon|noko|mykje|berre|vere|vore)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "N6: ikke, jeg, fra, hvordan. Fine in quotations, names and dialogue.",
+   "variants": [
+    "nb"
+   ]
+  }
+ ]
+}

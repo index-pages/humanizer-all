@@ -1,0 +1,516 @@
+{
+ "lang": "hi",
+ "strip": "़",
+ "frozen": {
+  "negation": [
+   "नहीं",
+   "बिना",
+   "बगैर"
+  ],
+  "hedges": [
+   "शायद",
+   "संभवतः",
+   "लगभग",
+   "करीब",
+   "तकरीबन",
+   "संभव है",
+   "अक्सर",
+   "आमतौर पर",
+   "आम तौर पर",
+   "प्रायः",
+   "कभी-कभी"
+  ],
+  "limits": [
+   "केवल",
+   "सिर्फ",
+   "कम से कम",
+   "अधिक से अधिक",
+   "अधिकतम",
+   "बशर्ते",
+   "न्यूनतम",
+   "जब तक",
+   "को छोड़कर"
+  ]
+ },
+ "rules": [
+  {
+   "id": "hi-r01",
+   "name": "Latin full stop in a text that uses the danda",
+   "pattern": "[ऀ-ॣ॰-ॿ]{5,}\\.(?=\\s)(?=[\\s\\S]*।)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Use one mark throughout. Abbreviations keep the dot."
+  },
+  {
+   "id": "hi-r02",
+   "name": "ASCII bar typed for the danda",
+   "pattern": "[ऀ-ॣ॰-ॿ] ?\\|(?=\\s*$|\\s+[ऀ-ॣ॰-ॿ])(?![^\\n]*\\|)(?<!\\|)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Replace with ।. Ignore Markdown tables."
+  },
+  {
+   "id": "hi-r03",
+   "name": "space before the danda",
+   "pattern": "(?<=\\S)[ \\t]{1,2}।",
+   "flags": "",
+   "severity": "weak",
+   "note": "No space before ।. Always a slip, and people make it too: fix it through the whole text."
+  },
+  {
+   "id": "hi-r04",
+   "name": "repeated \"not only ... but\"",
+   "pattern": "न\\s+(?:केवल|सिर्फ)[^।\\n]{1,120}?बल्कि",
+   "flags": "",
+   "severity": "medium",
+   "note": "Good Hindi once; reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "hi-r20",
+   "name": "\"not just X, it is Y\" slogan",
+   "pattern": "(?:यह|ये)\\s+(?:सिर्फ|केवल|महज)\\s+[^।\\n]{1,40}?\\s+नहीं(?![ऀ-ॣ॰-ॿ])(?:\\s+है)?\\s*[,–—-]",
+   "flags": "",
+   "severity": "strong",
+   "note": "Say Y directly, or keep if it corrects a real belief."
+  },
+  {
+   "id": "hi-r05",
+   "name": "\"in today's age\" opener",
+   "pattern": "(?:^|।\\s*)आज\\s+(?:के|की)\\s+[^।\\n]{0,30}?(?:युग|दौर|दुनिया)\\s+में",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Cut unless a then/now comparison follows."
+  },
+  {
+   "id": "hi-r06",
+   "name": "\"it is worth noting that\"",
+   "pattern": "यह\\s+(?:ध्यान\\s+देने\\s+योग्य|समझना\\s+(?:महत्वपूर्ण|जरूरी)|(?:ध्यान|याद)\\s+(?:रखना|देना)\\s+(?:बेहद\\s+|बहुत\\s+|अत्यंत\\s+)?(?:महत्वपूर्ण|जरूरी|आवश्यक)|कहना\\s+गलत\\s+नहीं)\\s+(?:है|होगा)\\s+कि",
+   "flags": "",
+   "severity": "strong",
+   "note": "Cut and state the point."
+  },
+  {
+   "id": "hi-r07",
+   "name": "\"plays an important role\"",
+   "pattern": "(?:महत्वपूर्ण|महत्त्वपूर्ण|अहम|केंद्रीय)\\s+भूमिका\\s+निभा",
+   "flags": "",
+   "severity": "medium",
+   "note": "Name the action. Fine for people in an event."
+  },
+  {
+   "id": "hi-r08",
+   "name": "\"provide\" and \"enable\" verbs",
+   "pattern": "प्रदान\\s+कर(?:ता|ती|ते|ना|ने|के)(?![ऀ-ॣ॰-ॿ])|सक्षम\\s+बना",
+   "flags": "",
+   "severity": "medium",
+   "note": "देना, सकना. Fine in official text; reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "hi-r09",
+   "name": "\"serves as\"",
+   "pattern": "के\\s+रूप\\s+में\\s+कार्य\\s+कर",
+   "flags": "",
+   "severity": "medium",
+   "note": "Use है. Fine for a person working in a role."
+  },
+  {
+   "id": "hi-r10",
+   "name": "repeated के द्वारा passive",
+   "pattern": "के\\s+द्वारा",
+   "flags": "",
+   "severity": "weak",
+   "note": "Name the actor with ने. Normal in notices and credits.",
+   "min_hits": 2,
+   "max_per_1000": 5
+  },
+  {
+   "id": "hi-r11",
+   "name": "chatbot closer",
+   "pattern": "(?:आशा|उम्मीद)\\s+है\\s+(?:कि\\s+)?(?:यह|ये|इस)\\s+(?:जानकारी|लेख)|बेझिझक\\s+(?:पूछ|संपर्क)|पूछने\\s+में\\s+(?:संकोच|हिचकिचाहट)",
+   "flags": "",
+   "severity": "strong",
+   "note": "Cut outside live support."
+  },
+  {
+   "id": "hi-r12",
+   "name": "chatbot opener",
+   "pattern": "^\\s*(?:(?:जरूर|बिल्कुल|बेशक)\\s*!|(?:यह\\s+)?(?:बहुत\\s+)?(?:अच्छा|बढ़िया|बढिया|शानदार)\\s+(?:सवाल|प्रश्न)(?!ों))",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Cut unless it is dialogue."
+  },
+  {
+   "id": "hi-r13",
+   "name": "stock promotional phrases",
+   "pattern": "गेम[- ]?चेंजर|क्षमता\\s+को\\s+अनलॉक|निर्बाध|अंतर्दृष्टि|गोता\\s+लगा(?:एँ|एं|ते)|नई\\s+ऊ[ँं]चा(?:ई|इयों)|अगले\\s+(?:स्तर|लेवल)\\s+(?:पर|तक)\\s+(?:ले|पहुँच|पहुंच)|आपकी\\s+(?:उँ|उं|अं)गलियों\\s+पर",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say what the thing does. गोता लगाना is literal for divers."
+  },
+  {
+   "id": "hi-r14",
+   "name": "formulaic conclusion",
+   "pattern": "(?:^|।\\s*)(?:निष्कर्षतः|निष्कर्ष\\s+में|संक्षेप\\s+में)\\s*,|यह\\s+कहा\\s+जा\\s+सकता\\s+है\\s+कि",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Cut when it repeats the opening. Fine in academic text."
+  },
+  {
+   "id": "hi-r15",
+   "name": "two digit systems in one text",
+   "pattern": "[0-9][\\s\\S]*?[०-९]|[०-९][\\s\\S]*?[0-9]",
+   "flags": "",
+   "severity": "weak",
+   "note": "Keep one system; quotations are fine."
+  },
+  {
+   "id": "hi-r16",
+   "name": "Western thousands grouping",
+   "pattern": "(?<![\\d,])[1-9]\\d{2},\\d{3}(?![\\d,])|(?<![\\d,])\\d{1,3}(?:,\\d{3}){2,}(?![\\d,])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Indian grouping is 1,00,000. People write it this way too, mostly in foreign figures. Leave it in international data and quotes."
+  },
+  {
+   "id": "hi-r18",
+   "name": "commenting \"which shows\" tail, or जो कि again and again",
+   "pattern": ",\\s*जो\\s+(?:कि\\s+)?[^।\\n]{2,90}?(?:दर्शात|रेखांकित\\s+करत|साबित\\s+करत|का\\s+(?:प्रतीक|प्रमाण|सबूत)\\s+है)|,\\s*जो\\s+कि\\s(?=[^।\\n]*।?[^।\\n]{0,300},\\s*जो\\s+कि\\s)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Cut the tail if it only comments; otherwise use जो or a new sentence. A single जो कि with a fact in it is ordinary Hindi."
+  },
+  {
+   "id": "hi-r19",
+   "name": "कृपया on every instruction",
+   "words": [
+    "कृपया"
+   ],
+   "severity": "medium",
+   "note": "करें is already polite; keep one at most. Fine in public notices.",
+   "min_hits": 3,
+   "max_per_1000": 10
+  },
+  {
+   "id": "hi-r21",
+   "name": "\"one of the most ...\"",
+   "pattern": "सबसे\\s+[^।\\n]{2,40}?\\s+में\\s+से\\s+एक",
+   "flags": "",
+   "severity": "weak",
+   "note": "Fine with a ranking behind it; as praise it is empty. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "hi-r22",
+   "name": "\"whether you are X or Y\" opener",
+   "pattern": "चाहे\\s+आप\\s+[^।\\n]{2,50}?\\s+हों\\s+या",
+   "flags": "",
+   "severity": "medium",
+   "note": "Name the real reader or cut."
+  },
+  {
+   "id": "hi-r23",
+   "name": "connector density",
+   "pattern": "(?:^|।\\s*)(?:इसके\\s+अलावा|इसके\\s+अतिरिक्त|साथ\\s+ही|इस\\s+प्रकार)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Join the sentences. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "hi-r24",
+   "name": "Sanskritised register",
+   "pattern": "(?<![ऀ-ॣ॰-ॿ])(?:एवं|हेतु|अतः|अतएव|उपयोगकर्ता(?:ओं)?|उपरोक्त|उपर्युक्त|के\\s+माध्यम\\s+से)(?![ऀ-ॣ॰-ॿ])",
+   "flags": "",
+   "severity": "weak",
+   "note": "और, के लिए, इसलिए, से for a general reader. Correct in official, academic and literary text.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "hi-r25",
+   "name": "आप and अपना in every clause",
+   "pattern": "(?<![ऀ-ॣ॰-ॿ])(?:आप(?:का|के|की|को)?|अपन[ाीे])(?![ऀ-ॣ॰-ॿ])",
+   "flags": "",
+   "severity": "weak",
+   "note": "The verb ending shows the person; drop most of them. Reported only when dense.",
+   "min_hits": 6,
+   "max_per_1000": 35
+  },
+  {
+   "id": "hi-r26",
+   "name": "inflated significance",
+   "pattern": "मील\\s+का\\s+पत्थर|जीता-जागता\\s+(?:प्रमाण|सबूत)|समृद्ध\\s+(?:विरासत|सांस्कृतिक)|(?:नए|नये)\\s+(?:युग|अध्याय)\\s+की\\s+शुरुआत",
+   "flags": "",
+   "severity": "medium",
+   "note": "State the fact. Fine when the text argues the significance."
+  },
+  {
+   "id": "hi-r27",
+   "name": "brochure adjectives",
+   "pattern": "मनमोहक|मंत्रमुग्ध|विश्व-?\\s?स्तरीय|बेजोड|अविस्मरणीय|अद्वितीय",
+   "flags": "",
+   "severity": "medium",
+   "note": "Give a detail or cut. Reported from two hits.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "hi-r28",
+   "name": "महत्वपूर्ण and अत्यंत on every claim",
+   "pattern": "(?<![ऀ-ॣ॰-ॿ])(?:महत्वपूर्ण|महत्त्वपूर्ण|अत्यंत|अत्यधिक)(?![ऀ-ॣ॰-ॿ])",
+   "flags": "",
+   "severity": "weak",
+   "note": "जरूरी, अहम, बड़ा, or say why. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "hi-r29",
+   "name": "vague upside",
+   "pattern": "भविष्य\\s+(?:बहुत\\s+|और\\s+भी\\s+)?(?:उज्ज्वल|उज्जवल|आशाजनक)|(?:अपार|असीम)\\s+संभावना|संभावनाओं\\s+के\\s+(?:नए\\s+)?द्वार|नए\\s+आयाम",
+   "flags": "",
+   "severity": "medium",
+   "note": "Name what will happen, or cut."
+  },
+  {
+   "id": "hi-r30",
+   "name": "\"despite the challenges\"",
+   "pattern": "(?:चुनौतियों|बाधाओं)\\s+के\\s+(?:बावजूद|बाद\\s+भी)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Name the difficulty. Keep every real limitation."
+  },
+  {
+   "id": "hi-r31",
+   "name": "benefit with the cost denied",
+   "pattern": "समझौता\\s+(?:किए|किये)\\s+(?:बिना|बगैर)|बिना\\s+[^।\\n]{0,25}?समझौता\\s+(?:किए|किये)",
+   "flags": "",
+   "severity": "medium",
+   "note": "State what stays the same, or how. The claim itself is content."
+  },
+  {
+   "id": "hi-r32",
+   "name": "announced frankness or secret",
+   "pattern": "(?:^|[।?!]\\s*)(?:सच\\s+कहूँ|सच\\s+कहूं|सच\\s+कहें|ईमानदारी\\s+से\\s+कहूँ|ईमानदारी\\s+से\\s+कहूं)\\s+तो|(?:आपको\\s+)?कोई\\s+(?:भी\\s+)?(?:आपको\\s+)?नहीं\\s+बताता|जानकर\\s+(?:आपको\\s+)?(?:हैरानी|आश्चर्य)\\s+होगी?",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Delete it and see if anything is lost. Fine in the author's own speech."
+  },
+  {
+   "id": "hi-r33",
+   "name": "signposting",
+   "pattern": "इस\\s+(?:लेख|ब्लॉग|गाइड|आर्टिकल|पोस्ट)\\s*(?:पोस्ट\\s+)?में,?\\s*हम\\s+[^।\\n]{0,60}?(?:जानेंगे|समझेंगे|देखेंगे|चर्चा\\s+करेंगे|बात\\s+करेंगे|बताएँगे|बताएंगे)|आइए,?\\s+(?:अब\\s+)?(?:इसे\\s+)?(?:विस्तार\\s+से\\s+|करीब\\s+से\\s+)?(?:जानें|जानते\\s+हैं|समझें|समझते\\s+हैं)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Start with the substance. Fine in a long paper, lecture or video."
+  },
+  {
+   "id": "hi-r34",
+   "name": "importance stamped on",
+   "pattern": "(?:यही|यह|ये)\\s+(?:बात\\s+|अंतर\\s+|फर्क\\s+)?(?:सबसे\\s+(?:ज्यादा|अधिक)\\s+)?मायने\\s+रखत",
+   "flags": "",
+   "severity": "medium",
+   "note": "Give the consequence, or cut."
+  },
+  {
+   "id": "hi-r35",
+   "name": "sayings that sound deep",
+   "pattern": "(?:सफलता|सेहत|खुशी|विकास|प्रगति)\\s+की\\s+(?:असली\\s+)?(?:कुंजी|पहली\\s+सीढी|नींव)",
+   "flags": "",
+   "severity": "medium",
+   "note": "State the claim plainly. Proverbs stay."
+  },
+  {
+   "id": "hi-r36",
+   "name": "product brought on stage",
+   "pattern": "(?:बताते|घोषणा\\s+करते|साझा\\s+करते)\\s+हुए\\s+(?:बेहद\\s+|बहुत\\s+|अत्यंत\\s+)?(?:खुशी|हर्ष|गर्व|प्रसन्नता)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say what is new. Fine in personal news and invitations."
+  },
+  {
+   "id": "hi-r37",
+   "name": "objection nobody raised",
+   "pattern": "आप\\s+(?:शायद\\s+)?(?:यह\\s+)?सोच\\s+रहे\\s+होंगे|कुछ\\s+लोग\\s+(?:यह\\s+)?(?:कह|तर्क\\s+दे)\\s+सकते",
+   "flags": "",
+   "severity": "medium",
+   "note": "State the position. Fine with a real opponent."
+  },
+  {
+   "id": "hi-r38",
+   "name": "noun plus करना for a plain verb",
+   "pattern": "का\\s+(?:चयन|सत्यापन|उपयोग|अवलोकन|क्रय)\\s+(?:करें|कीजिए|कर\\s+सकते)|(?<![ऀ-ॣ॰-ॿ])की\\s+(?:जाँच|जांच|पुष्टि)\\s+सुनिश्चित",
+   "flags": "",
+   "severity": "medium",
+   "note": "चुनें, जाँचें, देखें, से. Keep a label the screen shows. Reported from two hits.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "hi-r39",
+   "name": "\"allows you to\", \"helps you to\"",
+   "pattern": "(?:ने|ना)\\s+(?:की\\s+(?:अनुमति|सुविधा|क्षमता)\\s+देत|में\\s+(?:मदद|सहायता)\\s+करत)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say what one can do with it (से … सकते हैं). Reported from two hits.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "hi-r40",
+   "name": "\"which makes it ...\"",
+   "pattern": ",\\s*(?:जो|यह)\\s+(?:इसे|इन्हें|उसे)\\s+[^।\\n]{2,60}?\\s+बनात[ाीे]",
+   "flags": "",
+   "severity": "medium",
+   "note": "Use इसलिए, or a new sentence."
+  },
+  {
+   "id": "hi-r41",
+   "name": "\"when it comes to\"",
+   "pattern": "जब\\s+(?:भी\\s+)?बात\\s+[^।\\n]{1,50}?\\s+(?:की\\s+)?(?:आती\\s+है|हो,)|की\\s+बात\\s+आती\\s+है,?\\s*तो",
+   "flags": "",
+   "severity": "strong",
+   "note": "Name the subject and go on."
+  },
+  {
+   "id": "hi-r42",
+   "name": "की आवश्यकता in sentence after sentence",
+   "pattern": "की\\s+आवश्यकता\\s+(?:होती|होगी|है|नहीं|पड)",
+   "flags": "",
+   "severity": "weak",
+   "note": "चाहिए, पड़ना, लगना. Normal in official text. Reported only when dense.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "hi-r43",
+   "name": "रूप से adverbs",
+   "pattern": "(?<!मुख्य )(?<!विशेष )(?<!खास )(?<!कानूनी )[ऀ-ॣ॰-ॿ]\\s+रूप\\s+से",
+   "flags": "",
+   "severity": "medium",
+   "note": "अपने आप, अच्छी तरह, नियम से. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "hi-r44",
+   "name": "\"due to the fact that\"",
+   "pattern": "इस\\s+तथ्य\\s+के\\s+(?:कारण|चलते)\\s+कि",
+   "flags": "",
+   "severity": "medium",
+   "note": "क्योंकि, इसलिए."
+  },
+  {
+   "id": "hi-r45",
+   "name": "stacked hedges",
+   "pattern": "(?<![ऀ-ॣ॰-ॿ])(?:शायद|संभवतः|संभव\\s+है\\s+कि|हो\\s+सकता\\s+है\\s+कि)\\s+[^।\\n,]{0,40}?(?<![ऀ-ॣ॰-ॿ])(?:शायद|संभवतः|संभव\\s+है|हो\\s+सकता\\s+है\\s+कि)(?![ऀ-ॣ॰-ॿ])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Leave one of the same strength, not none."
+  },
+  {
+   "id": "hi-r46",
+   "name": "staged reveal",
+   "pattern": "(?:^|[।?!]\\s*)(?:और\\s+|तो\\s+|लेकिन\\s+)?(?:नतीजा|परिणाम|कारण|वजह|समाधान|फायदा|दिक्कत|राज|सबसे\\s+अच्छी\\s+बात|असली\\s+बात)\\s*\\?",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Join it to the next sentence."
+  },
+  {
+   "id": "hi-r47",
+   "name": "question as a bridge",
+   "pattern": "(?:इसका|इसके)\\s+[^।?\\n]{0,30}?(?:मतलब|मायने|अर्थ)\\s+(?:क्या\\s+)?(?:है|हैं)\\s*\\?|यह\\s+(?:इतना\\s+)?(?:क्यों\\s+(?:महत्वपूर्ण|जरूरी)|(?:महत्वपूर्ण|जरूरी)\\s+क्यों)\\s+है\\s*\\?",
+   "flags": "",
+   "severity": "medium",
+   "note": "Give the answer directly. Fine in FAQs and interviews."
+  },
+  {
+   "id": "hi-r48",
+   "name": "stated moral",
+   "pattern": "(?:इससे|यह\\s+कहानी)\\s+हमें\\s+(?:यह\\s+|यही\\s+)?(?:सीख|सिखात|शिक्षा)|(?:^|[।?!]\\s*)(?:सीख|सबक)\\s*\\?|छोटे\\s+(?:कदम|बदलाव),\\s*बडे?ा?",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Stop at the story. Fine in children's stories and advice."
+  },
+  {
+   "id": "hi-r49",
+   "name": "fragment denials",
+   "pattern": "(?:^|[।?!]\\s*)(?:न|ना)\\s+(?:कोई\\s+)?[^।\\n,]{1,25}।\\s*(?:न|ना)\\s+(?:कोई\\s+)?[^।\\n,]{1,25}।",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Write one sentence."
+  },
+  {
+   "id": "hi-r50",
+   "name": "engagement ending",
+   "pattern": "(?:कमेंट|टिप्पणी)[^।!\\n]{0,25}?(?:बताएँ|बताएं|बताइए|लिखें)|आपकी\\s+(?:क्या\\s+)?राय\\s+(?:क्या\\s+)?है\\s*\\?|शेयर\\s+करना\\s+न\\s+भूल",
+   "flags": "",
+   "severity": "medium",
+   "note": "Cut, or ask the one question the writer wants answered."
+  },
+  {
+   "id": "hi-r51",
+   "name": "knowledge-gap filler",
+   "pattern": "(?:विवरण|जानकारी)\\s+सीमित\\s+(?:है|हैं)|मेरी\\s+जानकारी\\s+[^।\\n]{0,30}?तक\\s+(?:की|ही)\\s|एक\\s+(?:एआई|AI)\\s+(?:भाषा\\s+)?(?:मॉडल|सहायक)\\s+के\\s+(?:रूप|नाते|तौर)",
+   "flags": "",
+   "severity": "strong",
+   "note": "Cut the guess and tell the user."
+  },
+  {
+   "id": "hi-r52",
+   "name": "unfilled slot",
+   "pattern": "\\[(?:आपका|आपकी|अपना|अपनी|कंपनी|ग्राहक|तारीख|यहाँ|यहां)[^\\]\\n]{0,40}\\](?!\\()",
+   "flags": "",
+   "severity": "strong",
+   "note": "Ask the user for the value."
+  },
+  {
+   "id": "hi-r53",
+   "name": "comma after every opening connector",
+   "pattern": "(?:^|[।?!]\\s*)(?:हालाँकि|हालांकि|इसके\\s+अलावा|इसके\\s+अतिरिक्त|इसलिए|इस\\s+प्रकार|साथ\\s+ही|वास्तव\\s+में|परिणामस्वरूप),",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Hindi usually runs straight on. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "hi-r54",
+   "name": "unnamed studies",
+   "pattern": "(?:कई\\s+)?(?:अध्ययनों|शोधों|शोध|रिसर्च)\\s+से\\s+(?:यह\\s+)?(?:पता\\s+चल(?:ता|ा)|साबित|सिद्ध|स्पष्ट)|(?<![ऀ-ॣ॰-ॿ])(?:कई\\s+)?(?:अध्ययन|शोध)\\s+बताते\\s+हैं",
+   "flags": "",
+   "severity": "weak",
+   "note": "Ask which study. Don't drop only the attribution."
+  },
+  {
+   "id": "hi-r55",
+   "name": "dash habit",
+   "pattern": "(?<=\\S)\\s[–—]\\s(?=\\S)|—",
+   "flags": "",
+   "severity": "weak",
+   "note": "Comma, यानी, क्योंकि or a danda. Reported only when dense.",
+   "min_hits": 4,
+   "max_per_1000": 12
+  },
+  {
+   "id": "hi-r56",
+   "name": "imagined scene",
+   "pattern": "कल्पना\\s+(?:कीजिए|कीजिये|करें)\\s*,?\\s+(?:कि\\s+)?एक\\s+ऐस[ाीे]|एक\\s+ऐसी\\s+दुनिया\\s+की\\s+कल्पना",
+   "flags": "",
+   "severity": "medium",
+   "note": "Start with the subject. Fine when the text goes on to use the scene."
+  },
+  {
+   "id": "hi-r57",
+   "name": "bold label on every line",
+   "pattern": "^\\s*(?:[-*•]\\s+|\\d+[.)]\\s+)?\\*\\*[^*\\n]{1,40}(?::\\*\\*|\\*\\*\\s*:)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Write sentences. Fine in specifications and reference pages. Reported from three hits.",
+   "min_hits": 3
+  }
+ ]
+}

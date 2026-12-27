@@ -1,0 +1,927 @@
+{
+ "lang": "it",
+ "frozen": {
+  "negation": [
+   "non",
+   "né",
+   "nessuno",
+   "nessuna",
+   "nessun",
+   "niente",
+   "nulla",
+   "mai",
+   "senza",
+   "neanche",
+   "nemmeno",
+   "neppure"
+  ],
+  "hedges": [
+   "può",
+   "possono",
+   "potrebbe",
+   "potrebbero",
+   "forse",
+   "probabilmente",
+   "circa",
+   "quasi",
+   "sembra",
+   "sembrano",
+   "in genere",
+   "di solito",
+   "generalmente",
+   "si stima",
+   "secondo",
+   "di norma",
+   "a volte",
+   "pare",
+   "dovrebbe",
+   "dovrebbero"
+  ],
+  "limits": [
+   "solo",
+   "soltanto",
+   "almeno",
+   "al massimo",
+   "al più",
+   "fino a",
+   "fino al",
+   "fino alla",
+   "entro",
+   "salvo",
+   "tranne",
+   "a meno che",
+   "purché",
+   "a condizione che",
+   "esclusivamente",
+   "a partire da",
+   "a partire dal",
+   "eccetto",
+   "a patto che",
+   "qualora"
+  ]
+ },
+ "rules": [
+  {
+   "id": "it-v1",
+   "name": "importance adjectives, repeated",
+   "pattern": "\\b(?:crucial[ei]|imprescindibil[ei]|rivoluzionari[oae]?|innovativ[oaie]|all['’]avanguardia|a 360 gradi|a 360°|olistic[oahie]+|senza precedenti|epocal[ei])\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Give the reason or what is new; one use may be fine.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "it-v1-role",
+   "name": "'gioca un ruolo cruciale' and variants",
+   "pattern": "\\b(?:gioca(?:no|re|to|va|vano)?|svolg(?:e|ono|ere|eva|evano)|rivest(?:e|ono|ire|iva|ivano)) un ruolo (?:sempre più )?(?:cruciale|fondamentale|chiave|centrale|importante|determinante|essenziale|di primo piano)\\b|\\brivest(?:e|ono|ire) un[’']importanza (?:cruciale|fondamentale|strategica)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what the thing does."
+  },
+  {
+   "id": "it-v2",
+   "name": "brochure phrases",
+   "pattern": "\\b(?:immers[oaie] nel (?:cuore|verde)|scrigno di|tripudio di|vero (?:e proprio )?gioiello|perla (?:del|della|dell['’]|dei|delle)|mozzafiato|esperienza (?:unica|indimenticabile)|viaggio (?:sensoriale|indimenticabile))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Replace with a fact about the place or the thing; quotes and reviews stay.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "it-v12-taste",
+   "name": "taste poetry",
+   "pattern": "\\b(?:sinfonia di (?:sapori|gusti|colori|profumi)|danza(?:no)? sul palato|esplosione di (?:sapori|gusto)|un viaggio (?:tra|nei|alla scoperta dei) sapori|opera d['’]arte commestibile)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name what is in it."
+  },
+  {
+   "id": "it-v8-hype",
+   "name": "discovery hype",
+   "pattern": "\\b(?:scopert[ae] rivoluzionari[ae]|apr(?:e|ono|ire|irà|endo) (?:la strada a (?:nuov\\w+|un[a'’]? nuov\\w+)|(?:a )?nuov[ie] (?:orizzonti|scenari|prospettive|possibilità|frontiere))|cambi(?:erà|a|are) per sempre (?:il|la|i|le|l['’])|potrebbe rivoluzionare)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what was done and measured.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "it-v8",
+   "name": "ordinary fact made historic",
+   "pattern": "\\b(?:segna(?:no|to|ndo)? (?:una|un) (?:svolta|punto di svolta|passo (?:decisivo|importante|fondamentale)|momento (?:cruciale|storico|decisivo)|nuovo capitolo|nuova era)|(?:è|rappresenta|costituisce) (?:una|un['’]?) ?(?:vera |autentica )?(?:pietra miliare|svolta epocale)|testimonia(?:no|ndo)? (?:l['’]impegno|il forte legame)|riflett(?:e|ono|endo) (?:una tendenza più ampia|un (?:profondo|forte) impegno)|un['’]impronta indelebile|nel panorama (?:culturale|economico|italiano|internazionale) contemporaneo)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what happened."
+  },
+  {
+   "id": "it-v3",
+   "name": "office words for common verbs and nouns",
+   "pattern": "\\b(?:espletare|recarsi presso|visionare|usufruire di|avvalersi di|problematich?[ae]|tematich?[ae]|tipologi[ae]|criticità)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fine in law, administration and as a set term; act on a cluster.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "it-v11",
+   "name": "copy that fits any competitor",
+   "pattern": "\\b(?:leader (?:del|di|nel) settore|ogni (?:cliente|azienda|progetto|persona|casa) è unic[oa]|su misura per (?:te|voi|le tue esigenze|le vostre esigenze|ogni esigenza)|(?:con )?passione e (?:professionalità|dedizione|competenza)|da sempre al (?:tuo|vostro) (?:fianco|servizio)|al servizio del cliente|soluzion[ei] complet[ae]|(?:prodotti|materie prime) (?:di (?:altissima|prima|alta) qualità|d['’]eccellenza)|pensat[oaie] per accompagnar\\w+)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Would it stand on a competitor's site? Then use a fact.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "it-v10",
+   "name": "padding around the noun",
+   "pattern": "\\b(?:l['’]obiettivo è quello di|(?:quell[ie]|quello|quella) che (?:sono|è) (?:il|la|i|le|gli|l['’])|in ragione del fatto che|in considerazione del fatto che|a causa del fatto che|per il fatto che si)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut to the noun or to 'perché'.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "it-v9-absolute",
+   "name": "degree of an absolute",
+   "pattern": "\\b(?:(?:più|molto|estremamente|assolutamente) (?:ottimal[ei]|ideal[ei]|perfettissim\\w+)|(?:molto|estremamente) (?:unic[oai]|unich[ei]|fondamental[ei]|essenzial[ei]|straordinari[oae]?))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "The word is already absolute."
+  },
+  {
+   "id": "it-v9",
+   "name": "intensifier",
+   "pattern": "\\b(?:estremamente|incredibilmente|straordinariamente|assolutamente|davvero (?:estremamente|unic|straordinari|incredibil)\\w*|(?:un|una) ver[oa] e propri[oa]|a tutti gli effetti)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Remove it and see whether anything is lost.",
+   "min_hits": 3,
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "it-v4",
+   "name": "false friend",
+   "pattern": "\\bconsistent[ei] con\\b|\\bdrammaticamente (?:calat|aumentat|migliorat|ridott|cresciut|diminuit|miglior|più)\\w*|\\beccitat[oiae] (?:di|per) (?:annunciar|presentar|condivider|lanciar)\\w*|\\b(?:fa|fanno|faceva|farebbe|non fa) (?:più |molto |perfettamente |davvero )?senso (?:per|che|usare|avere|perché|se)\\b|\\bindirizz(?:are|a|ano|iamo) (?:il|un|i|questo|questi) problem[ai]\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "The word is Italian, the meaning is English: use the Italian word for that meaning."
+  },
+  {
+   "id": "it-v4-more",
+   "name": "more false friends",
+   "pattern": "\\bprocess(?:are|a|ano|ato|iamo) (?:i|le|gli|la|il|l['’]|questi|queste) (?:dat[io]|informazion[ei]|richiest[ae]|pagament[oi]|ordin[ei]|immagin[ei])\\b|\\bintrodur(?:re|ti|vi)(?: \\w+)? (?:al|alla|ai) (?:mio|nostro|mia|nostra) (?:team|collega|squadra)\\b|\\baffina(?:re)? i (?:tuoi|vostri) sforzi\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "'Elaborare i dati', 'presentare qualcuno'."
+  },
+  {
+   "id": "it-v5",
+   "name": "English idiom translated word for word",
+   "pattern": "\\b(?:sblocca(?:re|no)?|sfrutta(?:re|ndo|no)? (?:al meglio )?(?=il pieno|tutto il|appieno il)|sprigiona(?:re|no)?|libera(?:re|no)?) (?:il|tutto il|il pieno|il tuo|il vostro|il suo) (?:\\w+ )?potenziale\\b|\\b(?:port\\w+|elev\\w+)\\b[^.!?\\n]{1,50}\\bal (?:livello successivo|prossimo livello)\\b|\\bnaviga(?:re|ndo)? (?:le sfide|la complessità|le complessità|nel panorama)\\b|\\bimmergiamoci\\b|\\belevare il livello\\b|\\bnon è mai stato così (?:facile|semplice|cruciale|importante)\\b|\\bè un game[- ]changer\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Say the result in plain words; 'livello successivo' is literal in games and courses."
+  },
+  {
+   "id": "it-v5-seamless",
+   "name": "'senza soluzione di continuità'",
+   "pattern": "\\bsenza soluzione di continuità\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Correct for 'without interruption'; wrong for software that is merely easy to connect."
+  },
+  {
+   "id": "it-s1",
+   "name": "roundabout verb for 'è'",
+   "pattern": "\\b(?:si (?:configura(?:no)?|pone|pongono) come|si ergono? a|risulta(?:no)? essere)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Use 'è'. Leave it in quotes and legal text."
+  },
+  {
+   "id": "it-s1-tratta",
+   "name": "'Si tratta di' as opening",
+   "pattern": "(?:^|(?<=[.!?…]\\s))si tratta di un[a'’]?\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Usually 'è'.",
+   "min_hits": 3,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "it-s2",
+   "name": "trailing gerund, repeated",
+   "pattern": ",\\s+(?:e\\s+)?(?:\\w+mente\\s+|così\\s+)?(?:garantendo|permettendo|consentendo|contribuendo|offrendo|favorendo|generando|migliorando|evidenziando|sottolineando|dimostrando|assicurando|trasformando|rendendo|riducendo|promuovendo|creando)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Turn the tail into its own clause, or cut it if it states nothing. One in a text is normal.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "it-s2-front",
+   "name": "gerunds stacked in front",
+   "pattern": "(?:^|(?<=[.!?…]\\s))\\w+[aei]ndo(?:l[oaie]|ne|si|ci)?\\b[^.;:!?,\\n]{2,50}, (?:e )?\\w+[ae]ndo\\b[^.;:!?,\\n]{2,50}(?:,| e) (?:e )?\\w+[ae]ndo\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use finite verbs."
+  },
+  {
+   "id": "it-s3",
+   "name": "denied 'mere X', then the real claim",
+   "pattern": "\\bnon (?:è|sono|si tratta di) (?:solo |soltanto |semplicemente |(?:un |una )?semplic[ei] |solo di )[^.;:!?\\n]{1,60}?(?:, (?:ma|bensì|è)\\b|: (?:è|sono)\\b|\\. È )",
+   "flags": "im",
+   "severity": "medium",
+   "note": "If the denied half was never in doubt, keep only the claim. If both halves are facts, keep both."
+  },
+  {
+   "id": "it-s3-countdown",
+   "name": "countdown of denials",
+   "pattern": "(?:^|(?<=[.!?…]\\s))non (?:è|era|è stat[oa]|sono) [^.!?\\n]{2,40}\\. non (?:è|era|è stat[oa]|sono) [^.!?\\n]{2,40}\\. (?:è|era|sono)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the cause, and the excluded ones after it if they matter."
+  },
+  {
+   "id": "it-s3-tilt",
+   "name": "turned or trimmed opposition",
+   "pattern": "\\bnon (?:tanto|si tratta tanto) [^.;:!?\\n]{2,50}\\bquanto (?:di |piuttosto )?\\w|\\bpiù che (?:un|una|un['’])[^.;:!?,\\n]{2,30}, (?:è|si tratta)\\b|\\bmeno \\w+, più \\w+[.!]",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Ask whether the second half already rules out the first.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "it-s3-density",
+   "name": "staged opposition, repeated",
+   "pattern": "\\bnon (?:è|sono|si tratta di)\\b[^.;:!?\\n]{1,60}(?:, (?:ma|bensì)\\b|: è\\b)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Candidates only: keep every negation a reader needs.",
+   "min_hits": 2,
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "it-s4",
+   "name": "empty verb plus abstract noun",
+   "pattern": "\\b(?:effettua(?:re|to|ta|no)?|proced(?:ere|e|iamo) (?:a|al|alla|all['’]|allo)|provved(?:ere|e|iamo) (?:a|al|alla|all['’]|allo)) ?(?:un['’]|una |un |la |il |l['’])?\\w+(?:zione|mento|fica|aggio|isi)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use the full verb. Set terms (effettuare un pagamento) are fine in banking and law.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "it-s5",
+   "name": "'Noi' opening sentence after sentence",
+   "pattern": "(?:^|(?<=[.!?…]\\s))noi (?:siamo|abbiamo|offriamo|crediamo|vogliamo|facciamo|\\w+iamo)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "The verb already shows the subject; keep the pronoun for contrast.",
+   "min_hits": 2
+  },
+  {
+   "id": "it-s5-third",
+   "name": "'lui/lei/egli' opening sentence after sentence",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:lui|egli|ella|essi|esse|esso|essa) (?:è|ha|era|aveva|si|non|\\w+(?:a|e|ò|ì|ono|ano))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "The verb already shows the person.",
+   "min_hits": 4,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "it-s6",
+   "name": "'tuo/tua' everywhere",
+   "pattern": "\\b(?:il tuo|la tua|i tuoi|le tue|del tuo|della tua|nel tuo|nella tua|al tuo|alla tua)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use the article where the owner is obvious; keep warm copy and real contrasts.",
+   "min_hits": 5,
+   "max_per_1000": 18.0
+  },
+  {
+   "id": "it-s7",
+   "name": "'Questo significa/permette' as sentence opener",
+   "pattern": "(?:^|(?<=[.!?…]\\s))questo (?:non )?(?:significa|vuol dire|(?:ti |ci |vi )?(?:permette|consente|aiuta)|garantisce|rende|fa sì)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Join to the previous sentence with 'così', 'quindi' or 'e'.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "it-s9",
+   "name": "translated advice frame",
+   "pattern": "\\b(?:sentiti liber[oa] di|sentitevi liber[ie] di|si senta liber[oa] di|(?:potresti|potreste) voler|(?:si prega di )?per favore,? (?:inserisci|inserire|seleziona|clicca|verifica|controlla|assicurati))\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Use the plain imperative, 'se vuoi' or 'conviene'."
+  },
+  {
+   "id": "it-s10",
+   "name": "'Che tu sia X o Y'",
+   "pattern": "(?:^|(?<=[.!?…]\\s)|, )che (?:tu sia|siate) [^.!?\\n]{1,60}\\bo\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut unless the same rule really applies to two different cases."
+  },
+  {
+   "id": "it-s11",
+   "name": "long prepositions, repeated",
+   "pattern": "\\b(?:al fine di|allo scopo di|nell['’]ambito di|a livello di|in termini di|in ordine a|in merito a|attraverso l['’](?:uso|utilizzo|impiego) di)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use 'per', 'in', 'su', 'con'. Legal formulas stay.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "it-s12",
+   "name": "'andare a' + verb with no movement",
+   "pattern": "\\b(?:andremo|andiamo|andrai|andrete|andrò|vado|va|vanno) ad? (?:creare|configurare|aggiungere|aggiungersi|analizzare|inserire|selezionare|definire|sostituire|impostare|modificare|migliorare|utilizzare|installare|esplorare|approfondire|influire|incidere|sostituirsi)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use the plain verb.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "it-s13",
+   "name": "'permette di / è in grado di' everywhere",
+   "pattern": "\\b(?:(?:permett|consent)(?:e|ono) di|(?:è|sono) in grado di|(?:ti|vi) aiuta(?:no)? a)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what it does. Keep real options, and never turn 'può causare' into 'causa'.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "it-s13-aim",
+   "name": "'mira a', 'si propone di'",
+   "pattern": "\\b(?:mira(?:no)? a \\w+[aei]re|si propon(?:e|gono) di|può contribuire a|possono contribuire a|contribui(?:sce|scono) a \\w+[aei]re)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Say what it does; keep a real doubt.",
+   "min_hits": 3,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "it-s14",
+   "name": "'il suddetto', 'il medesimo'",
+   "pattern": "\\b(?:(?:il|la|i|le|del|della|dei|delle|al|alla|nel|nella) suddett[oaie]|(?:(?:il|la|del|della|al|alla|dal|dalla) medesim[oa]|(?:i|dei|ai) medesimi|(?:le|delle|alle) medesime)(?=\\s*(?:[.,;:!?)]|$)| (?:e|o|è|ha|sia|sarà|deve|dovrà|può|potrà|viene|verrà|non|entro|presso)\\b))",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use a pronoun. Contracts and statutes stay as they are."
+  },
+  {
+   "id": "it-s15",
+   "name": "lost agent",
+   "pattern": "\\bsi rend(?:e|ono|erà) (?:pertanto |quindi |dunque )?(?:necessari|opportun|indispensabil)\\w+|\\bvien(?:e|gono) (?:effettuat|eseguit|realizzat)[oaie]\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name who does it, if the text says so.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "it-s18",
+   "name": "office participles",
+   "pattern": "\\b(?:avent[ei] diritto|i componenti (?:la|il|l['’])|frequentant[ei] (?:il|la|i|le) |tenuto conto (?:di|del|della|dei|delle|che)|preso atto (?:di|del|della|che))",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Use a clause: 'che ha diritto', 'poiché'.",
+   "min_hits": 3,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "it-s17",
+   "name": "'Come cliente, i tuoi…'",
+   "pattern": "(?:^|(?<=[.!?…]\\s))come (?!mai|prima|ultim|tutt|ogni|nel|in|un\\w* tempo)\\w+(?: \\w+)?, (?:il|la|i|le) (?:tu[oae]i?|vostr[oaie]|su[oae]i?) ",
+   "flags": "im",
+   "severity": "strong",
+   "note": "The opening phrase needs the subject of the main verb: 'Se sei cliente, …'."
+  },
+  {
+   "id": "it-s16",
+   "name": "noun repeated in steps",
+   "pattern": "\\b(?:scarica|compila|apri|salva|firma|stampa|seleziona|carica|invia|copia|scegli|inserisci) (il|la|i|le|l['’]) ?(\\w{4,})(?:,| e) (?:e )?(?:poi )?\\w+ \\1 ?\\2\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use a clitic: 'scaricalo e compilalo'."
+  },
+  {
+   "id": "it-r1",
+   "name": "empty opening",
+   "pattern": "\\b(?:nel mondo (?:frenetico |digitale )?(?:di oggi|odierno)|nell['’](?:era|epoca) (?:digitale|moderna|dell['’](?:informazione|intelligenza artificiale))|nel panorama (?:attuale|odierno|digitale)|in un (?:mondo|contesto|mercato|panorama|settore|scenario) (?:sempre più|in (?:continua|rapida|costante) evoluzione)|oggi più che mai|non è un segreto che|con l['’]avvento (?:di|del|della|dell['’])(?= ?(?:internet|intelligenza|digitale|tecnolog)))\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Start from the first fact."
+  },
+  {
+   "id": "it-r2",
+   "name": "announcement instead of content",
+   "pattern": "\\b(?:vediamo insieme|scopriamo insieme|scopriamo come|esploriamo insieme|entriamo nel vivo|senza ulteriori indugi|in questo articolo,? (?:esploreremo|scopriremo|analizzeremo|esamineremo|ti (?:guideremo|spiegheremo|mostreremo)))\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut and say the thing. A map of a long document is fine."
+  },
+  {
+   "id": "it-r2-explore",
+   "name": "more announcements",
+   "pattern": "\\b(?:addentriamoci (?:in|nel|nella)|analizziamo nel dettaglio|(?:in questa|questa) guida (?:completa )?(?:scoprirai|esploreremo|ti (?:guiderà|mostrerà|accompagnerà)|esplora)|passiamo ora al prossimo|diamo un['’]occhiata (?:a|al|alla|ai) (?:come|vantaggi|principali|punti))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Start with the content."
+  },
+  {
+   "id": "it-r2-factors",
+   "name": "delayed list",
+   "pattern": "\\b(?:ci sono|esistono|vi sono) (?:diversi|vari|molti|numerosi|molteplici|alcuni) (?:fattori|aspetti|elementi) (?:da (?:considerare|valutare|tenere)|che (?:influenzano|incidono|entrano))|\\b(?:dipende|dipendono) da (?:diversi|vari|molti|numerosi|molteplici) fattori\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Go straight to the factors."
+  },
+  {
+   "id": "it-r3",
+   "name": "connective plus comma at the head of many sentences",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:inoltre|tuttavia|pertanto|di conseguenza|infatti|d['’]altro canto|in aggiunta|peraltro|infine),",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Keep the ones that state a link the reader would miss.",
+   "min_hits": 3,
+   "max_per_1000": 7.0
+  },
+  {
+   "id": "it-r4",
+   "name": "formula ending",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:in conclusione|in definitiva|per concludere|per riassumere|riassumendo|in sintesi|tirando le somme|tutto sommato, (?:possiamo|si può)|(?:possiamo|si può) (?:quindi |dunque )?(?:affermare|concludere) che)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut if it repeats the text; normal in academic prose."
+  },
+  {
+   "id": "it-r4-future",
+   "name": "rosy ending",
+   "pattern": "\\b(?:il futuro (?:appare|si prospetta|si preannuncia|è promettente)|solo il tempo (?:lo |ce lo )?dirà|un passo importante verso un futuro)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "End on the last fact."
+  },
+  {
+   "id": "it-r7",
+   "name": "slogan fragments with 'zero/niente'",
+   "pattern": "\\b(?:zero|niente) [^.!?,\\n]{2,30}\\. (?:zero|niente) [^.!?,\\n]{2,30}\\.",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Make it one sentence; leave a real slogan."
+  },
+  {
+   "id": "it-r7-words",
+   "name": "one-word sentences in a row",
+   "pattern": "(?:^|(?<=[.!?…]\\s))[A-ZÀÈÉ][a-zàèéìòù]{3,}\\. [A-ZÀÈÉ][a-zàèéìòù]{3,}\\. [A-ZÀÈÉ][a-zàèéìòù]{3,}\\.(?=\\s|$)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Give them a verb, or keep one."
+  },
+  {
+   "id": "it-r7-denials",
+   "name": "run of denied fragments",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:ness\\w+|senza) [^.!?,\\n]{2,30}\\. (?:ness\\w+|niente|zero|senza|solo) [^.!?\\n]{2,50}\\.|\\b(?:nessun\\w*|niente|zero) \\w+, (?:nessun\\w*|niente|zero) \\w+(?:,| e) (?:nessun\\w*|niente|zero) \\w+",
+   "flags": "im",
+   "severity": "medium",
+   "note": "One full sentence."
+  },
+  {
+   "id": "it-r8",
+   "name": "question with an instant answer",
+   "pattern": "\\b(?:il risultato|il motivo|la soluzione|la risposta|il segreto|la buona notizia)\\? [^.?!\\n]{1,80}[.!]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State it. FAQs and dialogue are fine."
+  },
+  {
+   "id": "it-r8-bridge",
+   "name": "question used as a bridge",
+   "pattern": "\\b(?:(?:ma )?(?:cosa|che cosa) (?:significa|vuol dire|comporta) (?:questo|tutto questo|tutto ciò|ciò)|perché (?:è (?:così )?importante|questo è importante|tutto questo conta))(?: \\w+){0,4}\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fold the question into the answer."
+  },
+  {
+   "id": "it-r10",
+   "name": "announced importance",
+   "pattern": "\\b(?:è (?:importante|interessante|fondamentale|doveroso|opportuno|essenziale|bene) (?:notare|sottolineare|evidenziare|precisare|ricordare che)|va (?:notato|sottolineato|evidenziato|precisato) che|occorre (?:precisare|sottolineare|tenere presente) che|vale la pena (?:di )?(?:notare|sottolineare|menzionare|evidenziare)|merita (?:attenzione|una menzione))\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Say it directly."
+  },
+  {
+   "id": "it-r10-grade",
+   "name": "importance stamped on afterwards",
+   "pattern": "\\be (?:non è (?:un dettaglio|poco|un caso)\\b|la differenza (?:è enorme|si sente|conta)\\b)|\\b(?:è|sta) (?:proprio )?(?:questo|qui) (?:che fa )?la (?:vera )?differenza\\b|\\bed è (?:proprio )?questo che fa la differenza\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "If the reason follows, lead with it; otherwise cut."
+  },
+  {
+   "id": "it-r11",
+   "name": "stock pivot",
+   "pattern": "\\b(?:è qui che entr\\w+ in gioco|e questo cambia tutto|la vera domanda è|il punto è questo|ecco cosa devi sapere)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the thing straight away."
+  },
+  {
+   "id": "it-r11-cleft",
+   "name": "solemn cleft",
+   "pattern": "\\b(?:è|sono) propri(?:o|a) (?:grazie (?:a|al|alla|ai|alle|all['’]|a quest\\w)|quest\\w |in quest\\w |qui |da qui )[^.;!?\\n]{0,60}\\bche\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Use plain order.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "it-r12",
+   "name": "challenges, then confidence",
+   "pattern": "\\b(?:nonostante|malgrado) (?:le|queste|tali|alcune|le numerose|le molte|le inevitabili) (?:sfide|difficoltà|criticità)\\b[^.!?\\n]{0,80}\\b(?:continua|continuano|resta|restano|rimane|rimangono|appare|promett\\w+|cresce)\\b|\\bsfide e (?:prospettive|opportunità)\\b|\\b(?:deve|devono) affrontare (?:diverse|numerose|molteplici|importanti|nuove) sfide\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the difficulty and the result."
+  },
+  {
+   "id": "it-r13-phantom",
+   "name": "phantom critic",
+   "pattern": "\\b(?:qualcuno potrebbe (?:obiettare|dire|sostenere|pensare)|(?:alcuni|molti) potrebbero (?:obiettare|sostenere|pensare)|c['’]è chi (?:dirà|obietterà))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "State the position, unless the text names the critic.",
+   "min_hits": 2
+  },
+  {
+   "id": "it-r13",
+   "name": "concession waltz",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:certo,|è vero(?:,| che)|sì,|detto questo,|ciò detto,|va detto,? però,?|d['’]accordo,)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Merge the concession with the point; keep the limits.",
+   "min_hits": 3,
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "it-r14",
+   "name": "quotable closer",
+   "pattern": "\\b(?:piccol[ie] (?:gesti|passi|cambiamenti|abitudini|scelte),? grandi|(?:un passo|un giorno|una scelta|un gesto) alla volta[.!]|il (?:cambiamento|futuro) (?:comincia|inizia|parte) da (?:te|noi|qui|oggi)|a volte basta (?:poco|davvero poco)|trasformare ogni (?:sfida|ostacolo|problema) in un['’]opportunità)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Delete it; a better maxim is still a maxim."
+  },
+  {
+   "id": "it-r15",
+   "name": "staged scene",
+   "pattern": "\\bimmagina(?:te|re)? (?:un mondo|un futuro|una realtà|di poter|di avere|di non dover)|(?:^|(?<=[.!?…]\\s))(?:ti|vi) è mai capitato di|(?:^|(?<=[.!?…]\\s))(?:stanc|stuf)[oaie] (?:di|del|della|dei|delle|dei soliti|delle solite)\\b[^.!\\n]{2,60}\\?|(?:^|(?<=[.!?…]\\s))se ami (?:la|il|i|le|l['’])[^.!?\\n]{2,40}, (?:non perdere|non puoi|sei nel posto)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Start with the subject."
+  },
+  {
+   "id": "it-e3",
+   "name": "text about itself, umbrella nouns",
+   "pattern": "\\b(?:il presente (?:paragrafo|articolo|saggio|capitolo|contributo)|la presente (?:analisi|sezione|trattazione)|posta (?:in gioco|concettuale)|cifra (?:retorica|stilistica|identitaria)|convergono (?:in|verso) un['’]unica|resta (?:vero|il fatto) che)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name the subject itself.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "it-e2",
+   "name": "precision announced",
+   "pattern": "\\b(?:in questo senso preciso|in senso proprio|nel senso (?:forte|pieno|stretto) del termine|(?:il parallelo|la somiglianza|l['’]analogia|la distinzione|l['’]implicazione) è (?:puntuale|precisa|esatta|netta|chiara))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Give the term of comparison, or cut.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "it-e1",
+   "name": "authors passing the baton",
+   "pattern": "\\b(?:nella stessa direzione si (?:muove|muovono|colloca|inserisce)|(?:arriva|viene|giunge) in soccorso|aggiunge (?:un|un ulteriore|un altro) tassello|da un['’]angolatura diversa)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the relation between the sources.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "it-g1",
+   "name": "chat residue",
+   "pattern": "\\b(?:ottima domanda[!.]|spero (?:che (?:questo|ciò) )?ti (?:sia (?:utile|d['’]aiuto)|aiuti)|fammi sapere se (?:vuoi|desideri|hai bisogno|preferisci)|sono qui per aiutarti|come modello (?:linguistico|di intelligenza artificiale)|ecco (?:una|la) versione (?:rivista|riscritta|migliorata))",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete, unless it is a real message to a real person."
+  },
+  {
+   "id": "it-g1-prompt",
+   "name": "text that leans on the chat",
+   "pattern": "\\b(?:come (?:richiesto|da te richiesto|mi hai chiesto|da tua richiesta),? (?:ecco|confermo|ho|di seguito)|ecco (?:il|un|una|la) (?:testo|bozza|articolo|versione|panoramica) (?:rivist\\w+|richiest\\w+|complet\\w+|dettagliat\\w+|aggiornat\\w+)|(?:in|di) seguito alla tua richiesta)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "The reader has not seen the chat: name the thing itself."
+  },
+  {
+   "id": "it-g1-paste",
+   "name": "chat interface debris",
+   "pattern": "oaicite|contentReference|oai_citation|utm_source=(?:chatgpt|openai)|turn\\d+(?:search|file|fetch)\\d+|</?think>|sandbox:/mnt/data",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete the marker; check that no source is lost with it."
+  },
+  {
+   "id": "it-g2",
+   "name": "unnamed authority",
+   "pattern": "\\b(?:secondo (?:gli|molti|numerosi|diversi) (?:esperti|studiosi|studi|analisti)(?! d\\w*['’ ] ?(?-i:[A-ZÀÈ]))|(?:gli esperti|numerosi studi|molti studi|le ricerche) (?:concordano|dimostrano|sostengono|ritengono|affermano|confermano|mostrano)|è ampiamente riconosciuto)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Ask who; do not invent a source and do not drop the attribution."
+  },
+  {
+   "id": "it-g3",
+   "name": "stacked hedges",
+   "pattern": "\\bpotrebb(?:e|ero) (?:forse |eventualmente |potenzialmente |anche forse |probabilmente ){1,3}|\\bforse (?:potrebbe|potrebbero|probabilmente|eventualmente)\\b|\\bsembrerebbe (?:forse|probabilmente)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "One hedge of the same strength."
+  },
+  {
+   "id": "it-g4",
+   "name": "preaching 'ci'",
+   "pattern": "\\bci (?:invita(?:no)? a riflettere|ricorda(?:no)? (?:che|quanto|l['’]importanza))|\\bognuno di noi può fare la (?:differenza|propria parte)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what the work or the fact states."
+  },
+  {
+   "id": "it-g6",
+   "name": "overdressed letter",
+   "pattern": "\\b(?:con la presente|siamo lieti di (?:comunicar|presentar|informar)\\w+|in data odierna|a tal proposito|cortese riscontro|(?:La|Vi) preghiamo di voler)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fine in formal notices and certified mail; otherwise plainer wording, same 'Lei'.",
+   "min_hits": 2
+  },
+  {
+   "id": "it-g7",
+   "name": "school Italian",
+   "pattern": "\\b(?:egli|ella|allorché|dapprima|allorquando|ove (?!possibile|necessario)(?=\\w))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop the pronoun or use the everyday word, unless the text is old or legal.",
+   "min_hits": 4,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "it-g8",
+   "name": "borrowed empathy and praise",
+   "pattern": "\\b(?:è (?:del tutto |assolutamente |perfettamente )?normale sentirsi|hai tutto il diritto di (?:sentirti|essere|provare)|chiedere aiuto (?:è|non è) un(?:a)? (?:segno|debolezza)|non è una debolezza|hai colto nel segno|hai (?:assolutamente|perfettamente) ragione[!.])",
+   "flags": "im",
+   "severity": "medium",
+   "note": "One specific sentence at most, and only where care is due."
+  },
+  {
+   "id": "it-g9",
+   "name": "gap filler",
+   "pattern": "\\b(?:sebbene (?:i dettagli|le informazioni|i dati)(?: \\w+){0,5} (?:siano|sono|possano essere) (?:limitat|scars|incomplet)\\w+|(?:al|fino al) mio ultimo aggiornamento|sulla base delle informazioni (?:disponibili|in mio possesso)|(?:non ho|non dispongo di) accesso a (?:informazioni|dati) in tempo reale|le mie conoscenze (?:si fermano|sono aggiornate|arrivano))\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut the filler and tell the user what is missing."
+  },
+  {
+   "id": "it-g10",
+   "name": "performed frankness",
+   "pattern": "\\b(?:diciamocelo|parliamoci chiaro|siamo onesti\\s?[:,]|(?:quello|ciò) che nessuno (?:ti|vi) (?:dice|dirà|racconta)|(?:nessuno te lo|nessuno ve lo) dice,? ma|il segreto che nessuno)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Delete the announcement; keep the fact."
+  },
+  {
+   "id": "it-g11-tags",
+   "name": "pile of hashtags",
+   "pattern": "(?:#\\w+[ \\t]+){3,}#\\w+",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Keep one or two that people search for."
+  },
+  {
+   "id": "it-g11",
+   "name": "all-purpose engagement ending",
+   "pattern": "\\b(?:(?:scrivilo|scrivetelo|scrivimelo|scrivetemelo|dimmelo|ditemelo|faccelo sapere|fatecelo sapere|fammelo sapere|fatemelo sapere|raccontacelo) (?:qui sotto |qui )?nei commenti|e tu,? (?:cosa|che) ne pensi|(?:e allora,? |allora,? )?cosa aspetti\\?|pront[oai] a (?:iniziare|trasformare|scoprire|fare il (?:prossimo )?passo)[^.!\\n]{0,50}\\?)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut, or ask the specific question the writer wants answered."
+  },
+  {
+   "id": "it-g12",
+   "name": "product as guest star",
+   "pattern": "\\b(?:(?:siamo|sono) (?:entusiast[iae]|orgoglios[iae]|felic[ie]|liet[iae]) di (?:annunciar|presentar)\\w*|(?:dai|date|diamo) il benvenuto a|dimentica(?:te)? (?:i|le|la|il|gli) (?:vecchi[eo]? )?(?:fogli|code|carta|attese|lunghe|noiose|complicat\\w+))|(?:^|(?<=[.!?…]\\s))(?:ti|vi) presentiamo\\b|(?:^|(?<=[.!?…]\\s))benvenut[oaie] (?:in|su|nel|nella) [A-ZÀÈ]\\w+ ?[,:–—-]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what the thing is."
+  },
+  {
+   "id": "it-g13",
+   "name": "benefit with the cost denied",
+   "pattern": "\\bsenza (?:compromessi|scendere a compromessi|compromettere|sacrificare) (?:sulla |la |le |il |i |in termini di )?(?:qualità|sicurezza|prestazioni|comfort|performance|gusto|stile)\\b|\\bsenza rinunciare (?:alla|al|allo|a|ai) (?:qualità|sicurezza|prestazioni|comfort|performance|stile)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the claim plainly, or ask how it is achieved."
+  },
+  {
+   "id": "it-g15-prestige",
+   "name": "unnamed prestige or standards",
+   "pattern": "\\b(?:presente sulle principali testate|citat[oaie] (?:in|da) numerose testate|solida presenza (?:online|digitale|sui social)|soddisfa(?:no)? (?:tutti i requisiti|i più alti standard)|ampia copertura mediatica)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Ask which outlet, standard or requirement; keep named ones."
+  },
+  {
+   "id": "it-f1",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6} (?:[A-ZÀÈÉ][\\w’']*\\s+)+(?:Di|Il|La|Le|Lo|Per|Un|Una|Con|Del|Della|Dei|Che|E|Tuo|Tua|Al|Alla|Nel|Nella|In|Da)\\s+[A-ZÀÈÉ]",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Capitalise the first word and proper names only."
+  },
+  {
+   "id": "it-f6-echo",
+   "name": "first sentence repeats the heading",
+   "pattern": "\\bdi seguito (?:sono riportat[ei]|trovi|troverete|riportiamo|vengono (?:riportat|elencat)\\w+|(?:è|sono) elencat[ei])\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Go straight to the content.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "it-f6",
+   "name": "heading that fits any document",
+   "pattern": "^#{1,6} (?:\\d+[.)] )?(?:\\*\\*)?(?:panoramica|punti chiave|conclusioni?|vantaggi|benefici|introduzione|considerazioni finali|sfide e prospettive\\w*|in sintesi)(?:\\*\\*)?:?\\s*$",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name what the section says.",
+   "min_hits": 2
+  },
+  {
+   "id": "it-f5",
+   "name": "two-part titles in series",
+   "pattern": "^#{1,6} [^:\\n]{2,40}: (?:come|perché|il segreto|la guida|tutto quello|cosa|quando)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what the section contains; keep one such title at most.",
+   "min_hits": 3
+  },
+  {
+   "id": "it-f2",
+   "name": "unspaced dash between words",
+   "pattern": "(?<=[a-zàèéìòù])—(?=[a-zàèéìòù])",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Use commas, a colon or brackets, or put a space on each side."
+  },
+  {
+   "id": "it-f2-density",
+   "name": "many dashes",
+   "pattern": "(?<=[^\\s»”\\\".!?…]) [–—] ",
+   "flags": "im",
+   "severity": "weak",
+   "note": "One pair is fine; act on runs. List items, dialogue and sources after a quotation are not counted.",
+   "min_hits": 4,
+   "max_per_1000": 9.0
+  },
+  {
+   "id": "it-f3",
+   "name": "bold label on every bullet",
+   "pattern": "^\\s*(?:[-*•]|\\d+[.)])\\s+\\*\\*[^*\\n]{1,40}(?::\\*\\*|\\*\\*\\s*:)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fine in reference material; elsewhere write sentences.",
+   "min_hits": 3
+  },
+  {
+   "id": "it-f3-virtues",
+   "name": "bare virtue bullets",
+   "pattern": "^\\s*[-*•]\\s+(?:(?:prestazion|process|infrastruttur|interfacci|assistenz|esportazion|ricerc|sicurezz|gestion|support|integrazion|esperienz|qualit|efficienz)\\w*) \\w+(?: e \\w+)?\\s*$",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A sentence with a verb, and the figure if there is one.",
+   "min_hits": 3
+  },
+  {
+   "id": "it-f4",
+   "name": "emoji on bullets or headings",
+   "pattern": "^\\s*(?:[-*•]\\s+|#{1,6}\\s+)?[\\u2600-\\u27BF\\U0001F300-\\U0001FAFF]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fine in chats and social posts.",
+   "min_hits": 3
+  },
+  {
+   "id": "it-t1",
+   "name": "'qual'è', 'pò'",
+   "pattern": "\\bqual['’]\\s?(?:è|era)\\b|\\bpò\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Norm: qual è, un po'. Leave chat and quoted text."
+  },
+  {
+   "id": "it-t2",
+   "name": "wrong accent on -ché, né, -tré",
+   "pattern": "\\b(?:perchè|poichè|affinchè|benchè|finchè|nonchè|cosicchè|sicchè|purchè|anzichè|nè|ventitrè|trentatrè)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Acute accent, always, in edited text. A common slip in people's blogs too; leave chat and period texts."
+  },
+  {
+   "id": "it-t3",
+   "name": "E' for È",
+   "pattern": "\\bE['’](?=\\s)",
+   "flags": "",
+   "severity": "weak",
+   "note": "È in edited text. A keyboard habit that people have too; leave chat."
+  },
+  {
+   "id": "it-t4",
+   "name": "un' before a masculine noun",
+   "pattern": "\\bun['’](?:altro|uomo|anno|amico|esempio|errore|articolo|obiettivo|evento|ordine|aiuto|incontro|approccio|attimo|ufficio)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Masculine takes 'un' without apostrophe."
+  },
+  {
+   "id": "it-t5",
+   "name": "capitalised month or day",
+   "pattern": "(?<=[a-zàèéìòù0-9] )(?<!\\b25 )(?<!\\b2 )(?<!\\b1 )(?<!\\b[Pp]rimo )(?<!\\b[Uu]ndici )(?<!\\b1º )(?<!\\b1° )(?:Gennaio|Febbraio|Marzo|Aprile|Maggio|Giugno|Luglio|Agosto|Settembre|Ottobre|Novembre|Dicembre|Lunedì|Martedì|Mercoledì|Giovedì|Venerdì|Sabato|Domenica)\\b(?! [Ss]ant)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Lower case, except in names of holidays, streets and people."
+  },
+  {
+   "id": "it-t6",
+   "name": "English number format",
+   "pattern": "\\b\\d{1,3}(?:,\\d{3})+\\.\\d+\\b|\\b\\d{1,3}(?:,\\d{3}){2,}\\b|(?<![\\d.])\\d+\\.\\d{1,2} ?(?:%|€|euro\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Decimal comma, point for thousands. Swiss prices keep the point."
+  },
+  {
+   "id": "it-t7",
+   "name": "euro sign glued before the figure",
+   "pattern": "€\\d",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Usual in running text: 30 € or 30 euro; price lists may keep their style."
+  },
+  {
+   "id": "it-t8",
+   "name": "space before punctuation",
+   "pattern": "(?<=\\w) +[,;:.?!](?=\\s|$)(?! *\\.)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "No space before the mark, always; people slip here too. Ignore code and tables of contents."
+  },
+  {
+   "id": "it-t9",
+   "name": "spaces inside caporali",
+   "pattern": "«\\s|\\s»",
+   "flags": "im",
+   "severity": "weak",
+   "note": "No inner spaces in Italian."
+  },
+  {
+   "id": "it-t10",
+   "name": "English plural on a loanword",
+   "pattern": "\\b(?:i|gli|dei|degli|ai|le|delle) (?:computers|files|leaders|films|managers|sports|bars|clients|servers|smartphones|websites|influencers)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Loanwords do not take -s: i computer, i file."
+  },
+  {
+   "id": "it-t11",
+   "name": "capital after a colon",
+   "pattern": "(?<=[a-zàèéìòù]): (?:Il|Lo|La|Gli|Le|Un|Una|Questo|Questa|Quando|Se|Per|Con|Non)\\b(?=\\s)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Lower case after a colon, except in direct speech and list labels.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  }
+ ]
+}

@@ -1,0 +1,854 @@
+{
+ "lang": "tr",
+ "turkic_lower": true,
+ "frozen": {
+  "negation": [
+   "değil",
+   "değildir",
+   "değiller",
+   "yok",
+   "yoktur",
+   "asla",
+   "hiç",
+   "hiçbir",
+   "olmayan",
+   "olmadan",
+   "olmaz"
+  ],
+  "hedges": [
+   "belki",
+   "muhtemelen",
+   "genellikle",
+   "genelde",
+   "çoğunlukla",
+   "çoğu",
+   "yaklaşık",
+   "tahminen",
+   "sanırım",
+   "galiba",
+   "olabilir",
+   "bazı",
+   "kısmen",
+   "iddiaya göre",
+   "olası",
+   "büyük olasılıkla",
+   "çoğu zaman",
+   "görece",
+   "başlıca",
+   "yaygın",
+   "tipik",
+   "mümkün",
+   "görünüyor"
+  ],
+  "limits": [
+   "en az",
+   "en fazla",
+   "en çok",
+   "en geç",
+   "sadece",
+   "yalnızca",
+   "hariç",
+   "sürece",
+   "şartıyla",
+   "koşuluyla",
+   "aksi takdirde",
+   "aksi hâlde",
+   "başına",
+   "en erken",
+   "ilk kez"
+  ]
+ },
+ "rules": [
+  {
+   "id": "tr-r01",
+   "name": "'not only X but also Y'",
+   "pattern": "\\b(?:sadece|yalnızca|yalnız)\\b[^.!?\\n]{1,80}\\bdeğil[,;]?\\s+(?:aynı zamanda|ayrıca)\\b|\\b(?:kalmaz|kalmıyor|kalmadı|kalmayacak)[,;]?\\s+(?:aynı zamanda|ayrıca)\\b|\\b(?:olmakla|etmekle|sunmakla|sağlamakla) kalmayıp\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "R1. State both facts with 'hem ... hem' or keep the one that matters. Fine when it corrects a belief the reader really holds."
+  },
+  {
+   "id": "tr-v01",
+   "name": "importance without content",
+   "pattern": "\\b(?:önemli|kritik|kilit|hayati|merkezi) (?:bir )?(?:rol (?:oyna(?!d)|üstlen(?!d))|öneme sahip)\\w*|\\b(?:kritik|hayati|büyük) (?:bir )?önem (?:taşı|arz)\\w*|\\b(?:vazgeçilmez|ayrılmaz) (?:bir )?parça(?:sı|mız|nız)\\w*",
+   "flags": "",
+   "severity": "strong",
+   "note": "V1. Say what the effect is, if the text gives it. One use with the reason beside it is normal in academic or official prose. A past event with a named actor (golde önemli rol oynadı) is not matched."
+  },
+  {
+   "id": "tr-v04",
+   "name": "'in today's fast-changing world' opener",
+   "pattern": "\\bgünümüz(?:ün)?\\b[^.!?\\n]{0,40}\\bdünyasında\\b|\\bhızla (?:değişen|gelişen|dijitalleşen) (?:dünya|çağ)\\w*|\\bdijitalleşen (?:çağ|dünya)\\w*|\\bdijital çağda\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "V4. Cut the scenery and start with the subject."
+  },
+  {
+   "id": "tr-v04b",
+   "name": "paragraph opening with günümüzde",
+   "pattern": "^günümüzde\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "V4. Keep it when the text contrasts the present with the past; otherwise cut."
+  },
+  {
+   "id": "tr-v05",
+   "name": "idiom translated word for word",
+   "pattern": "\\baynı sayfada(?:y\\w+)?\\b(?! (?:yer|bulun|göster|kal))|\\bmasaya (?:değer|yenilik) getir\\w*|\\bderinlemesine dal\\w*|\\boyun değiştirici\\w*|\\boyunun kurallarını (?:yeniden |baştan )?(?:değiştir|yaz)\\w*|\\bkutunun dışında düşün\\w*",
+   "flags": "",
+   "severity": "strong",
+   "note": "V5. Use the Turkish expression: aynı fikirde, ayrıntılı incelemek, or say what changes."
+  },
+  {
+   "id": "tr-v05b",
+   "name": "günün sonunda in a figurative sense",
+   "pattern": "\\bgünün sonunda\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "V5. Use sonuçta. Fine when it means the literal end of a day."
+  },
+  {
+   "id": "tr-v03",
+   "name": "stock marketing metaphor",
+   "pattern": "\\bbir (?:üst|sonraki) seviyeye (?:taşı|çıkar)\\w*|\\byeni bir boyut kazan\\w*|\\bpotansiyelini(?:zi)? (?:açığa|ortaya) çıkar\\w*|\\b(?:kapı|kapılarını|kapıları) aral[aıi]\\w*|\\byeni ufuklar\\w*|\\bdönüşüm yolculuğ\\w*",
+   "flags": "",
+   "severity": "strong",
+   "note": "V3. Name the actual change or result."
+  },
+  {
+   "id": "tr-v02",
+   "name": "inflated adjectives piling up",
+   "pattern": "\\b(?:eşsiz|benzersiz|kusursuz|yenilikçi|kapsamlı|muazzam|bütüncül|olağanüstü(?! h[aâ]l)|son derece|çığır açan|devrim niteliğinde\\w*|sorunsuz bir deneyim)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "V2. Keep the one that carries a real degree; replace the rest with the concrete quality.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "tr-v06",
+   "name": "bureaucratic pointers repeating",
+   "pattern": "\\bbu (?:bağlamda|doğrultuda|çerçevede|kapsamda|minvalde)\\b|\\bsöz konusu\\b(?! ol)|\\bbahsi geçen\\b|\\w+[mt][ıiuü]ş olup\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "V6. Cut, or use bu or the noun. Normal in legal, official and academic text.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "tr-v07",
+   "name": "sunmak, sağlamak, gerçekleştirmek as all-purpose verbs",
+   "pattern": "\\b(?:sun(?:ar|uyor|uyoruz|makta\\w*|maktadır|an|arak)|sağl(?:ar|ıyor|amakta\\w*|ayan|ayarak)|gerçekleştir\\w+|olanak tanı\\w+|imk[aâ]n (?:sun|tanı|sağla)\\w+)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "V7. Put back the real verb. Fixed pairs such as hizmet sunmak and fayda sağlamak are fine.",
+   "min_hits": 3,
+   "max_per_1000": 10.0
+  },
+  {
+   "id": "tr-r03",
+   "name": "moral or slogan closer",
+   "pattern": "\\bişte (?:tam (?:da|olarak) )?(?:fark burada|asıl fark|bütün mesele)\\b|\\bişte [^.!?\\n]{1,50}\\b(?:gücü|sırrı|farkı|önemi) (?:tam (?:da|olarak) )?(?:bu|budur|burada\\w*)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "R3. Delete if it repeats the paragraph; keep a last line that adds a fact or a next step."
+  },
+  {
+   "id": "tr-r03b",
+   "name": "summary label opening a paragraph",
+   "pattern": "^(?:sonuç olarak|özetle|özetlemek gerekirse|son tahlilde)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R3. Cut the label. Normal at the end of a report or paper."
+  },
+  {
+   "id": "tr-r02",
+   "name": "question answered at once",
+   "pattern": "\\bpeki,? (?:bu )?(?:neden|nasıl|ya|ne)\\b[^?\\n]{0,60}\\?",
+   "flags": "",
+   "severity": "medium",
+   "note": "R2. Merge question and answer. One question the reader would ask is fine.",
+   "min_hits": 2
+  },
+  {
+   "id": "tr-r06",
+   "name": "connector opening sentence after sentence",
+   "pattern": "(?:^|(?<=[.!?] ))(?:ayrıca|bunun yanı sıra|bununla birlikte|öte yandan|dolayısıyla|üstelik|dahası|bunun yanında|buna ek olarak)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R6. Often da/de or nothing is enough. Keep the ones that mark a real turn.",
+   "min_hits": 3,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "tr-r08",
+   "name": "announcing colon",
+   "pattern": "\\b(?:gerçek|mesele|önemli olan|sorun|sonuç|cevap)\\w* (?:ise )?(?:çok )?(?:basit|net|açık|şu|şudur)\\s*:",
+   "flags": "",
+   "severity": "medium",
+   "note": "R8. Drop the announcement. Fine before a list, a quotation or a definition."
+  },
+  {
+   "id": "tr-r08b",
+   "name": "'it must be stressed that' run-up",
+   "pattern": "\\b(?:belirtmek|vurgulamak|söylemek|altını çizmek) (?:gerekir|gerek|lazım|isteriz) ki\\b|\\bşunu (?:da )?(?:belirtmek|vurgulamak|söylemek) (?:isteriz|isterim|gerekir)\\b|\\bbelirtmekte fayda var\\b|\\bunutulmamalıdır ki\\b|\\bunutmayın ki\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "R8. State the point itself."
+  },
+  {
+   "id": "tr-r10",
+   "name": "authority without a source",
+   "pattern": "\\buzmanlar (?:hemfikir|\\w+ konusunda hemfikir)\\w*|\\b(?:araştırmalar|çalışmalar|veriler)\\b[^.!?\\n]{0,60}\\b(?:açıkça|net (?:bir )?(?:biçimde|şekilde)) (?:gösteriyor|göstermekte\\w*|ortaya koy\\w+)",
+   "flags": "",
+   "severity": "medium",
+   "note": "R10. Keep the attribution, lower the tone, tell the user the source is missing. Fine when a citation follows."
+  },
+  {
+   "id": "tr-g01",
+   "name": "assistant residue",
+   "pattern": "\\bharika bir soru\\b|\\bumarım [^.!?\\n]{0,40}yardımcı ol(?:ur|muş\\w*|abil\\w+)\\b|^(?:elbette|tabii ki)[!,] (?:işte|size|hemen)\\b|^elbette!|\\bişte (?:düzeltilmiş |istediğiniz |güncellenmiş )?(?:metniniz|metin|yazınız)\\s*:|\\bbilgi kesim tarih\\w*|\\bbir yapay zek[aâ] (?:dil )?modeli olarak\\b|\\bbaşka bir (?:konuda|sorunuz) [^.!?\\n]{0,30}yardımcı",
+   "flags": "m",
+   "severity": "strong",
+   "note": "G1. Delete. A real support reply may open with Tabii."
+  },
+  {
+   "id": "tr-g05",
+   "name": "courtesy translated from English",
+   "pattern": "\\bçekinmeden (?:bize|bizimle|sor|iletişim|ulaş)\\w*|\\b(?:geçmekten|sormaktan|yazmaktan|ulaşmaktan) çekinmeyin\\b|\\b(?:e-posta|mesaj)\\w* sizi iyi (?:bul|gün)\\w*|\\bolmaktan mutluluk duya\\w+",
+   "flags": "",
+   "severity": "strong",
+   "note": "G5. Use a Turkish formula: Sorunuz olursa yazabilirsiniz."
+  },
+  {
+   "id": "tr-g04",
+   "name": "UI and marketing phrase copied from English",
+   "pattern": "\\b\\w+(?: ile|[yl][ae]) tanışın\\b|\\bbaşlamaya hazır mısın(?:ız)?\\b|\\bhiç olmadığı kadar\\b|\\bmutlu (?:pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar)l[ae]r\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "G4. Say what is new or what to do. Leave registered slogans."
+  },
+  {
+   "id": "tr-g06",
+   "name": "text announcing itself",
+   "pattern": "\\bbu (?:yazı|yazımız|makale|makalemiz|rehber|içerik|bölüm)(?:de|da)\\b[^.!?\\n]{0,120}\\b(?:ele alacağız|inceleyeceğiz|değineceğiz|bahsedeceğiz|göz atacağız|keşfedeceğiz|bulacaksınız)\\b|\\bgelin,? (?:birlikte|yakından|hep birlikte) (?:bak|incele|keşfed|göz at)\\w*",
+   "flags": "",
+   "severity": "strong",
+   "note": "G6. Start with the content. Normal in abstracts and long reports."
+  },
+  {
+   "id": "tr-f03",
+   "name": "template heading",
+   "pattern": "\\b(?:bilmeniz|bilinmesi) gereken her şey\\b|\\bkapsamlı (?:bir )?rehber\\w*|\\badım adım rehber\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "F3. Say what the section contains. Fine when the user marked it as a search phrase."
+  },
+  {
+   "id": "tr-f01",
+   "name": "em dash inside a sentence",
+   "pattern": "(?<=[^\\s—|])[ \\t]*—(?=[ \\t]*[^\\s|—])",
+   "flags": "",
+   "severity": "strong",
+   "note": "F1. Comma, colon, brackets or a new sentence. Turkish uses the long dash for dialogue at line start."
+  },
+  {
+   "id": "tr-f01b",
+   "name": "en dash used as an aside",
+   "pattern": "(?<=[^\\W\\d_]) – (?=[^\\W\\d_])",
+   "flags": "",
+   "severity": "weak",
+   "note": "F1. TDK sets asides off with commas or attached short hyphens. Fine in titles and routes.",
+   "min_hits": 2
+  },
+  {
+   "id": "tr-f02",
+   "name": "bold-label bullets",
+   "pattern": "^[ \\t]*(?:[-*+•]|\\d+[.)])[ \\t]+\\*\\*[^*\\n]{1,40}(?::\\*\\*|\\*\\*[ \\t]*:)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F2. Two or three facts read better as a sentence. Keep for specs, prices, steps and glossaries.",
+   "min_hits": 3
+  },
+  {
+   "id": "tr-f05",
+   "name": "emoji as decoration",
+   "pattern": "[🌀-🫿✨✅⭐⚡❤]",
+   "flags": "",
+   "severity": "medium",
+   "note": "F5. Keep in a personal or brand social voice.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "tr-s01",
+   "name": "relative clause with ki after the noun",
+   "pattern": "\\b(?!bir)([^\\W\\d_]{3,})\\w* [^.!?\\n]{0,30}\\bki,? bu \\1",
+   "flags": "",
+   "severity": "strong",
+   "note": "S1. Put the description before the noun with a participle."
+  },
+  {
+   "id": "tr-s03",
+   "name": "-mAktAdIr as the default present",
+   "pattern": "\\b\\w+m[ae]kt[ae](?:d[ıi]r(?:l[ae]r)?|y[ıi]z|y[ıi]m)?\\b(?! (?:zorlan|fayda|yarar|güçlük|geci))",
+   "flags": "",
+   "severity": "medium",
+   "note": "S3. Use -yor or the aorist in blog, shop and product copy, where even a few are too many. Leave it in legal text and published academic prose, which can reach this density by itself.",
+   "min_hits": 3,
+   "max_per_1000": 20.0
+  },
+  {
+   "id": "tr-s05",
+   "name": "nominalisation chain",
+   "pattern": "\\b\\w+m[ae]s[ıi]n[ıi]n (?:sağlanması|yapılması|gerçekleştirilmesi|tamamlanması)(?!nda)\\w*|\\b\\w+m[ae]s[ıi]n[ıi] gerçekleştir(?:mak|mek)\\w*|\\b\\w+(?:ılması|ilmesi|ulması|ülmesi|anması|enmesi) gerçekleştiril\\w+",
+   "flags": "",
+   "severity": "medium",
+   "note": "S5. Turn the noun back into a verb. Leave defined terms in statutes and contracts."
+  },
+  {
+   "id": "tr-s05b",
+   "name": "noun plus sağlamak repeating",
+   "pattern": "\\b\\w+m[ae]s[ıi]n[ıi] sağla(?:mak|r|yan|yarak|makta|yacak|yabil)\\w*|\\b\\w+(?:ılması|ilmesi|ulması|ülmesi|[ıiuüae]nm[ae]s[ıi]) sağlan\\w+",
+   "flags": "",
+   "severity": "weak",
+   "note": "S5. Use the verb itself: aktarılması sağlanır, aktarılır. Fine when somebody really makes another person do it.",
+   "min_hits": 2
+  },
+  {
+   "id": "tr-s06",
+   "name": "sahip olmak for 'have'",
+   "pattern": "\\b(?!zek[aâ]ya\\b)\\w+[ae] sahip(?:tir|iz|siniz)?\\b(?! çık)",
+   "flags": "",
+   "severity": "medium",
+   "note": "S6. Use var, -lI or a genitive. Fine for ownership, rights and shares.",
+   "min_hits": 2,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "tr-s07",
+   "name": "own team as passive agent",
+   "pattern": "\\btarafımız(?:ca|dan)\\b|\\b(?:ekibimiz|şirketimiz|firmamız|uzmanlarımız) tarafından\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "S7. Make the team the subject. Normal in official notices."
+  },
+  {
+   "id": "tr-s08",
+   "name": "bir şekilde used as an adverb ending",
+   "pattern": "\\b(?!(?:öyle|böyle|şöyle|başka|aynı|herhangi|nasıl|bu|ve|ama|sahip) )\\w{3,} bir (?:şekilde|biçimde)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "S8. The bare adjective is usually enough: hızlı, eksiksiz. Keep it if the adjective would attach to the wrong word.",
+   "min_hits": 2,
+   "max_per_1000": 3.5
+  },
+  {
+   "id": "tr-s15",
+   "name": "plural noun after a number or quantifier",
+   "pattern": "\\b(?:birçok|birkaç|hiçbir|pek çok|iki|üç|dört|beş|altı|yedi|sekiz|dokuz|on|yirmi|yüz) (?!dolar\\b|yıllar\\b|büyükler\\b|onlar\\b|bunlar\\b|şunlar\\b|cüceler\\b|şampiyonlar\\b)[^\\W\\d_]{2,}l[ae]r\\b|(?<![\\d.,'’%])\\d{2,3} (?!dolar\\b|yıllar\\b|şampiyonlar\\b)[^\\W\\d_]{3,}l[ae]r\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "S15. Singular after a number: 250 müşteri, birçok ürün. Leave fixed names (Yedi Cüceler)."
+  },
+  {
+   "id": "tr-s16",
+   "name": "'X is a solution that ...'",
+   "pattern": "\\b\\w+[ae]n (?:\\w+ ){0,2}bir (?:çözümdür|platformdur|yaklaşımdır|deneyimdir|hizmettir|çözüm sunar|çözüm sunuyor)(?!\\w)",
+   "flags": "",
+   "severity": "medium",
+   "note": "S16. Make the participle the main verb. Fine for a first-mention definition."
+  },
+  {
+   "id": "tr-s18",
+   "name": "'designed to' passive",
+   "pattern": "\\b(?:için|üzere|olarak|göre|şekilde) (?:özel olarak |özenle )?(?:tasarlanmış|geliştirilmiş)t[ıi]r\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Word list. Use uygun or the plain verb, unless the design process is the point.",
+   "min_hits": 2
+  },
+  {
+   "id": "tr-v04c",
+   "name": "'whether you are a beginner or a pro' opener",
+   "pattern": "\\bister [^.!?\\n]{3,60} ister(?:seniz)? [^.!?\\n]{3,60} (?:olun|olsanız da)\\b|^hayal edin\\s*[:.,;]|^hiç [^.!?\\n]{3,80} merak ettiniz mi\\s*\\?",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V4. Cut the run-up. Fine when the scenario is concrete and the text uses it later."
+  },
+  {
+   "id": "tr-v05c",
+   "name": "office or sales phrase copied from English",
+   "pattern": "\\baksiyon al(?:ın|ma|mak|ıyor|ıp|dık|abil)\\w*|\\bkazan[- ]kazan\\b|\\btek durak nokta\\w*|\\bkaldıraç olarak kullan\\w*|\\bmüşteri(?:yi|leri) kapat\\w*|\\bzamandan ve paradan tasarruf\\w*|\\bbüyük resm[ei] (?:gör|bak|odaklan)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "V5. Name the action: müşteriye yazın, satışı tamamlayın, zaman kazanın."
+  },
+  {
+   "id": "tr-v08",
+   "name": "'bears witness to' construction",
+   "pattern": "\\b\\w{3,}(?:n[ıiuü]n|[ıiuü]n) (?:(?:en|bir|büyük|somut|açık|güçlü|net|canlı|önemli) ){0,3}(?:kanıtıdır|göstergesidir|nişanesidir|kanıtı niteliğinde\\w*|göstergesi niteliğinde\\w*|yansımasıdır)(?!\\w)",
+   "flags": "",
+   "severity": "medium",
+   "note": "V8. Use gösterir, or stop at the fact. Fine when the evidence itself is the subject."
+  },
+  {
+   "id": "tr-v09",
+   "name": "empty emphasis words piling up",
+   "pattern": "\\b(?:(?:kelimenin )?tam anlamıyla|gerçek anlamda|gerçekten de|[aâ]deta|tam da|şüphesiz ki|hiç şüphesiz|kuşkusuz ki|kesinlikle|gerçek bir)\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "V9. Delete and reread; keep the one that marks a real degree or contrast.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "tr-v10",
+   "name": "corporate abstraction",
+   "pattern": "\\bbütüncül (?:bir )?(?:yaklaşım|bakış)\\w*|\\bsinerji\\w*|\\bparadigma (?:değişim|kayma)\\w*|\\buçtan uca (?:bir )?çözüm\\w*|\\bproaktif\\w*|\\bmüşteri odaklı\\b|\\bsüreç optimizasyon\\w*|\\bdeğer yarat(?:an|ma|mak|ıyor|ır)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "V10. Say what is done and for whom. Terms of economics and management studies stay.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "tr-v12",
+   "name": "brochure phrase for 'there is'",
+   "pattern": "\\b(?:yapıya|yapıtına|esere|eserine|güzelliğe|güzelliklere|türe|türüne|mekâna|mekana|zenginliğe|kültüre) ev sahipliği yap\\w*|\\b\\w+(?:n[ıiuü]n|[ıiuü]n) (?:tam )?kalbinde (?:yer al|konumlan)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "V12. Use var, or a plain locative. Fine for hosting an event."
+  },
+  {
+   "id": "tr-v13",
+   "name": "sweeping range",
+   "pattern": "\\b\\w+[dt][ae]n (?:\\w+ ){1,5}(?:kadar|uzanan) (?:çok )?(?:geniş (?:bir )?)?(?:yelpaze|çeşitlilik)\\w*|\\b(?:geniş|zengin) (?:bir )?yelpaze\\w*|(?<!\\w)a['’]dan z['’]ye\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "V3. Name the items. Fine when there is a real scale or route."
+  },
+  {
+   "id": "tr-v14",
+   "name": "hedge on top of a hedge",
+   "pattern": "\\bpotansiyel olarak [^.!?\\n]{0,60}[ae]bil(?:ir|ecektir|mektedir)\\w*|\\b\\w+[ae]bilme (?:ihtimali|olasılığı|potansiyeli) (?:bulun|var|mevcut|taşı|söz konusu)\\w*|\\b\\w+[ae]bileceği (?:muhtemel|olası)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "V14. Keep one hedge of the same strength. Never remove all of them."
+  },
+  {
+   "id": "tr-s08b",
+   "name": "olarak repeating",
+   "pattern": "\\b(?:şirket|ekip|kurum|firma|marka|genel|temel|aktif|etkin|düzenli|detaylı|manuel) olarak\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "S8. Often the bare adverb or a suffix is enough. Keep it for a real role.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "tr-v16",
+   "name": "insider framing",
+   "pattern": "\\b(?:kimsenin|kimselerin|çoğu (?:kişinin|insanın)|pek çok (?:kişinin|insanın)|birçok (?:kişinin|insanın)) (?:size |pek )?(?:bahsetmediği|söylemediği|anlatmadığı|konuşmadığı|bilmediği|gözden kaçırdığı|fark etmediği|göz ardı ettiği)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "V16. State the point. Fine when the text shows that others did miss it."
+  },
+  {
+   "id": "tr-s19",
+   "name": "finite question inside another sentence",
+   "pattern": "\\b(?:kim|kimler|ne|nasıl|nerede|neden) \\w{2,}(?:[dt][ıiuü]|yor)(?:, (?:kim|kimler|ne|nasıl|nerede|neden) \\w{2,}(?:[dt][ıiuü]|yor))* (?:gör|görün|öğren|öğrenin|takip et|takip edin|keşfet|keşfedin)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "S19. Kimin açtığını görün. Fine in relaxed speech and direct questions."
+  },
+  {
+   "id": "tr-s20",
+   "name": "main verb first, content after ki",
+   "pattern": "\\b(?:görüyoruz|görülüyor|görülmektedir|göstermektedir|gösteriyor|göstermiştir|belirtmektedir|anlaşılıyor|anlaşılmaktadır|koymaktadır|koyuyor|kanıtlamaktadır|kanıtlıyor) ki\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "S20. Put the content clause first: ... -DIğInI gösteriyor. Fine once in an argument or in speech."
+  },
+  {
+   "id": "tr-s21",
+   "name": "interpretive tail",
+   "pattern": "\\bbir kez daha (?:gözler önüne ser|ortaya koy|kanıtla|vurgula|göster|hatırlat)\\w*|\\b(?:önemi|önemini|gücünü|değerini|bağlılığını|kararlılığını|potansiyelini|ne kadar önemli olduğunu) (?:açıkça |net (?:bir )?(?:biçimde|şekilde) |de )?(?:gözler önüne ser|ortaya koy(?:uyor|makta|muş)|vurgul(?:uyor|amakta)|kanıtl(?:ıyor|amakta)|göster(?:iyor|mekte))\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "S21. Stop at the fact. Fine when the finding itself is about importance."
+  },
+  {
+   "id": "tr-s21b",
+   "name": "academic closing formula",
+   "pattern": "\\b(?:literatüre|alanyazına|alan yazına|alana) (?:\\w+ ){0,3}katkı (?:sun|sağla|yap)(?:makta|ma[ks]|acak|ar\\b|ıyor)\\w*|\\b(?:gelecek|gelecekteki|sonraki|ileriki) (?:\\w+ ){0,2}(?:çalışmalar|araştırmalar)(?:a|ın|ı)? (?:için )?(?:\\w+ ){0,3}(?:temel (?:oluştur|teşkil)|zemin (?:oluştur|hazırla)|ışık tut)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "S21. Name the finding or the data set the text gives. Fine with the contribution stated beside it."
+  },
+  {
+   "id": "tr-s23",
+   "name": "bir inside a set phrase",
+   "pattern": "\\b(?:büyük|önemli|ciddi|hızlı|belirgin|yüksek|güçlü) bir (?:artış|düşüş|gelişme|ivme|başarı) (?:göster|kaydet|kazan)\\w*",
+   "flags": "",
+   "severity": "weak",
+   "note": "S23. Belirgin artış göstermek needs no bir. Leave a bir that marks one particular event."
+  },
+  {
+   "id": "tr-g04c",
+   "name": "version number after its noun",
+   "pattern": "\\b(?:sürüm|versiyon|güncelleme|yama) v?(?!\\d{1,2}\\.\\d{1,2}\\.\\d{4})\\d+(?:\\.\\d+)+(?:['’][^\\W\\d_]+| (?:ile|sonrası|için|geldi|çıktı|yayın\\w*|artık)\\b)",
+   "flags": "",
+   "severity": "medium",
+   "note": "G4. 3.2 sürümüyle. Leave product names (Windows 11) and changelog headings."
+  },
+  {
+   "id": "tr-s04b",
+   "name": "shared -DIr repeated in a pair",
+   "pattern": "\\b(?!(?:yıl|ay|hafta|gün|saat|sene|asır)l[ae]rd[ıi]r\\b)(?!\\w+m[ae]kt[ae]d[ıi]r\\b)[^\\W\\d_]{3,}[dt][ıiuü]r ve (?!\\w+m[ae]kt[ae]d[ıi]r\\b)[^\\W\\d_]{3,}[dt][ıiuü]r\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "S4. In joined predicates the suffix goes on the last one only."
+  },
+  {
+   "id": "tr-r02b",
+   "name": "one-word question as a reveal",
+   "pattern": "\\b(?:sonuç|sonucu|cevap|cevabı|çözüm|çözümü|sırrı|püf noktası) m[ıiuü]\\s*\\?",
+   "flags": "",
+   "severity": "medium",
+   "note": "R2. Give the answer directly."
+  },
+  {
+   "id": "tr-r07",
+   "name": "arguing with nobody",
+   "pattern": "\\byanlış anlaşılmasın\\b|\\b(?:kimileri|bazıları) [^.!?\\n]{1,80}(?:diyebilir|düşünebilir|iddia edebilir|savunabilir)\\b|\\bşunu (?:söylemiyorum|demiyorum|iddia etmiyorum)\\b|\\bdiyenler (?:çıkacaktır|olacaktır|çıkabilir|olabilir)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "R7. State the point. Keep a real objection, and a stance the author holds."
+  },
+  {
+   "id": "tr-r09",
+   "name": "ready-made aphorism",
+   "pattern": "\\b\\w+(?:n[ıiuü]n|[ıiuü]n) (?:dilidir|para birimidir|sessiz ortağıdır)(?!\\w)|\\byeni petrol(?:dür|ü)?\\b|\\b(?:meselenin|işin) özünde\\b|\\basıl soru (?:şu|şudur)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "R9. Say the plain claim. Real proverbs and the author's own line stay."
+  },
+  {
+   "id": "tr-r12",
+   "name": "slogan fragments in a row",
+   "pattern": "\\bne [^.,!?\\n]{1,30}\\. ne (?:de )?[^.,!?\\n]{1,30}\\.|\\bdaha (?:az |çok |fazla )?[^\\W\\d_]+(?: [^\\W\\d_]+)?\\. daha (?:az |çok |fazla )?[^\\W\\d_]+(?: [^\\W\\d_]+)?\\.|(?:\\b\\w+ yok\\. ){2,}\\w+",
+   "flags": "",
+   "severity": "medium",
+   "note": "R12. Make one sentence with a verb. Dialogue, complaints and a deliberate brand voice stay."
+  },
+  {
+   "id": "tr-r13",
+   "name": "stated moral",
+   "pattern": "\\b(?:buradan|bundan|bu hikâyeden|bu hikayeden|bu olaydan) (?:çıkarılacak|çıkarmamız gereken|çıkardığım|alınacak) (?:en önemli |asıl |tek )?ders\\w*|\\bbu (?:deneyim|süreç|yolculuk|olay) (?:bana|bize) [^.!?\\n]{0,60}(?:öğretti|hatırlattı|gösterdi)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "R13. End on the event. Fine in advice and teaching."
+  },
+  {
+   "id": "tr-r14",
+   "name": "despite-the-challenges formula",
+   "pattern": "\\b(?:tüm |bütün )?bu zorluklara (?:rağmen|karşın)\\b|\\bgelecekte (?:de )?(?:çok )?(?:daha da|daha fazla|daha büyük) [^.!?\\n]{0,30}(?:önem kazan|rol oyna|yaygınlaş|geliş)\\w*|\\bönümüzdeki (?:yıllarda|dönemde) (?:de )?(?:çok )?daha da [^.!?\\n]{0,30}(?:art|önem|yaygınlaş|geliş)\\w*|\\bumut verici bir gelecek\\b|\\bgeleceği parlak(?:tır)?(?= görün|\\.)",
+   "flags": "",
+   "severity": "medium",
+   "note": "R14. Keep the real problem and the real plan, drop the balance. Dated forecasts stay."
+  },
+  {
+   "id": "tr-r15",
+   "name": "telling the reader how to react",
+   "pattern": "\\bbunu bir (?:kez|kere) daha okuyun\\b|\\büzerinde düşünmeye değer\\b|\\bdurup (?:bir )?düşünün\\b|\\bbu (?:ayrım|fark|ayrıntı|detay|nokta) (?:çok |son derece |oldukça )?(?:önemli|kritik)(?:dir)?(?=[.!])",
+   "flags": "",
+   "severity": "medium",
+   "note": "R15. Give the reason instead of the grade, if the text has one."
+  },
+  {
+   "id": "tr-r08c",
+   "name": "announced count without content",
+   "pattern": "\\b(?:birkaç|bazı|birçok|çeşitli) (?:önemli |temel |kritik )?(?:faktör|unsur|etken|husus|nokta)(?:ler|lar)? (?:vardır|bulunmaktadır|mevcuttur|rol oynar|rol oynamaktadır|etkilidir)(?!\\w)|\\bgöz önünde bulundurulması gereken (?:birkaç|bazı|birçok)\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "R8. Start with the items. Fine when the number is useful."
+  },
+  {
+   "id": "tr-g08",
+   "name": "model talking about its own knowledge",
+   "pattern": "\\berişebildiğim (?:kaynak|bilgi|veri)\\w*|\\beğitim veriler(?:im|ime|imde|imin)\\b\\w*|\\bkamuya açık [^.!?\\n]{0,50}bilgi (?:bulunma|bulunmuyor|yer almı|mevcut değil)\\w*|\\bgerçek zamanlı (?:bilgiye|bilgilere|verilere) eriş(?:imim|emiyorum|emem)\\w*|\\bson güncellememe\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "G8. Delete the note about the model. Keep any guess with its hedge and tell the user it has no source."
+  },
+  {
+   "id": "tr-g09",
+   "name": "announced frankness",
+   "pattern": "\\b(?:açık|dürüst|net) (?:konuşalım|olalım|olmak gerekirse|konuşmak gerekirse|söylemek gerekirse)\\b|\\bitiraf ed(?:eyim|elim|elim ki)\\b|\\bişin (?:aslı|gerçeği|doğrusu) (?:şu|şudur)\\b|\\blafı (?:fazla )?uzatmadan\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "G9. Delete and reread. Keep it before a real disclosure or in the author's own voice."
+  },
+  {
+   "id": "tr-g01b",
+   "name": "praise for the reader or the question",
+   "pattern": "\\b(?:çok (?:güzel|iyi|yerinde|haklı)|mükemmel|gerçekten önemli) bir (?:soru|noktaya değin\\w*|tespit|gözlem)\\s*[!.]|\\b(?:kesinlikle|tamamen|çok) haklısınız\\b\\s*[!.,]",
+   "flags": "",
+   "severity": "medium",
+   "note": "G1. Start with the answer. One specific acknowledgement is right in a complaint reply."
+  },
+  {
+   "id": "tr-g12",
+   "name": "system message in place of plain words",
+   "pattern": "\\bişlem(?:iniz|leriniz)? (?:başarıyla|başarılı (?:bir )?(?:şekilde|biçimde)) (?:gerçekleş|tamamlan)\\w*|\\b\\w+m[ae] işlem(?:i|ini|inin) (?:gerçekleştir\\w*|yapılabil\\w*|yapabil\\w*)",
+   "flags": "",
+   "severity": "medium",
+   "note": "G12. Kaydedildi. Hesabı silebilirsiniz. Fine where the operation is the technical subject."
+  },
+  {
+   "id": "tr-g13",
+   "name": "label that points at nothing",
+   "pattern": "^[ \\t]*(?:[-*+•][ \\t]+|\\d+[.)][ \\t]+)?(?:sonra|önce) (?:izle|oku|dinle|hatırlat|bak|sor|gönderilenler|görüntülenenler)(?:yin|un|ın|in)?[ \\t]*$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "G12. On its own a label needs daha sonra or daha önce."
+  },
+  {
+   "id": "tr-g14",
+   "name": "generic invitation to comment",
+   "pattern": "\\b(?:siz|sizler) (?:bu konuda |bu konu hakkında )?ne düşünüyorsunuz\\s*\\?|\\byorumlarda (?:buluşalım|paylaşın|paylaşabilirsiniz|belirtin|bizimle paylaş\\w*)\\b|\\b(?:düşüncelerinizi|görüşlerinizi|deneyimlerinizi) (?:yorumlarda|yorumlara|aşağıda|bizimle paylaş)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "G14. Cut, or ask one specific question. Blog authors do write this, so follow the author."
+  },
+  {
+   "id": "tr-g04b",
+   "name": "announcement or service formula",
+   "pattern": "\\b(?:duyurmaktan|paylaşmaktan|açıklamaktan|sunmaktan|tanıtmaktan) (?:büyük )?(?:heyecan|mutluluk|gurur|onur|kıvanç) duy\\w+|\\bbir tık(?:lama)? uzağınızda\\b|\\b(?:her zaman )?sizin için buradayız\\b|\\bdaha fazlasını keşfe\\w*|\\bgeri bildiriminiz bizim için (?:çok )?(?:değerli|önemli)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "G4. Say what is new or what to do. One warm line in a personal announcement is fine."
+  },
+  {
+   "id": "tr-g17",
+   "name": "suffix on an unfilled placeholder",
+   "pattern": "\\[[^\\W\\d_][^\\]\\n]{1,40}\\]['’][^\\W\\d_]+",
+   "flags": "",
+   "severity": "strong",
+   "note": "G17. The suffix cannot agree with a name that is not there yet. Report the empty slot; move it to the end of the sentence if it has to stay."
+  },
+  {
+   "id": "tr-g15",
+   "name": "benefit with the cost denied",
+   "pattern": "\\b\\w+(?:d[ae]n|t[ae]n) (?:ödün|taviz) ver(?:meden|meksizin)\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "G4. It is a claim: keep it, say it plainly, or ask how it is achieved."
+  },
+  {
+   "id": "tr-f06",
+   "name": "first sentence repeats the heading",
+   "pattern": "^#{1,6}[ \\t]+([^\\W\\d_]{4,})[^\\n]*\\n+\\1\\w*,[^.\\n]{5,120}[dt][ıiuü]r\\.",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F6. Start with the first fact of the section. Fine for a definition the reader needs."
+  },
+  {
+   "id": "tr-f07",
+   "name": "bold scattered through prose",
+   "pattern": "(?<=[^\\s*|:]) \\*\\*[^*\\n]{2,60}\\*\\*(?!:)",
+   "flags": "",
+   "severity": "weak",
+   "note": "F7. Keep bold for the few words a reader must not miss, interface labels and warnings.",
+   "min_hits": 4,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "tr-t01",
+   "name": "comma before ve, veya, yahut",
+   "pattern": "(?<!\\d),[ \\t]+(?:ve|veya|yahut)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "TDK: no comma before or after these. The comma may be closing an aside."
+  },
+  {
+   "id": "tr-t02",
+   "name": "percent sign after the number",
+   "pattern": "(?<![\\d%])\\d+(?:[.,]\\d+)?[ \\t]?%(?![ \\t]?\\d)",
+   "flags": "",
+   "severity": "medium",
+   "note": "TDK: %25, no space. In prose yüzde 25 is also right."
+  },
+  {
+   "id": "tr-t03",
+   "name": "yüzde and % together",
+   "pattern": "\\byüzde[ \\t]+%[ \\t]?\\d|₺[ \\t]?\\d[\\d.,]*[ \\t]?(?:tl|lira)\\b|\\d[ \\t]?₺[ \\t]?(?:tl|lira)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Keep one of the two."
+  },
+  {
+   "id": "tr-t04",
+   "name": "decimal point in a percentage",
+   "pattern": "%[ \\t]?\\d+\\.\\d{1,2}\\b(?![.\\d])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Decimal comma: %12,5."
+  },
+  {
+   "id": "tr-t05",
+   "name": "thousands comma or a three-digit decimal",
+   "pattern": "(?<![\\d.,])[1-9]\\d{0,2}(?:,\\d{3})+(?![\\d,])",
+   "flags": "",
+   "severity": "weak",
+   "note": "TDK: 1.250.000. If 1,250 can be a decimal, ask instead of changing it."
+  },
+  {
+   "id": "tr-t06",
+   "name": "English date order",
+   "pattern": "\\b(?:ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık) \\d{1,2}, ?\\d{4}\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "29 Ekim 2025, day first, no comma."
+  },
+  {
+   "id": "tr-t07",
+   "name": "wrong locative or ablative after a digit",
+   "pattern": "(?:[1278]['’](?:da|t[ae])|[345]['’](?:d[ae]|ta)|[69]['’](?:de|t[ae]))n?(?:ki\\w*)?\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "The suffix follows the spoken number: 2023'te, 2016'da, 2018'de."
+  },
+  {
+   "id": "tr-t08",
+   "name": "wrong locative or ablative after a round ten",
+   "pattern": "(?:[139]0['’](?:de|t[ae])|[258]0['’](?:da|t[ae])|[46]0['’](?:d[ae]|te)|70['’](?:d[ae]|ta))n?(?:ki\\w*)?\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "The suffix follows the spoken number: 2020'de, 2010'da, %40'ta."
+  },
+  {
+   "id": "tr-t09",
+   "name": "suffix on a loanword follows spelling, not sound",
+   "pattern": "\\b(?:cache['’](?:ı|da|dan)|google['’](?:i|de|den)|github['’](?:i|de|den))\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "cache'i, Google'da, GitHub'da."
+  },
+  {
+   "id": "tr-t10",
+   "name": "apostrophe after a closing quote",
+   "pattern": "[”»]['’]\\w+",
+   "flags": "",
+   "severity": "weak",
+   "note": "TDK: “Huzur”u, no apostrophe."
+  },
+  {
+   "id": "tr-t11",
+   "name": "apostrophe on an institution name",
+   "pattern": "\\b(?:üniversitesi|bakanlığı|kurumu|meclisi|müdürlüğü|başkanlığı|belediyesi|derneği|vakfı)['’]n\\w+",
+   "flags": "",
+   "severity": "weak",
+   "note": "TDK: Ankara Üniversitesine. Most newspapers write the apostrophe, so follow house style and keep one form.",
+   "min_hits": 2
+  },
+  {
+   "id": "tr-t12",
+   "name": "apostrophe before a derivational suffix",
+   "pattern": "\\b[a-zçğıöşü]{4,}['’](?:l[ıiuü]|l[ıiuü]l[ae]r|l[ıiuü]k|ç[ae]|c[ae])\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "TDK: İstanbullu, Türkçe. Brand names in real use may keep it."
+  },
+  {
+   "id": "tr-t13",
+   "name": "misspelling",
+   "pattern": "\\b(?:birşey\\w*|herşey\\w*|hiçbirşey\\w*|hiç bir(?! (?:ara|an\\b))|bir çok(?:u|ları)?|bir kaç\\w*|pekçok|yada|yanlız\\w*|herkez\\w*|ard arda|yanısıra|demekki|\\d+\\.['’](?:nc|[ıiuü]nc)[ıiuü]\\w*)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "bir şey, her şey, hiçbir, birçok, birkaç, pek çok, ya da, yalnız, herkes, art arda, yanı sıra, 5'inci. Careful writers slip here too, and it is still an error: correct it in anyone's prose."
+  },
+  {
+   "id": "tr-t14",
+   "name": "common spelling that differs from the TDK dictionary",
+   "pattern": "\\b(?:işbirliğ\\w*|önyargı\\w*|önsöz\\w*|farket\\w+|farkeden\\w*|terket\\w+|terkeden\\w*|halbuki|veritaban\\w*)\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "TDK: iş birliği, ön yargı, ön söz, fark etmek, terk etmek, hâlbuki, veri tabanı. Change only if the text follows TDK; leave official names."
+  },
+  {
+   "id": "tr-t15",
+   "name": "question particle written together",
+   "pattern": "\\b\\w{2,}(?:yor|[ae]c[ae][kğ]|[ıiuü]r|[ae]r)m[ıiuü](?:s[ıiuü]n(?:[ıiuü]z)?|y[ıiuü]z)?[ \\t]*\\?|\\b(?:var|yok|olur|değil|öyle|hazır)m[ıiuü](?:s[ıiuü]n(?:[ıiuü]z)?|yd[ıiuü])?\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Separate: gelecek misiniz?, var mı?"
+  },
+  {
+   "id": "tr-t16",
+   "name": "Turkish typed without its letters",
+   "pattern": "\\b(?:icin|degil|cunku|cok|boyle|soyle|turkce|guzel|musteri|urun)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Restore ç, ğ, ı, ö, ş, ü in edited prose. Leave quoted chats, slugs and code.",
+   "min_hits": 2
+  },
+  {
+   "id": "tr-t17",
+   "name": "dotted and dotless i mixed up",
+   "pattern": "\\b(?:hızmet\\w*|ıletı[sş]ım\\w*|deneyım\\w*|bılgı\\w*|gırı[sş]|ıçın|ındırım\\w*|fıyat\\w*|[sş]ırket\\w*|sıparı[sş]\\w*|müşterı\\w*|teklıf\\w*|ıstanbul\\w*|izmır\\w*|türkıye\\w*)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Capital of i is İ: HİZMET, İLETİŞİM, BİLGİ, İSTANBUL."
+  },
+  {
+   "id": "tr-t18",
+   "name": "wrong suffix after a round hundred or thousand",
+   "pattern": "(?<![\\d.,:])(?:\\d*[1-9]00|[1-9]\\d{0,2}\\.\\d?[1-9]00|[1-9]\\d{0,2}\\.?000)['’](?:da|t[ae])n?(?:ki\\w*)?\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "The suffix follows the spoken number: 1500'den (yüz), 2000'de (bin)."
+  },
+  {
+   "id": "tr-t19",
+   "name": "wrong vowel in a suffix after a number",
+   "pattern": "(?<!\\d)\\d*(?:(?:[158]|(?<!\\d)0[158])['’][ıuü]|[34]['’][ıiu]|9['’][ıiü]|6['’][yns][iuü]|[27]['’][yns][ıuü]|[13]0['’][ıiü]|[469]0['’][iuü]|[78]0['’][ıuü]|[25]0['’][yns][ıuü])(?:n\\w*|ydı|ydi)?\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "The suffix follows the spoken number: %40'ı (kırk), 2024'ü (dört), 9'uncu (dokuz)."
+  },
+  {
+   "id": "tr-t20",
+   "name": "suffix on an English term follows spelling, not sound",
+   "pattern": "\\b(?:slack['’](?:d[ae]n?|ta)|json['’](?:i|in|de|den)|docker['’](?:i|in|de|den)|react['’](?:ı|ın|d[ae]n?|tan?)|chrome['’](?:yi|i|de|den)|queue['’](?:yı|yü|ya|da)|node\\.js['’](?:ı|ın|d[ae]n?|tan?)|youtube['’](?:de|den|yi)|whatsapp['’](?:d[ae]n?|ten?))\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Slack'te, JSON'ı, Docker'da, React'te, Chrome'u, queue'yu, YouTube'da, WhatsApp'tan."
+  },
+  {
+   "id": "tr-t21",
+   "name": "tilde for 'about'",
+   "pattern": "(?<![\\w/~.])~[ \\t]?%?\\d",
+   "flags": "",
+   "severity": "weak",
+   "note": "Write yaklaşık. Tables and technical notes may keep the sign."
+  },
+  {
+   "id": "tr-t22",
+   "name": "alternatives chained with slashes",
+   "pattern": "(?<![\\w/.:])[^\\W\\d_]{3,}/[^\\W\\d_]{3,}/[^\\W\\d_]{3,}\\b(?!/)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Kullanıcı, müşteri veya üye. Fine in forms, paths and tables."
+  },
+  {
+   "id": "tr-t23",
+   "name": "more misspellings",
+   "pattern": "\\b(?:kayıt e[dt]\\w*|red e[dt](?:mek|ti|il|iyor|er|en)\\w*|keşif et\\w*|halbu ki|çünki|içiçe|yanyana|başbaşa|birarada|hergün|heryer\\w*|herzaman|hiçkimse\\w*|şuan(?:da|ki)?)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "kaydetmek, reddetmek, keşfetmek, hâlbuki, çünkü, iç içe, yan yana, baş başa, bir arada, her gün, her yer, her zaman, hiç kimse, şu an."
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+# Come scegliere il software giusto per l'officina
+
+OfficinaPro è un programma per gestire gli appuntamenti delle officine meccaniche, dal singolo artigiano alla catena. Riunisce in un'unica schermata prenotazioni, magazzino e fatture. Il giorno prima dell'appuntamento manda un SMS al cliente, così le dimenticanze diminuiscono.
+
+La prova gratuita dura 30 giorni e non richiede la carta di credito. Poi il canone è di 39,90 € al mese per un massimo di 5 utenti. Il contratto si può disdire in qualsiasi momento, salvo il piano annuale. I dati restano su server italiani. L'importazione da altri programmi potrebbe richiedere fino a 48 ore.
+
+Secondo gli esperti, un'agenda digitale può ridurre le telefonate. Con meno interruzioni ti concentri sul lavoro e le giornate sono più ordinate.
+
+## La prima configurazione
+
+Il profilo si configura in tre passaggi: si crea l'account con email e password, si carica il listino da un file CSV e si impostano gli orari di ogni ponte di lavoro.
+
+Imposta gli orari prima di aprire le prenotazioni. Se vuoi, puoi invitare anche i collaboratori. L'assistenza, attiva dal lunedì al venerdì, risponde all'indirizzo aiuto@officinapro.example.
+
+La versione 4.2, uscita a marzo, ha cambiato la gestione dei ricambi: il programma avvisa quando un pezzo scende sotto la scorta minima, in modo da riordinarlo per tempo.
+
+# Il Forno Rosselli apre in via Mazzini
+
+Il Forno Rosselli fa il pane dal 1987, anche con segale, noci e miele. Il 14 aprile apre il secondo punto vendita, in via Mazzini 22.
+
+A convincere i titolari è stata la richiesta di pane senza glutine, non il prezzo o la posizione. Il parcheggio è un problema, ma il forno cresce e oggi vende 340 pagnotte al giorno.
+
+I titolari vogliono raddoppiare la produzione con la stessa qualità: il nuovo impianto cuoce 60 pagnotte per volta. Il vecchio forno potrebbe restare in uso il sabato.
+
+Se sei un cliente abituale, puoi ordinare anche per telefono, allo 055 010 0199. Scarica il listino, stampalo e portalo con te.
+
+Il pane buono si riconosce dal profumo.

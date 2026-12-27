@@ -1,0 +1,635 @@
+{
+ "lang": "ms",
+ "frozen": {
+  "negation": [
+   "tidak",
+   "tak",
+   "bukan",
+   "belum",
+   "jangan",
+   "tanpa",
+   "tiada"
+  ],
+  "hedges": [
+   "mungkin",
+   "barangkali",
+   "berkemungkinan",
+   "kemungkinan",
+   "dijangka",
+   "dianggarkan",
+   "dipercayai",
+   "didakwa",
+   "kira-kira",
+   "lebih kurang",
+   "sekitar",
+   "hampir",
+   "cenderung",
+   "nampaknya",
+   "biasanya",
+   "lazimnya"
+  ],
+  "limits": [
+   "maksimum",
+   "minimum",
+   "sekurang-kurangnya",
+   "selewat-lewatnya",
+   "tidak melebihi",
+   "lebih daripada",
+   "kurang daripada",
+   "hanya",
+   "sahaja",
+   "sebahagian",
+   "kebanyakan",
+   "kecuali",
+   "jika",
+   "kalau",
+   "sekiranya",
+   "apabila",
+   "selagi",
+   "tertakluk",
+   "mesti",
+   "wajib",
+   "hendaklah",
+   "dilarang"
+  ]
+ },
+ "rules": [
+  {
+   "id": "ms-vulgar",
+   "name": "word that is obscene in Malaysia",
+   "pattern": "\\b(?:butuh|membutuhkan|gampang|gampangan)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Indonesian for need / easy: use perlu, memerlukan, mudah (ms-02)."
+  },
+  {
+   "id": "ms-idn-core",
+   "name": "Indonesian vocabulary",
+   "pattern": "\\b(?:kantor|uang|gratis|nomor|bandara|kulkas|apotek|bioskop|sepeda|handuk|dokter|obat|pabrik|surel|tautan|kemarin|kebutuhan|ponsel|listrik|baterai|asuransi|formulir|konsumen|pasien|lowongan|liburan|diskon|kinerja|sertifikat|lemari|ranjang|celana|sendok|sprei|karcis|kaos|bohlam|bensin|trotoar)\\b|(?<!kain )\\bkapan\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Replace by meaning (ms-01). Leave names, quotes and text about Indonesia."
+  },
+  {
+   "id": "ms-idn-spell",
+   "name": "Indonesian spelling",
+   "pattern": "\\b(?:karena|bahwa|(?<!ikut )resmi|beda|berbeda|perbedaan|coba|mencoba|persen|miliar|triliun|akun|keuangan|jadwal|milyar|trilyun|sholat|metode|standar|otomatis|energi|(?:meng|di)?(?:ekspor|impor)|mengecek|resiko)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "kerana, bahawa, rasmi, beza, cuba, peratus, bilion, trilion (ms-03)."
+  },
+  {
+   "id": "ms-idn-itas",
+   "name": "-itas ending",
+   "pattern": "\\b(?:[Kk]ualitas|[Kk]uantitas|[Aa]ktivitas|[Ff]asilitas|universitas|komunitas|[Ii]dentitas|[Pp]rioritas|[Kk]apasitas|[Kk]reativitas|[Pp]roduktivitas|[Ss]tabilitas)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Malay uses -iti: kualiti, aktiviti (ms-03)."
+  },
+  {
+   "id": "ms-idn-months",
+   "name": "Indonesian month or day name",
+   "pattern": "\\b(?:\\d{1,2}|bulan|pada|sejak|hingga|sampai)\\s+(?:Maret|Juni|Juli|Agustus|Desember)\\b|\\b(?:[Hh]ari\\s+)?Senin\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Mac, Jun, Julai, Ogos, Disember, Isnin (ms-03)."
+  },
+  {
+   "id": "ms-idn-slang",
+   "name": "Indonesian colloquial word",
+   "pattern": "\\b(?:nggak|enggak|gak|banget|gimana|gue|deh|ngomong|ngerti|makasih|cowok|cewek|pacar|capek|mampir|udah|nongkrong|sih|nih|tuh)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Not Malaysian speech (ms-01). Leave in quoted dialogue."
+  },
+  {
+   "id": "ms-idn-digital",
+   "name": "Indonesian computing term",
+   "pattern": "\\b(?:(?:me|di)(?:ng)?)?(?:unduh|unggah)(?:an)?\\b|\\bsitus\\s+web\\b|\\bkata\\s+sandi\\b|\\bperangkat\\s+(?:lunak|keras)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "muat turun, muat naik, laman web, kata laluan (ms-01)."
+  },
+  {
+   "id": "ms-falsefriend",
+   "name": "false friend in its Indonesian sense",
+   "pattern": "\\bbisa\\s+(?:me|di|ber)\\w+|\\b(?:meng(?:adakan|hadiri|gelar)|menghadiri|untuk|undangan)\\s+rapat\\b|\\bkebijakan\\s+(?:pemerintah|kerajaan|privasi|baharu|syarikat|ekonomi)\\b|\\b(?:para|seorang|orang)\\s+karyawan\\b|\\blayar\\s+(?:ponsel|telefon|komputer|sentuh)\\b|\\bpejabat\\s+(?:pemerintah|tinggi)\\b|\\bjabatan\\s+(?:sebagai|presiden|direktur)\\b|\\bpara\\s+ahli\\s+(?:berpendapat|mengatakan|menyarankan|percaya)\\b|\\b(?:sangat|amat|terlalu|lebih)\\s+sulit\\b|\\bsulit\\s+untuk\\b|\\bpengacara\\s+(?:terdakwa|tertuduh|syarikat)\\b|\\bjaringan\\s+(?:internet|komputer|wi-?fi|telefon|[45]g)\\b|\\bsenang\\s+(?:bertemu|mendengar)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "The word exists in Malay with another meaning; read the sentence, then choose (ms-02)."
+  },
+  {
+   "id": "ms-anda-cap",
+   "name": "capital Anda inside a sentence",
+   "pattern": "(?<=[a-z,;] )Anda\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Malay writes anda in lower case (ms-04). Brand style may differ."
+  },
+  {
+   "id": "ms-number",
+   "name": "Indonesian number format",
+   "pattern": "\\bRM\\s?\\d{1,3}(?:\\.\\d{3})+(?:,\\d{2})?\\b|(?<![\\d.,])\\d+,\\d{1,2}\\s*(?:%|(?:peratus|juta|bilion)\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Point for decimals, comma for thousands: RM1,250.50 (ms-04)."
+  },
+  {
+   "id": "ms-rm-space",
+   "name": "space after RM",
+   "pattern": "\\bRM[ \\u00a0]+\\d",
+   "flags": "",
+   "severity": "weak",
+   "note": "Join it: RM50."
+  },
+  {
+   "id": "ms-dari",
+   "name": "dari in a comparison",
+   "pattern": "\\b(?:lebih|kurang)\\s+(?!jauh|dekat)\\w+\\s+dari\\b(?!\\s*pada)(?!\\s+(?:segi|sudut|aspek|pukul|hari|sini|sana))",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Formal Malay: lebih murah daripada (ms-05). Leave in casual text."
+  },
+  {
+   "id": "ms-adalah-front",
+   "name": "\"It is important to\" opener",
+   "pattern": "(?:^|[.!?]\\s+)adalah\\s+(?:sangat\\s+|amat\\s+)?(?:penting|perlu|mustahak|jelas|wajar)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Give the subject and verb: Anda perlu ... (ms-06)."
+  },
+  {
+   "id": "ms-ianya",
+   "name": "ianya",
+   "pattern": "\\bianya\\b(?!\\s+(?:adalah|merupakan|ialah)\\b)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Not standard, though many people write it: name the thing or use ia (ms-08). Leave it in speech."
+  },
+  {
+   "id": "ms-ia-adalah",
+   "name": "\"it is\" carried over (ianya adalah, ia adalah satu)",
+   "pattern": "\\bianya\\s+(?:adalah|merupakan|ialah)\\b|\\bia\\s+(?:adalah|merupakan|ialah)\\s+(?:satu|sebuah|suatu)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name the thing and give it a verb (ms-08). Plain ia merupakan is ordinary Malay."
+  },
+  {
+   "id": "ms-dimana",
+   "name": "di mana as a relative word, repeated",
+   "pattern": "(?:,|\\b(?:keadaan|situasi|proses|sistem|konsep|program|era))\\s+di\\s+mana\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "People write this too; look when it repeats. Use tempat, yang or a new sentence (ms-07). Fine in an embedded question.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "ms-dimana-joined",
+   "name": "dimana as one word",
+   "pattern": "\\bdimana\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Spelling: di mana is two words. A common human slip."
+  },
+  {
+   "id": "ms-yangmana",
+   "name": "yang mana as \"which\"",
+   "pattern": ",\\s+yang\\s+mana\\b|\\byang\\s+mana\\s+(?:ia|telah|akan|merupakan|adalah)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use yang or a new sentence (ms-07). Fine in a question of choice."
+  },
+  {
+   "id": "ms-calque",
+   "name": "English idiom word for word",
+   "pattern": "\\b(?:akan|telah)\\s+mengambil\\s+tempat\\b|\\bmengambil\\s+tempat\\s+(?:pada|di)\\b|\\bapabila\\s+(?:ia\\s+)?datang\\s+kepada\\b|\\bdi\\s+akhir\\s+hari\\s*,|\\bmembuka\\s+potensi\\b|\\bmenyelam\\s+lebih\\s+dalam\\b|\\bke\\s+tahap\\s+(?:yang\\s+)?seterusnya\\b|\\bpada\\s+(?:akhir|penghujung)\\s+hari\\s*,|\\bpengubah\\s+permainan\\b|\\bmerangkul\\s+perubahan\\b|\\bmembuat\\s+(?:satu\\s+)?perbezaan\\s+(?:yang\\s+)?(?:besar|nyata|ketara)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "berlangsung, bagi, akhirnya: restate the idea (ms-12). mengambil tempat may mean taking a seat."
+  },
+  {
+   "id": "ms-era",
+   "name": "era opener",
+   "pattern": "\\b(?:dalam|di|pada)\\s+(?:era|zaman)\\s+(?:(?:yang\\s+)?serba\\b|(?:globalisasi|digital|moden|teknologi)\\b(?=\\s+(?:yang|ini|kini|hari)|\\s*,))|\\bdalam\\s+dunia\\s+(?:yang\\s+)?(?:serba|semakin|kian|pantas)\\b|\\bseiring\\s+dengan\\s+(?:perkembangan|kemajuan)\\s+teknologi\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut it (ms-14). Fine when a real period is the topic."
+  },
+  {
+   "id": "ms-nafi",
+   "name": "\"it cannot be denied\", \"as we all know\"",
+   "pattern": "\\b(?:tidak\\s+dapat\\s+dinafikan|perlu\\s+(?:diingatkan|ditekankan|diketahui)\\s+bahawa|penting\\s+untuk\\s+(?:diingat|diingati|difahami|diketahui)\\s+bahawa|seperti\\s+(?:yang\\s+)?(?:kita\\s+)?sedia\\s+maklum)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Start with the statement (ms-20)."
+  },
+  {
+   "id": "ms-peranan",
+   "name": "\"plays an important role\"",
+   "pattern": "\\bmemainkan\\s+peranan\\s+(?:yang\\s+)?(?:(?:amat|sangat)\\s+)?(?:penting|utama|besar)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A cliche people use too, not an error: say what it does if the text says so (ms-17)."
+  },
+  {
+   "id": "ms-langkah",
+   "name": "motivational officialese",
+   "pattern": "\\b(?:mengorak\\s+langkah|melakar\\s+(?:kejayaan|sejarah)|tidak\\s+berbelah\\s+bah?agi|menzahirkan\\s+aspirasi|ke\\s+persada\\s+(?:dunia|antarabangsa))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the event (ms-17). Fine in a speech, sparingly."
+  },
+  {
+   "id": "ms-notonly",
+   "name": "staged contrast (bukan sekadar, bukan sahaja ... malah)",
+   "pattern": "\\bbukan\\s+(?:sekadar|hanya|sahaja|setakat)\\b[^.!?\\n]{1,140}\\b(?:tetapi|malah|malahan|bahkan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fine when both halves inform (ms-22). Look when it repeats.",
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "ms-tail",
+   "name": "empty tail after a comma",
+   "pattern": ",\\s+(?:sekali\\s+gus\\s+)?(?:mencerminkan|membuktikan|menggambarkan|menzahirkan|menonjolkan|mengetengahkan|menyerlahkan|menegaskan|memperkukuh(?:kan)?|menunjukkan|memastikan)\\s+(?:betapa\\s+)?(?:komitmen\\w*|kepentingan|dedikasi\\w*|pengalaman|keprihatinan\\w*|keupayaan\\w*|kelebihan\\w*|kedudukan\\w*)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut the tail (ms-23) unless it carries a fact."
+  },
+  {
+   "id": "ms-host",
+   "name": "tour-guide line",
+   "pattern": "\\b(?:mari|jom),?\\s+(?:kita\\s+)?(?:bincangkan|terokai|telusuri|selami|kupas|ketahui)\\b|\\btanpa\\s+(?:membuang\\s+masa|berlengah)\\s+lagi\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Start with the content (ms-24). Fine in scripts and a brand voice that talks this way."
+  },
+  {
+   "id": "ms-circular",
+   "name": "circular voice (bagi tujuan, pihak + actor)",
+   "pattern": "\\bbagi\\s+tujuan\\b|\\bpihak\\s+(?:kami|pelanggan|kita|anda|pengguna)\\b|\\b(?:ingin|sukacita)\\s+(?:di)?makluman?kan\\s+bahawa\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the actor, use untuk (ms-15). Correct in official letters.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "ms-telahdi",
+   "name": "telah di- on every verb",
+   "pattern": "\\btelah\\s+di[a-z]{4,}",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop telah where time is already clear (ms-09). Normal in reports.",
+   "min_hits": 4,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "ms-prestige",
+   "name": "prestige words piling up",
+   "pattern": "\\b(?:holistik|komprehensif|inovatif|transformatif|revolusioner|berimpak\\s+tinggi|ekosistem\\s+(?:perniagaan|digital|keusahawanan|usahawan|inovasi|teknologi|industri|kewangan|pendidikan|kreatif|syarikat|startup)|landskap|impak|efektif|efisien|memperkasa(?:kan)?|melonjakkan|lestari)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Each is fine alone or as a term; several together replace information (ms-21).",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "ms-twin",
+   "name": "loan and native word side by side",
+   "pattern": "\\befektif\\s+dan\\s+berkesan\\b|\\bberkesan\\s+dan\\s+efektif\\b|\\bcekap\\s+dan\\s+efisien\\b|\\bimpak\\s+dan\\s+kesan\\b|\\bkesan\\s+dan\\s+impak\\b|\\bholistik\\s+dan\\s+menyeluruh\\b|\\bkukuh\\s+dan\\s+(?:kuat|teguh|mantap)\\b|\\bmantap\\s+dan\\s+(?:teguh|kukuh)\\b|\\blengkap\\s+dan\\s+(?:menyeluruh|komprehensif)\\b|\\bkomprehensif\\s+dan\\s+(?:menyeluruh|lengkap)\\b|\\bmenyeluruh\\s+dan\\s+(?:holistik|komprehensif)\\b|\\befektif\\s+dan\\s+efisien\\b|\\befisien\\s+dan\\s+(?:efektif|cekap)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Keep one (ms-16)."
+  },
+  {
+   "id": "ms-connector",
+   "name": "sentences opening with a connector",
+   "pattern": "(?:^|[.!?]\\s+)(?:Selain itu|Di samping itu|Tambahan lagi|Tambahan pula|Seterusnya|Justeru|Oleh yang demikian|Sehubungan dengan itu),",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Normal one by one; join sentences when most paragraphs start like this (ms-25).",
+   "min_hits": 3,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "ms-anda-chain",
+   "name": "anda four times in one sentence",
+   "pattern": "\\banda\\b(?:[^.!?\\n]*?\\banda\\b){3,}",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say it once or twice at most (ms-26)."
+  },
+  {
+   "id": "ms-mampu",
+   "name": "mampu untuk",
+   "pattern": "\\b(?:mampu|berupaya|dapat|boleh)\\s+untuk\\s+(?:me|ber)\\w+",
+   "flags": "im",
+   "severity": "weak",
+   "note": "A bare verb is enough: mampu menyiapkan (ms-11)."
+  },
+  {
+   "id": "ms-tentang",
+   "name": "transitive verb + tentang",
+   "pattern": "\\b(?:membincangkan|menekankan|membahaskan)\\s+(?:tentang|mengenai)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "membincangkan isu, or berbincang tentang isu (ms-11)."
+  },
+  {
+   "id": "ms-double",
+   "name": "two conjunctions for one relation",
+   "pattern": "(?:^|[.!?]\\s+)(?:walaupun|meskipun|sungguhpun)\\b[^.!?\\n]{3,120},\\s*(?:tetapi|tapi)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop one in edited prose (ms-13). A common human slip."
+  },
+  {
+   "id": "ms-justeru",
+   "name": "justeru itu",
+   "pattern": "\\bjusteru\\s+itu\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "DBP advises against it: use oleh itu for \"therefore\"."
+  },
+  {
+   "id": "ms-allow",
+   "name": "\"allows you to\"",
+   "pattern": "\\bmembolehkan\\s+(?:anda|pengguna|kita|pelanggan)\\s+untuk\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Anda boleh, or membolehkan pengguna + verb (ms-27)."
+  },
+  {
+   "id": "ms-hope",
+   "name": "hopeful ending",
+   "pattern": "\\bmasa\\s+(?:depan|hadapan)\\s+(?:yang\\s+)?(?:lebih\\s+)?(?:cerah|gemilang)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "End on the last fact (ms-18). Expected in school essays."
+  },
+  {
+   "id": "ms-tuntas",
+   "name": "formula conclusion word",
+   "pattern": "(?:^|[.!?]\\s+)(?:tuntasnya|konklusinya|kesimpulannya)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Usually cut; the last paragraph can simply state its point (ms-18)."
+  },
+  {
+   "id": "ms-chat",
+   "name": "chat residue",
+   "pattern": "\\bsemoga\\s+(?:ini\\s+)?membantu\\b|\\bjangan\\s+(?:ragu-ragu|ragu|teragak-agak)\\s+untuk\\s+(?:bertanya|menghubungi)\\b|^\\s*(?:sudah\\s+)?tentu[!,]\\s+(?:berikut|ini)|\\b(?:soalan|pertanyaan)\\s+yang\\s+(?:sangat\\s+)?(?:bagus|baik|menarik)\\s*!|\\[(?:nama|masukkan|isikan)\\b[^\\]\\n]{0,40}\\]|\\b(?:beritahu|maklumkan\\s+kepada)\\s+saya\\s+(?:jika|sekiranya)\\s+anda\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Remove from an article (ms-28). Fine in real letters."
+  },
+  {
+   "id": "ms-label",
+   "name": "bold label opening a bullet",
+   "pattern": "^\\s*(?:[-*\\u2022]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,60}(?::\\*\\*|\\*\\*\\s*:)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Merge label and sentence, or write prose (ms-29).",
+   "min_hits": 3
+  },
+  {
+   "id": "ms-spaced-dash",
+   "name": "spaced dash inside a sentence",
+   "pattern": "(?<=[a-z,)])[ \\t]+(?:\\u2014|\\u2013|--)[ \\t]+(?=[a-z])",
+   "flags": "",
+   "severity": "medium",
+   "note": "DBP sets the dash without spaces; most sentences want a comma or full stop. Respect an author who uses it.",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "ms-compound",
+   "name": "fixed compound split as in Indonesian",
+   "pattern": "\\b(?:kerja\\s+sama|(?<!per)tanggung\\s+jawab|tanda\\s+tangan|warga\\s+negara|setia\\s+usaha|jawatan\\s+kuasa|kaki\\s+tangan|beri\\s+tahu)\\b|\\bsekaligus\\b|\\bterimakasih\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Malay joins kerjasama, tanggungjawab, tandatangan, warganegara; separates sekali gus, terima kasih."
+  },
+  {
+   "id": "ms-signif",
+   "name": "inflated significance",
+   "pattern": "\\btunggak\\s+utama\\b|\\bmenjadi\\s+(?:tonggak|nadi\\s+kepada)\\b|\\bmerupakan\\s+nadi\\s+kepada\\b|\\bbukti\\s+nyata\\b|\\bmenandakan\\s+(?:permulaan\\s+)?(?:babak|era|lembaran)\\b|\\bmembuka\\s+lembaran\\s+bah?a?ru\\b|\\bbabak\\s+bah?a?ru\\s+dalam\\b|\\bkeutamaan\\s+utama\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Give the plain fact (ms-39). Fine when the text argues the turning point."
+  },
+  {
+   "id": "ms-fame",
+   "name": "fame without evidence",
+   "pattern": "\\bterkenal\\s+(?:di\\s+)?seantero\\b|\\bpengiktirafan\\s+(?:yang\\s+)?(?:luas|meluas)\\b|\\bmenjadi\\s+sebutan\\s+ramai\\b|\\btidak\\s+perlu\\s+diperkenalkan\\s+lagi\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the award, review or source, or cut (ms-40)."
+  },
+  {
+   "id": "ms-brochure",
+   "name": "brochure adjective",
+   "pattern": "\\btersergam\\s+indah\\b|\\bmempesona(?:kan)?\\b|\\bmemukau\\b|\\b(?:permata|syurga)\\s+tersembunyi\\b|\\btiada\\s+(?:tandingan|tolok\\s+banding)(?:nya)?\\b|\\bmemanjakan\\s+(?:mata|deria)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Describe the thing or cut (ms-41). Fine in real advertising."
+  },
+  {
+   "id": "ms-merupakan",
+   "name": "adalah merupakan",
+   "pattern": "\\b(?:adalah|ialah)\\s+merupakan\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "One of the two is enough (ms-42)."
+  },
+  {
+   "id": "ms-sebagai",
+   "name": "dressed-up copula",
+   "pattern": "\\b(?:berperanan|bertindak|berfungsi)\\s+sebagai\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "ialah, menjadi or no verb (ms-42). Fine for a real function.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "ms-pelbagai",
+   "name": "pelbagai without a list",
+   "pattern": "\\bpelbagai\\s+(?:faedah|manfaat|kelebihan|aspek|bidang|inisiatif|peringkat|cabaran|faktor|peluang|sektor|usaha)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "List the items or cut the word (ms-43).",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "ms-virtue",
+   "name": "testimonial virtue",
+   "pattern": "\\b(?:usaha|komitmen|dedikasi|iltizam|semangat(?:\\s+juang)?)\\s+yang\\s+(?:gigih|tinggi|padu|kental|jitu)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what was done (ms-44). Fine in thanks and references."
+  },
+  {
+   "id": "ms-intens",
+   "name": "intensifiers piling up",
+   "pattern": "\\b(?:sangat|amat|sungguh|teramat|benar-benar)\\s+[a-z]{3,}",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Keep the one that matters (ms-45). Normal in speech and reviews.",
+   "min_hits": 4,
+   "max_per_1000": 9.0
+  },
+  {
+   "id": "ms-hedge",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:mungkin|barangkali|agaknya)\\s+(?:sahaja\\s+)?(?:boleh\\s+jadi|berkemungkinan|berpotensi|agaknya)\\b|\\bboleh\\s+jadi\\s+(?:mungkin|berkemungkinan|berpotensi)\\b|\\bberkemungkinan\\s+(?:mungkin|boleh\\s+jadi|berpotensi)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "One marker of doubt is enough; keep one (ms-46)."
+  },
+  {
+   "id": "ms-general",
+   "name": "generalising opener",
+   "pattern": "(?:^|[.!?]\\s+)(?:secara\\s+(?:amnya|umumnya|keseluruhannya|dasarnya|asasnya)|pada\\s+(?:umumnya|dasarnya|asasnya|hakikatnya)|hakikatnya)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Cut before a plain fact; keep where it limits the claim (ms-47).",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "ms-bizeng",
+   "name": "English business verb in Malay",
+   "pattern": "\\b(?:meng-?|di-?)?(?:leverage|streamline|empower|synergi[sz]e|unlock)(?:-?kan)?\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "menggunakan, memudahkan, membantu (ms-48). Leave in casual code-switching."
+  },
+  {
+   "id": "ms-halini",
+   "name": "Hal ini as the joint",
+   "pattern": "(?:^|[.!?]\\s+)(?:hal|perkara)\\s+(?:ini|itu|sedemikian)\\s+(?:\\w+\\s+)?(?:kerana|menyebabkan|menjadikan|membuatkan|membolehkan|menunjukkan|membuktikan)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Join with kerana, sehingga, akibatnya (ms-36).",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "ms-oleh",
+   "name": "oleh + pronoun",
+   "pattern": "\\bdi[a-z]{4,}\\s+oleh\\s+(?:saya|kami|kita|anda|aku|awak)\\b(?!\\s+(?:sendiri|semua))",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Pronoun before the bare verb: boleh anda pasang (ms-35)."
+  },
+  {
+   "id": "ms-topic",
+   "name": "sentence that only names the topic",
+   "pattern": "(?:^|[.!?]\\s+)terdapat\\s+(?:beberapa|pelbagai|banyak)\\s+(?:faktor|perkara|aspek|cabaran|kelebihan|masalah)\\b[^.!?\\n]{0,60}[.!]",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Delete it or merge with the first real sentence (ms-52)."
+  },
+  {
+   "id": "ms-challenge",
+   "name": "challenges formula",
+   "pattern": "\\b(?:walaupun|meskipun|sungguhpun|di\\s+sebalik)\\s+(?:(?:berdepan|berhadapan|menghadapi|menempuh|terdapat)\\s+)?(?:dengan\\s+)?(?:pelbagai|segala|semua)\\s+cabaran\\b|\\bcabaran\\s+dan\\s+(?:prospek|hala\\s+tuju|masa\\s+(?:depan|hadapan))\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "State the limitation and the result plainly (ms-53)."
+  },
+  {
+   "id": "ms-closer",
+   "name": "stock maxim",
+   "pattern": "\\bperubahan\\s+kecil,\\s+(?:kesan|impak)\\s+besar\\b|\\b(?:ialah|adalah)\\s+(?:mata\\s+wang|minyak)\\s+bah?a?ru\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete the maxim (ms-54)."
+  },
+  {
+   "id": "ms-fragments",
+   "name": "run of tanpa / tiada fragments",
+   "pattern": "(?:(?:^|(?<=[.!?])\\s+)(?:tanpa|tiada)\\s+[^.!?\\n]{2,30}[.!]){2,}",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Make it one sentence (ms-55). Fine in an advertisement."
+  },
+  {
+   "id": "ms-candour",
+   "name": "insider framing or performed candour",
+   "pattern": "\\brahsia\\s+(?:yang\\s+)?(?:jarang|tidak\\s+ramai)\\b|\\b(?:perkara\\s+)?yang\\s+jarang\\s+(?:dibincangkan|diperkatakan)\\b|(?:^|[.!?]\\s+)(?:sejujurnya|jujurnya)\\s*[,?]|\\bbukan\\s+(?:lagi\\s+)?rahsia\\s+(?:lagi\\s+)?bahawa\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Start with the fact (ms-56). Fine before a real disclosure."
+  },
+  {
+   "id": "ms-nocost",
+   "name": "benefit with the cost denied",
+   "pattern": "\\btanpa\\s+(?:perlu\\s+)?(?:mengorbankan|menjejaskan|berkompromi\\s+(?:dengan|terhadap))\\s+(?:kualiti|keselamatan|prestasi|keselesaan|mutu|gaya)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Keep the claim, say it plainly or ask how (ms-57)."
+  },
+  {
+   "id": "ms-guest",
+   "name": "product introduced like a guest star",
+   "pattern": "\\bdi\\s+sinilah\\s+[\\w-]+(?:\\s+[\\w-]+)?\\s+(?:hadir|muncul|memainkan\\s+peranan)\\b|(?:^|[.!?]\\s+)perkenalkan\\s*[,:]|\\bdengan\\s+(?:penuh\\s+)?bangga(?:nya)?,?\\s+(?:kami\\s+)?(?:memperkenalkan|mempersembahkan)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Say what the thing is (ms-58)."
+  },
+  {
+   "id": "ms-engage",
+   "name": "generic call at the end",
+   "pattern": "\\bapa\\s+(?:pendapat|pandangan)\\s+anda\\s*\\?|\\bkongsi(?:kan)?\\b[^.!?\\n]{0,40}\\bruang(?:an)?\\s+komen\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut unless the author wants a specific answer (ms-60)."
+  },
+  {
+   "id": "ms-gap",
+   "name": "chatbot knowledge disclaimer",
+   "pattern": "\\bsebagai\\s+(?:sebuah\\s+)?(?:model\\s+bahasa|pembantu\\s+AI)\\b|\\b(?:setakat|sehingga)\\s+(?:kemas\\s*kini|pengetahuan)\\s+(?:terakhir\\s+)?saya\\b|\\bberdasarkan\\s+maklumat\\s+yang\\s+tersedia\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut it and tell the author to check the date or source (ms-61)."
+  },
+  {
+   "id": "ms-whether",
+   "name": "\"whether you are\"",
+   "pattern": "\\bsama\\s+ada\\s+anda\\s+(?:ialah\\s+|merupakan\\s+|adalah\\s+)?(?:seorang|pemula|usahawan|pelajar|profesional)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Name the readers once or cut (ms-27)."
+  },
+  {
+   "id": "ms-stub",
+   "name": "stub question or announcement",
+   "pattern": "(?:^|[.!?]\\s+)(?:jawapannya\\s+(?:mudah|ringkas)\\s*[.:!]|(?:hasilnya|kuncinya|rahsianya)\\s*\\?|itulah\\s+(?:kuncinya|rahsianya)\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Go straight to the content (ms-24)."
+  },
+  {
+   "id": "ms-pakar",
+   "name": "nameless authority",
+   "pattern": "\\b(?:(?:para|ramai|banyak)\\s+(?:pakar|penyelidik|pengkaji|penganalisis)\\s+(?:\\w+\\s+)?(?:berpendapat|percaya|bersetuju|menyatakan)|(?:banyak|pelbagai)\\s+(?:kajian|penyelidikan)\\s+(?:telah\\s+)?(?:menunjukkan|membuktikan|mendapati)|(?:banyak|ramai|pelbagai)\\s+pihak\\s+(?:berpendapat|percaya|menganggap))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the source or ask the author; do not drop the attribution (ms-33)."
+  },
+  {
+   "id": "ms-emojilabel",
+   "name": "emoji plus bold label",
+   "pattern": "^\\s*(?:[-*]\\s+)?[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF\\u2B50]\\uFE0F?\\s*\\*\\*",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Write the point as a sentence (ms-29).",
+   "min_hits": 2
+  }
+ ]
+}

@@ -1,0 +1,506 @@
+{
+ "lang": "cs",
+ "frozen": {
+  "negation": [
+   "ne",
+   "není",
+   "nejsou",
+   "nemá",
+   "nemají",
+   "nemůže",
+   "nemohou",
+   "nesmí",
+   "nelze",
+   "nebude",
+   "nebudou",
+   "nebyl",
+   "nebyla",
+   "nebylo",
+   "nebyly",
+   "bez",
+   "nikdy",
+   "nikdo",
+   "nic",
+   "žádný",
+   "žádná",
+   "žádné",
+   "ani"
+  ],
+  "hedges": [
+   "možná",
+   "asi",
+   "pravděpodobně",
+   "zřejmě",
+   "prý",
+   "údajně",
+   "přibližně",
+   "zhruba",
+   "kolem",
+   "téměř",
+   "obvykle",
+   "někdy",
+   "podle",
+   "může",
+   "mohou"
+  ],
+  "limits": [
+   "nejvýše",
+   "nejvýš",
+   "nejméně",
+   "alespoň",
+   "aspoň",
+   "maximálně",
+   "minimálně",
+   "pouze",
+   "jen",
+   "kromě",
+   "pokud",
+   "výhradně"
+  ]
+ },
+ "rules": [
+  {
+   "id": "cs-r01",
+   "name": "quotation closed with the wrong mark",
+   "pattern": "„[^“”\"\\n]{1,200}(?:”|(?<![\\s(])\"|\"(?!\\w))",
+   "flags": "",
+   "severity": "strong",
+   "note": "Czech closes with “ (U+201C): „…“. Always wrong, but a common slip in people’s texts too."
+  },
+  {
+   "id": "cs-r02",
+   "name": "em dash",
+   "pattern": "—",
+   "flags": "",
+   "severity": "weak",
+   "note": "Allowed if used consistently; everyday Czech uses a spaced –."
+  },
+  {
+   "id": "cs-r03",
+   "name": "wrong conditional (\"aby jsme\")",
+   "pattern": "\\b(?:aby|kdyby|by)\\s+js(?:me|te|i|em)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Write abychom, bychom, abyste, kdybyste, abys, bych."
+  },
+  {
+   "id": "cs-r04",
+   "name": "case ending glued to a number",
+   "pattern": "\\b\\d+-?(?:ti|mi)(?!\\w)|\\b\\d+-?(?:ti|mi)-?(?=(?:procent|let|denn|metr|kilo|hodin|člen)\\w)|\\d\\s?%-?ní\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Write 5 (not 5ti), 12procentní or 12%, 20letý."
+  },
+  {
+   "id": "cs-r05",
+   "name": "spaced range between single numbers",
+   "pattern": "(?<![\\d.,:/–-])(?<!\\d )\\d{1,4} – \\d{1,4}(?![\\d.:/–-]| \\d)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Czech closes it: 23–26, 2024–2026. Spaces stay when a side has several words. Subtraction is not a range."
+  },
+  {
+   "id": "cs-r06",
+   "name": "heavy verb for je / má",
+   "pattern": "\\b(?:představuj[eí]|disponuj[eí]|vyznačuj[eí]\\s+se|poskytuj[eí]|slouží\\s+jako)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-01. Fine for amounts and for people presenting something; look at several together.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "cs-r07",
+   "name": "changing-world opener",
+   "pattern": "\\bv\\s+dnešní\\s+(?:[a-záčďéěíňóřšťúůýž]+\\s+){1,2}(?:době|éře)\\b|\\bv\\s+(?:dnešním\\s+)?digitální(?:m\\s+(?:věku|světě)|\\s+(?:éře|době))\\b|\\bve\\s+světě,\\s+který\\s+se\\s+(?:neustále|rychle)\\s+mění\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern cs-02. Start with the fact that follows."
+  },
+  {
+   "id": "cs-r08",
+   "name": "\"it is worth noting\"",
+   "pattern": "\\bje\\s+důležité\\s+(?:poznamenat|zmínit|zdůraznit|podotknout)\\b|\\bje\\s+(?:třeba|nutné)\\s+(?:zdůraznit|podotknout|poznamenat),?\\s+že\\b|\\bstojí\\s+za\\s+zmínku\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern cs-03. State the fact; keep it for one legal or safety condition."
+  },
+  {
+   "id": "cs-r09",
+   "name": "\"plays a key role\"",
+   "pattern": "\\b(?:hraj[eí]|sehráv(?:á|ají))\\s+(?:klíčovou|důležitou|zásadní|významnou|podstatnou|rozhodující)\\s+(?:roli|úlohu)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-04. Say what the thing does; fine for people in events."
+  },
+  {
+   "id": "cs-r10",
+   "name": "commenting tail",
+   "pattern": ",\\s+(?:čímž\\s+(?:potvr|zdůraz|přisp|podtrh|zajiš)|což\\s+(?:odráží|podtrhuje|zdůrazňuje|svědčí)|(?:reflektujíc|zdůrazňujíc|podtrhujíc|zajišťujíc|umožňujíc|nabízejíc))\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-11. Cut a comment; keep a real, stated consequence."
+  },
+  {
+   "id": "cs-r11",
+   "name": "English loan phrase",
+   "pattern": "\\bna\\s+(?:denní|týdenní|měsíční|každodenní)\\s+bázi\\b|\\badres(?:ovat|uje|ujeme|ují|oval\\w*)\\s+(?:\\w+\\s+)?(?:problém|výzv|potřeb|chyb)\\w*|\\bdělá\\s+(?:to\\s+)?smysl\\b|\\bna\\s+konci\\s+dne\\s+(?:jde|záleží|rozhoduje|platí)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern cs-17: denně, řešit, dává smysl."
+  },
+  {
+   "id": "cs-r12",
+   "name": "noun-heavy officialese (\"dochází k\")",
+   "pattern": "\\bdocház(?:í|elo|ejí)\\s+ke?\\s+(?:navýšení|zvýšení|zvyšování|snížení|snižování|zlepšení|zhoršení|změn\\w+|nárůstu|poklesu)\\b|\\b(?:za\\s+účelem|v\\s+rámci\\s+zajištění|je\\s+prováděn[aoy]?)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-12. Use the verb: ceny rostou. Expected in legal and technical text.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "cs-r13",
+   "name": "everyone address (\"ať už jste…\")",
+   "pattern": "\\bať\\s+už\\s+(?:jste|jsi|hledáte|potřebujete|plánujete)\\b[^.!?\\n]{1,120}\\bnebo\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-07. Say who it is for, or cut."
+  },
+  {
+   "id": "cs-r14",
+   "name": "candour preamble",
+   "pattern": "\\bbuďme\\s+upřímní\\b|\\břekněme\\s+si\\s+(?:to\\s+)?(?:na\\s+rovinu|otevřeně|upřímně)\\b|\\b(?:řekněme|je\\s+(?:třeba|potřeba|nutné))\\s+(?:si\\s+)?(?:to\\s+)?(?:říct\\s+|říci\\s+)?(?:to\\s+)?nahlas\\b|\\b(?:výhrada|upozornění|poznámka)\\s+(?:hned\\s+)?(?:na\\s+úvod|předem)\\s*:",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-09. Cut; may be a columnist’s own habit."
+  },
+  {
+   "id": "cs-r15",
+   "name": "chatbot opener",
+   "pattern": "^\\s*(?:Samozřejmě|Určitě|Skvělá otázka|Výborná otázka|Rád pomohu|Ráda pomohu)\\s*!",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern cs-21. Cut; leave it in dialogue."
+  },
+  {
+   "id": "cs-r16",
+   "name": "chatbot closer",
+   "pattern": "\\bdoufám,?\\s+že\\s+[^.!?\\n]{0,40}pom(?:oh|ůž)\\w*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern cs-21. Cut outside letters."
+  },
+  {
+   "id": "cs-r17",
+   "name": "\"neváhejte…\"",
+   "pattern": "\\bneváhej(?:te)?\\s+(?:mě|nás|se|a)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "An old letter cliché. Shorten: Napište nám na…"
+  },
+  {
+   "id": "cs-r18",
+   "name": "capitalised month in a date",
+   "pattern": "\\b\\d{1,2}\\. (?:Led(?:en|na)|Únor[a]?|Březen|Března|Duben|Dubna|Květen|Května|Červen(?:ec)?|Června|Července|Srpen|Srpna|Září|Říjen|Října|Listopadu?|Prosinec|Prosince)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Months are lower case; street names keep the capital."
+  },
+  {
+   "id": "cs-r19",
+   "name": "date without spaces",
+   "pattern": "(?<![\\d.])[1-9]\\.[1-9]\\.\\s?(?:19|20)\\d\\d\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Write 6. 7. 2026 or the two-digit 06.07.2026 of business letters."
+  },
+  {
+   "id": "cs-r20",
+   "name": "\"váš\" in every sentence",
+   "pattern": "\\bvaš(?:e|i|eho|emu|em|ich|im|imi|ím|ím)\\b|\\bváš\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-13. Drop it or use „si“.",
+   "min_hits": 3,
+   "max_per_1000": 10
+  },
+  {
+   "id": "cs-r21",
+   "name": "English comma after an opening adverbial",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Navíc|Kromě toho|Přesto|Díky tomu|V důsledku toho|V současnosti|Na závěr|Závěrem|Nakonec|Mezitím|Zároveň|Proto|V posledních letech|V roce \\d{4}),(?!\\s+(?:že|aby|aniž|ať|byť|a|i|jak|jako|co|kdo|kde|když|kter\\w+|protože|pokud|ač\\w*|neboť)\\b)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern cs-23. Czech writes no comma here: „Kromě toho nabízíme…“."
+  },
+  {
+   "id": "cs-r22",
+   "name": "\"prosím\" before instructions, dense",
+   "pattern": "(?:^|(?<=[.!?]\\s))Prosím,?\\s|\\bomlouváme\\s+se\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Pattern cs-20. Keep one where you really ask a favour.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "cs-r23",
+   "name": "empty ending",
+   "pattern": "\\bzávěrem\\s+(?:lze|je\\s+možné|můžeme)\\s+(?:říci|říct|konstatovat|shrnout)\\b|\\bbudoucnost\\s+ukáže\\s*[.!…]|\\bkrok(?:em)?\\s+správným\\s+směrem\\b|\\bcelkově\\s+(?:vzato\\s+)?(?:lze|se\\s+dá)\\s+(?:říci|říct|konstatovat|shrnout)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern cs-10. End on the last fact; academic summaries may keep „závěrem lze říci“."
+  },
+  {
+   "id": "cs-r24",
+   "name": "stock marketing phrase",
+   "pattern": "\\bposu\\w+\\s+(?:[^\\s.!?]+\\s+){0,5}na\\s+(?:vyšší|novou|další)\\s+úroveň\\b|\\bodem(?:knout|kněte|kne|yká)\\s+(?:\\w+\\s+){0,2}potenciál\\w*|\\bneustále\\s+se\\s+vyvíjející\\w*|\\bbezproblémov\\w+\\s+zážit\\w+|\\bodhalte\\s+(?:tajemství|kouzlo)\\b|\\bkaždý\\s+si\\s+přijde\\s+na\\s+své\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say what the thing does."
+  },
+  {
+   "id": "cs-r25",
+   "name": "\"projekt se jedná o\"",
+   "pattern": "\\b(?:projekt|aplikace|služba|produkt|výrobek|článek)\\s+se\\s+jedná\\s+o\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Grammar error: „jedná se o“ takes no subject. Write „projekt je…“."
+  },
+  {
+   "id": "cs-r26",
+   "name": "inflated importance",
+   "pattern": "\\b(?:důležit|významn|klíčov|zásadn)\\w*\\s+(?:milník|mezník)\\w*|\\bpřelomov\\w+\\s+(?:okamžik|moment)\\w*|\\bnov(?:ou|á)\\s+kapitol[au]\\s+(?:v|naš|pro|své|jeho|její)\\w*|\\b(?:svědčí\\s+o|odráží|podtrhuje)\\s+(?:\\w+\\s+){0,2}(?:závaz\\w+|oddanost\\w*|odhodlání|širší\\s+trend\\w*)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-24. Say what changed; keep a reason the text gives."
+  },
+  {
+   "id": "cs-r27",
+   "name": "point graded by its author",
+   "pattern": "\\ba\\s+(?:právě\\s+)?(?:na\\s+tom(?:to)?(?:\\s+rozdílu)?\\s+záleží|ten(?:to)?\\s+rozdíl\\s+je\\s+(?:důležitý|podstatný|zásadní))\\b|\\bje\\s+(?:to\\s+)?(?:dost|poměrně|celkem|relativně|docela)\\s+(?:jednoznačn|jasn|přesvědčiv|zdrcujíc)[éýáíě]?\\s*[.!]|\\bmluví\\s+sam[aoiy]?\\s+za\\s+(?:sebe|vše)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-25. Cut the grade or give the reason."
+  },
+  {
+   "id": "cs-r28",
+   "name": "postcard words",
+   "pattern": "\\b(?:dechberouc|úchvatn|pulzujíc|malebn|nezapomenuteln|okouzlujíc|fascinujíc)\\w+|\\bv\\s+sam(?:ém|otném)\\s+srdci\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-26. One is ordinary in travel and culture; look at several together.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "cs-r29",
+   "name": "nameless authority",
+   "pattern": "\\b(?:odborníci|experti|vědci)\\s+se\\s+shodují\\b|\\b(?:studie|výzkumy|průzkumy)\\s+(?:jasně\\s+|opakovaně\\s+)?(?:ukazují|prokazují|potvrzují|naznačují|dokazují)\\b|\\bvšeobecně\\s+(?:považován|uznáván)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-27. Fine when the source is named nearby; otherwise ask for it."
+  },
+  {
+   "id": "cs-r30",
+   "name": "despite-the-challenges formula",
+   "pattern": "\\b(?:navzdory|i\\s+přes|přes)\\s+(?:tě(?:mto|m)|tyto|všem|všechny|řadě|řadu|mnoha|mnohé)\\s+(?:výzv|překážk|obtíž|nesnáz)\\w+|\\bčelí\\s+(?:\\w+\\s+){0,2}výzv\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-29. Name the difficulty and the answer."
+  },
+  {
+   "id": "cs-r31",
+   "name": "text announces itself",
+   "pattern": "\\bv\\s+tomto\\s+(?:článku|příspěvku|průvodci|textu)\\s+(?:se\\s+|si\\s+|vám\\s+|vás\\s+)*(?:podíváme|ukážeme|prozkoumáme|představíme|poradíme|dozvíte|probereme|rozebereme|provedeme)|\\bpoj(?:ďme|ďte)\\s+(?:se\\s+|si\\s+)?(?:společně\\s+|blíže\\s+|teď\\s+)?(?:podívat|ponořit|prozkoumat|rozebrat|probrat)|\\bponoř(?:te|me|it)\\s+se\\s+do\\b|\\bbez\\s+dalších\\s+(?:okolků|řečí)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-30. Start with the content; a long text may need one such line."
+  },
+  {
+   "id": "cs-r32",
+   "name": "staged reveal",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:A\\s+)?(?:Výsledek|Háček|Důvod|Řešení|Závěr|Verdikt|Poučení|Ponaučení|Upřímně|výsledek|háček|důvod)\\?\\s|(?:^|(?<=[.!?…]\\s))(?:A\\s+)?[Tt]o\\s+nejlepší(?:\\s+na\\s+tom)?\\s*[?:]|\\bv\\s+jedné\\s+(?:konkrétní|podstatné)\\s+věci\\s*\\.",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Patterns cs-31, cs-54. Join the two sentences; fine in interviews and FAQs."
+  },
+  {
+   "id": "cs-r33",
+   "name": "announced depth",
+   "pattern": "\\bskutečn(?:á|ou)\\s+otázk[au]\\s+(?:zní|je|není)\\b|\\bje\\s+(?:nov(?:ou|á)|univerzální)\\s+(?:měnou|ropou|měna|ropa)\\b|\\bje\\s+měnou\\b|\\bv\\s+jádru\\s+(?:jde|je|všeho)\\b|\\bco\\s+je\\s+(?:opravdu|skutečně)\\s+důležité\\s*[,:]",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-32. State the claim underneath."
+  },
+  {
+   "id": "cs-r34",
+   "name": "argument with no one",
+   "pattern": "\\b(?:někdo|někteří|mnozí|skeptici|kritici)\\s+(?:by\\s+)?(?:mohl[i]?|může|mohou)\\s+(?:\\w+\\s+)?namít\\w+|\\bnechápejte\\s+mě\\s+(?:špatně|zle)\\b|\\bbylo\\s+by\\s+lákavé\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-33. Keep a real objection or option; cut a phantom."
+  },
+  {
+   "id": "cs-r35",
+   "name": "secret knowledge",
+   "pattern": "\\bco\\s+vám\\s+(?:\\w+\\s+){0,3}(?:nikdo\\s+ne(?:řekne|říká|prozradí)|neřeknou)|\\bvětšina\\s+lidí\\s+(?:netuší|přehlíží)\\b|\\bo\\s+čem\\s+se\\s+nemluví\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-34. State the fact."
+  },
+  {
+   "id": "cs-r36",
+   "name": "product makes an entrance",
+   "pattern": "\\bs\\s+(?:radostí|potěšením|hrdostí|nadšením)\\s+(?:vám\\s+)?(?:oznamujeme|představujeme)\\b|\\bjsme\\s+nadšeni,?\\s+že\\b|(?:^|(?<=[.!?…]\\s))seznamte\\s+se\\s+s\\b|\\bpřichází\\s+na\\s+scénu\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Pattern cs-35. Say what it is and does."
+  },
+  {
+   "id": "cs-r37",
+   "name": "benefit with no mechanism",
+   "pattern": "\\bbez\\s+kompromisů\\b|\\baniž\\s+by\\w*\\s+(?:\\w+\\s+){0,3}(?:kompromis\\w*|slevi[lt]\\w*)|\\b(?:slibn|světl|zářn|vzrušujíc)\\w+\\s+budoucnost\\w*|\\bbudoucnost\\s+(?:vypadá|se\\s+jeví)\\s+(?:slibně|světle|zářivě|růžově)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-36. Say how, or put the claim plainly."
+  },
+  {
+   "id": "cs-r38",
+   "name": "empty intensifiers, dense",
+   "pattern": "\\b(?:opravdu|skutečně|neuvěřitelně|nesmírně|nepochybně|bezesporu|nepopiratelně|naprosto)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-37. Keep one that confirms or contrasts.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "cs-r39",
+   "name": "\"tento\" for \"the\", dense",
+   "pattern": "\\b(?:tento|tato|toto|této|tohoto|tuto|tyto|těchto|těmto|tímto|touto)\\b(?!\\s+(?:týd|měsíc|rok|smlouv|zákon)\\w*)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern cs-41. Repeat the bare noun or use a pronoun.",
+   "min_hits": 4,
+   "max_per_1000": 16
+  },
+  {
+   "id": "cs-r40",
+   "name": "long prepositions, dense",
+   "pattern": "\\bv\\s+případě,\\s+že\\b|\\bz\\s+důvodu\\b|\\bvzhledem\\s+k\\s+tomu,?\\s+že\\b|\\bna\\s+základě\\b|\\bs\\s+ohledem\\s+na\\b|\\bv\\s+návaznosti\\s+na\\b|\\bpokud\\s+se\\s+jedná\\s+o\\b|\\bprostřednictvím\\b|\\bv\\s+rámci\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-42. When, because, by: když, protože, kvůli, přes.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "cs-r41",
+   "name": "detached opener",
+   "pattern": "(?:^|(?<=[.!?…]\\s))S\\s+více\\s+než\\s+\\d[^.!?,\\n]{2,50},\\s+(?!kter|kdy|kde|jenž|jež|což|ale)|(?:^|(?<=[.!?…]\\s))(?:Navržen|Vytvořen|Vyvinut|Určen)[ýáéo]\\s+(?:pro|k|speciálně)\\b[^.!?,\\n]{2,60},",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern cs-44. Make it a clause of its own."
+  },
+  {
+   "id": "cs-r42",
+   "name": "false friend \"eventuálně\"",
+   "pattern": "\\ba\\s+eventuálně\\s+(?:jsme|jsem|se\\s+(?:nám|mu|jí|jim|mi))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-45. „Eventuálně“ is \"possibly\"; for \"eventually\" write „nakonec“."
+  },
+  {
+   "id": "cs-r43",
+   "name": "English word with a Czech one at hand",
+   "pattern": "\\b(?:uploadn|uploadov|downloadn|downloadov|shareova)\\w+|\\b(?:tento|tímto|tomuto|jako)\\s+tool(?:u|em|y|ů|s)?\\b|\\bje\\s+to\\s+(?:challenge|issue|must-have)\\b|\\b(?:vysoce|vysoko)-(?:kvalitn|výkonn)\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-46. Nahrát, stáhnout, nástroj; leave the terms of the field."
+  },
+  {
+   "id": "cs-r44",
+   "name": "hedge pile",
+   "pattern": "\\bdalo\\s+by\\s+se\\s+(?:říci|říct|tvrdit),?\\s+že\\s+[^.!?\\n]{0,60}\\b(?:možná|snad|může|mohl\\w*|pravděpodobně)\\b|\\b(?:možná|snad|pravděpodobně)\\s+(?:by\\s+)?(?:mohl\\w*|může|mohou)\\s+(?:\\w+\\s+)?(?:potenciálně|možná|snad|eventuálně|do\\s+jisté\\s+míry)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-47. Keep one hedge of the same strength."
+  },
+  {
+   "id": "cs-r45",
+   "name": "connective openers, dense",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Navíc|Kromě toho|Dále|Mimo to|Zároveň|Rovněž|Současně|V neposlední řadě|Díky tomu|Nadto|Vedle toho|V důsledku toho)\\b(?!,\\s+že)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern cs-48. Let the order carry the logic.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "cs-r46",
+   "name": "answer postponed",
+   "pattern": "\\bexistuje\\s+(?:několik|mnoho|(?:celá\\s+)?řada|hned\\s+několik)\\s+(?:\\w+\\s+)?(?:způsobů|faktorů|důvodů|možností|aspektů)\\b|\\b(?:záleží|závisí)\\s+na\\s+(?:mnoha|několika|řadě)\\s+(?:\\w+\\s+)?(?:faktor|okolnost)\\w+|\\bneexistuje\\s+(?:univerzální|jednoznačná)\\s+(?:odpověď|řešení|recept|návod)|\\b(?:zvážit|vzít\\s+v\\s+úvahu)\\s+(?:několik|mnoho|řadu)\\s+(?:\\w+\\s+)?faktorů",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern cs-49. Give the answer or the list itself."
+  },
+  {
+   "id": "cs-r47",
+   "name": "call for reactions",
+   "pattern": "\\bco\\s+si\\s+(?:o\\s+tom\\s+)?(?:vy\\s+)?myslíte(?:\\s+vy)?\\s*\\?|\\b(?:napište|dejte)\\s+(?:mi\\s+|nám\\s+)?(?:to\\s+)?(?:vědět\\s+)?(?:dolů\\s+)?do\\s+komentář\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-54. Keep a specific question or a requested call."
+  },
+  {
+   "id": "cs-r48",
+   "name": "guess in place of a fact",
+   "pattern": "\\b(?:není|nejsou)\\s+veřejně\\s+(?:dostupn|znám)\\w+[^.!?\\n]{0,20},\\s+(?:pravděpodobně|zřejmě|lze|dá\\s+se)|\\bpravděpodobně\\s+(?:však\\s+)?vyrůstal\\w*|\\bchrání\\s+si\\s+(?:své\\s+)?soukromí\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-55. Say what is not known, cut the guess, tell the user."
+  },
+  {
+   "id": "cs-r49",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}\\s+(?:(?:Jak|Proč|Co|Kdy|Kde|Nejlepší|Výhody|Tipy|Rady|Průvodce|Závěrečné|Klíčové|Hlavní|Budoucnost)\\s+(?:[aikosuvz]\\s+|na\\s+|pro\\s+|do\\s+|se\\s+|si\\s+)?)[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+(?:\\s+(?:[aikosuvz]\\s+|na\\s+|pro\\s+|do\\s+)?[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+|:)+|^(?:Jak|Proč|Co|Nejlepší|Výhody|Tipy|Rady|Průvodce)\\s+(?:[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+[ :]+(?:[aikosuvz]\\s+)?){2,}[A-ZÁČĎÉĚÍŇÓŘŠŤÚŮÝŽ][a-záčďéěíňóřšťúůýž]+",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern cs-56. Sentence case; proper names keep the capital."
+  },
+  {
+   "id": "cs-r50",
+   "name": "unfilled template slot or chat offer",
+   "pattern": "\\[(?:Vaše|Tvoje|Název|Jméno|Vložte|Datum|Doplňte)[^\\]\\n]{0,40}\\]|\\b(?:zde|tady)\\s+je\\s+(?:upraven|přepracovan|vylepšen)\\w+\\s+(?:verze|text|znění)|\\bchcete,\\s+abych\\s+(?:text|to|ho|ji|vám|něco)\\b|\\bmáte\\s+(?:naprostou|úplnou)\\s+pravdu\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern cs-21. Fill the slot or ask; cut the offer outside a real conversation."
+  },
+  {
+   "id": "cs-r51",
+   "name": "English number, date or currency format",
+   "pattern": "\\b(?:ledna|února|března|dubna|května|června|července|srpna|září|října|listopadu|prosince)\\s+\\d{1,2},\\s+(?:19|20)\\d\\d|\\b\\d{1,3},\\d{3},\\d{3}\\b|(?<![\\d.])\\d+\\.\\d+\\s?%|[$€£]\\s?\\d",
+   "flags": "i",
+   "severity": "weak",
+   "note": "5 970, 0,7 %, 20 USD, 6. července 2026. Check the value before converting."
+  },
+  {
+   "id": "cs-r52",
+   "name": "\"což z něj činí\" (making it)",
+   "pattern": "\\bcož\\s+(?:z\\s+n(?:ěj|í|ich)|jej|ho|ji|je)\\s+(?:činí|dělá)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern cs-11. Rebuild with „a“, „takže“ or „proto“."
+  },
+  {
+   "id": "cs-r53",
+   "name": "emoji as a bullet",
+   "pattern": "^\\s*(?:[-*•]\\s*)?[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Pattern cs-58. Leave it where the channel uses emoji.",
+   "min_hits": 2
+  }
+ ]
+}

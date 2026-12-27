@@ -1,0 +1,33 @@
+# Die besten Tipps für digitale Terminplanung
+
+TerminFuchs unterstützt seit 2019 kleine Praxen und Werkstätten bei der Terminplanung. Die Anwendung lässt sich in bestehende Kalender einbinden.
+
+## Planung für Ihr Team
+
+Kunden rufen an, während die Werkstatt voll ist. Mit TerminFuchs können Sie Termine online vergeben, und es kommen weniger Anrufe. Ein eigenes Konto brauchen die Kunden dafür nicht. Erinnerungen per SMS senken Studien zufolge die Ausfälle vermutlich um bis zu 30 %.
+
+Der Kalender dient dem ganzen Team als Übersicht und hat eine Warteliste. Die Oberfläche ist einfach und trotzdem vielseitig.
+
+## Kosten und Einrichtung
+
+TerminFuchs kostet 19 € im Monat für höchstens fünf Personen. Die Laufzeit ist monatlich, sofern Sie nicht das Jahrespaket wählen. Die Einrichtung dauert rund 20 Minuten und läuft in der Einzelpraxis genauso ab wie in einer Werkstatt mit drei Standorten.
+
+Die Daten liegen auf Servern in Frankfurt. Zur KI-Strategie des Unternehmens gehört die automatische Lückenfüllung, die 2025 hinzukam: Sie senkt den Aufwand und steigert die Auslastung.
+
+Laden Sie die App herunter und testen Sie sie 14 Tage kostenlos.
+
+## Fazit
+
+TerminFuchs passt zu kleinen Betrieben. Eine Schnittstelle zur Buchhaltung fehlt noch. Bei Fragen schreiben Sie uns gern an hallo@terminfuchs.example.
+
+## Warteliste und Export
+
+Neu ist eine Warteliste, die freie Termine automatisch vergibt. Der Export läuft jetzt in 4 Sekunden.
+
+Im Kalender sehen alle 5 Personen dieselben Termine. Auch Pausen lassen sich eintragen. Die ruhige Oberfläche fiel auf, ein Druckknopf fehlte.
+
+Weil viele Betriebe noch Papier nutzen, gibt es eine Druckansicht. Sie kann den Umstieg erleichtern und mit dafür sorgen, dass keine Termine verloren gehen.
+
+Ab 6 Personen brauchen Sie das Paket für 39 €. Die Suche hat einen Datumsfilter.
+
+#Termine #Praxis

@@ -1,0 +1,575 @@
+{
+ "lang": "sk",
+ "frozen": {
+  "negation": [
+   "nie",
+   "nemá",
+   "nemajú",
+   "nemôže",
+   "nemožno",
+   "nesmie",
+   "nebude",
+   "nebudú",
+   "nebol",
+   "nebola",
+   "nebolo",
+   "neboli",
+   "bez",
+   "nikdy",
+   "nikto",
+   "nič",
+   "žiadny",
+   "žiadna",
+   "žiadne",
+   "ani"
+  ],
+  "hedges": [
+   "možno",
+   "asi",
+   "pravdepodobne",
+   "zrejme",
+   "vraj",
+   "údajne",
+   "približne",
+   "približný",
+   "zhruba",
+   "okolo",
+   "takmer",
+   "zvyčajne",
+   "niekedy",
+   "podľa",
+   "môže",
+   "môžu"
+  ],
+  "limits": [
+   "najviac",
+   "najmenej",
+   "aspoň",
+   "maximálne",
+   "minimálne",
+   "iba",
+   "len",
+   "okrem",
+   "ak",
+   "pokiaľ",
+   "výlučne"
+  ]
+ },
+ "rules": [
+  {
+   "id": "sk-r01",
+   "name": "quotation closed with ”",
+   "pattern": "„[^“”\"\\n]{1,200}”",
+   "flags": "",
+   "severity": "strong",
+   "note": "Slovak closes with “ (U+201C): „…“."
+  },
+  {
+   "id": "sk-r62",
+   "name": "quotation closed with a straight mark",
+   "pattern": "„[^“”\"\\n]{1,200}\"(?!\\w)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Slovak closes with “ (U+201C): „…“. People type this too: correct it everywhere, read nothing into it."
+  },
+  {
+   "id": "sk-r02",
+   "name": "em dash",
+   "pattern": "—",
+   "flags": "",
+   "severity": "weak",
+   "note": "Use a spaced –. Older books and quotes may keep the long dash."
+  },
+  {
+   "id": "sk-r03",
+   "name": "number and % without a space",
+   "pattern": "\\d%(?!-)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Ordinary text spaces it: 10 %. Tables may stay compact."
+  },
+  {
+   "id": "sk-r04",
+   "name": "closed numeric range",
+   "pattern": "(?<![\\d.–/-])\\d{1,4}–(?=\\d{1,4}(?![\\d–/-]))",
+   "flags": "",
+   "severity": "weak",
+   "note": "The spelling rules put spaces: 1980 – 1990, strana 5 – 12. Some publishers set it closed: follow the house style."
+  },
+  {
+   "id": "sk-r05",
+   "name": "\"v\" before a word in v/f",
+   "pattern": "(?:(?<![\\w.'’-])v|(?:^|(?<=[.!?…]\\s)|(?<=„))V) (?=[vfVF][a-záäčďéíĺľňóôŕšťúýž]{2})",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Write „vo“: vo vlaku, vo februári."
+  },
+  {
+   "id": "sk-r06",
+   "name": "\"s\" before a sibilant",
+   "pattern": "(?:(?<![\\w.'’-])s|(?:^|(?<=[.!?…]\\s)|(?<=„))S) (?=[szšžSZŠŽ][a-záäčďéíĺľňóôŕšťúýž]{2})",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Write „so“: so sestrou, so žiakmi."
+  },
+  {
+   "id": "sk-r07",
+   "name": "\"z\" before a sibilant",
+   "pattern": "(?:(?<![\\w.'’-])z|(?:^|(?<=[.!?…]\\s)|(?<=„))Z) (?=[szšžSZŠŽ][a-záäčďéíĺľňóôŕšťúýž]{2})",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Write „zo“: zo školy, zo stavby."
+  },
+  {
+   "id": "sk-r08",
+   "name": "Czech word in Slovak text",
+   "pattern": "\\bjedn[áa](?:lo)?\\s+sa\\s+o\\b|\\b(?:čestné|čestného|čestným)\\s+prehlásen\\w+|\\bprehlásil[aio]?,?\\s+že\\b|\\bdoporuč(?:iť|uje\\w*|ujú|il\\w*|en(?:ie|ia|í|iu|iam|iami|iach))\\b|\\bnaviac\\b|\\bkľud(?:u|om|e|ne|ný|ná|né)?\\b|\\bobdrž(?:ať|al[aio]?|í\\w*|ia)\\b|\\bprejedna\\w+|\\bsa\\s+jedná\\s+o\\b|\\bbehom\\s+(?:niekoľk\\w+|jedn\\w+|dvoch|troch|pár|tých\\w*|celého|chvíľ\\w*|roka|týždňa|dňa|noci)\\b|\\bmimo\\s+iné(?:ho)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Standard words: ide o, vyhlásiť, odporučiť, navyše, pokoj, dostať, prerokovať, počas, okrem iného. „Doporučený list“ is correct and not flagged; leave quotes and chat."
+  },
+  {
+   "id": "sk-r09",
+   "name": "heavy verb for je / má",
+   "pattern": "\\b(?:predstavuj[eú]|disponuj[eú]|vyznačuj[eú]\\s+sa|poskytuj[eú]|ponúka(?:jú)?)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-01. Fine for amounts and for people presenting something; look at several together.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "sk-r10",
+   "name": "changing-world opener",
+   "pattern": "\\bv\\s+dnešnej\\s+(?:[a-záäčďéíĺľňóôŕšťúýž]+\\s+){1,2}(?:dobe|ére)\\b|\\bv\\s+(?:dnešnej\\s+)?digitálnej\\s+(?:ére|dobe)\\b|\\bv\\s+(?:dnešnom\\s+)?digitálnom\\s+veku\\b|(?:^|(?<=[.!?…]\\s))v\\s+digitálnom\\s+svete\\b|\\bv\\s+dnešnom\\s+digitálnom\\s+svete\\b|\\bvo?\\s+svete,\\s+ktorý\\s+sa\\s+(?:neustále|rýchlo)\\s+mení\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern sk-03. Start with the fact that follows."
+  },
+  {
+   "id": "sk-r11",
+   "name": "\"it is worth noting\"",
+   "pattern": "\\bje\\s+dôležité\\s+(?:poznamenať|spomenúť|zdôrazniť|podotknúť)\\b|\\b(?:treba|je\\s+potrebné)\\s+(?:zdôrazniť|podotknúť|poznamenať),?\\s+že\\b|\\bstojí\\s+za\\s+zmienku\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern sk-04. State the fact; keep it for one legal or safety condition."
+  },
+  {
+   "id": "sk-r12",
+   "name": "\"plays a key role\"",
+   "pattern": "\\b(?:zohráva|hrá)(?:jú)?\\s+(?:kľúčovú|dôležitú|zásadnú|významnú|podstatnú|rozhodujúcu)\\s+(?:úlohu|rolu)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-05. Say what the thing does; fine for people in events."
+  },
+  {
+   "id": "sk-r13",
+   "name": "commenting tail",
+   "pattern": ",\\s+(?:čím\\s+(?:zdôraz|potvrd|prisp|podčiark|zabezpeč)|čo\\s+(?:odráža|podčiarkuje|zdôrazňuje|svedčí)|(?:reflektujúc|zdôrazňujúc|podčiarkujúc|zabezpečujúc|umožňujúc|ponúkajúc))\\w*|,\\s+poukazujúc\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-11. Cut a comment; keep a real, stated consequence."
+  },
+  {
+   "id": "sk-r14",
+   "name": "\"pre\" + verbal noun for purpose",
+   "pattern": "\\bpre\\s+(?:zobrazenie|pokračovanie|získanie|dokončenie|overenie|odoslanie|stiahnutie|vytvorenie|použitie|prihlásenie|zrušenie|aktiváciu)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-14. Use „na“ or a verb: Na pokračovanie kliknite…"
+  },
+  {
+   "id": "sk-r15",
+   "name": "English loan phrase",
+   "pattern": "\\bna\\s+(?:dennej|týždennej|mesačnej|pravidelnej)\\s+báze\\b|\\badres(?:ovať|uje|ujeme|ujú|oval\\w*)\\s+(?:\\w+\\s+)?(?:problém|výzv|potreb|chyb)\\w*|\\brobí\\s+(?:to\\s+)?zmysel\\b|\\bna\\s+konci\\s+dňa\\s+(?:ide|záleží|rozhoduje|platí)\\b|\\b(?:u)?rob(?:í|iť|ia)\\s+(?:veľký\\s+)?rozdiel\\b(?!\\s+medzi)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern sk-15: denne, riešiť, dáva zmysel."
+  },
+  {
+   "id": "sk-r16",
+   "name": "candour preamble",
+   "pattern": "\\bbuďme\\s+úprimní\\b|\\bpovedzme\\s+si\\s+(?:to\\s+)?(?:na\\s+rovinu|otvorene|úprimne)\\b|\\btreba\\s+(?:to\\s+)?povedať\\s+nahlas\\b|\\b(?:výhrada|upozornenie|poznámka)\\s+(?:hneď\\s+)?(?:na\\s+úvod|vopred)\\s*:",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-06. Cut; may be a columnist’s own habit."
+  },
+  {
+   "id": "sk-r17",
+   "name": "chatbot opener",
+   "pattern": "^\\s*(?:Samozrejme|Určite|Skvelá otázka|Výborná otázka|Rád pomôžem|Rada pomôžem)\\s*!",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern sk-21. Cut; leave it in dialogue."
+  },
+  {
+   "id": "sk-r18",
+   "name": "chatbot closer",
+   "pattern": "\\bdúfam,?\\s+že\\s+[^.!?\\n]{0,40}pom(?:oh|ôž)\\w*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern sk-21. Cut outside letters."
+  },
+  {
+   "id": "sk-r19",
+   "name": "\"neváhajte…\"",
+   "pattern": "\\bneváhaj(?:te)?\\s+(?:ma|nás|sa|a)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "An old letter cliché. Shorten: Napíšte nám na…"
+  },
+  {
+   "id": "sk-r20",
+   "name": "capitalised month in a date",
+   "pattern": "\\b\\d{1,2}\\. (?:Január|Február|Marec|Marc(?:a|i|om)\\b|Apríl|Máj|Jún|Júl|August|Septemb|Októb|Novemb|Decemb)\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "Months are lower case: 6. júla 2026."
+  },
+  {
+   "id": "sk-r21",
+   "name": "English comma after an opening adverbial",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Navyše|Okrem toho|Napriek tomu|Vďaka tomu|V dôsledku toho|V súčasnosti|Na záver|Nakoniec|Medzitým|Zároveň|Preto|V posledných rokoch|V roku \\d{4}),(?!\\s+(?:že|aby|ako|čo|kto|kde|keď|ktor\\w+|lebo|pretože|ak|hoci)\\b)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern sk-22. Slovak writes no comma here: „Okrem toho ponúkame…“."
+  },
+  {
+   "id": "sk-r22",
+   "name": "\"váš\" in every sentence",
+   "pattern": "\\bvaš(?:a|e|i|ej|eho|emu|om|ich|im|imi|ou|u)\\b|\\bváš\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-12. Drop it or use „si“.",
+   "min_hits": 3,
+   "max_per_1000": 10
+  },
+  {
+   "id": "sk-r23",
+   "name": "\"prosím\" before instructions, dense",
+   "pattern": "(?:^|(?<=[.!?]\\s))Prosím,?\\s|\\bľutujeme\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Pattern sk-19. Keep one where you really ask a favour.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "sk-r24",
+   "name": "empty ending",
+   "pattern": "\\b(?:na\\s+záver|záverom)\\s+(?:možno|môžeme|je\\s+možné)\\s+(?:konštatovať|povedať|zhrnúť)\\b|\\bbudúcnosť\\s+ukáže\\s*[.!…]|\\bkrok(?:om)?\\s+správnym\\s+smerom\\b|\\bcelkovo\\s+(?:vzaté\\s+)?(?:možno|sa\\s+dá)\\s+(?:povedať|konštatovať|zhrnúť)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern sk-10. End on the last fact."
+  },
+  {
+   "id": "sk-r25",
+   "name": "stock marketing phrase",
+   "pattern": "\\bposu\\w+\\s+(?:[^\\s.!?]+\\s+){0,5}na\\s+(?:vyššiu|novú|ďalšiu)\\s+úroveň\\b|\\bodomk\\w+\\s+(?:\\w+\\s+){0,2}potenciál\\w*|\\bodomyk\\w+\\s+(?:\\w+\\s+){0,2}potenciál\\w*|\\bneustále\\s+sa\\s+vyvíjajúc\\w+|\\bbezproblémov\\w+\\s+zážit\\w+|\\bodhaľte\\s+(?:tajomstvo|čaro)\\b|\\bkaždý\\s+si\\s+príde\\s+na\\s+svoje\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say what the thing does."
+  },
+  {
+   "id": "sk-r26",
+   "name": "inflated importance",
+   "pattern": "\\b(?:dôležit|významn|kľúčov|zásadn)\\w*\\s+(?:míľnik|medzník)\\w*|\\bprelomov\\w+\\s+(?:okamih|moment)\\w*|\\bnov(?:ú|á|ou|ej)\\s+(?:kapitol\\w+|ér\\w+)\\s+(?:v|naš\\w+|pre|svoj\\w*|jeho|jej)\\b|\\b(?:svedčí\\s+o|odráža|podčiarkuje)\\s+(?:\\w+\\s+){0,2}(?:záväz\\w+|oddanos\\w+|odhodlan\\w+|širší\\s+trend\\w*)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-23. Say what changed; keep „prvý“ and „najväčší“, they are claims."
+  },
+  {
+   "id": "sk-r27",
+   "name": "point graded by its author",
+   "pattern": "\\ba\\s+(?:práve\\s+)?(?:na\\s+tom(?:to)?(?:\\s+rozdiele)?\\s+záleží|ten(?:to)?\\s+rozdiel\\s+je\\s+(?:dôležitý|podstatný|zásadný))\\b|\\bje\\s+(?:to\\s+)?(?:dosť|pomerne|celkom|relatívne)\\s+(?:jednoznačn|jasn|presvedčiv|zdrvujúc)[éýáíe]?\\s*[.!]|\\bhovor\\w+\\s+sam[aoiy]?\\s+za\\s+(?:seba|všetko)\\b|\\bnenechá(?:va)?\\s+nikoho\\s+na\\s+pochybách\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-07. Give the evidence or the consequence, not the grade."
+  },
+  {
+   "id": "sk-r28",
+   "name": "postcard words",
+   "pattern": "\\b(?:dychberúc|úchvatn|pulzujúc|malebn|nezabudnuteľn|očarujúc|fascinujúc)\\w+|\\bv\\s+(?:samom|samotnom)\\s+srdci\\b|\\bnachádza\\s+sa\\s+v\\s+srdci\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-24. One detail from the text says more; fine once in a travel text.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "sk-r29",
+   "name": "nameless authority",
+   "pattern": "\\b(?:odborníci|experti|vedci)\\s+sa\\s+zhodujú\\b|\\b(?:štúdie|výskumy|prieskumy)\\s+(?:jasne\\s+|opakovane\\s+)?(?:ukazujú|preukazujú|potvrdzujú|naznačujú|dokazujú)\\b|\\bvšeobecne\\s+(?:považovan|uznávan)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-25. Fine when the source is named nearby; otherwise ask for it, do not delete the attribution."
+  },
+  {
+   "id": "sk-r30",
+   "name": "despite-the-challenges formula",
+   "pattern": "\\b(?:napriek|navzdory)\\s+(?:tý(?:mto|m)|všetkým|mnohým|viacerým)\\s+(?:výzvam|prekážkam|ťažkostiam|nástrahám)\\b|\\bčelí\\s+(?:\\w+\\s+){0,2}výzv\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-27. Name the trouble."
+  },
+  {
+   "id": "sk-r31",
+   "name": "text announces itself",
+   "pattern": "\\bv\\s+tomto\\s+(?:článku|príspevku|sprievodcovi|texte|návode)\\s+(?:sa\\s+|si\\s+|vám\\s+|vás\\s+)*(?:pozrieme|ukážeme|preskúmame|predstavíme|poradíme|dozviete|rozoberieme|prevedieme|povieme)|\\bpoďme\\s+(?:sa\\s+|si\\s+)?(?:spoločne\\s+|bližšie\\s+|teraz\\s+)?(?:pozrieť|ponoriť|preskúmať|rozobrať|prejsť)|\\bponor(?:te|me|iť)\\s+sa\\s+do\\b|\\bbez\\s+ďalších\\s+(?:okolkov|rečí)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-28. Start with the content; one such line in a tutorial is ordinary."
+  },
+  {
+   "id": "sk-r32",
+   "name": "staged reveal",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:A\\s+)?(?:Výsledok|Háčik|Dôvod|Riešenie|Záver|Verdikt|Poučenie|Ponaučenie|Úprimne|výsledok|háčik|dôvod)\\?\\s|(?:^|(?<=[.!?…]\\s))(?:A\\s+)?[Tt]o\\s+najlepšie(?:\\s+na\\s+tom)?\\s*[?:]|\\bv\\s+jednej\\s+(?:konkrétnej|podstatnej)\\s+veci\\s*\\.",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Pattern sk-29. Join the two sentences; leave interviews and FAQs."
+  },
+  {
+   "id": "sk-r33",
+   "name": "announced depth",
+   "pattern": "\\bskutočn(?:á|ou)\\s+otázk[au]\\s+(?:znie|je|nie\\s+je)\\b|\\bje\\s+(?:nov(?:ou|á)|univerzáln(?:ou|a))\\s+(?:menou|ropou|mena|ropa)\\b|\\bje\\s+menou\\b|\\bv\\s+jadre\\s+(?:ide|všetkého)\\b|\\bčo\\s+je\\s+(?:naozaj|skutočne)\\s+dôležité\\s*[,:]",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-30. State the claim under the formula."
+  },
+  {
+   "id": "sk-r34",
+   "name": "argument with no one",
+   "pattern": "\\b(?:niekto|niektorí|mnohí|skeptici|kritici)\\s+(?:by\\s+)?(?:môže|môžu|mohol|mohli)\\s+(?:\\w+\\s+)?namiet\\w+|\\b(?:nechápte|nepochopte)\\s+ma\\s+zle\\b|\\bbolo\\s+by\\s+lákavé\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-31. Keep it when a real person raised the objection."
+  },
+  {
+   "id": "sk-r35",
+   "name": "secret knowledge",
+   "pattern": "\\bčo\\s+vám\\s+(?:\\w+\\s+){0,3}(?:nikto\\s+ne(?:povie|hovorí|prezradí)|nepovedia)\\b|\\bväčšina\\s+ľudí\\s+(?:netuší|prehliada)\\b|\\bo\\s+čom\\s+sa\\s+nehovorí\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-32. State the fact itself."
+  },
+  {
+   "id": "sk-r36",
+   "name": "product makes an entrance",
+   "pattern": "\\bs\\s+(?:radosťou|potešením|hrdosťou|nadšením)\\s+(?:vám\\s+)?(?:oznamujeme|predstavujeme)\\b|\\bsme\\s+nadšení,?\\s+že\\b|(?:^|(?<=[.!?…]\\s))zoznámte\\s+sa\\s+s\\b|\\bprichádza\\s+na\\s+scénu\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Pattern sk-33. Say what the thing is; leave introductions of people."
+  },
+  {
+   "id": "sk-r37",
+   "name": "benefit with no mechanism",
+   "pattern": "\\bbez\\s+kompromisov\\b|\\bbez\\s+toho,?\\s+aby\\s+(?:\\w+\\s+){0,4}(?:kompromis\\w*|zľavi[lť]\\w*)|\\b(?:sľubn|svetl|žiariv|vzrušujúc)\\w+\\s+budúcnos\\w*|\\bbudúcnosť\\s+(?:vyzerá|sa\\s+javí)\\s+(?:sľubne|svetlo|žiarivo|ružovo)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-34. It is still a claim: state it plainly or ask how it works."
+  },
+  {
+   "id": "sk-r38",
+   "name": "empty intensifiers, dense",
+   "pattern": "\\b(?:naozaj|skutočne|neuveriteľne|nesmierne|nepochybne|bezpochyby|nepopierateľne|absolútne)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-35. Keep the one that confirms or contrasts.",
+   "min_hits": 3,
+   "max_per_1000": 7
+  },
+  {
+   "id": "sk-r39",
+   "name": "\"tento\" for \"the\", dense",
+   "pattern": "\\b(?:tento|táto|toto|tieto|tohto|tejto|tomto|tomuto|túto|touto|týmto|týchto|títo)\\b(?!\\s+(?:týž|mesiac|rok|zmluv|zákon)\\w*)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern sk-16. Repeat the bare noun or use a pronoun.",
+   "min_hits": 4,
+   "max_per_1000": 20
+  },
+  {
+   "id": "sk-r40",
+   "name": "long prepositions, dense",
+   "pattern": "\\bv\\s+prípade,\\s+(?:že|ak)\\b|\\bz\\s+dôvodu\\b|\\bvzhľadom\\s+na\\s+to,?\\s+že\\b|\\bna\\s+základe\\b|\\bs\\s+ohľadom\\s+na\\b|\\bv\\s+nadväznosti\\s+na\\b|\\bprostredníctvom\\b|\\bv\\s+rámci\\b|\\bza\\s+účelom\\b|\\bv\\s+oblasti\\b|\\bzo\\s+strany\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-40. ak, pre, keďže, podľa, po, cez, v. Normal in contracts and laws.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "sk-r41",
+   "name": "detached opener",
+   "pattern": "(?:^|(?<=[.!?…]\\s))S\\s+viac\\s+ako\\s+\\d[^.!?,\\n]{2,50},\\s+(?!ktor|keď|kde|čo|ale)|(?:^|(?<=[.!?…]\\s))(?:Navrhnut|Vytvoren|Vyvinut|Určen)[ýáéí]\\s+(?:pre|na|špeciálne)\\b[^.!?,\\n]{2,60},",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern sk-42. Give the phrase its own verb: Máme viac ako…"
+  },
+  {
+   "id": "sk-r42",
+   "name": "false friend \"eventuálne\"",
+   "pattern": "\\ba\\s+eventuálne\\s+(?:sme|som|sa\\s+(?:nám|mu|jej|im|mi))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-43. „Eventually“ is „nakoniec“; „eventuálne“ means „possibly“."
+  },
+  {
+   "id": "sk-r43",
+   "name": "English word with a Slovak one at hand",
+   "pattern": "\\b(?:uploadn|uploadov|downloadn|downloadov|shareova)\\w+|\\b(?:tento|tohto|týmto|tomuto|ako)\\s+tool\\w*\\b|\\bje\\s+to\\s+(?:challenge|issue|must-have)\\b|\\b(?:vysoko|veľmi)-(?:kvalitn|výkonn)\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-20. nahrať, stiahnuť, zdieľať, nástroj; vysoko kvalitný without a hyphen."
+  },
+  {
+   "id": "sk-r44",
+   "name": "hedge pile",
+   "pattern": "\\bdalo\\s+by\\s+sa\\s+(?:povedať|tvrdiť),?\\s+že\\s+[^.!?\\n]{0,60}\\b(?:možno|azda|môže|moh[lo]\\w*|pravdepodobne)\\b|\\b(?:možno|azda|pravdepodobne)\\s+(?:by\\s+)?(?:mohol|mohl\\w+|môže|môžu)\\s+(?:\\w+\\s+)?(?:potenciálne|možno|azda|eventuálne|do\\s+istej\\s+miery)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-46. Keep one hedge of the same strength."
+  },
+  {
+   "id": "sk-r45",
+   "name": "connective openers, dense",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Navyše|Okrem toho|Ďalej|Zároveň|Taktiež|Tiež|Rovnako|Súčasne|V neposlednom rade|Vďaka tomu|Popri tom|V dôsledku toho)\\b(?!,\\s+(?:že|ako))",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern sk-47. Join the sentences; keep a word that marks a real turn.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "sk-r46",
+   "name": "answer postponed",
+   "pattern": "\\bexistuje\\s+(?:niekoľko|mnoho|veľa|viacero|(?:celý\\s+)?rad)\\s+(?:\\w+\\s+)?(?:spôsobov|faktorov|dôvodov|možností|aspektov)\\b|\\b(?:záleží|závisí)\\s+(?:na|od)\\s+(?:mnohých|viacerých|niekoľkých)\\s+(?:\\w+\\s+)?(?:faktor|okolnost)\\w+|\\bneexistuje\\s+(?:univerzáln|jednoznačn)\\w+\\s+(?:odpoveď|riešenie|recept|návod)|\\b(?:zvážiť|vziať\\s+do\\s+úvahy)\\s+(?:niekoľko|mnoho|viacero)\\s+(?:\\w+\\s+)?faktorov",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern sk-48. Open with the answer; fine when the number is useful."
+  },
+  {
+   "id": "sk-r47",
+   "name": "call for reactions",
+   "pattern": "\\bčo\\s+si\\s+(?:o\\s+tom\\s+)?(?:vy\\s+)?myslíte(?:\\s+(?:o\\s+tom|vy))?\\s*\\?|\\b(?:napíšte|dajte)\\s+(?:mi\\s+|nám\\s+)?(?:to\\s+)?(?:vedieť\\s+)?(?:dole\\s+)?do\\s+komentár\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-53. Cut, or ask one specific question if the author wants an answer."
+  },
+  {
+   "id": "sk-r48",
+   "name": "guess in place of a fact",
+   "pattern": "\\bnie\\s+(?:je|sú)\\s+verejne\\s+(?:dostupn|znám)\\w+[^.!?\\n]{0,20},\\s+(?:pravdepodobne|zrejme|možno|dá\\s+sa)|\\bpravdepodobne\\s+(?:však\\s+)?vyrasta[lť]\\w*|\\bchráni\\s+si\\s+(?:svoje\\s+)?súkromie\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-54. Cut the guess and tell the user, or keep it and ask for the source."
+  },
+  {
+   "id": "sk-r49",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}\\s+(?:Ako|Prečo|Čo|Kedy|Kde|Najlepši\\w+|Výhody|Tipy|Rady|Sprievodca|Kľúčové|Hlavné|Budúcnosť)\\s+(?:(?:[aikosuvz]|na|pre|do|sa|si|zo|vo)\\s+)?[A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ][a-záäčďéíĺľňóôŕšťúýž]+\\s+(?:(?:[aikosuvz]|na|pre|do|sa|si|zo|vo)\\s+)?[A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ][a-záäčďéíĺľňóôŕšťúýž]+|^(?:Ako|Prečo|Čo|Najlepši\\w+|Výhody|Tipy|Rady|Sprievodca)\\s+(?:(?:Si|Sa|Na|Pre|[A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ][a-záäčďéíĺľňóôŕšťúýž]+)[ :]+(?:[aikosuvz]\\s+)?){2,}[A-ZÁÄČĎÉÍĹĽŇÓÔŔŠŤÚÝŽ][a-záäčďéíĺľňóôŕšťúýž]+",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern sk-55. Sentence case; keep proper names."
+  },
+  {
+   "id": "sk-r50",
+   "name": "unfilled template slot or chat offer",
+   "pattern": "\\[(?:Vaš[ea]|Tvoje|Názov|Meno|Vložte|Dátum|Doplňte)[^\\]\\n]{0,40}\\]|\\b(?:tu|nižšie)\\s+je\\s+(?:upraven|prepracovan|vylepšen)\\w+\\s+(?:verzia|text|znenie)|\\bchcete,\\s+aby\\s+som\\s+(?:text|to|ho|ju|vám|niečo)\\b|\\bmáte\\s+(?:úplnú|absolútnu)\\s+pravdu\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern sk-21. Cut the chat; a template that is meant to have slots keeps them."
+  },
+  {
+   "id": "sk-r51",
+   "name": "English number, date or currency format",
+   "pattern": "\\b(?:januára|februára|marca|apríla|mája|júna|júla|augusta|septembra|októbra|novembra|decembra)\\s+\\d{1,2},\\s+(?:19|20)\\d\\d|\\b\\d{1,3},\\d{3},\\d{3}\\b|(?<![\\d.])\\d+\\.\\d+\\s?%|[$€£]\\s?\\d",
+   "flags": "i",
+   "severity": "weak",
+   "note": "6. júla 2026; 5 970; 0,7 %; 20 €. Check the value before you convert it."
+  },
+  {
+   "id": "sk-r52",
+   "name": "\"čo z neho robí\" (making it)",
+   "pattern": "(?<!\\bto)(?<!\\btom)(?<!\\btoho)(?<!\\btomu)(?<!\\btým),\\s+čo\\s+(?:(?:z\\s+n(?:eho|ej|ich))\\s+(?:robí|činí)|(?:ho|ju|ich)\\s+robí)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-11. Make it a plain second statement."
+  },
+  {
+   "id": "sk-r53",
+   "name": "emoji as a bullet",
+   "pattern": "^\\s*(?:[-*•]\\s*)?[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Pattern sk-57. Leave it where it is the channel's own style.",
+   "min_hits": 2
+  },
+  {
+   "id": "sk-r54",
+   "name": "noun-heavy officialese (\"dochádza k\")",
+   "pattern": "\\bd(?:ochádza|ošlo|ôjde)\\s+ku?\\s+(?:navýšeniu|zvýšeniu|zvyšovaniu|zníženiu|znižovaniu|zlepšeniu|zhoršeniu|zmen\\w+|nárastu|poklesu)\\b|\\bje\\s+(?:potrebné|nutné|nevyhnutné)\\s+vykona[tť]\\w*|\\bvykon(?:ať|áva(?:ť|me|jú)?)\\s+(?:kontrolu|nahlásenie|úhradu|platbu|zmenu|výmenu)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-17. Use the verb: zvyšuje sa, kontrolovať, zaplatiť.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "sk-r55",
+   "name": "everyone address (\"či už ste…\")",
+   "pattern": "\\b(?:či\\s+už|bez\\s+ohľadu\\s+na\\s+to,\\s+či)\\s+(?:ste|si|hľadáte|potrebujete|plánujete)\\b[^.!?\\n]{1,120}\\balebo\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-39. Name both groups in one plain sentence."
+  },
+  {
+   "id": "sk-r56",
+   "name": "\"umožňuje vám\"",
+   "pattern": "\\b(?:vám|ti)\\s+umožn(?:í|ia|uje|ujú)\\b|\\bumožn(?:í|ia|uje|ujú)\\s+(?:vám|ti)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-45. môžete, dá sa."
+  },
+  {
+   "id": "sk-r57",
+   "name": "figure joined to a word without a hyphen",
+   "pattern": "\\b\\d+\\s+krát\\b|\\b\\d+(?:ročn|percentn|krát|násobn|členn|dňov|hodinov|metrov|miestn|stupňov)[a-záäčďéíĺľňóôŕšťúýž]*|\\b\\d+\\s?%-n[ýáéíe]\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "The spelling rules join them with a hyphen: 25-krát, 45-ročný, 10-percentný."
+  },
+  {
+   "id": "sk-r58",
+   "name": "run of three negatives",
+   "pattern": "\\b(žiadn\\w+|bez|nie)\\s+[^,.!?\\n]{2,30}[,.]\\s+(?:ani\\s+)?(?:žiadn\\w+|bez|nie)\\s+[^,.!?\\n]{2,30}[,.]?\\s+(?:(?:ani|a)\\s+)?(?:žiadn\\w+|bez|nie)\\s+\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-09. Keep the absence that matters; ask first if each one is a promise."
+  },
+  {
+   "id": "sk-r59",
+   "name": "staged contrast",
+   "pattern": "\\bnie\\s+je\\s+(?:to\\s+)?(?:len|iba)\\s+[^.,!?;\\n]{2,50}[,.]\\s+(?:je\\s+(?:to|aj)|ide\\s+o)\\b|\\bnejde\\s+(?:len\\s+|iba\\s+)?o\\s+[^.!?,\\n]{2,50}\\.\\s+Ide\\s+o\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern sk-08. State the second half; a contrast that corrects a real mistake stays."
+  },
+  {
+   "id": "sk-r60",
+   "name": "\"vďaka\" for a bad cause",
+   "pattern": "\\bvďaka\\s+(?:\\w+\\s+)?(?:poruch|výpadk|nehod|chyb|havári|požiar|zápch|povod|meškan|kríz|chorob|zraneni)\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern sk-44. „pre“; irony stays."
+  },
+  {
+   "id": "sk-r61",
+   "name": "participles stacked before a noun",
+   "pattern": "\\b(?:neustále|dynamicky|rýchlo)\\s+(?:sa\\s+)?(?:rastúc|rozvíjajúc|meniac)\\w+",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern sk-11. Give the fact its own verb, or cut."
+  }
+ ]
+}

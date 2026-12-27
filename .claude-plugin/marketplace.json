@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "humanizer-all",
+  "owner": {
+    "name": "Index Pages",
+    "url": "https://index-pages.com"
+  },
+  "description": "Install humanizer-all as a Claude plugin.",
+  "plugins": [
+    {
+      "name": "humanizer-all",
+      "source": "./",
+      "description": "Edit machine-sounding text in 33 languages so it reads like a careful native writer, without changing what it says.",
+      "license": "MIT",
+      "keywords": ["humanizer", "ai-humanizer", "writing", "editing", "multilingual"]
+    }
+  ]
+}

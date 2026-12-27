@@ -1,0 +1,425 @@
+{
+ "lang": "uz",
+ "frozen": {
+  "negation": [
+   "emas",
+   "hech",
+   "yoʻq",
+   "yoʼq",
+   "yo'q",
+   "yo‘q",
+   "yo’q",
+   "yöq"
+  ],
+  "hedges": [
+   "mumkin",
+   "ehtimol",
+   "taxminan"
+  ],
+  "limits": [
+   "faqat",
+   "kamida",
+   "agar",
+   "koʻpi bilan",
+   "koʼpi bilan",
+   "ko'pi bilan",
+   "ko‘pi bilan",
+   "ko’pi bilan",
+   "köpi bilan"
+  ]
+ },
+ "rules": [
+  {
+   "id": "uz-r01",
+   "name": "copula hisoblanadi",
+   "pattern": "(?<!gan\\s)(?<!deb\\s)\\bhisoblanadi\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use a dash or the bare predicate. Correct for calculation, law, scholarship. Reported only when dense.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "uz-r02",
+   "name": "wrapper verb amalga oshirish",
+   "pattern": "\\bamalga\\s+oshir\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Use the verb itself. Normal in official and news text; reported only when dense.",
+   "min_hits": 2,
+   "max_per_1000": 6
+  },
+  {
+   "id": "uz-r03",
+   "name": "\", bu esa\" comment tail",
+   "pattern": ",\\s+bu\\s+esa\\b[^.!?\\n]{1,100}?(?:ta[ʻʼ'‘’`]minla|imkon|xizmat\\s+qil|yordam\\s+ber)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut when it only praises; keep when it states a fact."
+  },
+  {
+   "id": "uz-r04",
+   "name": "passive with tomonidan",
+   "pattern": "\\btomonidan\\s+(?:\\w+\\s+)?\\w+(?:iladi|inadi|landi|lanadi|ildi|indi)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Make the actor the subject. Correct in official acts and credits. Reported only when dense.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "uz-r05",
+   "name": "plural after a counted number",
+   "pattern": "\\b\\d+\\s+ta\\s+[a-zöõğşçʻʼ'‘’`]{3,}lar\\b(?!\\s+(?:bo[gğ]|kollegiya|uyu(?:sh|ş)ma|jamoa|klub|guruh))",
+   "flags": "i",
+   "severity": "strong",
+   "note": "The noun stays singular after a number. A name such as bolalar bogʻchasi keeps its plural."
+  },
+  {
+   "id": "uz-r06",
+   "name": "\"it should be stressed that\"",
+   "pattern": "\\b(?:sh|ş)uni\\s+(?:alohida\\s+)?(?:ta[ʻʼ'‘’`]kidla(?:sh|ş)|qayd\\s+eti(?:sh|ş)|aytib\\s+(?:o[ʻʼ'‘’`]|ö|õ)ti(?:sh|ş))\\s+(?:joiz|kerak|lozim)ki\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut and state the point. Fine in speeches and scholarship."
+  },
+  {
+   "id": "uz-r07",
+   "name": "\"in the modern world\" opener",
+   "pattern": "\\b(?:zamonaviy\\s+dunyoda|raqamli\\s+(?:davrda|asrda))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut, or name the period."
+  },
+  {
+   "id": "uz-r08",
+   "name": "repeated nafaqat ... balki",
+   "pattern": "\\bnafaqat\\b[^.!?\\n]{1,120}?\\bbalki\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Standard Uzbek once. Reported only when dense.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "uz-r09",
+   "name": "\"plays an important role\"",
+   "pattern": "\\b(?:muhim|asosiy|hal\\s+qiluv(?:ch|ç)i)\\s+rol\\s+(?:o[ʻʼ'‘’`]|ö|õ)yna",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the action."
+  },
+  {
+   "id": "uz-r10",
+   "name": "stock conclusion",
+   "pattern": "\\b(?:xulosa|yakun)\\s+qilib\\s+aytganda\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut when nothing new follows. Fine in academic text."
+  },
+  {
+   "id": "uz-r11",
+   "name": "chatbot opener",
+   "pattern": "^\\s*(?:albatta|ajoyib\\s+savol|yax(?:sh|ş)i\\s+savol)\\s*!",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut unless it is dialogue."
+  },
+  {
+   "id": "uz-r12",
+   "name": "chatbot closer",
+   "pattern": "\\bbemalol\\s+(?:s(?:o[ʻʼ'‘’`]|ö|õ)rang|murojaat\\s+qiling)|\\bumid\\s+qilamanki\\b[^.!?\\n]{0,40}foydali",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut outside support mail."
+  },
+  {
+   "id": "uz-r13",
+   "name": "ushbu and mazkur",
+   "pattern": "\\b(?:ushbu|mazkur)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "bu, shu in casual text; correct in official, scientific and news text. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "uz-r14",
+   "name": "Cyrillic letter inside a Latin word",
+   "pattern": "\\b\\w*(?:[A-Za-z][А-Яа-яЁёЎўҚқҒғҲҳ]|[А-Яа-яЁёЎўҚқҒғҲҳ][A-Za-z])\\w*",
+   "flags": "",
+   "severity": "medium",
+   "note": "Always worth fixing, also in human text: converters leave А and ь behind. Check brand names with suffixes."
+  },
+  {
+   "id": "uz-r15",
+   "name": "two spellings of oʻ/gʻ in one text",
+   "pattern": "[og]ʻ[\\s\\S]*?[og]['‘’`]|[og]['‘’`][\\s\\S]*?[og]ʻ|[og]'[a-z][\\s\\S]*?[og][‘’][a-z]|[og][‘’][a-z][\\s\\S]*?[og]'[a-z]",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Unify the apostrophe character within one text."
+  },
+  {
+   "id": "uz-r20",
+   "name": "old and new alphabet mixed",
+   "pattern": "[öğşç][\\s\\S]{0,400}?[öğşç][\\s\\S]{0,400}?(?:[og][ʻ‘]|sh|ch)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Keep one alphabet; ignore Turkish and other foreign names."
+  },
+  {
+   "id": "uz-r16",
+   "name": "h written for x",
+   "pattern": "\\b(?:hato(?:lar|si|ni)?|habar(?:lar|i|ni)?|yahshi|hona(?:da|lar|si)?|hizmat(?:i|lar|ni)?)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "xato, xabar, yaxshi, xona, xizmat."
+  },
+  {
+   "id": "uz-r17",
+   "name": "connector density",
+   "pattern": "(?:^|[.!?]\\s+)(?:(?:sh|ş)uningdek|bundan\\s+ta(?:sh|ş)qari|(?:sh|ş)u\\s+bilan\\s+birga|qolaversa)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Join the sentences. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "uz-r19",
+   "name": "missing hyphen between year and yil",
+   "pattern": "\\b(?:19|20)\\d{2}\\s+yil(?:da|dan|gi|ning|i|gacha)?\\b(?!\\s+davomida)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "The official spelling is 2026-yil. People often leave the hyphen out, so this is only a spelling fix."
+  },
+  {
+   "id": "uz-r21",
+   "name": "staged contrast \"not just X\"",
+   "pattern": "\\b(?:sh|ş)unchaki\\b[^.!?\\n]{1,100}?\\bemas\\s*(?:,\\s*balki\\b|[.–—-]\\s*\\bbu\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the second half. Keep it when the reader really believes the first."
+  },
+  {
+   "id": "uz-r22",
+   "name": "\"not about X, about Y\"",
+   "pattern": "\\bbu\\s+[^.!?\\n]{1,60}?\\bhaqida\\s+emas[.,;]\\s*(?:bu|balki)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "An English slogan frame. State the point directly."
+  },
+  {
+   "id": "uz-r23",
+   "name": "helper verb in every sentence",
+   "pattern": "\\b(?:yordam\\s+beradi|ta[ʻʼ'‘’`]minlaydi|hissa\\s+q(?:o[ʻʼ'‘’`]|ö|õ)(?:sh|ş)adi|imkon(?:ini|iyatini)?\\s+(?:beradi|yaratadi)|yax(?:sh|ş)ilaydi|xizmat\\s+qiladi)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name what happens. One such verb is ordinary Uzbek; reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "uz-r24",
+   "name": "text announces itself",
+   "pattern": "\\b(?:u(?:sh|ş)bu|mazkur|bu)\\s+(?:maqola|post|q(?:o[ʻʼ'‘’`]|ö|õ)llanma|yozuv|matn)(?:mizda|da)\\b[^.!?\\n]{1,90}?(?:(?:ch|ç)iqamiz|(?:ch|ç)iqami(?:sh|ş)|tani(?:sh|ş)amiz|gapla(?:sh|ş)amiz|bilib\\s+olasiz|haqida\\s+s(?:o[ʻʼ'‘’`]|ö|õ)z\\s+boradi)|\\bkeling,?\\s+(?:\\w+\\s+){0,4}(?:k(?:o[ʻʼ'‘’`]|ö|õ)rib\\s+(?:ch|ç)iqamiz|(?:sh|ş)(?:o[ʻʼ'‘’`]|ö|õ)n(?:g[ʻʼ'‘’`]|ğ)iymiz|tani(?:sh|ş)amiz)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Start with the subject. Useful in a long lesson."
+  },
+  {
+   "id": "uz-r25",
+   "name": "assistant talking about itself",
+   "pattern": "\\b(?:sun[ʻʼ'‘’`]iy\\s+intellekt|til)\\s+(?:modeli\\s+|yordam(?:ch|ç)isi\\s+)?sifatida[, ]+(?:men|menda)\\b|\\bsizga\\s+(?:yana\\s+)?qanday\\s+yordam\\s+bera\\s+olaman|\\byordam\\s+beri(?:sh|ş)(?:dan|ga)\\s+(?:mamnunman|xursandman|tayyorman)\\b|^\\s*mana,?\\s+[^.!?\\n]{1,70}\\b(?:matn|variant|versiya|maqola|xat)\\w*[^.!?\\n]{0,20}:",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete outside a real chat."
+  },
+  {
+   "id": "uz-r26",
+   "name": "unfilled slot",
+   "pattern": "\\[(?:ism|familiya|sana|kompaniya|manzil|telefon|mahsulot|lavozim|shahar|narx|sizning)[^\\]\\n]{0,40}\\](?!\\()",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Ask for the missing value; do not invent it."
+  },
+  {
+   "id": "uz-r27",
+   "name": "\"fast-changing world\"",
+   "pattern": "\\b(?:(?:sh|ş)iddat\\s+bilan|tez(?:lik\\s+bilan)?|jadal(?:\\s+sur[ʻʼ'‘’`]atlarda)?)\\s+(?:(?:o[ʻʼ'‘’`]|ö|õ)zgar|rivojlan)(?:ayotgan|ib\\s+borayotgan)\\s+(?:\\w+\\s+)?(?:dunyo|davr|zamon|olam)\\w*|\\btexnologiyalar\\s+(?:asri|davri)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut, or name the change."
+  },
+  {
+   "id": "uz-r28",
+   "name": "triad of virtues",
+   "pattern": "\\b(?:tez|tezkor|qulay|oson|sodda|oddiy|xavfsiz|i(?:sh|ş)on(?:ch|ç)li|sifatli|samarali|zamonaviy|arzon),\\s+(?:tez|tezkor|qulay|oson|sodda|oddiy|xavfsiz|i(?:sh|ş)on(?:ch|ç)li|sifatli|samarali|zamonaviy|arzon)\\s+(?:va|hamda)\\s+(?:tez|tezkor|qulay|oson|sodda|oddiy|xavfsiz|i(?:sh|ş)on(?:ch|ç)li|sifatli|samarali|zamonaviy|arzon)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep the ones the text shows, or replace them with its facts."
+  },
+  {
+   "id": "uz-r29",
+   "name": "unnamed authority",
+   "pattern": "\\b(?:mutaxassislar(?:ning)?|ekspertlar(?:ning)?|olimlar(?:ning)?)\\s+(?:fikri(?:ch|ç)a|fikriga\\s+k(?:o[ʻʼ'‘’`]|ö|õ)ra|ta[ʻʼ'‘’`]kidla(?:sh|ş)i(?:ch|ç)a)|\\btadqiqotlar\\s+(?:sh|ş)uni\\s+k(?:o[ʻʼ'‘’`]|ö|õ)rsat\\w+",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Ask which expert or study. Fine when the source follows; reported from two hits.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "uz-r30",
+   "name": "stacked hedges",
+   "pattern": "\\bmumkin\\s+b(?:o[ʻʼ'‘’`]|ö|õ)li(?:sh|ş)i\\s+mumkin\\b|\\behtimol,?\\s+(?:ayrim|ba[ʻʼ'‘’`]zi)\\s+hollarda\\b[^.!?\\n]{0,80}\\bmumkin\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep one hedge of the same strength."
+  },
+  {
+   "id": "uz-r31",
+   "name": "word-for-word English idiom",
+   "pattern": "\\b(?:bir\\s+(?:xil\\s+)?sahifada(?:miz|siz)|(?:o[ʻʼ'‘’`]|ö|õ)yinni\\s+(?:o[ʻʼ'‘’`]|ö|õ)zgartir(?:uv(?:ch|ç)i|adi)\\w*|ma[ʻʼ'‘’`]no\\s+qiladi|farq\\s+yaratadi|kun(?:ning)?\\s+oxirida\\s+(?:hammasi|hammamiz|barchasi|barchamiz|muhimi))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say it the Uzbek way: fikrimiz bir, foyda beradi."
+  },
+  {
+   "id": "uz-r32",
+   "name": "\"on a daily basis\"",
+   "pattern": "\\b(?:kunlik|haftalik|oylik|yillik)\\s+asosda\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "har kuni, har hafta, oyiga bir marta – as the text says."
+  },
+  {
+   "id": "uz-r33",
+   "name": "ceremonial product entrance",
+   "pattern": "\\b(?:mamnuniyat|xursand(?:ch|ç)ilik)\\s+bilan\\s+(?:taqdim|ma[ʻʼ'‘’`]lum|e[ʻʼ'‘’`]lon)|\\bsizga\\s+[^.!?\\n]{1,50}\\btaqdim\\s+etamiz\\b|\\bbaxtiyormizki\\b|\\bxursandmizki\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what appeared and what it does. Fine once in a personal announcement."
+  },
+  {
+   "id": "uz-r34",
+   "name": "brochure phrase",
+   "pattern": "\\byangi\\s+(?:bosqi(?:ch|ç)|daraja)(?:ga|si?ga)\\s+(?:olib\\s+(?:ch|ç)iq|k(?:o[ʻʼ'‘’`]|ö|õ)tar)\\w*|\\byangi\\s+ufqlar(?:ni)?\\s+o(?:ch|ç)\\w*|\\bsalohiyat(?:ini|ingizni)\\s+(?:t(?:o[ʻʼ'‘’`]|ö|õ)liq\\s+)?(?:o(?:ch|ç)|r(?:o[ʻʼ'‘’`]|ö|õ)yobga)\\w*|\\b(?:mukammal|ideal|innovatsion|kompleks)\\s+ye(?:ch|ç)im\\w*|\\b(?:imkoniyatlar|kelajak)\\s+e(?:sh|ş)igi\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the result the text gives, or cut."
+  },
+  {
+   "id": "uz-r35",
+   "name": "any-post engagement ending",
+   "pattern": "\\b(?:izohlarda|kommentariyalarda|kommentlarda|fikringizni\\s+izohlarda)\\s+(?:\\w+\\s+){0,2}(?:yozing|yozib\\s+qoldiring|qoldiring|ula(?:sh|ş)ing|baham\\s+k(?:o[ʻʼ'‘’`]|ö|õ)ring)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut, or ask one concrete question."
+  },
+  {
+   "id": "uz-r36",
+   "name": "\"despite the difficulties\"",
+   "pattern": "\\b(?:qiyin(?:ch|ç)ilik|muammo|sinov)lar(?:ga|iga)\\s+(?:qaramay|qaramasdan)\\b[^.!?\\n]{0,120}\\b(?:davom\\s+et|rivojlan|muvaffaqiyat)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the difficulty and the result, or cut."
+  },
+  {
+   "id": "uz-r37",
+   "name": "bold label on each line",
+   "pattern": "^\\s*(?:[-*+•]\\s+|\\d+[.)]\\s+)?\\*\\*[^*\\n]{2,40}(?::\\*\\*|\\*\\*\\s*:)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Often plain sentences do. Fine in reference lists; reported from three.",
+   "min_hits": 3
+  },
+  {
+   "id": "uz-r38",
+   "name": "Title Case Heading",
+   "pattern": "^#{1,6}\\s+(?:[A-ZOÖĞŞÇ][\\wʻʼ'‘’`-]+\\s+){3,}[A-ZOÖĞŞÇ][\\wʻʼ'‘’`-]+\\s*[?!]?\\s*$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Uzbek headings take a capital only on the first word and names."
+  },
+  {
+   "id": "uz-r39",
+   "name": "decree formulas in ordinary text",
+   "pattern": "\\b(?:tegi(?:sh|ş)li\\s+(?:ch|ç)oralar(?:ni)?\\s+k(?:o[ʻʼ'‘’`]|ö|õ)r\\w+|belgilangan\\s+tartibda|yuqorida\\s+(?:qayd\\s+etilgan|k(?:o[ʻʼ'‘’`]|ö|õ)rsatilgan|keltirilgan)|ma[ʻʼ'‘’`]lumot\\s+u(?:ch|ç)un\\s+ma[ʻʼ'‘’`]lum\\s+qil\\w+)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Correct in official papers. In a letter or post say who does what. Reported from two hits.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "uz-r40",
+   "name": "stacked courtesy",
+   "pattern": "\\b(?:hurmatli|qadrli|aziz)(?:\\s+va|,)?\\s+(?:hurmatli|qadrli|aziz)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "One is enough outside congratulations."
+  },
+  {
+   "id": "uz-r41",
+   "name": "\"you can\" in every sentence",
+   "pattern": "\\b\\w+[ay]\\s+olasiz\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Use the imperative for steps; keep it for a real option. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 12
+  },
+  {
+   "id": "uz-r42",
+   "name": "\"we have\" with ega",
+   "pattern": "\\b\\w+ga\\s+egamiz\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "tajribamiz katta, 40 ta xodimimiz bor. Rights and ownership stay. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "uz-r43",
+   "name": "praise adjective density",
+   "pattern": "\\b(?:innovatsion|inqilobiy|mukammal|noyob|betakror|benuqson|il(?:g[ʻʼ'‘’`]|ğ)or|yuqori\\s+sifatli|unutilmas)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Keep the one the text proves. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "uz-r44",
+   "name": "one-word question as a reveal",
+   "pattern": "\\b(?:natijasi|natija|siri|sababi|ye(?:ch|ç)im|ye(?:ch|ç)imi)\\s*\\?\\s+\\w",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Join the question and the answer into one statement."
+  },
+  {
+   "id": "uz-r45",
+   "name": "run-up that fits any topic",
+   "pattern": "\\bhe(?:ch|ç)\\s+kimga\\s+sir\\s+emas(?:ki)?\\b|\\byangi\\s+bo(?:sh|ş)lov(?:ch|ç)i\\w*\\s+(?:b(?:o[ʻʼ'‘’`]|ö|õ)lsangiz\\s+ham|b(?:o[ʻʼ'‘’`]|ö|õ)lasizmi|b(?:o[ʻʼ'‘’`]|ö|õ)ling)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Start with the subject."
+  },
+  {
+   "id": "uz-r46",
+   "name": "guess in place of a missing fact",
+   "pattern": "\\bma[ʻʼ'‘’`]lumot(?:lar)?\\s+(?:\\w+\\s+)?(?:(?:ch|ç)eklangan|kam|yetarli\\s+emas|mavjud\\s+emas)\\s+b(?:o[ʻʼ'‘’`]|ö|õ)lsa(?:-da|\\s+ham)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Leave out the guess and tell the user what is missing."
+  },
+  {
+   "id": "uz-r47",
+   "name": "truth as a slogan",
+   "pattern": "\\b\\w+\\s*[–—-]\\s*(?:bu\\s+)?(?:muvaffaqiyat|baxt|taraqqiyot|i(?:sh|ş)on(?:ch|ç)|yutuq)(?:ning)?\\s+(?:kaliti|garovi|poydevori|tili)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the plain claim. A proverb or a quotation stays."
+  }
+ ]
+}

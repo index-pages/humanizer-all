@@ -1,0 +1,676 @@
+{
+ "lang": "nl",
+ "default_variant": "nl",
+ "frozen": {
+  "negation": [
+   "niet",
+   "geen",
+   "nooit",
+   "niemand",
+   "niets",
+   "nergens",
+   "zonder",
+   "noch"
+  ],
+  "hedges": [
+   "misschien",
+   "mogelijk",
+   "waarschijnlijk",
+   "vermoedelijk",
+   "wellicht",
+   "ongeveer",
+   "circa",
+   "zou",
+   "zouden",
+   "lijkt",
+   "meestal",
+   "vaak",
+   "soms",
+   "naar verwachting",
+   "in principe",
+   "bijna",
+   "vrijwel",
+   "naar schatting",
+   "schijnt",
+   "blijkbaar",
+   "doorgaans",
+   "zelden"
+  ],
+  "limits": [
+   "maximaal",
+   "minimaal",
+   "hoogstens",
+   "hooguit",
+   "minstens",
+   "ten minste",
+   "uiterlijk",
+   "vanaf",
+   "tot en met",
+   "meer dan",
+   "minder dan",
+   "alleen",
+   "behalve",
+   "tenzij",
+   "mits",
+   "ten hoogste",
+   "uitsluitend",
+   "zolang"
+  ]
+ },
+ "rules": [
+  {
+   "id": "nl-emdash",
+   "name": "em dash",
+   "pattern": "(?<=[^\\n—–-])—(?![—–-])(?! ?[^\\n(]{1,40}\\(@)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Unusual in Dutch: use a comma, colon, brackets or a spaced en dash."
+  },
+  {
+   "id": "nl-title-cs",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}\\s+\\S+(?:(?:\\s+[A-Z][a-zà-ÿ]+){2,}\\s*[?!]?$|(?:\\s+[A-Z][a-zà-ÿ]+){3,})",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Dutch headings use sentence case. Fine for names and titles of works."
+  },
+  {
+   "id": "nl-month-cs",
+   "name": "month name with a capital",
+   "pattern": "\\b\\d{1,2} (?:Januari|Februari|Maart|April|Mei|Juni|Juli|Augustus|September|Oktober|November|December)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Months are lower case in Dutch."
+  },
+  {
+   "id": "nl-date",
+   "name": "English date order",
+   "pattern": "\\b(?:januari|februari|maart|april|mei|juni|juli|augustus|september|oktober|november|december) \\d{1,2}, \\d{4}\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Write 21 oktober 2025. Leave it inside quotations."
+  },
+  {
+   "id": "nl-thousand",
+   "name": "comma as thousands separator",
+   "pattern": "\\b(?!0,)\\d{1,3}(?:,\\d{3})+\\b(?! ?(?:kg|g|km|m|l|gram|kilo|liter|meter)\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Dutch groups with a point or a space. Check that it is not a decimal with three places."
+  },
+  {
+   "id": "nl-decimal",
+   "name": "point as decimal mark",
+   "pattern": "\\b\\d{1,3}\\.\\d{1,2} ?(?:miljoen|miljard|procent|%)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Dutch uses a decimal comma: 3,5 miljoen. Leave version numbers and names."
+  },
+  {
+   "id": "nl-advcomma",
+   "name": "comma after a short opener, no inversion",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Daarnaast|Bovendien|Daarom|Vandaag|Tegenwoordig|Momenteel|Uiteindelijk|Verder|Vervolgens|Daardoor|Hierdoor|Ook), (?=(?:we|wij|je|jij|u|ik|hij|zij|ze|het|de|een|er|dit|deze|onze|dat|die|veel) )",
+   "flags": "im",
+   "severity": "strong",
+   "note": "English word order: drop the comma and put the verb next (Daarnaast bieden we ...)."
+  },
+  {
+   "id": "nl-echter",
+   "name": "sentence opens with \"Echter,\"",
+   "pattern": "(?:^|(?<=[.!?]\\s))Echter,\\s",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Correct but stiff: \"maar\", or move \"echter\" behind the verb."
+  },
+  {
+   "id": "nl-stiff",
+   "name": "officialese",
+   "pattern": "\\b(?:teneinde|middels|alsmede|dien(?:t|en) te|(?:u|men|je|hij|deze) dient(?! als))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One is common in careful prose. Repeated, use om te, met/via, en, moet. Fine in legal text; keep the obligation.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "nl-calque-address",
+   "name": "calque of \"address the problem\"",
+   "pattern": "\\b(?:(?:problemen|probleem|uitdaging(?:en)?|kwesties?|zorgen|onderwerp(?:en)?) (?:\\w+ ){0,2}(?:te )?(?:ge)?adresse(?:ren|erd|ert)|adresse(?:ren|ert|er) (?:\\w+ ){0,2}(?:problemen|probleem|uitdaging(?:en)?|kwesties?|zorgen))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Use aanpakken, oplossen or aan de orde stellen."
+  },
+  {
+   "id": "nl-impact",
+   "name": "\"impact maken\" or \"impacteren\"",
+   "pattern": "\\bimpact(?:eren|eert)\\b|\\bimpact (?:te )?maken\\b|\\bmaa?k(?:t|en)? (?:\\w+ )?impact\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Borrowed from English; \"impact hebben\" and \"raken\" are safer. Usual in the non-profit world."
+  },
+  {
+   "id": "nl-vrij",
+   "name": "calque of \"feel free to\"",
+   "pattern": "\\bvoel(?:t u)? (?:je|u|zich)(?: vooral)? vrij om\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Use \"gerust\": Mail gerust."
+  },
+  {
+   "id": "nl-eind",
+   "name": "\"at the end of the day\"",
+   "pattern": "\\baan het einde? van de dag\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Fine when it means the evening; figuratively use \"uiteindelijk\"."
+  },
+  {
+   "id": "nl-idiom",
+   "name": "English idiom word for word",
+   "pattern": "\\b(?:op dezelfde pagina (?:\\w+ )?(?:zit|zitten|zijn)|laaghangende vrucht(?:en)?|de basis aanraken|comfortabel (?:bent|zijn|ben) met|actie (?:te )?nemen|neemt? actie|(?:dieper )?duiken in de cijfers|(?:mail|bericht) (?:je|u) goed vindt)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say it in Dutch: het eens zijn, actie ondernemen."
+  },
+  {
+   "id": "nl-termen",
+   "name": "calque of \"in terms of\"",
+   "pattern": "\\bin termen van\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Usually \"qua\" or \"wat ... betreft\". Correct for \"expressed in\"."
+  },
+  {
+   "id": "nl-mail",
+   "name": "mail runway",
+   "pattern": "\\bhoop dat (?:deze|dit|mijn) (?:(?:e-?)?mail|bericht) (?:je|u|jullie)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it and open with the reason for writing."
+  },
+  {
+   "id": "nl-staat",
+   "name": "\"enables you to\"",
+   "pattern": "\\bstel(?:t|len|de|den)? (?:\\w+ ){1,2}in staat\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what the reader can do: met X kun je ... Fine when someone is really given the means."
+  },
+  {
+   "id": "nl-zorgt",
+   "name": "\"ensures that\" repeated",
+   "pattern": "\\bzorg(?:t|en) er ?voor dat\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One is normal; in a row, use the plain verb.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "nl-opmerken",
+   "name": "importance wrapper",
+   "pattern": "\\bhet is (?:ook )?(?:belangrijk|goed|essentieel|cruciaal) (?:om )?(?:(?:hier )?op te merken|te weten|te beseffen|te vermelden|te onthouden|te benadrukken)\\b|\\bhet mag duidelijk zijn dat\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Drop the wrapper and state the point. Keep safety warnings."
+  },
+  {
+   "id": "nl-world",
+   "name": "\"in today's world\" opener",
+   "pattern": "\\bin (?:de (?:\\w+ )?wereld van vandaag|(?:het|dit) (?:huidige|digitale|moderne) tijdperk|een wereld waar(?:in)?|onze (?:snelle|digitale|moderne) (?:wereld|samenleving))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it and start with the point."
+  },
+  {
+   "id": "nl-dive",
+   "name": "\"dive into\"",
+   "pattern": "(?<!een )\\bduik(?:en we)? (?:in de wereld|dieper|mee in|nu in)\\b|\\blaten we (?:eens |nu )?(?:kijken|duiken|beginnen|ontdekken)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut the invitation and give the information. Fine for diving and in speech."
+  },
+  {
+   "id": "nl-role",
+   "name": "\"plays a crucial role\"",
+   "pattern": "\\bspe(?:elt|len) (?:hierin |daarin )?een (?:cruciale|belangrijke|essentiële|centrale|sleutel|onmisbare)\\s?-?rol\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what it does."
+  },
+  {
+   "id": "nl-level",
+   "name": "\"to the next level\", \"unlock\"",
+   "pattern": "\\bnaar een (?:hoger|nieuw|volgend) niveau (?:te )?(?:tillen|brengen|til|tilt)\\b|\\bnaar een (?:hoger|nieuw|volgend) niveau\\b(?=[.!])|\\bontgrendel(?:t|en)? (?:\\w+ ){0,3}(?:potentieel|mogelijkheden|kracht)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say what gets better."
+  },
+  {
+   "id": "nl-seamless",
+   "name": "\"seamlessly integrated\"",
+   "pattern": "\\bnaadlo(?:os|ze)\\b(?! (?:sok|panty|bh|buis|ondergoed))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say which systems work together. Fine when literal (clothing, tubes)."
+  },
+  {
+   "id": "nl-inflated",
+   "name": "cluster of inflated adjectives",
+   "pattern": "\\b(?:cruciale?|baanbrekende?|robuuste?|moeiteloo?s|moeiteloze|essentiële|essentieel|innovatie(?:f|ve)|revolutionaire?|ongeëvenaarde?|hoogwaardige?|onmisbare?|onmisbaar|holistische?|transformatieve?|toonaangevende?|ongekende?|allesomvattende?)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One is ordinary Dutch; several in one passage need facts instead.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "nl-notonly",
+   "name": "\"niet alleen ... maar ook\" repeated",
+   "pattern": "\\bniet (?:alleen|slechts|enkel)\\b[^.!?\\n]{1,90}\\bmaar\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "One is fine. Repeated, state the facts side by side.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "nl-notabout",
+   "name": "\"het gaat niet om X\"",
+   "pattern": "\\b(?:gaat|draait) niet (?:alleen |langer )?(?:om|over)\\b[^.!?\\n]{1,60}(?:, maar|[.;:] het (?:gaat|draait))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Fine if someone believes the denied half; otherwise state the point."
+  },
+  {
+   "id": "nl-whether",
+   "name": "\"of je nu ... of\" in copy",
+   "pattern": "\\bof (?:je|u|jullie) nu\\b[^.!?\\n]{1,90}\\bof\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the readers directly: voor beginners en gevorderden."
+  },
+  {
+   "id": "nl-zullen",
+   "name": "\"zullen\" for a plain future",
+   "pattern": "\\b(?:wij|we|u) (?:zullen|zult|zal)\\b|\\bzullen (?:wij|we)\\b(?![^.!?\\n]*\\?)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "The present tense is enough. Keep promises, proposals and probability.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "nl-jouw",
+   "name": "stressed \"jouw\" repeated",
+   "pattern": "\\bjouw\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use \"je\" unless there is a contrast.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "nl-address",
+   "name": "\"u\" and \"je\" in one paragraph",
+   "pattern": "(?<![\\d/])(?<![\\d/]\\s)\\b(?:u|uw)\\b(?!\\.)(?! tegen ze)[^\\n]{0,250}?(?<!\\()\\b(?:je|jij|jouw|jullie)\\b|(?<!\\()\\b(?:je|jij|jouw)\\b[^\\n]{0,250}?(?<![\\d/])(?<![\\d/]\\s)\\b(?:u|uw)\\b(?!\\.)(?! tegen ze)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Choose one form of address. People slip here too, often with a general \"je\" in a text that says \"u\". Fine across quotations."
+  },
+  {
+   "id": "nl-compound",
+   "name": "compound split the English way",
+   "pattern": "\\b(?:klanten (?:service|tevredenheid|ervaring|reis|contact)|product (?:pagina|informatie|team)\\w*|web ?(?<= )(?:shop|site|pagina|winkel)s?|gebruikers (?:ervaring|naam|gemak|handleiding|account)|e-?mail adres(?:sen)?|website (?:bezoekers?|bouwer|eigenaar)|(?:privacy|cookie) beleid|software (?:ontwikkeling|bedrijf|pakket)|data (?:analyse|bescherming)|lange ?termijn (?:visie|strategie|planning|doel\\w*)|team (?:leider|overleg|leden|lid)|kwaliteits (?:controle|eisen)|marketing (?:strategie|campagne|team|bureau))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Dutch compounds are one word: klantenservice, langetermijnvisie."
+  },
+  {
+   "id": "nl-compound-abbr-cs",
+   "name": "abbreviation without hyphen in a compound",
+   "pattern": "\\b(?:AI|IT|ICT|SEO|HR|CRM|API|PDF|USB|CO2) ?(?<= )(?:tools?|bedrij(?:f|ven)|specialist(?:en)?|strategie|afdeling|systeem|systemen|oplossing(?:en)?|bestand(?:en)?|modellen|model|uitstoot|beleid|koppeling(?:en)?|team|manager)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Join with a hyphen: AI-tool, IT-afdeling. Fine in brand names."
+  },
+  {
+   "id": "nl-adj",
+   "name": "inflected adjective before a neuter noun",
+   "pattern": "\\b(?:een|geen|elk|ieder) (?!(?:eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|beetje|luxe|oranje|roze|lila|beige|online|offline|software)\\b|\\w+ste\\b)\\w{3,}e (?:onderwerp|doel|probleem|project|resultaat|voorbeeld|product|bedrijf|gesprek|plan|team|verschil|moment|gevoel|systeem|voordeel|nadeel|verhaal|boek|huis|antwoord|advies|platform|proces|netwerk|artikel|onderzoek)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "After \"een\" a neuter noun takes the bare adjective: een belangrijk onderwerp."
+  },
+  {
+   "id": "nl-als",
+   "name": "comparative with \"als\"",
+   "pattern": "\\b(?:groter|kleiner|hoger|lager|ouder|jonger|duurder|goedkoper|zwaarder|lichter) als\\b(?! (?:je|jij|u|we|wij|ze|zij|hij|er|het|de|een|dat)\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Careful writing has \"dan\": groter dan."
+  },
+  {
+   "id": "nl-welke",
+   "name": "\"welke\" as a relative pronoun",
+   "pattern": "\\b(?:regels|voorwaarden|partijen|personen|gegevens|producten|diensten|bedrijven|klanten|zaken|documenten|maatregelen|kosten),? welke\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use \"die\". Fine in a question or in legal text."
+  },
+  {
+   "id": "nl-nominal",
+   "name": "action hidden in a noun",
+   "pattern": "\\bhet \\w{4,}en van [^.!?\\n]{2,60}\\b(?:vindt plaats|gebeurt|wordt (?:uitgevoerd|gedaan|verzorgd))\\b|\\b(?:draagt|dragen) zorg voor\\b|\\bzorg (?:te )?dragen voor\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Use the verb and the actor the text names."
+  },
+  {
+   "id": "nl-proud",
+   "name": "corporate feelings",
+   "pattern": "\\b(?:verheugd|trots|enthousiast|opgewonden) (?:om )?(?:u |je |jullie )?(?:aan te kondigen|te kunnen (?:melden|aankondigen)|te presenteren|over waar)\\b|\\bwij geloven dat\\b|\\b(?:onze|met) passie voor\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the news."
+  },
+  {
+   "id": "nl-experts",
+   "name": "nameless authority",
+   "pattern": "\\b(?:uit onderzoek blijkt|(?:onderzoek|studies) (?:toont|tonen) aan|volgens (?:experts|deskundigen)|(?:experts|deskundigen) (?:zeggen|stellen|zijn het erover eens))\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Fine if the source is named nearby; otherwise tell the user. Do not turn it into a fact."
+  },
+  {
+   "id": "nl-closer",
+   "name": "summing-up opener repeated",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Kortom|Samengevat|Al met al|Concluderend|Samenvattend|Tot slot)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "One is fine when it sums something up.",
+   "min_hits": 2
+  },
+  {
+   "id": "nl-chat",
+   "name": "chat residue",
+   "pattern": "\\b(?:goede vraag!|hoop dat dit helpt|als (?:een )?AI-(?:taal)?model|aarzel (?:dan )?niet om|laat (?:het )?me (?:gerust )?weten als je (?:nog|meer)|hier is (?:een|de|je) (?:herschreven|verbeterde|aangepaste))",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it. Fine in a real letter between people."
+  },
+  {
+   "id": "nl-boldlist",
+   "name": "list items that open with a bold label",
+   "pattern": "^\\s*(?:[-*•]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,60}\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Often better as plain sentences; fine for reference lists.",
+   "min_hits": 4
+  },
+  {
+   "id": "nl-be-word",
+   "name": "Flemish word in a text for the Netherlands",
+   "pattern": "\\b(?:gsm(?:'s|’s|-nummer)?|solden|schepencollege|aan het onthaal|op punt (?:te )?(?:stellen|gesteld)|goesting|plezant|beenhouwer|confituur)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Correct in Flanders. Matters only if the text is for the Netherlands.",
+   "variants": [
+    "nl"
+   ]
+  },
+  {
+   "id": "nl-nl-word",
+   "name": "northern word in a text for Flanders",
+   "pattern": "\\b(?:hartstikke|mobieltjes?|best wel|ontzettend|doei|pinpas|vmbo)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Typical of the Netherlands. Matters only if the text is for Flanders.",
+   "variants": [
+    "be"
+   ]
+  },
+  {
+   "id": "nl-calque2",
+   "name": "English turn of phrase word for word",
+   "pattern": "\\b(?:dat gezegd (?:hebbende|zijnde)|(?:als|wanneer) het aankomt op|geen (?:\\w+ )?bandbreedte (?:om|voor)|(?:dit|dat|het) (?:even )?offline (?:te )?(?:nemen|bespreken|halen)|(?:uitreiken|reiken? uit) naar|maakt? (?:er )?zeker (?:van )?dat|waardeer(?:t|en)? (?:je|uw|jouw|jullie) tijd|(?:zeer |erg |heel )?opgewonden (?:over|om te))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Dutch says: toch, bij, geen tijd, apart bespreken, contact opnemen met, zorg dat, bedankt, blij met."
+  },
+  {
+   "id": "nl-prep",
+   "name": "wrong fixed preposition",
+   "pattern": "\\b(?:wacht(?:en|te|ten)? voor (?:een |je |jouw |uw |het |de )?(?:antwoord|reactie|bevestiging|goedkeuring|bericht|resultaten)|op zoek voor|geïnteresseerd voor|afhankelijk op|hang(?:t|en) af op|vra(?:ag|agt|gen) voor (?:hulp|feedback|advies|toestemming)|verantwoordelijk van)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Verbs keep their own preposition: wachten op, op zoek naar, geïnteresseerd in, afhankelijk van, vragen om, verantwoordelijk voor."
+  },
+  {
+   "id": "nl-doubleaan",
+   "name": "\"aan ... aan het\" progressive",
+   "pattern": "\\baan (?:een|de|het|onze|deze) (?:\\w+ )?\\w+ aan het \\w+en\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use the present tense: we werken aan een oplossing."
+  },
+  {
+   "id": "nl-gamechanger",
+   "name": "hype noun",
+   "pattern": "\\b(?:(?:echte |absolute |ware )?game-? ?chang(?:er|ers|ing)|de lat (?:\\w+ )?hoger (?:te )?leg(?:gen|t)|(?:een|de|jouw|dé) (?:complete|ultieme|uitgebreide|volledige) gids)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what changed, or what the text covers."
+  },
+  {
+   "id": "nl-legacy",
+   "name": "inflated significance",
+   "pattern": "\\b(?:markeer(?:t|en|de) (?:een|het) (?:\\w+ )?(?:keerpunt|mijlpaal|moment|begin|tijdperk)|vorm(?:t|en) (?:de|een) (?:\\w+ )?(?:hoeksteen|ruggengraat)|(?:een|het) (?:ware |levende? )?(?:testament|bewijs) van (?:de|het|onze|hun|zijn|haar) (?:kracht|toewijding|veerkracht|vakmanschap|inzet)|rijk tapijt|getuig(?:t|en) van (?:een|onze|hun|zijn|haar) (?:\\w+ )?(?:toewijding|inzet|passie|betrokkenheid|engagement))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the fact and stop, unless the text argues the significance."
+  },
+  {
+   "id": "nl-tail",
+   "name": "interpretation glued on with \"wat\" or \"waarmee\"",
+   "pattern": ", (?:wat|waarmee|hetgeen)\\b[^.,!?\\n]{0,60}\\b(?:onderstree?pt|benadrukt|weerspiegelt|illustreert|bijdraagt aan|aantoont|onderstrepen|bevestigt)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut the tail, or keep the fact in it."
+  },
+  {
+   "id": "nl-reveal",
+   "name": "staged reveal",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:En |Maar )?(?:Het (?:resultaat|geheim|mooie|mooiste|beste(?: van alles)?|probleem|verschil|gevolg|addertje|voordeel|nadeel)|De (?:oplossing|reden|sleutel|crux|uitkomst|conclusie|truc|les|keerzijde|clou))(?: (?:daarvan|hiervan|ervan))?\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Join question and answer in one statement."
+  },
+  {
+   "id": "nl-bridge",
+   "name": "question as a bridge",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Maar |Dus |En )?(?:wat betekent (?:dit|dat) (?:nu |concreet |precies |eigenlijk )*voor (?:jou|u|je|jouw|uw|jullie|ons|onze|de)\\b|waarom is (?:dit|dat) (?:zo |nu )?(?:belangrijk|relevant))[^.!?\\n]*\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Answer straight away. Fine in an FAQ or an interview."
+  },
+  {
+   "id": "nl-staccato",
+   "name": "run of \"geen ...\" fragments",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Geen|Nooit meer) [^.!?\\n]{2,40}[.!] (?:Geen|Nooit|Zonder|Gewoon|Alleen) [^.!?\\n]{2,60}[.!]|\\bgeen [^,.!?\\n]{2,30}, geen [^,.!?\\n]{2,30}(?:,| en|\\.) (?:geen|gewoon|alleen)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Write one sentence with a verb. Fine in speech and personal prose."
+  },
+  {
+   "id": "nl-morethan",
+   "name": "\"is meer dan alleen een\"",
+   "pattern": "\\b(?:is|zijn|was) (?:veel |zoveel |zo veel )?meer dan (?:alleen|slechts|zomaar|enkel|gewoon)(?: maar)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what else it is or does."
+  },
+  {
+   "id": "nl-nota",
+   "name": "\"dit is geen X. Dit is Y.\"",
+   "pattern": "\\b(?:dit|het|dat) is (?:geen|niet zomaar een) [^.!?\\n]{2,40}(?:\\.|;|:|,) (?:dit|het|dat) is\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name what it is. Fine when it clears up a real confusion."
+  },
+  {
+   "id": "nl-stage",
+   "name": "product brought on stage",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Maak kennis met|Zeg (?:maar )?(?:hallo|vaarwel) tegen)\\b|\\b(?:hier|daar|dit is waar|dat is waar) (?:komt )?[^.,!?\\n]{2,40} (?:komt )?(?:in beeld|om de hoek kijken|in het spel)(?: komt)?\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what it is and does. Fine when a person is introduced."
+  },
+  {
+   "id": "nl-hook",
+   "name": "stock scene or question as opener",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Stel je (?:eens )?voor[:,]|(?:Heb|Heeft|Hebt) (?:je|u) (?:je|zich) (?:ooit|wel eens|weleens) afgevraagd\\b)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Start with the point, unless the scene comes back later."
+  },
+  {
+   "id": "nl-era",
+   "name": "\"in a rapidly changing world\"",
+   "pattern": "\\b(?:in (?:een|de|deze|onze) (?:steeds |snel |voortdurend |razendsnel |constant |continu )+(?:sneller )?(?:veranderende|evoluerende|digitalere|digitaliserende|complexere)|(?:nu |vandaag de dag )(?:belangrijker|meer) dan ooit|in de (?:huidige )?snel ?veranderende|naarmate [^.,!?\\n]{3,40} zich (?:blijft|blijven) ontwikkelen)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it and start with the subject."
+  },
+  {
+   "id": "nl-candour",
+   "name": "performed candour or secret knowledge",
+   "pattern": "\\b(?:laten we eerlijk zijn|(?:ik zal|ik wil) (?:heel |helemaal )?eerlijk (?:met je |tegen je )?(?:zijn|wezen)|laat dat (?:even |eens )?(?:bezinken|op je inwerken)|wat (?:bijna )?niemand (?:je |u )(?:vertelt|zegt)|wat de meeste mensen niet weten|het is geen geheim dat|de (?:harde|ongemakkelijke) waarheid)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Delete the phrase and keep the statement. Fine as the author's own habit."
+  },
+  {
+   "id": "nl-noloss",
+   "name": "benefit with the cost denied",
+   "pattern": "\\bzonder (?:(?:ook maar )?in te (?:leveren|boeten) (?:op|aan)|(?:concessies|compromissen) te (?:doen|sluiten)|afbreuk te doen aan)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Give the means, or state the claim plainly."
+  },
+  {
+   "id": "nl-outlook",
+   "name": "vague trouble or vague future",
+   "pattern": "\\b(?:ondanks (?:deze|al deze|de) (?:uitdagingen|obstakels)|de toekomst (?:ziet er (?:\\w+ )?(?:rooskleurig|veelbelovend) uit|is veelbelovend)|(?:eindeloze|oneindige|ongekende) mogelijkheden|een (?:spannende|mooie|veelbelovende) toekomst tegemoet|klaar voor de toekomst)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the problem, the plan or the date the text has; otherwise cut."
+  },
+  {
+   "id": "nl-depends",
+   "name": "announced factors instead of an answer",
+   "pattern": "\\b(?:er is geen (?:one-size-fits-all|pasklaar antwoord|eenduidig antwoord)|er zijn (?:verschillende|diverse|meerdere|een aantal|tal van) (?:factoren|aspecten)|hang(?:t|en) af van (?:verschillende|diverse|meerdere|een aantal|tal van) factoren)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Go straight to the factors."
+  },
+  {
+   "id": "nl-hedge2",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:zou(?:den)? (?:\\w+ ){0,3}(?:mogelijk|misschien|wellicht|potentieel) (?:\\w+ ){0,3}kunnen|(?:misschien|wellicht) (?:\\w+ )?mogelijk|mogelijk (?:misschien|wellicht))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep one hedge of the same strength, never none."
+  },
+  {
+   "id": "nl-comments",
+   "name": "generic call for reactions",
+   "pattern": "\\b(?:laat (?:het|je \\w+) (?:ons |me |mij )?(?:hieronder |vooral |zeker )?(?:weten |achter )?in de (?:reacties|comments)|deel (?:je|jouw) (?:\\w+ )?(?:ervaring(?:en)?|mening|gedachten|tips) (?:hieronder|in de (?:reacties|comments)))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut it, or ask the one thing the author wants to know."
+  },
+  {
+   "id": "nl-slot",
+   "name": "unfilled slot",
+   "pattern": "\\[(?:(?:je|uw|jouw|de|volledige) )?(?:voor|achter|bedrijfs|product|contact)?(?:naam|datum|functie|bedrijf|telefoonnummer|persoon)\\](?!\\()",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Fill it in or ask. Fine in a template."
+  },
+  {
+   "id": "nl-cutoff",
+   "name": "knowledge-gap filler",
+   "pattern": "\\b(?:mijn (?:laatste (?:update|training)|kennis (?:reikt|gaat) tot)|op basis van de (?:beschikbare|verstrekte|gegeven) informatie|hoewel (?:de )?(?:exacte |specifieke |precieze )?details (?:\\w+ )?(?:beperkt|schaars|onbekend))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it, and tell the user what is missing."
+  },
+  {
+   "id": "nl-day-cs",
+   "name": "day name with a capital",
+   "pattern": "\\b(?:op|vanaf|elke|iedere|volgende|afgelopen|komende) (?:Maandag|Dinsdag|Woensdag|Donderdag|Vrijdag|Zaterdag|Zondag)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Days are lower case in Dutch. Fine in titles and names."
+  },
+  {
+   "id": "nl-listcomma",
+   "name": "comma before \"en\" in a short list",
+   "pattern": "\\b[\\wà-ÿ-]{3,}, [\\wà-ÿ-]{3,}(?: [\\wà-ÿ-]{3,})?, en [\\wà-ÿ-]{3,}\\b(?! \\w+ (?:is|zijn|was|heeft|wordt)\\b)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "English serial comma: Dutch writes rood, wit en blauw.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "nl-connect",
+   "name": "connective at every door",
+   "pattern": "(?:^|(?<=[.!?]\\s))(?:Daarnaast|Bovendien|Verder|Tevens|Daarbij|Voorts)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "One is fine. Let the order carry the link, or use ook and en.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "nl-prepchain",
+   "name": "heavy prepositional phrases",
+   "pattern": "\\b(?:door middel van|met betrekking tot|op het gebied van|in het kader van|ten behoeve van|ten aanzien van|met als doel(?: om)?|(?:vanwege|door|gezien|ondanks) het feit dat|op basis van|ter bevordering van)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use a plain preposition: met, over, voor, omdat.",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "nl-heavyverb",
+   "name": "heavy verb for \"heeft\", \"is\", \"gebruikt\"",
+   "pattern": "\\b(?:beschik(?:t|ken) over|fungeer(?:t|en) als|maa?k(?:t|en) gebruik van|gebruik ?(?:te )?maken van)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Use the plain verb: heeft, is, gebruikt.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "nl-byus",
+   "name": "\"wordt door ons\"",
+   "pattern": "\\bword(?:t|en) door ons\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Usually \"we\" with an active verb."
+  },
+  {
+   "id": "nl-nominal2",
+   "name": "action hidden in \"de ...ing van\" or \"de ...atie van\"",
+   "pattern": "\\b(?:na|voor|bij|door|tijdens|met) de (?:uitvoering|realisatie|optimalisatie|implementatie|verwezenlijking|totstandkoming|ingebruikname) van\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Use a verb: zodra het systeem draait.",
+   "min_hits": 2,
+   "max_per_1000": 2.0
+  }
+ ]
+}

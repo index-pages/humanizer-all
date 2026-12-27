@@ -1,0 +1,957 @@
+{
+ "lang": "pl",
+ "frozen": {
+  "negation": [
+   "nie",
+   "bez",
+   "ani",
+   "nigdy",
+   "nikt",
+   "nic",
+   "żaden",
+   "żadna",
+   "żadne",
+   "żadnego",
+   "żadnej",
+   "żadnych",
+   "brak"
+  ],
+  "hedges": [
+   "może",
+   "mogą",
+   "mógłby",
+   "mogłaby",
+   "mogłoby",
+   "mogłyby",
+   "możliwe",
+   "prawdopodobnie",
+   "raczej",
+   "chyba",
+   "podobno",
+   "rzekomo",
+   "zwykle",
+   "zazwyczaj",
+   "przeważnie",
+   "czasem",
+   "niekiedy",
+   "wstępnie",
+   "orientacyjnie",
+   "szacunkowo",
+   "około",
+   "ok.",
+   "powinien",
+   "powinna",
+   "powinno",
+   "powinny",
+   "planujemy",
+   "zamierzamy",
+   "zapewne",
+   "najpewniej",
+   "przypuszczalnie",
+   "mniej więcej",
+   "nie wiadomo",
+   "wydaje się",
+   "potencjalnie",
+   "niewykluczone",
+   "mógł",
+   "mogła",
+   "mogło"
+  ],
+  "limits": [
+   "co najmniej",
+   "przynajmniej",
+   "co najwyżej",
+   "maksymalnie",
+   "minimum",
+   "nie więcej niż",
+   "nie mniej niż",
+   "nie później niż",
+   "ponad",
+   "niemal",
+   "prawie",
+   "tylko",
+   "jedynie",
+   "wyłącznie",
+   "chyba że",
+   "pod warunkiem",
+   "o ile",
+   "jeśli",
+   "jeżeli",
+   "wyjątkiem",
+   "oprócz",
+   "większość",
+   "większości",
+   "niektóre",
+   "niektórzy",
+   "maksimum",
+   "najpóźniej",
+   "najwcześniej",
+   "dopóki",
+   "niektórych",
+   "z zastrzeżeniem"
+  ],
+  "obligation": [
+   "musi",
+   "muszą",
+   "musisz",
+   "musimy",
+   "trzeba",
+   "wolno",
+   "można",
+   "zobowiązuje się",
+   "zobowiązują się",
+   "zobowiązujemy się",
+   "obowiązkowo",
+   "ma prawo",
+   "mają prawo"
+  ]
+ },
+ "rules": [
+  {
+   "id": "pl-01",
+   "name": "straight quotes around Polish text",
+   "pattern": "(?<![=\\w\\\\:,+\\[{])\"(?=[^\\W_])[^\"\\n\\\\{}=;<>]{1,300}(?<![:,/(])\"(?![\\w:+\\]}\\[=])",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Typography: use „…”. People type straight quotes all the time, so one or two are not reported. Leave code, HTML attributes, inches and a house style that keeps them.",
+   "min_hits": 3
+  },
+  {
+   "id": "pl-02",
+   "name": "English opening quote",
+   "pattern": "“[^”„\\n]{1,300}”",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Typography: Polish opens low, „…”. Common in web text by people too. Leave quotations in English."
+  },
+  {
+   "id": "pl-03",
+   "name": "full stop or comma before the closing quote",
+   "pattern": "\\w,”|(?<=\\S[ \\xa0])„[^„”\\n]{0,300}\\w(?<!itd)(?<!itp)(?<!np)(?<!in)(?<!\\br)(?<!\\bul)(?<!tzw)\\.”(?!\\s*[–—-])",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Typography: full stop and comma go after the closing quote. Fine after an abbreviation, and in a paragraph that is one whole quotation."
+  },
+  {
+   "id": "pl-04",
+   "name": "em dash without spaces",
+   "pattern": "\\w—\\w",
+   "flags": "im",
+   "severity": "strong",
+   "note": "F1: put spaces around it, or use a comma or colon. A spaced dash is correct Polish."
+  },
+  {
+   "id": "pl-05",
+   "name": "spaced hyphen used as a dash",
+   "pattern": "(?<=[^\\W\\d_])[ \\xa0]-[ \\xa0](?=[a-ząćęłńóśźż])",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Typography: use a spaced dash in published text. People type the hyphen all the time, so a few are not reported. Leave it in chats, page titles and code.",
+   "min_hits": 4
+  },
+  {
+   "id": "pl-08",
+   "name": "comma after an opening connector",
+   "pattern": "(?:^|[.!?]\\s+)(?:Dodatkowo|Ponadto|Następnie|Obecnie|Zatem|Dlatego|Ostatecznie|Aktualnie|Finalnie|Początkowo|Poza[ \\xa0]tym|Oprócz[ \\xa0]tego|W[ \\xa0]związku[ \\xa0]z[ \\xa0]tym|W[ \\xa0]rezultacie|W[ \\xa0]efekcie|Z[ \\xa0]kolei|W[ \\xa0]praktyce|Jednocześnie),(?![\\xa0 ](?:jeśli|jeżeli|gdy|gdyby|kiedy|jak|co|aby|żeby|by|ponieważ|bo|choć|chociaż|mimo|pomimo|że|czyli|to|a|ale|lecz|po|w|we|na|za|przed|podczas|dzięki|wraz|tuż|już|jako|któr\\w+|gdzie|według|zgodnie|oprócz|poza|nie|\\w+(?:ąc|wszy|łszy))\\b)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "S1: drop the comma, unless a clause or parenthesis starts there."
+  },
+  {
+   "id": "pl-09",
+   "name": "comma after an opening time phrase",
+   "pattern": "(?:^|[.!?]\\s+)(?:W|Od|Do|Po|Przed)[ \\xa0](?:(?:\\w+[ \\xa0])?\\d{4}[ \\xa0](?:roku|r\\.)|(?:ubiegłym|zeszłym|tym|przyszłym)[ \\xa0](?:roku|miesiącu|tygodniu)),(?![\\xa0 ](?:jeśli|jeżeli|gdy|gdyby|kiedy|jak|co|aby|żeby|by|ponieważ|bo|choć|chociaż|mimo|pomimo|że|czyli|to|a|ale|lecz|po|w|we|na|za|przed|podczas|dzięki|wraz|tuż|już|jako|któr\\w+|gdzie|według|zgodnie|oprócz|poza|nie|\\w+(?:ąc|wszy|łszy))\\b)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "S1: drop the comma, unless a clause or parenthesis starts there."
+  },
+  {
+   "id": "pl-10",
+   "name": "\"in today's world\" opener",
+   "pattern": "(?:^|[.!?]\\s+)We?[ \\xa0](?:dzisiejszych[ \\xa0]czasach|(?:dzisiejsz(?:ym|ej)|obecn(?:ym|ej)|współczesn(?:ym|ej))(?:[ \\xa0]\\w+){0,4}[ \\xa0](?:świecie|krajobrazie|otoczeniu|środowisku|rzeczywistości))\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "V1: cut it, unless two periods are really compared."
+  },
+  {
+   "id": "pl-11",
+   "name": "\"in the era of\" opener",
+   "pattern": "(?:^|[.!?]\\s+)W[ \\xa0](?:dobie|erze|obecnej[ \\xa0]erze)[ \\xa0](?:cyfr\\w+|AI|sztucznej|globalizacji|internetu|informacji|transformacji)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "V1: cut it, unless the text is about that period."
+  },
+  {
+   "id": "pl-12",
+   "name": "\"dynamically changing\"",
+   "pattern": "\\bdynamicznie[ \\xa0](?:zmieniając|rozwijając)\\w+[ \\xa0]się\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "V1: cut, or say what changes."
+  },
+  {
+   "id": "pl-13",
+   "name": "plays a key role",
+   "pattern": "\\b(?:odgryw|pełni)\\w*[ \\xa0](?:\\w+[ \\xa0])?(?:kluczow|istotn|ważn|zasadnicz|fundamentaln|niezwykle)\\w*[ \\xa0](?:\\w+[ \\xa0])?rol[ęeią]\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V2: say what it does. Fine when the text goes on to show it."
+  },
+  {
+   "id": "pl-14",
+   "name": "throat-clearing before a claim",
+   "pattern": "\\b(?:warto|należy|trzeba)[ \\xa0](?:\\w+[ \\xa0])?(?:zauważyć|podkreślić|zaznaczyć|wspomnieć|nadmienić|dodać),?[ \\xa0](?:że|iż|o)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R7: cut the frame and keep the claim. One in a text of ordinary length is normal and is not reported.",
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "pl-15",
+   "name": "\"one cannot fail to\"",
+   "pattern": "\\bnie[ \\xa0]sposób[ \\xa0]nie[ \\xa0]\\w+ć\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "R7: cut the frame."
+  },
+  {
+   "id": "pl-16",
+   "name": "\"not only… but also\" repeated",
+   "pattern": "\\bnie[ \\xa0]tylko\\b[^.!?\\n]{1,120}\\b(?:ale|lecz)[ \\xa0](?:też|także|również)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R1: normal once; several in one text make a template. Keep the \"not only\" meaning.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-17",
+   "name": "\"to nie X, to Y\"",
+   "pattern": "\\bto[ \\xa0]nie[ \\xa0](?:jest[ \\xa0]|są[ \\xa0]|tylko[ \\xa0]|kwestia[ \\xa0])?[^.!?,\\n]{1,60}(?:,|[ \\xa0][–—-])[ \\xa0]?to\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R1: state Y. Leave a real correction."
+  },
+  {
+   "id": "pl-18",
+   "name": "\"to nie X. To Y\" in two sentences",
+   "pattern": "\\bto[ \\xa0]nie[ \\xa0](?:(?:jest|są|był|była|było|tylko)[ \\xa0])?[^.!?\\n]{1,80}\\.[ \\xa0]To\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R1: state Y. Leave a real correction."
+  },
+  {
+   "id": "pl-19",
+   "name": "\"nie chodzi o X, chodzi o Y\"",
+   "pattern": "\\bnie[ \\xa0]chodzi[ \\xa0](?:tu[ \\xa0]|tutaj[ \\xa0])?(?:tylko[ \\xa0]|jedynie[ \\xa0])?o\\b[^.!?\\n]{1,80}[,.–—-][ \\xa0]?(?:chodzi|ale)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R1: state Y. Leave a real correction."
+  },
+  {
+   "id": "pl-20",
+   "name": "\"Bez X. Bez Y.\" series",
+   "pattern": "\\bbez[ \\xa0][^.!?\\n]{1,40}[.!]\\s+bez[ \\xa0][^.!?\\n]{1,40}[.!]",
+   "flags": "im",
+   "severity": "strong",
+   "note": "R2: join into one sentence. A slogan the client owns stays."
+  },
+  {
+   "id": "pl-21",
+   "name": "drumroll question",
+   "pattern": "(?:^|[.!]\\s+)(?:A[ \\xa0]|I[ \\xa0])?(?:Efekt|Rezultat|Wynik|Wniosek|Powód|Rozwiązanie|Skutek|Haczyk|Sekret|Klucz|Morał|Lekcja|Problem|Najlepsze)\\?[ \\xa0](?=\\w)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "R5: turn question and answer into a statement. FAQ headings are fine."
+  },
+  {
+   "id": "pl-22",
+   "name": "\"sounds familiar?\"",
+   "pattern": "\\b(?:brzmi[ \\xa0]znajomo|co[ \\xa0]to[ \\xa0]oznacza[ \\xa0]dla[ \\xa0](?:ciebie|państwa|nas))\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R5: cut, or answer directly."
+  },
+  {
+   "id": "pl-23",
+   "name": "announcing instead of saying",
+   "pattern": "\\b(?:w[ \\xa0](?:tym|niniejszym|dzisiejszym)[ \\xa0](?:artykule|wpisie|poradniku|tekście)[ \\xa0](?:\\w+[ \\xa0]){0,2}(?:przyjrzymy|przyjrzę|omówimy|omówię|dowiesz|poznasz|pokażemy)|zanurzmy[ \\xa0]się|przejdźmy[ \\xa0]do|oto,?[ \\xa0]co[ \\xa0]musisz[ \\xa0]wiedzieć)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R6: start with the content. Theses and long reports may keep a roadmap."
+  },
+  {
+   "id": "pl-24",
+   "name": "summary opener",
+   "pattern": "(?:^|[.!?]\\s+)(?:Podsumowując|Reasumując|Konkludując|W[ \\xa0]podsumowaniu|Na[ \\xa0]zakończenie)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "R8: cut when it repeats the text; keep in a report with real conclusions."
+  },
+  {
+   "id": "pl-25",
+   "name": "paragraphs opening with a connector",
+   "pattern": "^(?:Ponadto|Co[ \\xa0]więcej|Dodatkowo|Co[ \\xa0]ciekawe|Poza[ \\xa0]tym|Warto|Należy)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R7: cut most of them.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "pl-26",
+   "name": "chatbot residue",
+   "pattern": "\\b(?:mam[ \\xa0]nadzieję,[ \\xa0]że[ \\xa0](?:to|ta[ \\xa0]\\w+|ten[ \\xa0]\\w+|powyższ\\w+)(?:[ \\xa0]\\w+){0,3}[ \\xa0](?:pomoże|pomogło|pomógł|pomogła|pomocn\\w+)|(?:świetne|doskonałe)[ \\xa0]pytanie[!.]|masz[ \\xa0](?:całkowitą|absolutną)[ \\xa0]rację[!.]|jako[ \\xa0](?:model[ \\xa0]językowy|sztuczna[ \\xa0]inteligencja)|czy[ \\xa0](?:chcesz|chciał(?:byś|abyś)),?[ \\xa0]żebym[ \\xa0](?:\\w+[ \\xa0])?(?:przygotował|napisał|rozwin|skróci|doda|zmieni)|mogę[ \\xa0](?:też[ \\xa0]|również[ \\xa0]|także[ \\xa0])?(?:przygotować|napisać)[ \\xa0](?:\\w+[ \\xa0])?(?:krótszą|dłuższą|inną|bardziej)[ \\xa0](?:\\w+[ \\xa0])?wersję)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "T3: cut."
+  },
+  {
+   "id": "pl-27",
+   "name": "chat opener",
+   "pattern": "\\A\\s*(?:(?:Oczywiście|Jasne|Pewnie)!|Oto[ \\xa0](?:\\w+[ \\xa0]){0,4}(?:wersja|tekst|artykuł|opis|propozycja)\\b)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "T3: cut."
+  },
+  {
+   "id": "pl-28",
+   "name": "leaked English assistant text",
+   "pattern": "\\b(?:here(?:[ \\xa0]i|'|’)s[ \\xa0](?:the|a|your)\\b|(?:sure|certainly)[,!][ \\xa0]|as[ \\xa0]an[ \\xa0]ai\\b|let[ \\xa0]me[ \\xa0]know[ \\xa0]if\\b|i[ \\xa0]hope[ \\xa0]this\\b)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "T3: cut, unless it is a quotation."
+  },
+  {
+   "id": "pl-29",
+   "name": "unfilled placeholder",
+   "pattern": "\\[(?:twoj|imię|nazwisko|nazwa|data|kwota|wstaw|uzupełni|do[ \\xa0]uzupełnienia|your|insert)[^\\]\\n]{0,60}\\](?!\\()",
+   "flags": "im",
+   "severity": "strong",
+   "note": "T3: report it; never fill or delete it yourself."
+  },
+  {
+   "id": "pl-30",
+   "name": "calque from English",
+   "pattern": "\\b(?:na[ \\xa0]koniec[ \\xa0]dnia|rob(?:i|ią|ić|iło)[ \\xa0](?:\\w+[ \\xa0])?różnicę|poza[ \\xa0]pudełkiem|w[ \\xa0]świecie,[ \\xa0]gdzie|przen(?:ieść|iesie|ieśli|oszą|osi|ieś)[ \\xa0](?:\\w+[ \\xa0]){1,4}na[ \\xa0](?:wyższy|nowy|kolejny|następny)[ \\xa0]poziom)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V5: ostatecznie, ma znaczenie, niestandardowo. Literal uses are fine."
+  },
+  {
+   "id": "pl-31",
+   "name": "\"address a problem\"",
+   "pattern": "\\b(?:za)?adres(?:ować|uje|ują|ujemy|owanie|ując|ował\\w*)\\s+(?:\\w+[ \\xa0])?(?:problem|potrzeb|wyzwa|kwesti|ryzyk)\\w*",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V5: zająć się, rozwiązać, odpowiadać na."
+  },
+  {
+   "id": "pl-32",
+   "name": "\"don't hesitate\"",
+   "pattern": "\\bnie[ \\xa0]waha(?:j|jcie|ć)[ \\xa0]się\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T2: prosimy o kontakt, pisz, dzwoń."
+  },
+  {
+   "id": "pl-33",
+   "name": "\"I hope this email finds you\"",
+   "pattern": "\\bwiadomość[ \\xa0](?:zastaje|zastanie|zastała)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "T2: cut; Polish letters go straight to the matter."
+  },
+  {
+   "id": "pl-34",
+   "name": "unlock the potential",
+   "pattern": "\\b(?:odblok\\w+|uwoln\\w+|uwalnia\\w*)[ \\xa0](?:\\w+[ \\xa0]){0,3}potencjał\\w*",
+   "flags": "im",
+   "severity": "strong",
+   "note": "V2: say what improves."
+  },
+  {
+   "id": "pl-35",
+   "name": "\"whether you are X or Y\"",
+   "pattern": "\\bniezależnie[ \\xa0]od[ \\xa0]tego,[ \\xa0]czy[ \\xa0](?:jesteś|są[ \\xa0]Państwo|prowadzisz|szukasz|dopiero|planujesz)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "S10: name the readers, or cut. Keep when the condition matters."
+  },
+  {
+   "id": "pl-36",
+   "name": "vague authority",
+   "pattern": "\\b(?:eksperci[ \\xa0](?:są[ \\xa0]zgodni|twierdzą|uważają|podkreślają)|(?:liczne[ \\xa0])?badania[ \\xa0](?:pokazują|dowodzą|wskazują)|powszechnie[ \\xa0](?:wiadomo|uważa[ \\xa0]się))(?!\\w)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T4: check for a source nearby; never invent one."
+  },
+  {
+   "id": "pl-37",
+   "name": "\"dokonać\" + noun, repeated",
+   "pattern": "\\bdokon(?:ać|ał|ała|ano|uje|ują|ując|ania|anie|aniu)[ \\xa0](?:\\w+[ \\xa0])?\\w+(?:nia|cia|u|y|i)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "S4: use the verb itself (kupić, zmienić). Legal text keeps it.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-38",
+   "name": "\"because of the fact that\"",
+   "pattern": "\\b(?:z[ \\xa0]uwagi|ze[ \\xa0]względu)[ \\xa0]na[ \\xa0](?:to|fakt),?[ \\xa0](?:że|iż)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "S4: bo, ponieważ."
+  },
+  {
+   "id": "pl-39",
+   "name": "officialese for \"now\"",
+   "pattern": "\\b(?:na[ \\xa0]dzień[ \\xa0]dzisiejszy|w[ \\xa0]chwili[ \\xa0]obecnej|w[ \\xa0]dniu[ \\xa0]dzisiejszym)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "S4: dziś, teraz. Official letters keep it."
+  },
+  {
+   "id": "pl-40",
+   "name": "participle tail, repeated",
+   "pattern": ",[ \\xa0](?:podkreślając|zapewniając|odzwierciedlając|umożliwiając|symbolizując|przyczyniając[ \\xa0]się|czyniąc|tworząc|oferując|gwarantując|budując|wzmacniając|zachowując|pokazując)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "S2: turn into a clause with a cause or purpose the text supports, or cut.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-41",
+   "name": "instrumental after \"jest to\"",
+   "pattern": "\\bjest[ \\xa0]to[ \\xa0](?:\\w+(?:ym|im|ą)[ \\xa0])\\w+(?:em|ą)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "S11: the nominative is the usual form (jest to ważny krok)."
+  },
+  {
+   "id": "pl-42",
+   "name": "decimal point",
+   "pattern": "(?<![\\d.\\-])\\d+\\.\\d+(?=[ \\xa0]?(?:%|(?:zł|mln|mld|kg|km|cm|mm|proc|litr\\w*|metr\\w*|punkt\\w*)\\b))",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Typography: decimal comma, 3,5. Common in price lists and tables made by people too. A dot before three digits may be a thousands mark: check which."
+  },
+  {
+   "id": "pl-43",
+   "name": "English thousands separator",
+   "pattern": "(?<![\\d,])\\d{1,3},\\d{3}(?=[ \\xa0]?(?:zł|PLN|osób|sztuk|firm|egzemplarzy)\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Typography: 12 500. Check it is not a three-place decimal."
+  },
+  {
+   "id": "pl-44",
+   "name": "currency before the number",
+   "pattern": "(?:\\bPLN|[€$£])[ \\xa0]?\\d",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Typography: amount first, 50 zł, 20 euro."
+  },
+  {
+   "id": "pl-45",
+   "name": "ending added to a figure",
+   "pattern": "\\b\\d+-(?:te|tych|ty|ta|tego|tej|tym|go|cio|ciu|mio|miu|ego|szy|sza|sze|ej)\\b(?!-)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Typography: lata 90., 10-letni, 5. miejsce."
+  },
+  {
+   "id": "pl-46",
+   "name": "month in the nominative after a day",
+   "pattern": "(?<!\\d )(?<![\\d.,:-])\\b\\d{1,2}[ \\xa0](?:styczeń|luty|marzec|kwiecień|maj|czerwiec|lipiec|sierpień|wrzesień|październik|listopad|grudzień)\\b(?!,?[ \\xa0]*(?:\\d{4}|\\d{2}\\b)?[ \\xa0]*(?:r\\.)?[ \\xa0]*[-–|,o]*[ \\xa0]*(?:godz\\.[ \\xa0]*)?\\d{1,2}[:.]\\d{2})",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Typography: genitive, 12 marca. Calendar tables and dates stamped by a website are fine."
+  },
+  {
+   "id": "pl-47",
+   "name": "capitalised weekday or month",
+   "pattern": "(?<=[a-ząćęłńóśźż,][ \\xa0])(?:Poniedziałek|Wtorek|Środę|Czwartek|Piątek|Sobotę|Niedzielę)\\b|\\b(?!(?:1|3|11)[ \\xa0])\\d{1,2}[ \\xa0](?:Stycznia|Lutego|Marca|Kwietnia|Maja|Czerwca|Lipca|Sierpnia|Września|Października|Listopada|Grudnia)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Typography: lower case. Holidays (Wielki Piątek) and street names keep the capital."
+  },
+  {
+   "id": "pl-48",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}[ \\xa0](?:[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+:?\\s+(?:[a-ząćęłńóśźż]{1,3}\\s+)?){3,}[A-ZĄĆĘŁŃÓŚŹŻ][a-ząćęłńóśźż]+[?!]?$",
+   "flags": "m",
+   "severity": "strong",
+   "note": "F3: capitalise the first word and proper names only. A heading made of names is fine."
+  },
+  {
+   "id": "pl-49",
+   "name": "bullets with bold labels",
+   "pattern": "^[^\\S\\n]*(?:[-*•]|\\d+\\.)\\s+\\*\\*[^*\\n]{1,40}(?::\\*\\*|\\*\\*:)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "F2: write prose, or plain bullets. Specifications and docs are fine.",
+   "min_hits": 3
+  },
+  {
+   "id": "pl-50",
+   "name": "emoji opening a line or heading",
+   "pattern": "^(?:#{1,6}\\s|[-*•]\\s)?[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "F4: cut, unless the author's posts look like this.",
+   "min_hits": 2
+  },
+  {
+   "id": "pl-51",
+   "name": "comma after the closing formula",
+   "pattern": "^(?:Z[ \\xa0]poważaniem|Pozdrawiam|Z[ \\xa0]wyrazami[ \\xa0]szacunku|Serdecznie[ \\xa0]pozdrawiam|Łączę[ \\xa0]wyrazy[ \\xa0]szacunku),\\s*$",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Typography: no punctuation before the signature."
+  },
+  {
+   "id": "pl-52",
+   "name": "Polish text without diacritics",
+   "pattern": "\\A(?![\\s\\S]*[ąćęłńóśźż])(?=(?:[\\s\\S]*?\\b(?:sie|ktor[aey]|moze|byc|jesli|rowniez|bedzie)\\b){2})[^\\n]+",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Typography: restore them if a finished text is wanted. The line shown is only the start of the text."
+  },
+  {
+   "id": "pl-53",
+   "name": "\"nie\" written apart from a superlative",
+   "pattern": "\\bnie[ \\xa0]naj\\w+(?:sz(?:y|a|e|ego|ej|ym|ą|ych|ymi)|iej)\\b(?!,?[ \\xa0](?:ale|lecz|tylko|a))",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Typography: joined since 1 January 2026 (nienajlepszy). Older texts and quotations stay."
+  },
+  {
+   "id": "pl-54",
+   "name": "Państwo and ty in one text",
+   "pattern": "\\A(?=[\\s\\S]*[a-ząćęłńóśźż,]\\sPaństw(?:o|a|u|em)\\b)(?=[\\s\\S]*\\b(?:[Tt]w(?:ój|oja|oje|ojego|ojej|oim|oich|oją)|[Cc]iebie|[Tt]obie)\\b)\\s*[^\\n]+",
+   "flags": "",
+   "severity": "medium",
+   "note": "T1: pick one form of address. The line shown is only the start of the text; quotes and buttons may differ."
+  },
+  {
+   "id": "pl-55",
+   "name": "inflated significance",
+   "pattern": "\\b(?:kamie(?:ń|nia|niem)[ \\xa0]milow\\w+|zmieni\\w*[ \\xa0](?:zasady|reguły)[ \\xa0]gry|zmian\\w+[ \\xa0]paradygmatu|przełomow\\w+[ \\xa0]moment\\w*|wpisuj\\w+[ \\xa0]się[ \\xa0]w[ \\xa0](?:szersz\\w+|globaln\\w+)[ \\xa0]trend\\w*|na[ \\xa0]zawsze[ \\xa0](?:odmieni|zmieni)\\w+)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V2: name the change instead."
+  },
+  {
+   "id": "pl-56",
+   "name": "brochure adjectives in a cluster",
+   "pattern": "\\b(?:innowacyjn|kompleksow|holistyczn|unikaln|niezawodn|najnowocześniejsz|niezrównan|rewolucyjn|nowatorsk|bezkompromisow)\\w*",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V3: delete, or replace with what the thing does. Fixed technical and legal terms stay.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "pl-57",
+   "name": "travel-brochure clichés in a cluster",
+   "pattern": "\\b(?:tętni\\w*[ \\xa0]życiem|zapiera\\w*[ \\xa0]dech|w[ \\xa0]samym[ \\xa0]sercu|malowniczo[ \\xa0]położon\\w+|prawdziw\\w+[ \\xa0](?:gratk|perł|perełk)\\w+|niezapomnian\\w+[ \\xa0](?:wraże|przeży|chwil|emocj)\\w+)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V4: keep the fact, drop the praise.",
+   "min_hits": 2
+  },
+  {
+   "id": "pl-58",
+   "name": "\"dedykowany\" for \"meant for\"",
+   "pattern": "\\bdedykowan\\w+\\b(?![ \\xa0](?:serwer|hosting|kart\\w[ \\xa0]graf))(?<!serwer[ \\xa0]dedykowany)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "V5: przeznaczony do, osobny, dla. Fine for servers, songs, gifts.",
+   "min_hits": 2
+  },
+  {
+   "id": "pl-59",
+   "name": "broken collocation",
+   "pattern": "\\b(?:wzi(?:ąć|ął|ęła|ęli|ęło|ęliśmy)|bior(?:ą|ąc))[ \\xa0](?:\\w+[ \\xa0])?decyzj[ęei]\\b(?![ \\xa0]na)|\\b(?:wykona|wykonuj)\\w*[ \\xa0](?:\\w+[ \\xa0])?błąd\\b|\\brob(?:i|ią|ić|iło)[ \\xa0](?:\\w+[ \\xa0])?sensu?\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "V10: podjąć decyzję, popełnić błąd, mieć sens."
+  },
+  {
+   "id": "pl-60",
+   "name": "false friend \"konsekwentnie\"",
+   "pattern": "(?:^|[.!?]\\s+)Konsekwentnie,",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V6: \"consequently\" is w rezultacie, dlatego."
+  },
+  {
+   "id": "pl-61",
+   "name": "stanowi / posiada at high density",
+   "pattern": "\\b(?:stanowi(?:ą|ł|ła|ło|ły)?|posiada(?:ją|ł|ła|ło|ły|my)?)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V7: try jest and ma. Shares, amounts, law and property keep them.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "pl-62",
+   "name": "umożliwia / pozwala na at high density",
+   "pattern": "\\b(?:umożliwia(?:ją|jąc|jąca|jące|jący)?|pozwala(?:ją)?[ \\xa0](?:na|\\w+ć)|sprawia(?:ją)?,[ \\xa0]że)(?!\\w)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V8: give the reader or the product a direct verb.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "pl-63",
+   "name": "rosy outlook or \"despite challenges\"",
+   "pattern": "\\b(?:przyszłość[ \\xa0](?:rysuje|zapowiada)[ \\xa0]się|to[ \\xa0]dopiero[ \\xa0]początek|mimo[ \\xa0](?:tych|licznych|wielu)[ \\xa0](?:wyzwań|przeciwności)|prawdziwe[ \\xa0]pytanie[ \\xa0]brzmi)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R8, R9, R11: cut, or name the fact behind it."
+  },
+  {
+   "id": "pl-64",
+   "name": "advice mode at high density",
+   "pattern": "\\b(?:warto|zadbaj(?:my)?|pamiętaj(?:my)?|postaw[ \\xa0]na|kluczem[ \\xa0](?:do[ \\xa0]\\w+[ \\xa0])?jest)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T8: give the instruction or the reason.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "pl-65",
+   "name": "servile courtesy",
+   "pattern": "\\b(?:pragn(?:iemy|ę)[ \\xa0](?:\\w+[ \\xa0])?(?:poinformować|podziękować|zaprosić)|dołoży(?:my|ć)[ \\xa0]wszelkich[ \\xa0]starań)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T2: informujemy, dziękujemy. One conventional phrase in a formal letter is fine; a commitment stays a commitment."
+  },
+  {
+   "id": "pl-66",
+   "name": "English word order in a noun phrase",
+   "pattern": "\\b(?:AI|SEO|CRM|B2B|online)[ \\xa0](?:narzędzi|strategi|sklep|rozwiąza|agencj|asystent|kurs|platform|branż|system|sprzedaż)\\w*",
+   "flags": "im",
+   "severity": "weak",
+   "note": "S8: the modifier follows: narzędzia AI, sklep internetowy."
+  },
+  {
+   "id": "pl-67",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:być[ \\xa0]może|prawdopodobnie|potencjalnie)(?:[ \\xa0]\\w+){0,2}[ \\xa0](?:może|mogą|mógłby|mogłaby|mogłoby|mogłyby|potencjalnie|prawdopodobnie)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T5: keep one marker, never zero."
+  },
+  {
+   "id": "pl-68",
+   "name": "gap in the data covered with a formula",
+   "pattern": "\\b(?:choć|chociaż|mimo[ \\xa0]że)[ \\xa0](?:szczegół\\w*|dokładne)(?:[ \\xa0]\\w+){0,4}[ \\xa0](?:ograniczon\\w+|nie[ \\xa0]są[ \\xa0](?:szeroko[ \\xa0]|publicznie[ \\xa0]|powszechnie[ \\xa0])?(?:znane|dostępne|udokumentowane))|\\bna[ \\xa0]podstawie[ \\xa0]dostępnych[ \\xa0](?:mi[ \\xa0])?(?:informacji|danych)\\b|\\bwedług[ \\xa0]mojej[ \\xa0]wiedzy[ \\xa0]na\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T10: say plainly what is not known, or cut. A researcher's real limit stays."
+  },
+  {
+   "id": "pl-69",
+   "name": "\"co pozwala / co przekłada się na\" tail, repeated",
+   "pattern": ",[ \\xa0]co[ \\xa0](?:z[ \\xa0]kolei[ \\xa0]|w[ \\xa0]efekcie[ \\xa0]|dodatkowo[ \\xa0])?(?:pozwala|przekłada[ \\xa0]się[ \\xa0]na|czyni|umożliwia|sprawia|zapewnia|podkreśla|gwarantuje|wzmacnia|zwiększa|ułatwia)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "S12: name the effect with więc or dzięki czemu, or cut.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-70",
+   "name": "participle opener",
+   "pattern": "\\bwychodząc[ \\xa0]naprzeciw\\b|(?:^|[.!?]\\s+)(?:Mając[ \\xa0]na[ \\xa0](?:uwadze|względzie)|Biorąc[ \\xa0]pod[ \\xa0]uwagę|Wykorzystując|Bazując[ \\xa0]na|Łącząc|Stawiając[ \\xa0]na)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "S13: start with who does what. One in a text is normal.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-71",
+   "name": "\"to coś więcej niż\"",
+   "pattern": "\\b(?:to|jest)[ \\xa0](?:to[ \\xa0])?(?:coś[ \\xa0]|znacznie[ \\xa0]|o[ \\xa0]wiele[ \\xa0]|dużo[ \\xa0])(?:znacznie[ \\xa0]|o[ \\xa0]wiele[ \\xa0]|dużo[ \\xa0])?więcej[ \\xa0]niż[ \\xa0](?!\\d)|\\bwięcej[ \\xa0]niż[ \\xa0](?:tylko|zwykł\\w+|po[ \\xa0]prostu)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R1: say what the thing does. A real comparison of amounts stays."
+  },
+  {
+   "id": "pl-72",
+   "name": "\"nie robimy X, robimy Y\"",
+   "pattern": "\\bnie[ \\xa0](?!można\\b|musi\\b|trzeba\\b|jest\\b|było\\b|będzie\\b|może\\b|chodzi\\b|wiem\\b)(\\w{4,}(?:my|ę|sz|am|em|cie|a|e|i|y))[ \\xa0][^.!?\\n,]{1,50}(?:,|\\.|[ \\xa0][–—])[ \\xa0]?\\1\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R1: one plain sentence, or \"zamiast X\". A real correction stays."
+  },
+  {
+   "id": "pl-73",
+   "name": "run of denials",
+   "pattern": "(?:^|[.!?]\\s+)(?:To[ \\xa0])?nie[ \\xa0][^.!?\\n]{1,40}\\.\\s+(?:To[ \\xa0])?nie[ \\xa0][^.!?\\n]{1,40}\\.\\s+(?=(?:To|Po[ \\xa0]prostu|Chodzi|Tylko|Liczy)\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R1: keep the statement at the end, with the denials the reader needs."
+  },
+  {
+   "id": "pl-74",
+   "name": "hook question or scene",
+   "pattern": "\\bczy[ \\xa0](?:kiedykolwiek[ \\xa0])?zastanawia(?:łeś|łaś|liście|ł[ \\xa0]pan|ła[ \\xa0]pani|sz|cie)(?:[ \\xa0]się)?(?:[ \\xa0]kiedyś)?\\b|(?:^|[.!?]\\s+)Wyobraź(?:cie)?[ \\xa0]sobie(?:[ \\xa0]\\w+)?,[ \\xa0](?:że|świat)|(?:^|[.!?]\\s+)Zastanawia(?:sz|cie)[ \\xa0]się,?[ \\xa0](?:jak|czy|dlaczego)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R12: start with the matter itself."
+  },
+  {
+   "id": "pl-75",
+   "name": "advertising imperative",
+   "pattern": "(?:^|[.!?]\\s+)(?:Odkryj|Poznaj|Doświadcz|Zapomnij[ \\xa0]o|Zanurz[ \\xa0]się|Przekonaj[ \\xa0]się|Daj[ \\xa0]się|Wkrocz|Ciesz[ \\xa0]się|Przenieś[ \\xa0]się)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T11: say what the thing is and does. One call in an advert is normal.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-76",
+   "name": "staged reveal",
+   "pattern": "\\bjest[ \\xa0](?:jednak[ \\xa0]|tylko[ \\xa0])?(?:jeden[ \\xa0]|mały[ \\xa0])haczyk|\\bprawda[ \\xa0]jest[ \\xa0](?:taka|inna|brutalna|prosta)\\b|\\bpowiedzmy[ \\xa0](?:to[ \\xa0])?(?:sobie[ \\xa0])?(?:wprost|szczerze|otwarcie)\\b|\\bspoiler:|\\bi[ \\xa0](?:tu|tutaj|właśnie[ \\xa0]tu)[ \\xa0](?:właśnie[ \\xa0])?(?:zaczyna[ \\xa0]się|wkracza|do[ \\xa0]gry)\\b|\\boto[ \\xa0](?:brutalna[ \\xa0]|cała[ \\xa0])?prawda\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R13: say the thing itself.",
+   "min_hits": 2
+  },
+  {
+   "id": "pl-77",
+   "name": "question as a bridge",
+   "pattern": "\\b(?:dlaczego[ \\xa0](?:to[ \\xa0]|jest[ \\xa0]to[ \\xa0])(?:jest[ \\xa0])?(?:takie[ \\xa0]|tak[ \\xa0])?(?:ważne|istotne)|co[ \\xa0]to[ \\xa0](?:właściwie[ \\xa0]|dokładnie[ \\xa0])?(?:oznacza|znaczy)(?:[ \\xa0]w[ \\xa0]praktyce|[ \\xa0]dla[ \\xa0]\\w+)?|jak[ \\xa0]to[ \\xa0](?:działa|wygląda)[ \\xa0]w[ \\xa0]praktyce|co[ \\xa0]z[ \\xa0]tego[ \\xa0]wynika)\\?[ \\xa0](?=\\w)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "R5: join it with the answer. FAQ headings and one in a column are fine.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "pl-78",
+   "name": "secret knowledge",
+   "pattern": "\\b(?:mało[ \\xa0]kto[ \\xa0](?:wie|mówi|zdaje[ \\xa0]sobie)|niewiele[ \\xa0]osób[ \\xa0](?:wie|zdaje[ \\xa0]sobie)|nikt[ \\xa0](?:ci[ \\xa0]|wam[ \\xa0]|państwu[ \\xa0]|nam[ \\xa0])(?:tego[ \\xa0]|o[ \\xa0]tym[ \\xa0])?nie[ \\xa0](?:po)?wie\\b|o[ \\xa0]czym[ \\xa0]nikt[ \\xa0](?:ci[ \\xa0]|wam[ \\xa0])?nie[ \\xa0]mówi|czego[ \\xa0](?:nikt[ \\xa0])?(?:ci[ \\xa0]|wam[ \\xa0])?nie[ \\xa0]mówią)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R14: state the fact. Keep it when the text shows that others missed it."
+  },
+  {
+   "id": "pl-79",
+   "name": "\"it is no secret that\"",
+   "pattern": "\\b(?:nie[ \\xa0]jest[ \\xa0](?:żadną[ \\xa0])?tajemnicą|nie[ \\xa0]od[ \\xa0]dziś[ \\xa0]wiadomo|nie[ \\xa0]ulega[ \\xa0](?:żadnej[ \\xa0])?wątpliwości|jak[ \\xa0](?:wszyscy|powszechnie)[ \\xa0](?:dobrze[ \\xa0])?wi(?:emy|adomo)|nie[ \\xa0]da[ \\xa0]się[ \\xa0]ukryć|bez[ \\xa0]wątpienia)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "V1: cut the frame and keep the claim.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "pl-80",
+   "name": "\"more important than ever\"",
+   "pattern": "\\b(?:ważniejsz\\w+|istotniejsz\\w+|potrzebniejsz\\w+|bardziej[ \\xa0](?:\\w+[ \\xa0])?)[ \\xa0]?niż[ \\xa0]kiedykolwiek(?:[ \\xa0]wcześniej)?\\b|\\bjak[ \\xa0]nigdy[ \\xa0](?:dotąd|wcześniej|przedtem)\\b|\\bcoraz[ \\xa0](?:większą|ważniejszą|istotniejszą)[ \\xa0]rolę\\b|\\bzyskuj\\w+[ \\xa0]na[ \\xa0]znaczeniu\\b|\\bczy,[ \\xa0](?:ale|lecz|tylko)[ \\xa0]kiedy\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V1: say what grew and by how much, or cut."
+  },
+  {
+   "id": "pl-81",
+   "name": "empty balance",
+   "pattern": "\\b(?:swoje[ \\xa0](?:plusy[ \\xa0]i[ \\xa0]minusy|zalety[ \\xa0]i[ \\xa0]wady|wady[ \\xa0]i[ \\xa0]zalety|blaski[ \\xa0]i[ \\xa0]cienie)|nie[ \\xa0]ma[ \\xa0](?:tu[ \\xa0]|tutaj[ \\xa0])?(?:jednej|uniwersalnej|prostej)[ \\xa0](?:\\w+[ \\xa0])?(?:odpowiedzi|recepty)|(?:wszystko|to)[ \\xa0]zależy[ \\xa0]od[ \\xa0](?:indywidualn\\w+|konkretn\\w+|wielu|kontekstu|sytuacji))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R15: give the two sides or the condition. A real dilemma stays."
+  },
+  {
+   "id": "pl-82",
+   "name": "benefit with the cost denied",
+   "pattern": "\\b(?:bez[ \\xa0](?:utraty|uszczerbku[ \\xa0]na|rezygnacji[ \\xa0]z|poświęcania|kompromisów[ \\xa0]w)[ \\xa0](?:\\w+[ \\xa0])?(?:jakoś|wydajnoś|bezpieczeńst|komfor|funkcjonaln|styl|smak|wygod)\\w*|bez[ \\xa0](?:żadnych[ \\xa0])?kompromisów\\b|nie[ \\xa0]tracąc[ \\xa0](?:przy[ \\xa0]tym[ \\xa0])?(?:nic[ \\xa0])?(?:na[ \\xa0]|z[ \\xa0])?jakości)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R16: it is a claim, so keep it and state it plainly, or ask how."
+  },
+  {
+   "id": "pl-83",
+   "name": "generic engagement ending",
+   "pattern": "\\b(?:podziel(?:cie)?[ \\xa0]się[ \\xa0](?:\\w+[ \\xa0]){0,3}w[ \\xa0]komentarz\\w+|da(?:j|jcie)[ \\xa0]znać[ \\xa0]w[ \\xa0]komentarz\\w+|a[ \\xa0](?:ty|wy),[ \\xa0]co[ \\xa0](?:o[ \\xa0]tym[ \\xa0])?(?:myśli|sądzi)\\w+|jeśli[ \\xa0]ten[ \\xa0](?:post|wpis)[ \\xa0](?:był|ci[ \\xa0]się)|zapisz[ \\xa0](?:ten[ \\xa0]|sobie[ \\xa0])?(?:ten[ \\xa0])?(?:post|wpis)[ \\xa0]na[ \\xa0]później)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "T12: cut, or ask one specific question. The author's own blog habit stays."
+  },
+  {
+   "id": "pl-84",
+   "name": "intensifiers at high density",
+   "pattern": "\\b(?:niezwykle|niesamowicie|absolutnie|całkowicie|naprawdę|wyjątkowo|niebywale|nadzwyczaj|niewiarygodnie|prawdziwie|znacząco)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "V11: cut most, or give the figure.",
+   "min_hits": 4,
+   "max_per_1000": 7
+  },
+  {
+   "id": "pl-85",
+   "name": "process verbs at high density",
+   "pattern": "\\b(?:z?optymaliz|uspraw?ni[aćłeo]|zintegrować|zintegruj|integruj|integrow|transformuj|transformow|maksymaliz|wspomaga|zrewolucjoniz|rewolucjoniz)\\w*",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V12: name what gets shorter, cheaper or simpler.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "pl-86",
+   "name": "\"w sposób\" + adjective, repeated",
+   "pattern": "\\bw[ \\xa0]sposób[ \\xa0](?!który|jaki|taki)\\w+(?:y|i)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "S4: use the adverb: szybko, wygodnie.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-87",
+   "name": "abstract prepositions in a chain",
+   "pattern": "\\b(?:w[ \\xa0]ramach|w[ \\xa0]zakresie|w[ \\xa0]kontekście|w[ \\xa0]obszarze|w[ \\xa0]odniesieniu[ \\xa0]do|w[ \\xa0]aspekcie|na[ \\xa0]płaszczyźnie|w[ \\xa0]przypadku[ \\xa0]gdy)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "S14: w, przy, o, or a verb. Legal and project text keeps some.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "pl-88",
+   "name": "\"zarówno… jak i\" repeated",
+   "pattern": "\\bzarówno\\b[^.!?\\n]{1,120}\\bjak[ \\xa0]i\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "S10: use i. Keep it when both halves are long or stressed.",
+   "min_hits": 3,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-89",
+   "name": "office calques in a cluster",
+   "pattern": "\\b(?:finalnie|na[ \\xa0]ten[ \\xa0]moment|definitywnie|baz(?:uje|ują|ując|ować|owan\\w+)[ \\xa0]na|w[ \\xa0]oparciu[ \\xa0]o|ewaluow\\w+|implementow\\w+|insight\\w*|touchpoint\\w*|feedback\\w*|deadline\\w*|kontent\\w*|game[-[ \\xa0]]?changer\\w*|next[-[ \\xa0]]level|must[-[ \\xa0]]have\\w*)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "V5, V13: ostatecznie, na razie, na podstawie, wniosek, termin. Trade jargon stays.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "pl-90",
+   "name": "staged enthusiasm",
+   "pattern": "\\b(?:z[ \\xa0](?:ogromną[ \\xa0]|wielką[ \\xa0]|niekłamaną[ \\xa0])?(?:dumą|radością|przyjemnością|ekscytacją)[ \\xa0](?:ogłasza|przedstawia|prezentuje|informuje|zawiadamia|oddaje)\\w*|jeste(?:m|śmy)[ \\xa0](?:niezwykle[ \\xa0]|bardzo[ \\xa0]|niesamowicie[ \\xa0])?(?:podekscytowan|zachwycen)\\w+|nie[ \\xa0]możemy[ \\xa0]się[ \\xa0]doczekać,[ \\xa0](?:aż|żeby|aby|by))",
+   "flags": "im",
+   "severity": "medium",
+   "note": "T11: name the news. One warm line in a personal announcement stays."
+  },
+  {
+   "id": "pl-91",
+   "name": "stock credentials in a cluster",
+   "pattern": "\\b(?:wieloletni\\w+[ \\xa0]doświadczeni\\w+|lider\\w*[ \\xa0](?:na[ \\xa0]|w[ \\xa0])(?:\\w+[ \\xa0])?(?:rynku|branży)|uznan\\w+[ \\xa0](?:mark|ekspert|renom)\\w*|zesp(?:ół|ołu|ołem)[ \\xa0](?:\\w+[ \\xa0])?(?:profesjonalistów|ekspertów|specjalistów|pasjonatów)|licznych[ \\xa0]mediach|najwyższ\\w+[ \\xa0](?:jakoś|standard)\\w+)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V14: thin out; years, names and clients are facts and stay.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "pl-92",
+   "name": "\"this guide explores\"",
+   "pattern": "\\b(?:przewodnik|artykuł|poradnik|wpis|tekst)[ \\xa0](?:bada|zbada|zgłębia|zgłębi|eksploruje|zagłębia[ \\xa0]się|przeprowadzi[ \\xa0](?:cię|was|państwa))\\b|\\bcelem[ \\xa0](?:niniejszego|tego)[ \\xa0](?:artykułu|wpisu|tekstu|poradnika)[ \\xa0]jest\\b|\\bw[ \\xa0](?:kolejnych|dalszych)[ \\xa0](?:akapitach|częściach|sekcjach)[ \\xa0](?:\\w+[ \\xa0]){0,2}(?:omówi|przyjrz|przedstawi|postara)\\w+",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R6: start with the content. Theses and reports may keep it."
+  },
+  {
+   "id": "pl-93",
+   "name": "arrows instead of words",
+   "pattern": "[^\\W\\d_]{3,}[ \\xa0](?:→|⟶|=>|->)[ \\xa0][a-ząćęłńóśźż]{3,}",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F5: write the relation out. Menu paths, tables and formulas are fine.",
+   "min_hits": 2
+  },
+  {
+   "id": "pl-94",
+   "name": "prefix joined with a hyphen",
+   "pattern": "\\b(?:post|anty|hiper|makro|mikro|mini|multi|neo|pseudo|super|ultra|wielo|współ|między|wice|quasi|niby)-[a-ząćęłńóśźż]{4,}",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Spelling: a prefix is joined to a lower-case word (minibaza, postprodukcja)."
+  },
+  {
+   "id": "pl-95",
+   "name": "spelling changed in 2026",
+   "pattern": "\\b(?:czyby|quasi[ \\xa0][a-ząćęłńóśźż]{4,}|pół[ \\xa0]żartem|pół[ \\xa0]serio|nagrod\\w+[ \\xa0]Nobla|plac(?:u|em)?[ \\xa0](?:Zbawiciela|Wolności|Konstytucji|Zamkow\\w+|Defilad|Grunwaldzk\\w+))\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Spelling since 1 January 2026: czy by, quasinauka, półżartem, Nagroda Nobla, Plac Zbawiciela. Older texts and quotations stay."
+  },
+  {
+   "id": "pl-96",
+   "name": "stated moral",
+   "pattern": "\\b(?:czego[ \\xa0](?:mnie[ \\xa0]|nas[ \\xa0])?(?:to[ \\xa0]|ta[ \\xa0]\\w+[ \\xa0])?(?:mnie[ \\xa0]|nas[ \\xa0])?nauczył\\w+|ta[ \\xa0](?:historia|sytuacja)[ \\xa0](?:uczy|nauczyła|pokazuje|przypomina)|morał[ \\xa0](?:jest|z[ \\xa0]tego)|(?:najważniejsza|moja)[ \\xa0]lekcja)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R17: stop at the story. Advice and reports keep their conclusion."
+  },
+  {
+   "id": "pl-97",
+   "name": "importance stamped on",
+   "pattern": "\\b(?:i[ \\xa0]to[ \\xa0](?:właśnie[ \\xa0])?(?:robi|ma)[ \\xa0](?:ogromn\\w+[ \\xa0])?(?:różnicę|znaczenie)|i[ \\xa0](?:właśnie[ \\xa0])?o[ \\xa0]to[ \\xa0](?:właśnie[ \\xa0])?(?:w[ \\xa0]tym[ \\xa0])?(?:wszystkim[ \\xa0])?chodzi|(?:a[ \\xa0])?to[ \\xa0]zmienia[ \\xa0]wszystko|(?:i[ \\xa0])?na[ \\xa0]tym[ \\xa0]polega[ \\xa0](?:różnica|siła|magia|sekret|cała)|i[ \\xa0]to[ \\xa0](?:jest[ \\xa0])?(?:właśnie[ \\xa0])?(?:jest[ \\xa0])?(?:prawdziwa|cała)[ \\xa0](?:siła|magia|różnica|wartość))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "R17: cut the verdict and leave the fact."
+  },
+  {
+   "id": "pl-98",
+   "name": "vague association",
+   "pattern": "\\b(?:odzwierciedla\\w*|świadcz(?:y|ą)[ \\xa0]o|jest[ \\xa0](?:wyrazem|dowodem|świadectwem)|stanowi[ \\xa0](?:świadectwo|dowód|wyraz)|podkreśla\\w*)[ \\xa0](?:\\w+[ \\xa0]){0,3}(?:zaangażowani|trosk|dbałoś|oddani|pasj|przywiązani|wartości)\\w*",
+   "flags": "im",
+   "severity": "medium",
+   "note": "V15: keep the fact, cut the interpretation."
+  },
+  {
+   "id": "pl-99",
+   "name": "several \"od… po…\" ranges",
+   "pattern": "\\bod[ \\xa0](?!zaraz)[^.,;:!?\\n\\d]{3,40},?[ \\xa0](?:aż[ \\xa0])?po[ \\xa0][^\\W\\d_]{4,}",
+   "flags": "im",
+   "severity": "weak",
+   "note": "R10: list the items. A real scale or route stays.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "pl-100",
+   "name": "bold scattered through prose",
+   "pattern": "(?<=[^\\W\\d_,][ \\xa0])\\*\\*[^*\\n:]{2,40}\\*\\*",
+   "flags": "im",
+   "severity": "medium",
+   "note": "F2: keep bold for the one thing the reader must not miss.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "pl-101",
+   "name": "comma after a longer opening phrase",
+   "pattern": "(?:^|[.!?]\\s+)(?:W[ \\xa0]przypadku|W[ \\xa0]trakcie|Podczas|Dzięki|Ze[ \\xa0]względu[ \\xa0]na|Z[ \\xa0]uwagi[ \\xa0]na|W[ \\xa0]porównaniu[ \\xa0](?:z|ze|do)|W[ \\xa0]obliczu|W[ \\xa0]ramach|Wraz[ \\xa0]z|Zgodnie[ \\xa0]z)[ \\xa0](?:[^\\W\\d_]+[ \\xa0]){0,3}[^\\W\\d_]+,(?![\\xa0[ \\xa0]](?:jeśli|jeżeli|gdy|gdyby|kiedy|jak|co|aby|żeby|by|ponieważ|bo|choć|chociaż|mimo|pomimo|że|czyli|to|a|ale|lecz|po|w|we|na|za|przed|podczas|dzięki|wraz|tuż|już|jako|któr\\w+|gdzie|według|zgodnie|oprócz|poza|nie|\\w+(?:ąc|wszy|łszy))\\b)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "S1: no comma after an opening phrase without a verb, unless a clause, a list or a parenthesis follows.",
+   "min_hits": 2
+  }
+ ]
+}

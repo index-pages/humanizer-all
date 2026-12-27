@@ -1,0 +1,17 @@
+# Tempahan Dalam Talian untuk Kedai Gunting Rambut
+
+GuntingCepat, aplikasi tempahan untuk kedai gunting rambut, dilancarkan pada 3 Ogos 2026. Pemilik kedai boleh menguruskan jadual, pekerja dan pelanggan di satu tempat. Pelanggan pula membuat tempahan melalui telefon serta memilih sendiri tukang gunting dan masa. Sistem ini lebih berkesan daripada buku catatan.
+
+Aplikasi ini juga membantu mengurangkan ketidakhadiran. Peringatan dihantar secara automatik 2 jam sebelum masa tempahan. Dalam percubaan di 15 buah kedai di Ipoh, ketidakhadiran turun kira-kira 20 peratus kerana peringatan tersebut. Percubaan ini hanya berlangsung selama enam minggu. Pemilik kedai menerima laporan pada setiap 1 hari bulan.
+
+Harga langganan ialah RM1,250.00 setahun atau RM120 sebulan. Pelanggan boleh membatalkan langganan pada bila-bila masa, kecuali bagi pelan tahunan. Untuk mendapatkan nombor pendaftaran, sila hubungi pejabat kami atau layari https://guntingcepat.example/daftar. Bayaran belum boleh dibuat melalui e-dompet.
+
+Versi kedua dijangka siap pada Januari 2027.
+
+## Cawangan dan penggunaan
+
+Cawangan Klang akan dibuka pada 12 Februari 2027. Pelanggan pertama kami ialah kedai Gunting Pak Din di Jalan Meru. Sistem ini menjadi buku tempahan dan buku kira-kira. Pelan tahunan memberikan potongan 5 peratus dan latihan percuma.
+
+Pasukan 8 orang itu menyiapkan sistem dalam 11 bulan. Kos penyelenggaraan mungkin meningkat pada tahun hadapan. Sistem ini memproses 900 tempahan sehari dengan kualiti yang sama, walaupun talian perlahan. Data disimpan di dalam telefon, jadi kedai boleh beroperasi tanpa internet.
+
+GuntingCepat boleh digunakan oleh tukang gunting baharu dan yang berpengalaman, tanpa beratur, borang atau kertas. Jadual boleh anda ubah pada bila-bila masa. Kini 42 buah kedai menggunakan sistem ini. Ralat akaun boleh dilaporkan melalui telefon bimbit.

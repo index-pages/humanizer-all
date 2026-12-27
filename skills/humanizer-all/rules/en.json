@@ -1,0 +1,958 @@
+{
+ "lang": "en",
+ "frozen": {
+  "negation": [
+   "not",
+   "no",
+   "never",
+   "none",
+   "nobody",
+   "nothing",
+   "neither",
+   "nor",
+   "without",
+   "cannot",
+   "don't",
+   "don’t",
+   "doesn't",
+   "doesn’t",
+   "didn't",
+   "didn’t",
+   "isn't",
+   "isn’t",
+   "aren't",
+   "aren’t",
+   "wasn't",
+   "wasn’t",
+   "weren't",
+   "weren’t",
+   "won't",
+   "won’t",
+   "wouldn't",
+   "wouldn’t",
+   "can't",
+   "can’t",
+   "couldn't",
+   "couldn’t",
+   "shouldn't",
+   "shouldn’t",
+   "hasn't",
+   "hasn’t",
+   "haven't",
+   "haven’t",
+   "hadn't",
+   "hadn’t",
+   "mustn't",
+   "mustn’t",
+   "needn't",
+   "needn’t"
+  ],
+  "hedges": [
+   "may",
+   "might",
+   "could",
+   "should",
+   "perhaps",
+   "possibly",
+   "probably",
+   "likely",
+   "seems",
+   "appears",
+   "suggests",
+   "roughly",
+   "approximately",
+   "almost",
+   "nearly",
+   "often",
+   "usually",
+   "sometimes",
+   "expected to",
+   "aim to",
+   "aims to",
+   "plan to",
+   "plans to"
+  ],
+  "limits": [
+   "at least",
+   "at most",
+   "up to",
+   "no more than",
+   "no less than",
+   "more than",
+   "less than",
+   "fewer than",
+   "only",
+   "if",
+   "unless",
+   "until",
+   "except",
+   "provided that",
+   "subject to",
+   "as long as"
+  ]
+ },
+ "rules": [
+  {
+   "id": "en-chat-open",
+   "name": "P32: assistant's opening line left in",
+   "pattern": "^\\s*(?:certainly|absolutely|of course|sure|great question)[!,.]\\s+(?:here(?:['’]s| is| are)|i(?:['’]ll|['’]ve|['’]d)\\b|let(?:['’]s| me))",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete the line. Fine in a real message or dialogue."
+  },
+  {
+   "id": "en-chat-close",
+   "name": "P32: assistant's sign-off left in",
+   "pattern": "\\b(?:i hope this (?:helps|clarifies)|let me know if you(?:['’]d| would) like me to|would you like me to)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete it in a document; normal in a real email or reply."
+  },
+  {
+   "id": "en-chat-deliver",
+   "name": "P32: delivery note above the text",
+   "pattern": "^\\s*here(?:['’]s| is) (?:the|your|a) (?:\\w+ )?(?:revised|rewritten|updated|polished|improved|humanized|edited)(?: and \\w+)? (?:version|text|draft|copy|article)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete the line."
+  },
+  {
+   "id": "en-cutoff",
+   "name": "P33: knowledge-cutoff disclaimer",
+   "pattern": "\\bas of my (?:last|latest|knowledge|training)\\b|\\bas an ai (?:language )?(?:model|assistant)\\b|\\bmy (?:training data|knowledge cutoff)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete it and tell the user which fact is unsupported. Fine in text about AI."
+  },
+  {
+   "id": "en-citeleak",
+   "name": "P32: citation token pasted from a chat tool",
+   "pattern": "\\bcite(?:turn\\d+(?:search|view|news|file)\\d+)+|contentReference\\[oaicite:\\d+\\]|\\boai_citation\\b|【\\d+[^】\\n]{0,20}】",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete the token and ask the user for the real source."
+  },
+  {
+   "id": "en-placeholder",
+   "name": "P32: unfilled slot",
+   "pattern": "\\[(?:your|insert|company|client|recipient|add)\\b[^\\]\\n]{0,40}\\](?!\\()",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Ask the user for the value. Fine in a template."
+  },
+  {
+   "id": "en-notjust",
+   "name": "P11: \"isn't just X, it's Y\"",
+   "pattern": "\\b(?:(?:is|are|was|were)(?:n['’]t| not)|['’]s not|['’]re not) (?:just|merely|simply)\\b[^.!?;\\n]{1,60}(?:[,;:.–—]|\\s-)\\s*(?:it|they|this|that|he|she)(?:['’]s|['’]re| is| are| was| were)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Keep the second half as a plain claim, unless readers really hold the first view."
+  },
+  {
+   "id": "en-notx",
+   "name": "P11: \"it's not X. It's Y\"",
+   "pattern": "\\b(?:it|this|that)(?:['’]s not| is not| isn['’]t| was not| wasn['’]t) (?!just|only|merely|simply)[^.!?,;:\\n]{1,50}[.,;–—]\\s*(?:it|this|that)(?:['’]s| is| was) (?!not\\b)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "State the point directly. Fine when it corrects a real misunderstanding."
+  },
+  {
+   "id": "en-notabout",
+   "name": "P11: \"not about X, about Y\"",
+   "pattern": "(?:\\b(?:is|was)(?:n['’]t| not)|['’]s not) about\\b[^.!?\\n]{1,60}[,;:.–—]\\s*(?:it(?:['’]s| is| was) )?about\\b|\\bless about\\b[^.!?\\n]{1,60}\\bmore about\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Say what it is about."
+  },
+  {
+   "id": "en-morethan",
+   "name": "P11: \"more than just\"",
+   "pattern": "(?:\\b(?:is|are|was|were)|['’]s|['’]re) (?:so |much )?more than just\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what else it is or does."
+  },
+  {
+   "id": "en-ingtail",
+   "name": "P12: participle tail",
+   "pattern": ", (?:thereby |further )?(?:highlighting|underscoring|emphasi[sz]ing|showcasing|symboli[sz]ing|reinforcing|cementing|solidifying|fostering|underlining|signall?ing (?:a|an|its|their)|contributing to (?:the|a) (?:broader|overall|rich|growing)|(?:reflecting|demonstrating) (?:a|an|its|their|his|her|our)|making it (?:an? (?:\\w+ )?(?:choice|option|destination|solution)|ideal|perfect))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut the tail, or give its claim a sentence and support. Fine for a real simultaneous action."
+  },
+  {
+   "id": "en-signif",
+   "name": "P01: inflated significance",
+   "pattern": "\\b(?:marks?|marked|marking|represents?|represented) an? (?:pivotal|significant|defining|watershed|major|historic|important|new era|turning point|bold)(?: \\w+)?\\b(?<=moment|.shift|estone|.point|..step|ew era|hapter)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "State the event. Keep it only if the text argues the importance."
+  },
+  {
+   "id": "en-testament",
+   "name": "P01: \"a testament to\"",
+   "pattern": "\\b(?:stands?|serves?|is|are|was) (?:as )?an? (?:\\w+ )?(?:testament|reminder) (?:to|of) the (?:\\w+ )?(?:power|importance|value|strength|dedication|resilience|enduring|spirit)\\b|\\ba (?:\\w+ )?testament to\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Say what it shows, or cut."
+  },
+  {
+   "id": "en-role",
+   "name": "P01: \"plays a crucial role\"",
+   "pattern": "\\bplay(?:s|ed|ing)? an? (?:crucial|vital|pivotal|key|critical|significant|central) role\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Say what it does. Normal in science and official prose."
+  },
+  {
+   "id": "en-commit",
+   "name": "P05: vague \"commitment to\"",
+   "pattern": "\\b(?:reflect|demonstrate|underscore|highlight|showcase|embod)(?:s|ed|y|ies|ied|ing)? (?:a|an|its|their|our|the) (?:\\w+ ){0,3}(?:commitment|dedication|passion) (?:to|for)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Give the fact that shows it."
+  },
+  {
+   "id": "en-servesas",
+   "name": "P04: \"serves as\" for \"is\"",
+   "pattern": "\\b(?:serves|stands|functions) as (?:a|an|the)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "\"Is\", unless the role is secondary or temporary."
+  },
+  {
+   "id": "en-boasts",
+   "name": "P04: \"boasts\" for \"has\"",
+   "pattern": "\\bboasts (?:an?|over|more|some|the|its|\\d|one|two|three|several)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "\"Has\". Fine when a person is bragging."
+  },
+  {
+   "id": "en-weasel",
+   "name": "P14: unnamed authority",
+   "pattern": "\\b(?:(?:many |most |some )?(?:experts|observers|analysts) (?:agree|say|argue|believe|note|suggest)|(?:studies|research) (?:have |has )?(?:consistently )?(?:shows?|shown|suggests?)|(?:is|are) (?:widely|often) (?:regarded|considered|seen) as)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fine if the source is named nearby; otherwise ask for it or cut."
+  },
+  {
+   "id": "en-announce",
+   "name": "P22: empty importance marker",
+   "pattern": "\\bit(?:['’]s| is) (?:also )?(?:(?:worth|important|crucial|essential) to (?:note|mention|remember|understand)|worth (?:noting|mentioning|remembering|pointing out))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Delete the frame, keep the statement."
+  },
+  {
+   "id": "en-signpost",
+   "name": "P22: text announcing itself",
+   "pattern": "\\blet(?:['’]s| us) (?:dive|delve|explore|unpack|break (?:it|this|that) down)\\b|\\b(?:in this|this) (?:comprehensive |complete |ultimate )?(?:article|post|guide|section|blog post),? (?:(?:we|i|you)(?:['’]ll| will)|(?:will )?(?:explores?|delves?|covers? everything))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Start with the content. One roadmap line in a long guide or paper is fine."
+  },
+  {
+   "id": "en-reveal",
+   "name": "P21: staged reveal",
+   "pattern": "(?:^|[.!?:]\\s+)(?:but |and |so )?(?:here['’]s (?:the (?:thing|kicker|catch|twist|truth)|what (?:nobody|no one|most people))|the (?:catch|result|kicker|best part|twist|upshot|payoff|takeaway|bottom line)\\?)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut the announcement and state the point."
+  },
+  {
+   "id": "en-nobody",
+   "name": "P09: insider framing",
+   "pattern": "\\bwhat (?:nobody|no one|most people|they don['’]t) (?:tells? you|talks? about|(?:gets? |get )?wrong|miss(?:es)?|realizes?|won['’]t tell you)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "State the fact without the secret."
+  },
+  {
+   "id": "en-candor",
+   "name": "P34: performed candour",
+   "pattern": "(?:^|[.!?:]\\s+)(?:let(?:['’]s| me) be (?:honest|clear|real|blunt)|i(?:['’]ll| will) be (?:honest|blunt|real)|full transparency|honestly[,?]|real talk|the (?:uncomfortable|hard|honest|simple) truth)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Delete the phrase. Keep it if a real disclosure follows, or in the author's own voice."
+  },
+  {
+   "id": "en-praise",
+   "name": "P35: praise for the question",
+   "pattern": "\\b(?:(?:that['’]s|what) an? (?:great|excellent|fantastic) (?:question|point)|you raise an? (?:\\w+ )?(?:excellent|great|valid|important) (?:question|point))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Answer directly. Fine in live conversation."
+  },
+  {
+   "id": "en-today",
+   "name": "P28: \"in today's … world\"",
+   "pattern": "(?:^|[.!?:]\\s+)in (?:today['’]s|this|an?) (?:increasingly |ever-changing |ever-evolving |fast-paced |fast-moving |rapidly (?:changing|evolving) |digital |modern |competitive |hyper-?connected |interconnected )+(?:\\w+ )?(?:world|landscape|era|age|environment|market(?:place)?|economy|society)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete the opener."
+  },
+  {
+   "id": "en-whether",
+   "name": "P28: \"whether you're a … or a …\"",
+   "pattern": "(?:^|[.!?:]\\s+)whether you(?:['’]re| are) (?:a|an|just|new)\\b[^.!?\\n]{1,100}\\bor\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut unless the text treats the groups differently."
+  },
+  {
+   "id": "en-imagine",
+   "name": "P28: scenario opener",
+   "pattern": "^\\s*(?:imagine (?:this|a world|if|you|walking|having|being)|picture this)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Cut unless the scenario is concrete and used later."
+  },
+  {
+   "id": "en-concl",
+   "name": "P27: recap opener",
+   "pattern": "(?:^|[.!?:]\\s+)(?:in (?:conclusion|closing)|to (?:sum up|summari[sz]e|conclude)),|^ultimately,",
+   "flags": "im",
+   "severity": "medium",
+   "note": "In a short piece cut the recap; in a report or paper leave it."
+  },
+  {
+   "id": "en-conclhead",
+   "name": "P27: recap heading",
+   "pattern": "^#{1,6}\\s+(?:conclusions?|final thoughts|wrapping up|wrap[- ]up|key takeaways|the bottom line|in summary)\\s*:?\\s*$",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Check that the section adds something. Normal in long reports and papers."
+  },
+  {
+   "id": "en-factors",
+   "name": "P30: hedged enumeration",
+   "pattern": "\\bthere are (?:several|many|various|a number of|numerous) (?:key |important |different )?(?:factors|things|reasons|aspects|considerations)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name them straight away."
+  },
+  {
+   "id": "en-nofrag",
+   "name": "P23: \"No X. No Y.\"",
+   "pattern": "(?:^|[.!?:]\\s+)no [^.!?\\n]{1,40}[.!] no [^.!?\\n]{1,40}[.!]",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Join into one sentence. Fine as a single deliberate effect."
+  },
+  {
+   "id": "en-closer",
+   "name": "P20: stock closing line",
+   "pattern": "\\b(?:small \\w+, big \\w+|read that again|(?:that|this)(?:['’]s| is)? (?:changes everything|makes all the difference)|and that(?:['’]s| is) (?:the (?:whole )?point|what (?:matters|counts)|exactly the point))[.!]",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete the line; end on the last fact."
+  },
+  {
+   "id": "en-sink",
+   "name": "P37: telling the reader how to react",
+   "pattern": "\\blet that sink in\\b|\\band that(?:['’]s| is) a big deal\\b|\\bread that again\\b|\\bthis matters because\\b|\\bwhy (?:does )?this matters?\\b\\??",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut unless the consequence is not obvious to this audience."
+  },
+  {
+   "id": "en-t1vocab",
+   "name": "P03: stock model phrase",
+   "pattern": "\\b(?:delv(?:e|es|ed|ing) (?:in|deep)\\w*|(?:rich|vibrant|intricate|diverse) tapestry|tapestry of|treasure trove of|ever-(?:evolving|changing|growing) (?:\\w+ )?(?:landscape|world|field)|in the realm of|navigat(?:e|es|ing) the (?:complexit(?:y|ies)|challenges|landscape)|paradigm shift|watershed moment|(?:beacon|symphony|kaleidoscope) of|game[- ]chang(?:er|ers|ing))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use the plain word from the list."
+  },
+  {
+   "id": "en-t2vocab",
+   "name": "P03: stock vocabulary in a cluster",
+   "pattern": "\\b(?:seamless(?:ly)?|robust|leverag(?:es?|ed|ing)|foster(?:s|ed|ing)?|underscor(?:es?|ed|ing)|pivotal|holistic(?:ally)?|multifaceted|intricate|garner(?:s|ed|ing)?|showcas(?:es?|ed|ing)|streamlin(?:es?|ed|ing)|vibrant|bustling|empower(?:s|ed|ing)?|elevat(?:es?|ing)|comprehensive|crucial|meticulous(?:ly)?)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Replace the vague ones; keep literal uses and terms of art.",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "en-sales",
+   "name": "P02: sales adjectives in a cluster",
+   "pattern": "\\b(?:nestled (?:in|between|among|on)|in the heart of|breathtaking|stunning|must-(?:see|visit|have)|hidden gem|rich (?:history|heritage|culture)|unparalleled|unrivall?ed|unmatched|world-class|cutting-edge|state-of-the-art|seamless(?:ly)?|effortless(?:ly)?|vibrant|bustling)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Replace with a fact, or cut.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "en-upside",
+   "name": "P36: vague upside",
+   "pattern": "\\b(?:unlock(?:s|ing)? (?:the|your|its|their|new) (?:full |true )?(?:potential|power|growth|possibilities|opportunities|levels?)|(?:to|taking?) (?:\\w+ ){1,4}to the next level|harness(?:ing)? the (?:full )?power of|the future (?:looks|is) (?:bright|promising)|exciting (?:future|chapter|journey)|only time will tell)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the result, or cut."
+  },
+  {
+   "id": "en-filler",
+   "name": "P07: wordy phrase",
+   "pattern": "\\b(?:due to the fact that|at this point in time|in the event that|has the ability to|in close proximity to|in spite of the fact that|with (?:regards?|respect) to the fact that)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Because, now, if, can, for, near, although. Leave contract wording."
+  },
+  {
+   "id": "en-hedges",
+   "name": "P15: stacked hedges",
+   "pattern": "\\b(?:may|might) (?:potentially|possibly|perhaps|arguably|conceivably)\\b|\\bcould potentially\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Keep one hedge of the same strength."
+  },
+  {
+   "id": "en-intens",
+   "name": "P06: sincerity markers and intensifiers in a cluster",
+   "pattern": "\\b(?:truly|genuinely|honestly|incredibly|absolutely)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut those that contrast with nothing.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "en-connect",
+   "name": "P58: connectives at the head of sentences, in a cluster",
+   "pattern": "(?:^|[.!?]\\s+)(?:moreover|furthermore|additionally|in addition|consequently|notably|importantly|crucially|interestingly|surprisingly|essentially|undoubtedly|that said|that being said),",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop those the logic does not need; keep the rest.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "en-cta",
+   "name": "P40: generic engagement ending",
+   "pattern": "\\b(?:let me know (?:your thoughts |what you think )?in the comments|drop (?:a comment|your thoughts)|(?:leave|share) (?:a comment|your thoughts) below|what(?:['’]s| is) your take\\?)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut, or ask one specific question. Fine if a call to action was requested."
+  },
+  {
+   "id": "en-chat-able",
+   "name": "P32: assistant talking about its own limits",
+   "pattern": "\\bi (?:can(?:not|['’]t)|don['’]t|do not) (?:browse|access) (?:the )?(?:internet|web|real-?time)\\b|\\bi (?:do not|don['’]t) have (?:access to )?real-?time (?:data|information|access)\\b|\\bi['’]m unable to (?:browse|access)\\b|\\bas a large language model\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete it and tell the user which fact it stood in for."
+  },
+  {
+   "id": "en-steps",
+   "name": "P32: reasoning scaffold left in",
+   "pattern": "\\blet(?:['’]s| me| us) (?:think|work|reason|walk) (?:about |through )?(?:this|it) (?:through )?(?:step by step|systematically|logically)\\b|\\bhere(?:['’]s| is) my (?:thought process|reasoning)\\b|\\bto approach this systematically\\b|\\blet me break (?:this|it|that) down\\b|\\bbreaking (?:this|it) down\\b[,:]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Keep the conclusion, delete the working-out. Fine in a tutorial or worked solution."
+  },
+  {
+   "id": "en-toolmark",
+   "name": "P32: markup from a chat tool",
+   "pattern": "\\[cite(?::\\s*\\d[\\d, ]*|_start|_end)\\]|\\[span_\\d+\\]\\((?:start|end)_span\\)|\\bgrok_(?:card|render_citation_card_json)\\b|\\[attached_file:\\d+\\]|\\bppl-ai-file-upload\\b|\\battributableIndex\\b|[?&]referrer=grok\\.com\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Delete the token; if it stood for a source, ask for the real one.",
+   "raw": true
+  },
+  {
+   "id": "en-stub",
+   "name": "P32: date stub or note to self",
+   "pattern": "\\b\\d{4}-XX-XX\\b|\\bXX/XX/(?:XX|\\d{2})|<!--\\s*(?:add|insert|todo|fill in)\\b[^>\\n]{0,80}|\\[(?:(?:describe|specify|enter)\\b[^\\]\\n]{0,40}|(?:topic|date|name|link|source)(?: here)?)\\](?![(\\[:])",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Ask the user for the value. Fine in a template."
+  },
+  {
+   "id": "en-lookalike",
+   "name": "Letter from another alphabet inside a Latin word",
+   "pattern": "(?<=[A-Za-z])[\\u0430\\u0435\\u043e\\u0440\\u0441\\u0443\\u0445\\u0456\\u0458\\u0455\\u0410\\u0415\\u041e\\u0420\\u0421\\u0425\\u0406\\u03bf\\u039f]|[\\u0430\\u0435\\u043e\\u0440\\u0441\\u0443\\u0445\\u0456\\u0458\\u0455\\u0410\\u0415\\u041e\\u0420\\u0421\\u0425\\u0406\\u03bf\\u039f](?=[A-Za-z])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Replace it with the Latin letter: it breaks search and spell-check."
+  },
+  {
+   "id": "en-gap",
+   "name": "P33: missing information turned into prose",
+   "pattern": "\\bwhile (?:specific |exact |precise |further )?(?:details|information|records)\\b[^.!?\\n]{0,50}\\b(?:are|is|remain|remains) (?:limited|scarce|sparse|unclear)\\b|\\bmaintains? a (?:relatively |fairly )?low (?:public )?profile\\b|\\bkeeps? (?:his|her|their) (?:personal|private) (?:life|details)\\b[^.!?\\n]{0,20}\\bprivate\\b|\\bbased on (?:the )?(?:available|publicly available) information\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what the source does not show, or cut. Keep a stated limit of a named source."
+  },
+  {
+   "id": "en-notbecause",
+   "name": "P11: \"not because X, but because Y\" and its split form",
+   "pattern": "\\bnot because\\b[^.!?\\n]{1,70}[.,;–—]\\s*(?:but |it['’]s )?because\\b|\\bstop(?:s|ped)? being (?:an? )?[^.!?\\n]{1,40} and starts? being\\b|\\bless like (?:an? )?[^.,!?\\n]{1,40},? (?:and|but) more like\\b|\\bless (?:as|about) [^.,!?\\n]{1,40},? (?:and|but) more (?:as|about)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what changed or what the reason is. Keep it when both halves inform."
+  },
+  {
+   "id": "en-countdown",
+   "name": "P11: \"not X. Not Y.\" before the point",
+   "pattern": "(?:^|[.!?]\\s+)(?:not |it(?:['’]s| is| was) not |it (?:isn|wasn)['’]t )(?:an? |the |about )?[^.!?\\n]{1,40}\\. (?:not |it(?:['’]s| is| was) not |it (?:isn|wasn)['’]t )(?:an? |the |about )?[^.!?\\n]{1,40}\\.(?= [A-Z])",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Go straight to what it is; keep a denial the reader needs."
+  },
+  {
+   "id": "en-negrun",
+   "name": "P23: run of \"no X, no Y, no Z\"",
+   "pattern": "\\b(no|without|zero|never) [\\w' -]{2,25}, (?:and )?\\1 [\\w' -]{2,25},? (?:and |or )?\\1 \\w+",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Keep the one absence that matters. Fine for a factual inventory."
+  },
+  {
+   "id": "en-tail",
+   "name": "P11: clipped negative tail",
+   "pattern": ", no (?:guessing|guesswork|fluff|hassle|strings attached|questions asked|exceptions|excuses|nonsense|jargon|surprises|drama|gimmicks|code required|experience (?:needed|required))\\.",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Write it as a clause, or cut. \"No code required\" may be a real product fact: keep the fact."
+  },
+  {
+   "id": "en-dotwords",
+   "name": "P23: full stop after every word",
+   "pattern": "\\b(?!(?:e|i|a|p|vs|etc)\\.)[a-z]+\\. [a-z]+\\. [a-z]+\\.(?=\\s|$)|[.!?]\\s+(?:Full stop|Period|End of story)\\.",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Write it as a normal sentence. Fine in a rant or in dialogue."
+  },
+  {
+   "id": "en-colonreveal",
+   "name": "P21: colon reveal",
+   "pattern": "(?:^|[.!?:]\\s+)the (?:best|hard|tricky|interesting|surprising|real|worst|clever|fun|important) (?:part|bit|thing|news|kicker|twist|catch|secret)\\s*(?::|\\?|—|–)|(?:^|[.!?:]\\s+)(?:plot twist|spoiler(?: alert)?|here['’]s the (?:problem|secret|part|good news|bad news))\\s*[:.]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Make it one plain sentence."
+  },
+  {
+   "id": "en-tease",
+   "name": "P21: tease before the point",
+   "pattern": "\\bwhat if i told you\\b|(?:^|[.!?:]\\s+)think about it[.:]|\\bhere['’]s (?:why (?:that|this|it) matters|where (?:it|things) gets? (?:interesting|tricky|clever)|what (?:you need to know|matters|i mean))\\b|\\bbut wait, there['’]s more\\b|\\bsound familiar\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut the tease; state the point."
+  },
+  {
+   "id": "en-stamp",
+   "name": "P49: importance stamped on",
+   "pattern": "\\b(?:and|but) (?:that|this|the) (?:distinction|difference|detail|way|part|last part) matters\\b|\\bthat['’]s not nothing\\b|\\bmatters? more than (?:it|you) (?:sounds?|seems?|looks?|(?:might |may )?think)\\b|\\bthat last (?:\\w+ )?(?:one|part|point|bit) is (?:the|where)\\b|\\b(?:it bears repeating|this needs saying|worth (?:spelling out|saying plainly))\\b|\\bmake no mistake\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut the stamp. Keep it if the consequence follows, and lead with that."
+  },
+  {
+   "id": "en-vaguebig",
+   "name": "P49: \"the stakes are high\" with nothing named",
+   "pattern": "\\bthe (?:stakes|implications|consequences|benefits|possibilities|reasons|results) (?:are|were|have never been) (?:clear|high|higher|real|enormous|profound|significant|far-reaching|structural|endless|undeniable|staggering)\\s*[.!]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the stake or the consequence, or cut."
+  },
+  {
+   "id": "en-core",
+   "name": "P48: saying dressed as depth",
+   "pattern": "(?:^|[.!?:]\\s+)(?:at (?:its|their|the) core,|the real question (?:is|isn['’]t)|what (?:really|truly|actually) matters (?:is|here)|the deeper (?:issue|question|truth))|\\bis the (?:new|currency|language|architecture|backbone|lifeblood|cornerstone) (?:of )?(?:trust|success|innovation|growth|oil|modern|the modern|the digital|any (?:successful|great|good))\\b|\\bis not (?:just )?a tool but a\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the specific claim underneath."
+  },
+  {
+   "id": "en-press",
+   "name": "P50: prestige by list of outlets",
+   "pattern": "\\b(?:featured|profiled|cited|covered|quoted|published) (?:in|by|on) (?:[A-Z][\\w.&'’-]*(?: [A-Z][\\w.&'’-]*){0,3}, ){2,}(?:and |& )|\\b(?:strong|active|robust|growing) (?:social media|online|digital) presence\\b|\\b(?:other|numerous|several|various) (?:prominent|leading|major|national) (?:media )?(?:outlets|publications)\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Say what one of them reported, if the text has it. Fine on a press page."
+  },
+  {
+   "id": "en-challenges",
+   "name": "P52: \"despite challenges, it thrives\"",
+   "pattern": "\\bdespite (?:these|its|the|many|numerous|such) (?:\\w+ )?(?:challenges|obstacles|hurdles|setbacks)\\b|\\bcontinues to (?:thrive|flourish|captivate|inspire|evolve and)\\b|\\bfaces? (?:several|numerous|many|a number of|significant) challenges\\b|\\bwhile [^.,!?\\n]{1,50}\\b(?:is|are) (?:impressive|promising|exciting|powerful),[^.!?\\n]{0,40}\\b(?:challenges|questions|hurdles) remain\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the problem and what was done about it, or cut."
+  },
+  {
+   "id": "en-narrative",
+   "name": "P36: prediction with nothing to check",
+   "pattern": "\\b(?:poised|set|positioned|destined) to (?:become|redefine|reshape|revolutioni[sz]e|transform)\\b|\\b(?:may|could|will) (?:well )?become (?:one of )?the (?:most|next|defining) (?:\\w+ ){0,2}(?:narratives?|stor(?:y|ies)|trends?|themes?|chapters?|movements?|forces?)\\b|\\b(?:major|significant|important|crucial|exciting|giant|huge|bold|critical) step (?:forward|in the right direction)\\b|\\bpoised for (?:growth|success)\\b|\\bexciting times (?:lie |are )?ahead\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Give the basis of the forecast, or end on the last fact."
+  },
+  {
+   "id": "en-nosacrifice",
+   "name": "P51: benefit with the cost denied",
+   "pattern": "\\bwithout (?:sacrificing|compromising)(?: on)?(?: (?:the|your|its|any))? (?:quality|performance|security|flexibility|speed|control|accuracy|reliability|comfort|style|taste|safety)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the claim so it can be checked, or name how it is done."
+  },
+  {
+   "id": "en-launch",
+   "name": "P53: product introduced like a guest star",
+   "pattern": "\\b(?:we['’]re|we are|i['’]m|i am)(?: \\w+)? (?:thrilled|excited|delighted|proud|pleased) to (?:announce|introduce|share|unveil|launch)\\b|(?:^|[.!?:]\\s+)(?:say (?:hello|goodbye) to|look no further)\\b|\\bmeet [A-Z]\\w+, (?:your (?:new|next|go-to)|the (?:new|only|first))\\b|\\bthat['’]s where [^.!?\\n]{1,30} comes in\\b|\\bi recently had the pleasure of\\b|(?:^|[.!?:]\\s+)buckle up\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what it is. Keep one warm line in a personal announcement."
+  },
+  {
+   "id": "en-props",
+   "name": "P38: borrowed internet props",
+   "pattern": "\\*(?:checks notes|chef['’]s kiss|mic drop|takes a deep breath|sips (?:tea|coffee)|nervous laughter)\\*|\\((?:yes|no), (?:really|seriously)\\)|\\bbecause of course (?:it|they|he|she) (?:does|do|did|is|are)\\b|(?:^|[.!?]\\s+)(?:hot take|unpopular opinion|fun fact|pro tip|psa)\\s*:",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Cut unless the author writes like this elsewhere."
+  },
+  {
+   "id": "en-react",
+   "name": "P54: stock reaction before the fact",
+   "pattern": "\\bwhat (?:surprised|struck|fascinated|impressed|excited) me (?:the )?most\\b|\\bi was (?:fascinated|excited|thrilled|surprised) to (?:discover|learn|find|see)\\b|\\b(?:i can['’]t stop thinking about|i keep coming back to|(?:has been|been) rattling around in my head)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Lead with the fact. Keep a reaction the author means."
+  },
+  {
+   "id": "en-crowd",
+   "name": "P09: invented crowd that lags behind",
+   "pattern": "\\bwhile (?:everyone else|(?:most|other) (?:\\w+ )?(?:companies|teams|people|leaders|brands)|the (?:rest of the )?(?:industry|world|market)) (?:was|were|is|are) (?:still |busy )+\\w+ing\\b|\\bthe (?:part|thing|step|bit) (?:that )?(?:most people|everyone|nobody|no one) (?:skips?|miss(?:es)?|ignores?|forgets?|gets wrong|talks about|mentions)\\b|\\b(?:nobody|no one)(?:['’]s| is) talking about (?:this|it|the)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the fact. Name who lags only if the text does."
+  },
+  {
+   "id": "en-question",
+   "name": "P55: question used as a bridge",
+   "pattern": "(?:^|[.!?]\\s+)(?:so,? |but |and )?(?:what does (?:this|that|it|all of this|all this) (?:all )?mean(?: for [^?\\n]{1,40})?|why (?:does (?:this|it|that) matter|should (?:you|we) care)|what['’]s next|where does (?:this|that) leave (?:us|you)|how does (?:it|this) (?:all )?work|have you ever (?:wondered|thought|felt)[^?\\n]{0,60}|did you know[^?\\n]{0,80})\\?",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Give the answer instead. Fine in an FAQ or if the piece works the question out.",
+   "min_hits": 2
+  },
+  {
+   "id": "en-selfqa",
+   "name": "P55: \"Is it X? Yes. Is it Y? Also yes.\"",
+   "pattern": "\\?\\s+(?:Yes|No|Absolutely|Not (?:really|quite|exactly|always))\\. [^.!?\\n]{3,60}\\?\\s+(?:Also |Again,? )?(?:Yes|No|Absolutely|Not)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State both facts in one sentence. Fine in an interview or FAQ."
+  },
+  {
+   "id": "en-depends",
+   "name": "P30: answer that postpones itself",
+   "pattern": "\\bthere(?:['’]s| is) no one-size-fits-all\\b|\\bthere (?:are|is) (?:several|many|a few|various|a number of|multiple) ways (?:to|you can)\\b|\\bit depends on (?:a (?:number|variety|range) of|several|many|various) factors\\b|(?:^|[.!?]\\s+)(?:here are |the )?(?:three|four|five|six|seven|ten|\\d+) (?:key|important|essential|simple|main) (?:takeaways|things to (?:know|consider|remember)|factors to consider)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Open with the answer or the list itself."
+  },
+  {
+   "id": "en-diff",
+   "name": "P56: text about its own history or layout",
+   "pattern": "\\b(?:was|were|has been|have been) (?:added|introduced|refactored|updated|rewritten) to (?:replace|address|reflect|improve) (?:the )?(?:old|previous|earlier|prior|existing|former)\\b|\\bthe (?:table|list|section|figures?|chart) below (?:compares?|shows?|outlines?|summari[sz]es?|provides?|lists?|breaks? down)\\b|\\bthis section (?:covers|describes|outlines|provides an overview|is organi[sz]ed)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Describe the subject. Normal in changelogs, migration guides and papers.",
+   "min_hits": 2
+  },
+  {
+   "id": "en-connector",
+   "name": "P58: nothing but connectives",
+   "pattern": "(?:^|\\n)(?:moreover|furthermore|additionally|in addition|consequently|that said|that being said|importantly|notably|crucially|interestingly|surprisingly|essentially|ultimately|overall),[^\\n]*?[.!?] (?:moreover|furthermore|additionally|in addition|consequently|that said|that being said|importantly|notably|crucially|interestingly|surprisingly|essentially|ultimately|overall),",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Keep a connective only where the logic turns."
+  },
+  {
+   "id": "en-range",
+   "name": "P18: range without a scale",
+   "pattern": "\\bfrom (?:ancient|humble|the (?:birth|dawn|depths|smallest|tiniest|bustling|earliest))\\b[^.?!\\n]{1,60}?\\bto (?:the )?(?:modern|cutting-edge|largest|bustling|grand|tranquil|serene|heights|most|contemporary|today)\\b|\\bsomething for everyone\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name the items, unless the points in between count too."
+  },
+  {
+   "id": "en-share",
+   "name": "P40: recommendation with no reason",
+   "pattern": "\\b(?:this one(?:['’]s| is)|(?:is|are) (?:well |definitely |absolutely )?)(?: a must-read| worth (?:your time|a read|checking out|a look))\\b\\s*[.!:]|\\b(?:don['’]t sleep on|you won['’]t want to miss|do yourself a favou?r|thank me later|bookmark this|save this (?:post|for later))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Give the reason if the text has one, or let the link stand alone."
+  },
+  {
+   "id": "en-hashtags",
+   "name": "P40: pile of hashtags",
+   "pattern": "(?:(?<!\\S)#[A-Za-z]\\w+[ \\t\\n]+){4,}#[A-Za-z]\\w+",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Keep the two or three that help someone find the post."
+  },
+  {
+   "id": "en-realtime",
+   "name": "P19: hyphen in a phrase that is not a modifier",
+   "pattern": "\\bin real-time(?=\\s*(?:[.,;:!?)]|$|and\\b|or\\b|with\\b|as\\b|to\\b|from\\b|while\\b|when\\b))|\\b(?:over|in|for) the (?:long|short)-term(?=\\s*(?:[.,;:!?)]|$|and\\b|but\\b))|\\bout-of-the-box(?=\\s*(?:[.,;:!?)]|$))|\\b(?:code-base|data-set|time-frame|road-map)s?\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "\"In real time\", \"in the long term\"; keep the hyphen before a noun."
+  },
+  {
+   "id": "en-vocab3",
+   "name": "P03: inflated verbs and adjectives in a cluster",
+   "pattern": "\\b(?:realm|paradigm|beacon|embark(?:s|ed|ing)?|unleash(?:es|ed|ing)?|bolster(?:s|ed|ing)?|spearhead(?:s|ed|ing)?|revolutioni[sz](?:e|es|ed|ing)|transformative|underpin(?:s|ned|ning)?|cornerstone|paramount|burgeoning|nascent|overarching|interplay|synerg(?:y|ies)|kaleidoscope|unwavering|tireless(?:ly)?|commendable|indelible|supercharg(?:e|es|ed|ing)|reimagin(?:e|es|ed|ing)|galvani[sz](?:e|es|ed|ing)|elucidat(?:e|es|ed|ing)|actionable|impactful|learnings|enduring|profound(?:ly)?|unprecedented|myriad|plethora|nuanced|ever-evolving|thriving)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Replace the vague ones; keep literal uses and terms of the field.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "en-cliche",
+   "name": "P60: stock figures of speech in a cluster",
+   "pattern": "\\b(?:pav(?:es?|ed|ing) the way for|shed(?:s|ding)? light on|grappl(?:e|es|ed|ing) with|stands? the test of time|at the forefront of|the power of|a new era of|moves? the needle|does the heavy lifting|a double-edged sword)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Say it literally.",
+   "min_hits": 3,
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "en-formal",
+   "name": "P07: office words for plain ones, in a cluster",
+   "pattern": "\\b(?:utili[sz](?:e|es|ed|ing)|commence(?:s|d)?|ascertain(?:s|ed)?|endeavou?r(?:s|ed|ing)? to|prior to|subsequent to|in terms of|with regards? to|in regards? to|for the purposes? of|in the context of|going forward|facilitat(?:e|es|ed|ing)|at the present time)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Use, start, find out, try, before, after, about, for. Leave legal and procedural wording.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "en-rate",
+   "name": "P02: rating words with no measure, in a cluster",
+   "pattern": "\\b(?:dependable|practical|steady|reliable|effortless|thoughtful(?:ly)?|intuitive|scalable|sophisticated|compelling|remarkable|exceptional|innovative|user-friendly)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Give the figure or feature behind the rating.",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "en-midbold",
+   "name": "P57: bold scattered through prose",
+   "pattern": "(?<=[a-z,;] )\\*\\*[^*\\n]{1,60}\\*\\*(?=[ ,.;])",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Unbold; keep defined terms, warnings and interface labels.",
+   "min_hits": 4,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "en-emojihead",
+   "name": "P42: emoji or arrow in a heading or on every bullet",
+   "pattern": "^(?:#{1,6}\\s+|\\s*[-*•]\\s+)[^\\w\\s\\\"'(\\[*_`~$€£#@&+<>/\\\\.,:;!?=%|^{}-]*[\\u2190-\\u21ff\\u2600-\\u27bf\\u2b00-\\u2bff\\U0001f300-\\U0001faff]",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop them unless the publication uses them. Keep status symbols.",
+   "min_hits": 3
+  },
+  {
+   "id": "en-flatbullets",
+   "name": "P41: list of qualities with no verb",
+   "pattern": "(?:^[ \\t]*[-*•][ \\t]+(?:improved|enhanced|optimi[sz]ed|increased|reduced|better|seamless|reliable|consistent|stable|effective|efficient|greater|stronger|faster|robust|scalable|advanced|streamlined|low|high)(?: [a-z-]+){1,4}[ \\t]*$\\n?){4,}",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Turn each into a claim with the figure the text has. Fine as a plain inventory."
+  },
+  {
+   "id": "en-gloss",
+   "name": "P05: bigger meaning read into a fact",
+   "pattern": "\\b(?:represents?|reflects?|signals?|marks?|symboli[sz]es?|embod(?:y|ies)|speaks? to|points? to) (?:an? |the )?(?:broader|larger|wider|deeper|growing|fundamental|ongoing) (?:\\w+ )?(?:shift|trend|movement|truth|story|commitment|change|desire|anxiet(?:y|ies)|conversation)\\b|\\bis part of a (?:broader|larger|wider) (?:shift|trend|movement|story)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Give the fact alone, or the evidence for the trend."
+  },
+  {
+   "id": "en-assoc",
+   "name": "P59: connection without the relation",
+   "pattern": "\\b(?:is|was|were|are|been) (?:closely |widely |long |particularly )?(?:associated|connected|affiliated) with the (?:leadership|management|work|activities|development|movement|running|founding)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name the relation if the text gives it; otherwise leave it and ask."
+  },
+  {
+   "id": "en-weight",
+   "name": "P06: weighty adverbs in a cluster",
+   "pattern": "\\b(?:fundamentally|inherently|inevitably|undeniably|undoubtedly|remarkably|profoundly|deeply (?:committed|rooted|integrated|personal|ingrained)|arguably)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Cut those that change nothing. \"Arguably\" is a hedge: keep it if the claim is disputed.",
+   "min_hits": 3,
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "en-tidy",
+   "name": "P20: stock verdict",
+   "pattern": "\\b(?:that|this)(?:['’]s| is) the (?:real (?:win|story|test|magic|value|lesson)|(?:power|beauty|magic|art) of)\\b|(?:^|[.!?:]\\s+)(?:and )?that['’]s (?:okay|ok|the whole (?:thing|game))\\.|\\band that['’]s why [^.!?\\n]{1,50} (?:is|are) the future\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Delete it; end on the last fact."
+  },
+  {
+   "id": "en-era",
+   "name": "P28: era opener",
+   "pattern": "(?:^|[.!?:]\\s+)(?:in an era (?:where|when|of)|in the age of|in a world (?:where|of)|now more than ever|as (?:the )?(?:\\w+ ){1,3}(?:continues? to (?:evolve|grow|change)|becomes? increasingly))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Start with the first concrete sentence."
+  },
+  {
+   "id": "en-asks",
+   "name": "P40: one-word question as a sign-off",
+   "pattern": "(?:^|[.!?]\\s+)(?:thoughts|agree|agree or disagree|who['’]s with me|what do you think)\\?\\s*$",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Cut, or ask one specific question. Normal in chat."
+  },
+  {
+   "id": "en-lets",
+   "name": "P22: false invitation",
+   "pattern": "(?:^|[.!?:]\\s+)(?:now,? |so,? )?let(?:['’]s| us) (?:take a (?:closer |deeper |quick )?look|examine|walk through|get started|jump (?:right )?in|start with the basics|begin by)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Start with the thing itself. Normal in tutorials, talks and lessons.",
+   "min_hits": 2
+  },
+  {
+   "id": "en-parhedge",
+   "name": "P15: hedge in brackets",
+   "pattern": "\\((?:and|or),? (?:(?:perhaps |maybe |arguably )?(?:more|most|just as) (?:importantly|precisely|accurately|to the point|controversially)|increasingly),? [^)\\n]{1,80}\\)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Give the aside a sentence, or cut it."
+  },
+  {
+   "id": "en-specific",
+   "name": "P06: \"one specific reason\" before the reason",
+   "pattern": "\\b(?:in|for) (?:one|a) (?:very )?(?:specific|particular|precise|important|crucial|key) (?:way|reason|respect)\\s*[.:,]|\\bthere is a (?:specific|precise|very particular) reason (?:for|why)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Lead with the reason itself."
+  },
+  {
+   "id": "en-caveat",
+   "name": "P34: caveat announced, not stated",
+   "pattern": "(?:^|[.!?:]\\s+)(?:one|a quick|an important|two|a few) (?:important )?(?:caveats?|qualifications?|notes?|things? to flag|disclaimers?) (?:up front|upfront|first|before we|that (?:has|have|needs?) to|i(?:['’]d| would) rather)\\b|\\b(?:i want|we want|i['’]d like) to be (?:upfront|up front|transparent|precise|careful) (?:here|about|with you)\\b|\\b(?:the honest (?:answer|version|truth)|to put it (?:bluntly|plainly)|not going to sugarcoat|rather than bury (?:this|it)|say the quiet part)\\b|\\bit(?:['’]s| is) worth (?:being (?:precise|careful|clear|honest|explicit)|distinguishing|stating|saying)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the caveat itself. Keep a conflict-of-interest line that carries a fact."
+  },
+  {
+   "id": "en-authority",
+   "name": "P14: outside authority with no name",
+   "pattern": "\\b(?:independent (?:testing|tests|research|analysis)|third-party (?:tests|testing|benchmarks|data)|industry (?:reports|insiders|leaders|experts|data)|recent (?:studies|surveys|research|data)) (?:shows?|confirms?|suggests?|indicates?|proves?|agrees?|believes?|reveals?|says?)\\b|\\bit is (?:widely|generally|commonly) (?:believed|accepted|acknowledged|recogni[sz]ed) that\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the source, or ask for it. Fine if it is named nearby."
+  },
+  {
+   "id": "en-boldlist",
+   "name": "P41: bold label on every bullet",
+   "pattern": "^\\s*(?:[-*•]|\\d+[.)])\\s+\\*\\*[^*\\n]{2,50}(?::\\*\\*|\\*\\*\\s*[:–—-])",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Unbold or merge if the labels repeat their lines. Fine in docs people scan.",
+   "min_hits": 4
+  },
+  {
+   "id": "en-triad",
+   "name": "P13: single-word triads, high density",
+   "pattern": "\\b[a-z]+, [a-z]+,? (?:and|or) [a-z]+\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Test each item for its own meaning; keep real threes.",
+   "min_hits": 4,
+   "max_per_1000": 9.0
+  },
+  {
+   "id": "en-dashdense",
+   "name": "P43: many dashes",
+   "pattern": "\\s?—\\s?|(?<=\\w)\\s–\\s(?=\\w)|(?<=\\w)\\s?--\\s?(?=\\w)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Recast some of the sentences; do not swap every dash for a semicolon. Fine if the author likes dashes.",
+   "min_hits": 5,
+   "max_per_1000": 12.0
+  },
+  {
+   "id": "en-lyhyphen",
+   "name": "P19: hyphen after an -ly adverb",
+   "pattern": "\\b(?:newly|badly|highly|poorly|fully|recently|carefully|widely|freshly|heavily|closely|clearly|easily|previously|specially|specifically|commonly|globally|locally|environmentally|beautifully|properly|slightly|partially|completely|extremely|really|globally|federally|publicly|privately|densely|sparsely|tightly|loosely)-[a-z]{3,}\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "No hyphen after an -ly adverb."
+  },
+  {
+   "id": "en-uncount",
+   "name": "P44: plural of an uncountable noun",
+   "pattern": "\\b(?:informations|advices|equipments|furnitures|softwares|feedbacks|homeworks|luggages)\\b|\\ban advice\\b(?! (?:line|service|column|columnist|centre|center|note|booklet|leaflet|session)\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Information, advice, equipment; \"a piece of advice\". Some varieties accept some of these."
+  },
+  {
+   "id": "en-calque",
+   "name": "P46: verb pattern carried over from another language",
+   "pattern": "\\b(?:allows? to (?!be\\b)[a-z]+|discuss(?:es|ed|ing)? about|explain(?:s|ed)? me\\b|(?:suggest|recommend)(?:s|ed)? me to|in the frames? of|(?:since|from) (?:\\d+|two|three|four|five|six|ten|many|several) (?:years|months|weeks|days)\\b(?! (?:ago|after|before))|how (?:it|they|this) looks? like|according to me|(?:am|are) agree)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fix the grammar and leave the writer's style alone."
+  },
+  {
+   "id": "en-spacepunct",
+   "name": "Space before punctuation",
+   "pattern": "(?<=[^\\W\\d_]) [!?;](?=\\s|$)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "No space there in English; typical of French layout."
+  },
+  {
+   "id": "en-curafter",
+   "name": "Currency symbol after the amount",
+   "pattern": "\\b\\d[\\d.,]*\\s?[€£$](?!\\w)",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Symbol first in English: €20. Do not touch the amount."
+  },
+  {
+   "id": "en-decade",
+   "name": "Apostrophe in a decade",
+   "pattern": "\\b(?:1[5-9]|20)\\d0['’]s\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "\"1990s\". Fine as a possessive."
+  },
+  {
+   "id": "en-mixspell",
+   "name": "US and UK spelling in one text",
+   "pattern": "\\b(?:colour|favour|behaviour|honour|neighbour|flavour|rumour|humour|centre|theatre|litre|traveller|travelled|cancelled|jewellery|programme)(?:s|ed|ing|al|ful|ite|ites|hood|able)?\\b(?=[\\s\\S]*?\\b(?:color|favor|behavior|honor|neighbor|flavor|rumor|humor|center|theater|liter|traveler|traveled|canceled|jewelry)(?:s|ed|ing|al|ful|ite|ites|hood|able)?\\b)|\\b(?:color|favor|behavior|honor|neighbor|flavor|rumor|humor|center|theater|liter|traveler|traveled|canceled|jewelry)(?:s|ed|ing|al|ful|ite|ites|hood|able)?\\b(?=[\\s\\S]*?\\b(?:colour|favour|behaviour|honour|neighbour|flavour|rumour|humour|centre|theatre|litre|traveller|travelled|cancelled|jewellery|programme)(?:s|ed|ing|al|ful|ite|ites|hood|able)?\\b)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Follow the variety asked for or the majority; otherwise report the mix. Quotes, names and code keep their spelling."
+  },
+  {
+   "id": "en-invisible",
+   "name": "Zero-width character",
+   "pattern": "[\\u200b\\u2060\\ufeff]",
+   "flags": "",
+   "severity": "medium",
+   "note": "Usually paste residue; remove it from plain English text. May be a deliberate line-break hint."
+  }
+ ]
+}

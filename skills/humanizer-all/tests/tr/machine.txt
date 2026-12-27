@@ -1,0 +1,35 @@
+# Bulut Tabanlı Ön Muhasebe: Küçük İşletmeler İçin Bilmeniz Gereken Her Şey
+
+Günümüzün hızla değişen iş dünyasında dijitalleşme, küçük işletmeler için kritik bir öneme sahiptir. Bu yazıda ön muhasebe programlarının sunduğu avantajları ele alacağız. Peki bu neden önemli? Çünkü doğru araç, işletmenizi bir üst seviyeye taşır.
+
+Kasa Defteri, esnafın gelir ve gider takibini kolaylaştıran kapsamlı bir çözümdür. Uygulama sadece fatura kesmenizi sağlamakla kalmaz, aynı zamanda stoklarınızı da takip eder. Ekibimiz tarafından geliştirilen bu yenilikçi platform, eşsiz bir kullanım kolaylığı sunmaktadır — üstelik kurulum gerektirmez.
+
+## Öne Çıkan Özellikler
+
+- **Hız:** Faturalar hızlı bir şekilde hazırlanmaktadır.
+- **Güvenlik:** Veriler her gece güvenli bir şekilde yedeklenmektedir.
+- **Destek:** Destek hattımız hafta içi 09.00-18.00 arasında hizmet vermektedir.
+
+Program 3 farklı pakete sahiptir. Başlangıç paketi aylık 249 TL'dir ve en fazla 2 kullanıcıyı destekler. Yıllık ödemelerde 20% indirim uygulanmaktadır. Şu ana kadar birçok işletmeler bu kampanyadan faydalanmıştır. Deneme süresi 14 gündür, ve kredi kartı bilgisi istenmemektedir.
+
+Bunun yanı sıra, program e-fatura sistemine geçişte yaşanan sorunları azaltabilir. Ayrıca verilerin Excel'den aktarılmasının sağlanması mümkündür. Öte yandan, aktarım işlemi yaklaşık 10 dakika sürmektedir. Bu bağlamda, eski kayıtların silinmemesi önem arz etmektedir. Söz konusu kayıtlar mart 2023'de getirilen düzenleme gereği saklanmalıdır.
+
+Muhasebeciniz için de ayrı bir giriş ekranı bulunmaktadır. Muhasebeciniz bu ekrandan yalnızca faturaları görebilir, kasa hareketlerine erişemez. Kasa hareketlerinin paylaşılması isteniyorsa bu işlem için ayrıca izin verilmesi gerekmektedir.
+
+Unutulmamalıdır ki her program her işletmeye uygun değildir. Uzmanlara göre stok takibi yapmayan işletmeler için basit bir tablo yeterli olabilir.
+
+## Güncellemeler
+
+Güncellemeler, programın gelişmesindeki en önemli unsurdur. Sürüm 3.2 ile gelen toplu tahsilat ekranında kim ödedi, kim ödemedi görün. 1500'ün üzerinde işletme bu ekranı kullanıyor. Bu sayı, esnafın programa duyduğu güvenin en büyük kanıtıdır ve sahadaki deneyimin önemini bir kez daha gözler önüne sermektedir.
+
+Çoğu kişinin gözden kaçırdığı nokta şu: Fatura iptali aynı gün yapılmalıdır. Geç kalan iptaller potansiyel olarak cezaya yol açabilir. Kimileri bunun fazla ayrıntılı olduğunu düşünebilir. Bu ayrım çok önemli.
+
+Daha az evrak. Daha az telefon. Kaliteden ödün vermeden her ay ~6 saat kazanırsınız. İptal kaydedildiğinde ekranda "İşlem tamam" yazar ve iptal işleminiz başarıyla gerçekleştirilir. Slack'de bildirim almak için ayarları açın.
+
+Programın Mac sürümü henüz yok. [Şehir adı]'nda bir eğitim ofisimiz var. Paylaştığımız veriler gelecek çalışmalar için sağlam bir temel oluşturmaktadır. Tüm bu zorluklara rağmen Kasa Defteri gelecekte daha da büyük önem kazanacaktır.
+
+Sonuç olarak, Kasa Defteri küçük işletmeler için hızlı, güvenilir ve kusursuz bir deneyim sunmaktadır. İşte doğru aracı seçmenin gücü tam olarak budur.
+
+Başlamaya hazır mısınız? Sorularınız için destek@kasadefteri.example adresinden bizimle iletişime geçmekten çekinmeyin.
+
+Siz ne düşünüyorsunuz? Yorumlarda buluşalım!

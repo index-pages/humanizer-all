@@ -1,0 +1,561 @@
+{
+ "lang": "ro",
+ "frozen": {
+  "negation": [
+   "nu",
+   "n",
+   "nici",
+   "niciun",
+   "nicio",
+   "niciodată",
+   "nimic",
+   "nimeni",
+   "fără"
+  ],
+  "hedges": [
+   "poate",
+   "pot",
+   "ar putea",
+   "probabil",
+   "posibil",
+   "se pare",
+   "aproximativ",
+   "circa",
+   "cam",
+   "aproape",
+   "de obicei",
+   "în general",
+   "uneori",
+   "conform",
+   "potrivit",
+   "se estimează",
+   "de regulă",
+   "adesea",
+   "intenționează"
+  ],
+  "limits": [
+   "cel mult",
+   "cel puțin",
+   "maximum",
+   "minimum",
+   "maxim",
+   "minim",
+   "doar",
+   "numai",
+   "până la",
+   "cu excepția",
+   "dacă",
+   "cu condiția",
+   "în afară de",
+   "cel târziu",
+   "mai mult de",
+   "mai puțin de",
+   "exclusiv"
+  ]
+ },
+ "fold": {"ş": "ș", "ţ": "ț", "Ş": "Ș", "Ţ": "Ț"},
+ "rules": [
+  {
+   "id": "ro-r01",
+   "nofold": true,
+   "name": "ş/ţ with cedilla",
+   "pattern": "(?<![^\\W_])(?![^\\W_]*[ğıöüçİ])[^\\W_]*[şţŞŢ][^\\W_]*(?=[^şţŞŢ\\n]*$)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "One hit per line stands for all in it. Convert to ș/ț with comma below (U+0219, U+021B). An old keyboard habit, common in human text. Leave Turkish names (Beşiktaş, Şükrü) and quoted code."
+  },
+  {
+   "id": "ro-r02",
+   "name": "quotation closed with the wrong mark",
+   "pattern": "„[^”“\"\\n]{1,200}[“\"]",
+   "flags": "",
+   "severity": "strong",
+   "note": "Romanian closes with ” (U+201D): „…”."
+  },
+  {
+   "id": "ro-r03",
+   "name": "commenting gerund tail",
+   "pattern": ",\\s+(?:astfel\\s+)?(?:oferind|asigurând|contribuind|facilitând|permițând|garantând|consolidând|(?:subliniind|evidențiind)(?!\\s+(?:(?:și|totodată)\\s+)?(?:că|faptul\\s+că)\\b)|reflectând|transformând|demonstrând|sporind)\\b(?:u-)?",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-09. Cut it if it only comments; make it a clause if it states an effect. „Subliniind că” after a verb of speech is reporting and is not listed."
+  },
+  {
+   "id": "ro-r04",
+   "name": "\"acest lucru\" standing for \"this\"",
+   "pattern": "\\bacest\\s+lucru\\s+(?:(?:îi|îl|o|le|vă|îți|ne)\\s+)?(?:permite|înseamnă|face|ajută|asigură|duce|reprezintă|oferă|contribuie|demonstrează|subliniază|arată|creează|reduce|crește|include|(?:va|poate|ar\\s+putea)\\s+(?:permite|ajuta|duce|reduce|crea|contribui|avea|fi)|a\\s+(?:dus|permis|contribuit|ajutat|făcut|arătat|creat)|se\\s+(?:datorează|poate\\s+face|face\\s+prin|realizează))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-10. Join the sentences or use „așa”, „ceea ce”, „de aceea”. Once in formal prose is fine."
+  },
+  {
+   "id": "ro-r05",
+   "name": "\"nu doar X, ci și Y\"",
+   "pattern": "\\bnu\\s+(?:este\\s+|e\\s+|sunt\\s+|sînt\\s+)?(?:doar|numai)\\b[^.!?\\n]{1,120}?\\bci\\b|\\bmai\\s+mult\\s+decât\\s+(?:un\\s+simplu|o\\s+simplă)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-01. One is ordinary Romanian; look at repeats.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "ro-r06",
+   "name": "changing-world opener",
+   "pattern": "\\bîn\\s+(?:lumea\\s+(?:de\\s+)?(?:astăzi|azi)|lumea\\s+modernă|era\\s+(?:digitală|tehnologiei|digitalizării))\\b|\\bîntr-o\\s+lume\\s+(?:aflată\\s+)?(?:în\\s+(?:continuă|permanentă)\\s+(?:schimbare|mișcare)|tot\\s+mai\\s+(?:digital|conectat)[^\\W\\d_]*)|\\btrăim\\s+(?:vremuri|într-o\\s+lume)\\s+în\\s+care\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern ro-02. Start with the fact that follows."
+  },
+  {
+   "id": "ro-r07",
+   "name": "\"it is worth noting\"",
+   "pattern": "\\b(?:este|e)\\s+(?:important|esențial)\\s+(?:de|să)\\s+(?:menționat|reținut|subliniat|subliniem|menționăm|notat)\\b|\\b(?:trebuie|merită)\\s+(?:subliniat|menționat)\\b|\\b(?:este|e)\\s+de\\s+remarcat\\s+faptul\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern ro-04. State the fact. Keep it when it singles out one legal or safety condition."
+  },
+  {
+   "id": "ro-r08",
+   "name": "\"plays a crucial role\"",
+   "pattern": "\\b(?:joacă|jucând)\\s+un\\s+rol\\s+(?:esențial|crucial|cheie|important|vital|central|fundamental|semnificativ)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-03. Say what the thing does; fine for people and institutions in events."
+  },
+  {
+   "id": "ro-r09",
+   "name": "English loan phrase",
+   "pattern": "\\b(?:face|fac|facă|făcea|făcut)\\s+sens\\b|\\bpe\\s+(?:o\\s+)?baz[ăe]\\s+(?:zilnic|săptămânal|lunar)[ăe]\\b|\\badres(?:a|ăm|ează|eze|ând|at)\\s+(?:o\\s+|această\\s+|aceste\\s+)?(?:problem|provoc|nevo)[^\\W\\d_]*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern ro-12: „a avea sens”, „zilnic”, „a rezolva / a se ocupa de”."
+  },
+  {
+   "id": "ro-r10",
+   "name": "figurative \"la finalul zilei\"",
+   "pattern": "\\bla\\s+(?:finalul|sfârșitul)\\s+zilei\\s*,",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Often literal. If it means \"all things considered\": „până la urmă”."
+  },
+  {
+   "id": "ro-r11",
+   "name": "missing \"de\" after 20 and above",
+   "pattern": "(?<![\\d.,/:–-])(?:\\d{0,3}(?:[2-9]\\d|00)|\\d{1,3}(?:[. ]\\d{3})*[. ]\\d(?:[2-9]\\d|00))\\s+(?:ore|zile|ani|minute|secunde|luni|săptămâni|persoane|elevi|studenți|oameni|euro|lei|dolari|kilometri|metri|locuri|pagini|angajați|clienți|cazuri)\\b(?!\\s*[/+])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "The norm is „20 de ore”, „1.500 de cazuri”. People drop it too, most often with sums of money. Correct it in running prose; tables, price labels and headlines may go without."
+  },
+  {
+   "id": "ro-r12",
+   "name": "capitalised month in a date",
+   "pattern": "(?<!\\bdin )(?<!\\bstrada )(?<!\\bPiața )\\b(?!1 Decembrie\\b|1 Mai\\b)\\d{1,2} (?:Ianuarie|Februarie|Martie|Aprilie|Mai|Iunie|Iulie|August|Septembrie|Octombrie|Noiembrie|Decembrie)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Months are lower case; names of holidays, streets and institutions keep the capital."
+  },
+  {
+   "id": "ro-r13",
+   "name": "chatbot opener",
+   "pattern": "^\\s*(?:Desigur|Cu siguranță|Absolut|Bineînțeles|Excelentă întrebare|(?:O )?întrebare (?:excelentă|foarte bună)|Ce întrebare (?:bună|excelentă))\\s*!",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern ro-22. Cut; leave it in dialogue."
+  },
+  {
+   "id": "ro-r14",
+   "name": "chatbot closer",
+   "pattern": "\\bsper\\s+că\\s+[^.!?\\n]{0,50}(?:de\\s+ajutor|utile?|ajutat)\\b|\\bnu\\s+(?:ezita(?:ți)?|ezitați)\\s+să\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern ro-22. In letters: „Pentru întrebări, scrieți-ne la…”."
+  },
+  {
+   "id": "ro-r15",
+   "name": "connector opening a sentence, dense",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:De asemenea|În plus|Mai mult decât atât|Mai mult|Totodată|Astfel|Prin urmare|În acest sens|Cu toate acestea|Pe de altă parte|Nu în ultimul rând|În consecință)\\b,?",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern ro-18. Drop those that mark no relation. Some are normal in argument.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "ro-r16",
+   "name": "manner without content (\"într-un mod…\")",
+   "pattern": "\\bîntr-(?:un\\s+mod|o\\s+manieră)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern ro-15. Try the adverb; fine when none exists.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "ro-r17",
+   "name": "everyone address (\"fie că ești…\")",
+   "pattern": "\\b(?:fie\\s+că|indiferent\\s+(?:dacă|că))\\s+(?:ești|sunteți)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-16. Say who it is for, or cut."
+  },
+  {
+   "id": "ro-r18",
+   "name": "officialese prepositions, dense",
+   "pattern": "\\b(?:în vederea|în cadrul|prin intermediul|la nivelul|în ceea ce privește|în contextul|în scopul)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-14. Use pentru, la, în, prin, despre. Expected in legal and EU-project texts.",
+   "min_hits": 3,
+   "max_per_1000": 10
+  },
+  {
+   "id": "ro-r19",
+   "name": "empty ending",
+   "pattern": "\\brămâne\\s+de\\s+văzut\\s*[.!…]|\\bviitorul\\s+(?:arată|se\\s+arată|este|pare)\\s+promițător\\b|\\b(?:spre|pentru)\\s+un\\s+viitor\\s+mai\\s+(?:bun|verde|sustenabil)\\b|\\b(?:doar\\s+|numai\\s+)?timpul\\s+(?:ne\\s+)?va\\s+(?:spune|arăta|decide)\\s*[.!…]|\\bvremuri\\s+interesante\\s+ne\\s+așteaptă\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern ro-07. End on the last fact."
+  },
+  {
+   "id": "ro-r20",
+   "name": "stock marketing phrase",
+   "pattern": "\\bla\\s+(?:un\\s+nou|următorul)\\s+nivel\\b|\\bla\\s+nivelul\\s+următor\\b|\\bexperienț[ăe]\\s+fără\\s+cusur\\b|\\bdebloc\\w*\\s+(?:întregul\\s+)?potențialul\\b|\\bvin[e]?\\s+în\\s+întâmpinarea\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say what the thing does. „Nivelul următor” is literal in games and courses."
+  },
+  {
+   "id": "ro-r21",
+   "name": "\"ca și\" for a role",
+   "pattern": "\\bca\\s+și\\s+(?:profesor|consilier|director|manager|medic|părinte|client|angajat|antrenor|jucător|coleg|specialist|exemplu|concluzie)\\w*\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "For a role write „ca”, „drept”, „în calitate de”. Right in comparisons („ca și profesorul meu”)."
+  },
+  {
+   "id": "ro-r22",
+   "name": "ordinary fact made historic",
+   "pattern": "\\b(?:marchează|reprezintă|constituie|marcând|reprezentând|este)\\s+(?:un\\s+(?:moment|punct)\\s+(?:de\\s+(?:cotitură|referință)|crucial|definitoriu|istoric|decisiv)|un\\s+pas\\s+(?:important|esențial|semnificativ|major|decisiv)|o\\s+(?:piatră\\s+de\\s+hotar|bornă|nouă\\s+(?:eră|etapă)))\\b|\\b(?:stă|stau)\\s+mărturie\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-24. Say what happened; keep it if the text argues the importance or names who claims it."
+  },
+  {
+   "id": "ro-r23",
+   "name": "\"reflects a commitment\"",
+   "pattern": "\\b(?:reflectă|reflectând|subliniază|subliniind|evidențiază|evidențiind|demonstrează|demonstrând)\\s+(?:angajamentul|devotamentul|dedicarea|grija|preocuparea)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-25. Keep the fact, drop the reading of it."
+  },
+  {
+   "id": "ro-r24",
+   "name": "\"benefits, opportunities and challenges\"",
+   "pattern": "\\b(?:benefici|avantaj|oportunit|provocăr|riscuri)[^\\W\\d_]*(?:\\s*,\\s*(?:benefici|avantaj|oportunit|provocăr|riscuri)[^\\W\\d_]*)?\\s+și\\s+(?:benefici(?:i|ile|ilor)\\b|avantajel|oportunit|provocăr)[^\\W\\d_]*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-26. Say which ones."
+  },
+  {
+   "id": "ro-r25",
+   "name": "effect without size or content",
+   "pattern": "\\b(?:impact|efect|progres|rol|contribuți)[^\\W\\d_]*\\s+(?:semnificativ|major|profund|durabil|transformator|pozitiv)[^\\W\\d_]*|\\bcontribui[^\\W\\d_]*\\s+(?:semnificativ\\s+)?la\\s+(?:creșterea|îmbunătățirea|dezvoltarea|consolidarea|crearea|promovarea)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-27. Say what changed. In statistics \"semnificativ\" is a term.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "ro-r26",
+   "name": "project jargon, dense",
+   "pattern": "\\b(?:grup(?:ul|uri|urile|ului|urilor)?\\s+țintă|sinergi[^\\W\\d_]*|indicator[^\\W\\d_]*\\s+de\\s+(?:output|rezultat|realizare)|disemin[^\\W\\d_]*|bun(?:e|elor|ele)\\s+practici|dezvolt[^\\W\\d_]*\\s+durabil[^\\W\\d_]*|obiectivel(?:e|or)\\s+specifice|activități(?:le|lor)\\s+proiectului|părți(?:le|lor)?\\s+interesate)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-28. Expected in papers for the funder, not on a public page.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "ro-r27",
+   "name": "copy that fits any firm",
+   "pattern": "\\blideri?\\s+(?:de\\s+piață|în\\s+domeniu)\\b|\\bechip[ăa]\\s+(?:noastră\\s+)?(?:tânără\\s+și\\s+dinamică|dinamică|dedicată|de\\s+profesioniști)\\b|\\b(?:profesionalism|seriozitate|pasiune|promptitudine)\\s+și\\s+(?:profesionalism|seriozitate|pasiune|promptitudine|dedicare)\\b|\\braport\\s+(?:excelent\\s+)?calitate\\s*[–-]\\s*preț\\b|\\bsoluți(?:i|ile)\\s+(?:complete|personalizate|inovatoare|inovative)\\b|\\bnevoil(?:e|or)\\s+(?:dumneavoastră|tale|fiecărui\\s+client)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-29. Say what the firm does; keep rankings that name a source."
+  },
+  {
+   "id": "ro-r28",
+   "name": "product entering on stage",
+   "pattern": "\\b(?:suntem|sunt)\\s+(?:încântați|încântat|încântată|mândri|onorați)\\s+să\\s+(?:vă\\s+|îți\\s+)?(?:anunț|prezent|lans|împărtăș)[^\\W\\d_]*|\\b(?:faceți|fă)\\s+cunoștință\\s+cu\\b|\\banunț(?:ă|ăm)\\s+cu\\s+mândrie\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-30. Say what it is and where to find it. Fine when a person is introduced."
+  },
+  {
+   "id": "ro-r29",
+   "name": "benefit with the cost denied",
+   "pattern": "\\bfără\\s+(?:a\\s+(?:face\\s+)?compromi[ts][^\\W\\d_]*|(?:niciun\\s+)?compromis(?:uri)?\\b|a\\s+sacrifica\\b|să\\s+(?:sacrifici|sacrificați|compromiți|compromiteți)\\b)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-31. State the claim plainly or ask how it is achieved."
+  },
+  {
+   "id": "ro-r30",
+   "name": "degree of a word that has none",
+   "pattern": "\\b(?:mai|foarte)\\s+(?:optim|unic|maxim|minim)(?:ă|e|i|ul|a)?\\b|\\b(?:foarte|mai)\\s+(?:superior|inferior)(?:ă|i|e)?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-32. \"Optim\", \"mai bun\"."
+  },
+  {
+   "id": "ro-r31",
+   "name": "insider framing",
+   "pattern": "\\bce(?:ea\\s+ce)?\\s+nu\\s+(?:îți|vă|ți)\\s+(?:spune|spun)\\s+(?:nimeni|alții)\\b|\\bnimeni\\s+nu\\s+(?:îți|vă|ți)\\s+spune\\b|\\bpuțini\\s+(?:oameni\\s+)?știu\\s+că\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-34. State the fact."
+  },
+  {
+   "id": "ro-r32",
+   "name": "translated advice frame",
+   "pattern": "\\b(?:simte-te|simțiți-vă)\\s+liber[ăi]?\\b|\\bs-ar\\s+putea\\s+să\\s+(?:doriți|dorești|vrei|vreți)\\s+să\\b|\\bîn\\s+ordine\\s+să\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern ro-38. Use the imperative or \"puteți\", \"dacă vreți\"."
+  },
+  {
+   "id": "ro-r33",
+   "name": "\"make sure that\", repeated",
+   "pattern": "\\basigur(?:ă-te|ați-vă)\\s+că\\b|\\bpentru\\s+a\\s+(?:se\\s+|vă\\s+|te\\s+|ne\\s+)?asigura\\s+că\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern ro-38. Say what to do; right before a real check.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "ro-r34",
+   "name": "pronoun subject opening sentences, dense",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Acesta|Aceasta|Aceștia|Acestea|El|Ea|Ei|Ele)\\s+(?:nu\\s+)?(?:este|e|sunt|oferă|include|includ|permite|poate|pot|are|au|ajută|reprezintă|asigură|constă|va|vor|se|a)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern ro-36. Drop the pronoun or join the sentences; keep it where the subject changes.",
+   "min_hits": 3,
+   "max_per_1000": 8
+  },
+  {
+   "id": "ro-r35",
+   "name": "\"it can be observed that\"",
+   "pattern": "\\bse\\s+(?:(?:poate|pot)\\s+(?:observa|constata|afirma|concluziona)|constată|remarcă|observă|evidențiază)\\s+(?:că|faptul)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-39. State the finding. Normal beside a chart or in a report on findings.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "ro-r36",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:ar\\s+putea|(?<!se )poate|pot)\\s*,?\\s+(?:eventual|posibil|probabil|potențial)\\b|\\b(?:eventual|posibil|probabil)\\s*,?\\s+(?:că\\s+)?(?:s-)?ar\\s+putea\\b|\\bs-ar\\s+putea\\s*,?\\s+(?:eventual|posibil|probabil)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-43. Keep one hedge of the same strength."
+  },
+  {
+   "id": "ro-r37",
+   "name": "announcing instead of saying",
+   "pattern": "\\b(?:haideți|haide|hai)\\s+să\\s+(?:explorăm|analizăm|descoperim|aruncăm|aprofundăm)\\b|\\bsă\\s+(?:explorăm|descoperim|vedem)\\s+împreună\\b|\\bsă\\s+aruncăm\\s+o\\s+privire\\b|\\bvom\\s+explora\\b|\\bîn\\s+acest\\s+(?:articol|ghid|material)\\s*,?\\s+(?:vei|veți|îți|vă|explorăm|analizăm|vom\\s+(?:vedea|afla|analiza|descoperi))\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern ro-49. Start with the first real point."
+  },
+  {
+   "id": "ro-r38",
+   "name": "staged question",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Rezultatul|Concluzia|Motivul|Soluția|Secretul|Lecția|Problema|Vestea bună|Vestea proastă|Partea bună|Partea proastă|Avantajul|Dezavantajul|Morala|Răspunsul|Șmecheria)\\s*\\?|\\b[Cc]e\\s+înseamnă\\s+(?:asta|acest\\s+lucru|aceasta)\\s+(?:pentru\\s+[^.?!\\n]{1,50})?\\?|\\b[Dd]e\\s+ce\\s+(?:este\\s+|e\\s+)?(?:contează|important)\\s*(?:asta|acest\\s+lucru)?\\s*\\?",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern ro-50. Join the question and its answer. Fine in FAQs and interviews."
+  },
+  {
+   "id": "ro-r39",
+   "name": "staged scene",
+   "pattern": "\\b(?:imaginați-vă|imaginează-ți|să\\s+ne\\s+imaginăm)\\s+(?:o\\s+lume|un\\s+(?:viitor|scenariu)|că\\b)|\\b(?:te-ai|v-ați)\\s+întrebat\\s+vreodată\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-51. Cut unless the text goes on to use the scene."
+  },
+  {
+   "id": "ro-r40",
+   "name": "quotable closer",
+   "pattern": "\\b(?:schimbăril?e?|paș(?:i|ii)|gesturil?e?|lucruril?e?)\\s+mic[ei]\\b[^.!?\\n]{0,25}\\bmar[ei]\\b|\\bface\\s+(?:toată\\s+)?diferența\\s*[.!]|\\bși\\s+(?:nu\\s+(?:este|e)\\s+puțin\\s+lucru|(?:asta|acest\\s+lucru)\\s+schimbă\\s+totul)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Patterns ro-52, ro-55. Stop at the fact."
+  },
+  {
+   "id": "ro-r41",
+   "name": "fragments for drama",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Fără|Zero|Niciun|Nicio)\\s+[^.!?\\n]{1,30}[.!]\\s+(?:Fără|Zero|Niciun|Nicio|Doar)\\b|(?:^|(?<=[.!?…]\\s))(?:Simplu|Rapid|Sigur|Ușor|Eficient|Gratuit)\\.\\s+(?:Simplu|Rapid|Sigur|Ușor|Eficient|Gratuit)\\.",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Pattern ro-53. One full sentence; keep a real slogan."
+  },
+  {
+   "id": "ro-r42",
+   "name": "uncheckable forecast",
+   "pattern": "\\b(?:schimb|transform|redefin|revoluțion)[^\\W\\d_]*\\s+(?:pentru\\s+totdeauna\\s+|complet\\s+|radical\\s+)?modul\\s+în\\s+care\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-24. Say what changes and when; keep a forecast that names its basis."
+  },
+  {
+   "id": "ro-r43",
+   "name": "candour or critic announced",
+   "pattern": "\\b(?:unii|cineva|scepticii)\\s+(?:ar\\s+putea|vor)\\s+(?:spune|susține|argumenta|obiecta)\\s+că\\b|\\bnu\\s+(?:mă|ne)\\s+înțelege(?:ți)?\\s+greșit\\b|\\b(?:voi|o\\s+să)\\s+fiu?\\s+(?:sincer|onest)[ăi]?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Patterns ro-54, ro-64. State the point; keep a real objection or disclosure."
+  },
+  {
+   "id": "ro-r44",
+   "name": "stock reaction",
+   "pattern": "\\bce(?:ea\\s+ce)?\\s+(?:m-a|ne-a)\\s+(?:surprins|impresionat|frapat|fascinat)\\s+cel\\s+mai\\s+(?:mult|tare)\\b|\\bam\\s+fost\\s+(?:fascinat|uimit)[ăi]?\\s+să\\s+(?:descop|afl|constat)[^\\W\\d_]*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern ro-58. Leave it if the reaction is the author's own."
+  },
+  {
+   "id": "ro-r45",
+   "name": "generic call for comments",
+   "pattern": "\\b(?:tu|voi|dumneavoastră)\\s+ce\\s+(?:părere\\s+(?:ai|aveți)|crezi|credeți)\\b[^.!\\n]{0,30}\\?|\\bspune(?:ți)?(?:-ne|-mi)\\s+(?:părerea\\s+)?[^.!?\\n]{0,20}în\\s+comentarii\\b|\\blăsați?(?:-ne|-mi)?\\s+un\\s+comentariu\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-65. Ask something specific or stop."
+  },
+  {
+   "id": "ro-r46",
+   "name": "praise or echo of the question",
+   "pattern": "\\baveți\\s+perfectă\\s+dreptate\\b|\\bați\\s+întrebat\\s+despre\\b|\\bpentru\\s+a\\s+(?:vă\\s+)?răspunde\\s+la\\s+întrebarea\\s+(?:dumneavoastră|ta)\\b|\\bmulțum(?:esc|im)\\s+pentru\\s+întrebare\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-61. Start with the answer."
+  },
+  {
+   "id": "ro-r47",
+   "name": "knowledge disclaimer or visible reasoning",
+   "pattern": "\\b(?:conform|potrivit)\\s+(?:cunoștințelor|informațiilor)\\s+mele\\b|\\bnu\\s+(?:dețin|am\\s+acces\\s+la)\\s+(?:informații|date)\\s+(?:recente|actualizate|în\\s+timp\\s+real)\\b|\\bca\\s+(?:model\\s+(?:de\\s+limbaj|lingvistic)|asistent\\s+(?:virtual|AI))\\b|\\bdeși\\s+informațiile\\s+(?:disponibile\\s+)?sunt\\s+limitate\\b|\\bsă\\s+(?:analizăm|o\\s+luăm)\\s+pas\\s+cu\\s+pas\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern ro-62. Cut it; a guess is reported to the user, not kept as a fact."
+  },
+  {
+   "id": "ro-r48",
+   "name": "chat hand-over or empty slot",
+   "pattern": "\\biată\\s+(?:versiunea|varianta|textul)\\s+(?:revizuit|rescris|îmbunătățit|corectat|actualizat)[^\\W\\d_]*|\\biată\\s+(?:un\\s+articol|un\\s+text|o\\s+propunere\\s+de)\\b|\\[(?:numele|nume|data|adresa|compania|funcția|semnătura|introduceți)\\b[^\\]\\n]{0,40}\\]",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern ro-22. Delete; ask the user for what the slot should hold."
+  },
+  {
+   "id": "ro-r49",
+   "name": "English capitals in a heading",
+   "pattern": "^[^\\n]{0,80}\\b[A-ZĂÂÎȘȚ][a-zăâîșț]+ (?:Să|Pentru|Din|Și|Care|Cea|Cel|Mai|Cu|De|La|În|O|Un) [A-ZĂÂÎȘȚ][a-zăâîșț][^\\n]{0,60}(?<![.!?;:,])$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern ro-68. Romanian headings use sentence case; names and brands keep theirs."
+  },
+  {
+   "id": "ro-r50",
+   "name": "praise adjectives, dense",
+   "pattern": "\\b(?:inovativ|inovator|inovatoare|revoluționar|holistic|transformator|transformatoare|sustenabil|remarcabil|excepțional|captivant)(?:ă|e|i|ul|a|ului)?\\b|\\bde\\s+ultimă\\s+generație\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-05. Say what is new; literal and technical senses stay.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "ro-r51",
+   "name": "vague quantity, repeated",
+   "pattern": "\\bo\\s+gamă\\s+(?:largă|variată|diversificată|completă)\\b|\\bo\\s+(?:multitudine|varietate|pletoră)\\s+de\\b|\\bo\\s+serie\\s+de\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "\"Multe\", \"mai multe\", or the number from the text.",
+   "min_hits": 2,
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "ro-r52",
+   "name": "\"allows you to\", \"aims to\", repeated",
+   "pattern": "\\b(?:vă|îți)\\s+(?:permit|ofer[ăi]\\s+posibilitatea|ajut)[^\\W\\d_]*\\s+(?:să|de\\s+a)\\b|\\b(?:este|e|sunt)\\s+capabil[^\\W\\d_]*\\s+să\\b|\\b(?:are|au)\\s+(?:capacitatea|rolul|menirea)\\s+de\\s+a\\b|\\bîși\\s+propun[e]?\\s+să\\b|\\b(?:vă|îți)\\s+oferă\\s+posibilitatea\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-13. Say what it does or what the reader can do.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "ro-r53",
+   "name": "challenges, then success",
+   "pattern": "\\bîn\\s+ciuda\\s+(?:acestor|tuturor|numeroaselor|unor|multiplelor)\\s+(?:provocări|obstacole)[^\\W\\d_]*|\\bdeși\\s+(?:există|sunt)\\s+(?:unele\\s+|multe\\s+|anumite\\s+|numeroase\\s+)?provocări\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-08. Name the difficulty."
+  },
+  {
+   "id": "ro-r54",
+   "name": "padding around the conjunction, dense",
+   "pattern": "\\b(?:datorită\\s+faptului\\s+că|se\\s+datorează\\s+faptului\\s+că|în\\s+momentul\\s+de\\s+față|la\\s+momentul\\s+actual|ca\\s+urmare\\s+a\\s+faptului\\s+că|în\\s+scopul\\s+de\\s+a|în\\s+situația\\s+în\\s+care|având\\s+în\\s+vedere\\s+faptul\\s+că)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern ro-42. \"Pentru că\", \"acum\", \"ca să\", \"dacă\".",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "ro-r55",
+   "name": "letter officialese",
+   "pattern": "\\bprin\\s+prezenta\\s*,?\\s+(?:vă|dorim|dorește|solicit|subsemnat)[^\\W\\d_]*|\\bvă\\s+aducem\\s+la\\s+cunoștință\\b|\\bsus-?menționat[^\\W\\d_]*|\\bproced(?:a|ează|ăm|at)\\s+la\\s+(?:efectuarea|realizarea|verificarea)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern ro-41. Right in acts and notices."
+  },
+  {
+   "id": "ro-r56",
+   "name": "English loan verb",
+   "pattern": "\\blivr[^\\W\\d_]*\\s+(?:rezultate|valoare|performanță)\\b|\\bexperiment(?:a|ăm|ează|at|ați|ând)\\s+(?:o\\s+|un\\s+)?(?:dificult|problem|simptom|dureri|întârzier)[^\\W\\d_]*|\\baplic(?:ă|ați|at|i|ăm)?\\s+pentru\\s+(?:un\\s+(?:post|job|loc)|o\\s+(?:poziție|bursă)|post|poziți)[^\\W\\d_]*|\\b(?:navig)[^\\W\\d_]*\\s+(?:printre\\s+|prin\\s+|în\\s+)?(?:provocăr|complexit|incertitud)[^\\W\\d_]*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern ro-12: \"a obține\", \"a întâmpina\", \"a candida\", \"a trece prin\"."
+  },
+  {
+   "id": "ro-r57",
+   "name": "pleonasm",
+   "pattern": "\\brev(?:in|eni|enit|ine|enim)\\s+din\\s+nou\\b|\\baverse\\s+de\\s+ploaie\\b|\\b(?:cooper|colabor)(?:a|ăm|ează|at|ează)\\s+împreună\\b|\\bmijloace(?:le|lor)?\\s+(?:de\\s+)?mass-media\\b|\\bdar\\s+însă\\b|\\bprefer[^\\W\\d_]*\\s+mai\\s+(?:bine|degrabă)\\b|\\bhemoragi[^\\W\\d_]*\\s+de\\s+sânge\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "See \"Errors to correct\". Keep one half; common in speech."
+  },
+  {
+   "id": "ro-r58",
+   "name": "bold label on every bullet",
+   "pattern": "^\\s*(?:[-*•]|\\d+[.)])\\s+\\*\\*[^*\\n]{2,40}\\*\\*",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern ro-23. Fine in specifications and reference pages.",
+   "min_hits": 3
+  },
+  {
+   "id": "ro-r59",
+   "name": "\"atât… cât și\", repeated",
+   "pattern": "\\batât\\b[^.!?\\n]{1,90}\\bcât\\s+și\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern ro-46. Often a plain \"și\" is enough.",
+   "min_hits": 3,
+   "max_per_1000": 2.5
+  }
+ ]
+}

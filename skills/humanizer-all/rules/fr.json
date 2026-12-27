@@ -1,0 +1,862 @@
+{
+ "lang": "fr",
+  "default_variant": "fr",
+ "frozen": {
+  "negation": [
+   "pas",
+   "jamais",
+   "rien",
+   "aucun",
+   "aucune",
+   "ni",
+   "sans",
+   "non",
+   "guère"
+  ],
+  "hedges": [
+   "peut-être",
+   "probablement",
+   "sans doute",
+   "environ",
+   "à peu près",
+   "presque",
+   "peut",
+   "peuvent",
+   "pourrait",
+   "pourraient",
+   "devrait",
+   "devraient",
+   "semble",
+   "semblent",
+   "semblerait",
+   "éventuellement",
+   "potentiellement",
+   "apparemment",
+   "en principe",
+   "en général",
+   "généralement",
+   "souvent",
+   "parfois",
+   "selon",
+   "d'après",
+   "d’après"
+  ],
+  "limits": [
+   "au plus",
+   "au moins",
+   "maximum",
+   "minimum",
+   "jusqu'à",
+   "jusqu’à",
+   "jusqu'au",
+   "jusqu’au",
+   "seulement",
+   "uniquement",
+   "exclusivement",
+   "sauf",
+   "hors",
+   "à condition",
+   "sous réserve",
+   "à partir de",
+   "à partir du",
+   "en cas de",
+   "tant que",
+   "à moins",
+   "moins de",
+   "plus de",
+   "la plupart"
+  ]
+ },
+ "rules": [
+  {
+   "id": "fr-39a",
+   "name": "chat residue",
+   "pattern": "\\bexcellente\\squestion\\b|\\bj['\\u2019]espère\\sque\\s(?:cela|ça|ceci|ce\\stexte)\\s(?:vous\\s|t['\\u2019]|te\\s)(?:aide|aidera|sera|convient)|\\ben\\stant\\squ['\\u2019](?:ia\\b|intelligence\\sartificielle)|\\ben\\stant\\sque\\smodèle\\sde\\slangage|\\bma\\sdernière\\smise\\sà\\sjour\\b|\\bvoici\\s(?:une|la)\\sversion\\s(?:améliorée|corrigée|reformulée|retravaillée)|\\bvoici\\sle\\stexte\\sdemandé",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it. In a personal email a polite closing is normal and is not matched here."
+  },
+  {
+   "id": "fr-39b",
+   "name": "technical residue of a chat tool",
+   "pattern": "oaicite|contentReference|turn\\d+search\\d+|utm_source=(?:chatgpt|openai)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Remove the marker; check whether a real source should stand there."
+  },
+  {
+   "id": "fr-05",
+   "name": "era or landscape opener",
+   "pattern": "\\bà\\sl['\\u2019]ère\\s(?:du\\snumérique|du\\sdigital|de\\sl['\\u2019](?:ia\\b|intelligence\\sartificielle|information|instantanéité)|où\\b)|\\bdans\\sun\\smonde\\s(?:où\\stout|en\\s(?:constante|perpétuelle|pleine))|\\bdans\\s(?:le|un)\\spaysage\\s(?:actuel|numérique|concurrentiel|digital)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut the opener and start with the subject. Fine when the period is the topic."
+  },
+  {
+   "id": "fr-04a",
+   "name": "importance announced (il est important de noter que)",
+   "pattern": "\\bil\\sest\\s(?:important|essentiel|crucial|primordial|fondamental)\\sde\\s(?:noter|souligner|rappeler|préciser|mentionner|comprendre)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "State the point directly. Keep a reminder that a legal or safety text requires."
+  },
+  {
+   "id": "fr-04b",
+   "name": "point announced (il convient de noter, il est à noter)",
+   "pattern": "\\bil\\s(?:convient|importe)\\sde\\s(?:noter|souligner|rappeler|préciser|mentionner)\\b|\\bil\\sest\\s(?:à|intéressant\\sde)\\s(?:noter|souligner)\\b|\\bforce\\sest\\sde\\sconstater\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Old administrative habit, common in human prose. Cut when it repeats or adds nothing."
+  },
+  {
+   "id": "fr-04c",
+   "name": "article announces itself",
+   "pattern": "\\bdans\\scet\\sarticle,?\\s(?:nous|vous|on|je)\\b|\\bplongeons\\s(?:dans|ensemble|au\\scœur)\\b|\\bsans\\splus\\sattendre\\b|\\bentrons\\sdans\\sle\\svif\\b|\\bexplorons\\sensemble\\b|\\bdécouvrons\\sensemble\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Cut it and begin with the content. A thesis or report may announce its plan."
+  },
+  {
+   "id": "fr-01a",
+   "name": "contrast with a claim nobody made (ce n'est pas X, c'est Y)",
+   "pattern": "\\bce\\sn['\\u2019](?:est|était)\\s(?:pas|plus)\\s(?![^.;:!?,\\n]{2,60}\\s(?:qui|que|qu['\\u2019]))[^.;:!?\\n]{2,80}[,;:.]\\sc['\\u2019](?:est|était)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep the half that informs. Fine when it corrects a belief the reader holds; clefts with qui/que are not matched."
+  },
+  {
+   "id": "fr-01b",
+   "name": "merely denied (bien plus qu'un simple, n'est plus une option)",
+   "pattern": "\\b(?:(?:bien\\s)?plus\\squ['\\u2019]une?\\ssimple|bien\\splus\\squ['\\u2019]une?|loin\\sd['\\u2019]être\\sune?\\ssimple|ne\\sse\\s(?:contente|limite|résume)\\spas\\s(?:de|à)|n['\\u2019]est\\s(?:plus|pas)\\sune\\soption)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what the thing is or does. Fine when the denied half is real information."
+  },
+  {
+   "id": "fr-01c",
+   "name": "non seulement... mais / il ne s'agit pas de... mais",
+   "pattern": "\\bnon\\sseulement\\b[^.!?\\n]{2,120}\\bmais\\b|\\bil\\sne\\ss['\\u2019]agit\\spas\\s(?:seulement\\s|simplement\\s|uniquement\\s)?(?:de\\s|d['\\u2019]|du\\s|des\\s)[^.!?\\n]{2,100}\\b(?:mais|il\\ss['\\u2019]agit)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Normal once in an argument. Look at it when other contrasts stand nearby."
+  },
+  {
+   "id": "fr-02",
+   "name": "closer that applauds the text",
+   "pattern": "\\btout\\sest\\sdit\\s?[.!]|\\bc['\\u2019]est\\s(?:bien\\s|précisément\\s|justement\\s)?là\\stoute\\sla\\sdifférence\\b|\\bet\\s(?:ça|cela)\\schange\\stout\\b|\\bet\\sc['\\u2019]est\\s(?:précisément|exactement)\\s(?:le\\sbut|là)\\s?[.!]",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Delete it; do not write another closer in its place."
+  },
+  {
+   "id": "fr-06",
+   "name": "drum-roll lead-in (Le résultat ?)",
+   "pattern": "(?:^|[.!?]\\s)(?:(?:le\\s|la\\s|l['\\u2019])(?:résultat|constat|raison|réponse|solution|secret|clé|différence|problème)\\s?\\?|(?:bonne|mauvaise)\\snouvelle\\s?:|le\\sconstat\\sest\\ssans\\sappel)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Merge with the next sentence. One in a newsletter or post is idiomatic."
+  },
+  {
+   "id": "fr-08",
+   "name": "answer to an objection nobody raised",
+   "pattern": "\\bcontrairement\\sà\\sce\\sque\\sl['\\u2019]on\\spourrait\\s(?:croire|penser)|\\bon\\spourrait\\s(?:penser|croire|être\\stenté)|\\bloin\\sde\\smoi\\sl['\\u2019]idée",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Keep it if readers really hold the misconception."
+  },
+  {
+   "id": "fr-10",
+   "name": "inflated significance",
+   "pattern": "\\bmarqu\\w+\\sun\\s(?:véritable\\s|grand\\s)?tournant\\s(?:décisif|majeur|historique)|\\b(?:jou|occup)\\w+\\sun\\srôle\\s(?:clé|crucial|primordial|incontournable|fondamental)\\b|\\b(?:véritable\\s)?pierre\\sangulaire\\b|\\btémoign\\w+\\sde\\s(?:l['\\u2019]|son\\s|sa\\s|notre\\s|leur\\s)engagement\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Give the fact or the consequence. Fine when the text supports the claim."
+  },
+  {
+   "id": "fr-15",
+   "name": "rosy ending",
+   "pattern": "\\bl['\\u2019]avenir\\s(?:s['\\u2019]annonce|est\\sprometteur)|\\bmalgré\\s(?:ces|les)\\s(?:nombreux\\s)?défis\\b|\\bles\\spossibilités\\ssont\\s(?:infinies|illimitées)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "End on the last useful fact."
+  },
+  {
+   "id": "fr-11",
+   "name": "brochure image",
+   "pattern": "\\bnichée?s?\\s(?:au\\scœur|au\\screux|dans\\sun\\sécrin)|\\bécrin\\sde\\s(?:verdure|nature)\\b|\\bà\\scouper\\sle\\ssouffle\\b|\\bhavre\\sde\\spaix\\b|\\bne\\svous\\slaissera\\spas\\sindifférent|\\binvitation\\sau\\svoyage\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Describe the place or product. One image can stay in advertising copy."
+  },
+  {
+   "id": "fr-12",
+   "name": "comfort formula of sales copy",
+   "pattern": "\\ben\\stoute\\s(?:sérénité|simplicité|tranquillité)\\b|\\bsans\\s(?:aucun\\s)?compromis\\b(?!\\s(?:avec|entre|possible))|\\bpensée?s?\\spour\\svous\\b|\\bexpérience\\s(?:fluide|unique|inoubliable|sans\\scouture)\\b|\\bà\\svos\\scôtés\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut unless it has literal content."
+  },
+  {
+   "id": "fr-13",
+   "name": "paired abstractions (alliant X et Y)",
+   "pattern": "\\b(?:alliant|conjuguant|mêlant)\\s(?:\\w+\\s){0,2}\\w+(?:\\s\\w+)?\\set\\s\\b|\\b(?:le\\s)?parfait\\s(?:équilibre|mélange|mariage)\\sentre\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Replace by the description that follows it. Fine when the text shows how the two were reconciled."
+  },
+  {
+   "id": "fr-14",
+   "name": "authority without a name",
+   "pattern": "\\b(?:selon|d['\\u2019]après)\\s(?:les|de\\snombreux|certains|des)\\s(?:experts|spécialistes|observateurs)\\b|\\bde\\snombreuses\\sétudes\\s(?:montrent|démontrent|ont|prouvent)|\\bles\\s(?:experts|spécialistes)\\ss['\\u2019]accordent|\\bil\\sest\\s(?:communément|largement|unanimement)\\s(?:admis|reconnu)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the source if the text has it, otherwise keep the attribution in plain words and ask. Never invent one."
+  },
+  {
+   "id": "fr-16",
+   "name": "summary close at the head of a paragraph",
+   "pattern": "^(?:en\\s(?:conclusion|résumé|somme|définitive)|pour\\s(?:conclure|résumer))\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut a close that repeats. Fine in long reports and when it adds a decision."
+  },
+  {
+   "id": "fr-24a",
+   "name": "English calque",
+   "pattern": "\\bfai(?:re|t|sait|saient)\\sdu\\ssens\\b|\\badress(?:er|e|ent|ons|ez|é|ait)\\s(?:un|le|la|ce|cette|les|ces|des|vos|nos|leurs)\\s(?:problèmes?|problématiques?|enjeux?|défis?|besoins?|bugs?)\\b|\\bprendre\\savantage\\sd(?:e|u|es)\\b|\\bdélivr(?:er|e|ent|ons|ez)\\s(?:de\\sla\\svaleur|une\\sexpérience|des\\srésultats)|\\bnaviguer\\s(?:dans|à\\stravers)\\s(?:la\\scomplexité|les\\sdéfis|les\\scomplexités|ce\\spaysage)|\\b(?:guide|liste|solution|couverture)\\scompréhensi(?:f|ve)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Use the French verb: avoir du sens, traiter, profiter de, apporter, affronter, complet."
+  },
+  {
+   "id": "fr-24b",
+   "name": "supporter used for software support",
+   "pattern": "\\bsupport(?:e|ent|er|ait)\\s(?:(?:le|les|des|plusieurs|tous\\sles)\\s)?(?:formats?|fichiers?|protocoles?|langues|navigateurs?|extensions?|plugins?)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Prefer prendre en charge, accepter. Common in trade talk."
+  },
+  {
+   "id": "fr-25a",
+   "name": "translated sales frame",
+   "pattern": "\\bc['\\u2019]est\\s(?:là|ici)\\squ(?:e|['\\u2019])\\s?[^.!?\\n]{1,60}\\sentre(?:nt)?\\sen\\sjeu\\b|\\bdites\\s(?:adieu|bonjour)\\s(?:à|au|aux)\\b|\\bet\\sbien\\splus\\sencore\\b|\\b(?:passe[rz]|faites\\spasser|porte[rz]|propulse[rz])\\b[^.!?\\n]{1,50}\\bau\\sniveau\\ssupérieur\\b|\\b(?:libére|déverrouille|débloque)[rz]\\s(?:tout\\s)?(?:le|son|votre|leur)\\s(?:plein\\s)?potentiel|\\bimaginez\\sun\\smonde\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say what the product does."
+  },
+  {
+   "id": "fr-25b",
+   "name": "que vous soyez X ou Y",
+   "pattern": "\\bque\\svous\\ssoyez\\s[^.;:!?\\n]{2,60}\\sou\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Cut in sales copy. Keep when the rule really covers both cases."
+  },
+  {
+   "id": "fr-26",
+   "name": "decorative participle tail",
+   "pattern": ",\\s(?:soulignant|témoignant|illustrant|reflétant|symbolisant|renforçant|démontrant|garantissant|offrant|consolidant|confirmant)(?:\\sainsi)?\\s(?:de\\s|d['\\u2019]|l['\\u2019]|la\\s|le\\s|les\\s|son\\s|sa\\s|ses\\s|leur\\s|leurs\\s|une?\\s|notre\\s)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Stop the sentence before the comma unless the participle states a fact."
+  },
+  {
+   "id": "fr-26b",
+   "name": "permettant ainsi / permettant de tail",
+   "pattern": ",\\spermettant\\s(?:ainsi\\s|également\\s|notamment\\s)?(?:de\\s|d['\\u2019]|à\\s)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Ordinary French once. Look at repeated use.",
+   "min_hits": 2,
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "fr-27",
+   "name": "tout en + gerund, repeated",
+   "pattern": "\\btout\\sen\\s(?!haut\\b|bas\\b)\\w+ant\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Say how the two benefits fit, or use et.",
+   "min_hits": 2,
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "fr-20",
+   "name": "permettre de, repeated",
+   "pattern": "\\bpermet(?:tent|tra|tant|tre|tront)?\\b(?:\\s\\w+)?\\s(?:de|d['\\u2019])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Give the action to its subject. Fine where something was impossible or forbidden before.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "fr-32",
+   "name": "hedge on hedge",
+   "pattern": "\\b(?:pourr(?:ait|aient|ions|iez)|semblerait|peut|peuvent)\\s(?:\\w+\\s)?(?:potentiellement|éventuellement|peut-être)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Keep one hedge; never drop both."
+  },
+  {
+   "id": "fr-33",
+   "name": "paragraphs led by connectors",
+   "pattern": "^(?:par\\sailleurs|de\\splus|en\\soutre|en\\seffet|ainsi|enfin|cependant|néanmoins|toutefois|de\\ssurcroît|dès\\slors)\\b,?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Remove those with no logical job. Academic prose tolerates more.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "fr-17",
+   "name": "stock intensifiers and brochure adjectives, dense",
+   "pattern": "\\b(?:crucia(?:l|le|les|ux)|essentiel(?:s|le|les)?|primordia(?:l|le|les|ux)|fondamenta(?:l|le|les|ux)|incontournables?|véritables?|innovante?s?|robustes?|holistiques?|inégalée?s?|optimale?s?|exceptionnel(?:s|le|les)?|optimis(?:er|e|ent|ez|ant))\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Check the cluster, not the single word; terms of the field stay.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "fr-23",
+   "name": "managerial formula",
+   "pattern": "\\bs['\\u2019]inscri(?:t|vent|vant|re)\\s(?:pleinement\\s)?dans\\s(?:une|cette|la|notre)\\s(?:démarche|logique|dynamique|volonté)\\b|\\bleviers?\\sde\\s(?:performance|croissance|développement|transformation)\\b|\\benjeux\\sstratégiques\\b|\\bacteurs\\s(?:du\\sterritoire|clés|incontournables)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say who does what. Fine for defined terms in institutional documents."
+  },
+  {
+   "id": "fr-38",
+   "name": "bold-label bullets in a row",
+   "pattern": "^\\s*[-*•]\\s+\\*\\*[^*\\n]{1,40}(?:\\s?:\\s?\\*\\*|\\*\\*\\s?:)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Turn into prose when the items form a line of thought; fine in documentation.",
+   "min_hits": 3
+  },
+  {
+   "id": "fr-37",
+   "name": "Title Case heading",
+   "pattern": "^#{1,6}\\s+(?=[^\\n]*\\s(?:[dlDL]['\\u2019])?[A-ZÀ-Þ][a-zà-ÿ]{3,}\\s[^\\n]*\\b[A-ZÀ-Þ][a-zà-ÿ]{3,}\\s*$)(?:(?:[A-ZÀ-Þ][^\\s]*|de|du|des|la|le|les|et|à|au|aux|en|pour|sur|d['\\u2019]\\S+|l['\\u2019]\\S+)(?:[\\s\\t]+|$)){3,}$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "French capitalises the first word and proper nouns only. Names of people, places, brands and works stay."
+  },
+  {
+   "id": "fr-t01",
+   "name": "em dash without spaces",
+   "pattern": "[^\\W\\d_]—[^\\W\\d_]",
+   "flags": "",
+   "severity": "medium",
+   "note": "Rework as an aside with spaced dashes, commas or a colon."
+  },
+  {
+   "id": "fr-t02",
+   "name": "spaced dashes, dense",
+   "pattern": "(?<=\\S)\\s[–—]\\s(?=\\S)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Asides with spaced dashes are correct French; thin them out only when they crowd the page.",
+   "min_hits": 6,
+   "max_per_1000": 8
+  },
+  {
+   "id": "fr-t03",
+   "name": "straight quotes mixed with « »",
+   "pattern": "(?<![\\d=])\\\"[^\\\"\\n]{2,120}\\\"(?=[^«]*«[^«»]+»)|«[^«»\\n]{1,300}»(?=[^«]*(?<![\\d=])\\\"[^\\\"\\n]{2,120}\\\"[^«]*\\Z)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Unify on « ». Straight quotes all through a text are a keyboard habit: fix them in finished copy, leave them in chat."
+  },
+  {
+   "id": "fr-t04",
+   "name": "English quotes used at first level",
+   "pattern": "“[^”«\\n]{2,}”(?![^«\\n]*»)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Use « », and “ ” only inside them."
+  },
+  {
+   "id": "fr-t05",
+   "name": "missing space before ; ! ?",
+   "pattern": "(?<=[^\\W\\d_])(?<!\\bYahoo)[;!?](?=\\s|$)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "France and Belgium need a no-break space here; people often leave it out too, so correct it and draw no conclusion. In Québec no space before ; ! ? is the norm.",
+   "variants": [
+    "fr",
+    "be"
+   ]
+  },
+  {
+   "id": "fr-t06",
+   "name": "missing space before a colon",
+   "pattern": "(?<=[^\\W\\d_])(?<!\\b[Rr][Ee]):(?=\\s)",
+   "flags": "",
+   "severity": "weak",
+   "note": "No-break space before a colon in France, Belgium and Québec. A common slip in human writing too: correct it, draw no conclusion.",
+   "variants": [
+    "fr",
+    "be",
+    "ca"
+   ]
+  },
+  {
+   "id": "fr-t07",
+   "name": "ordinary and no-break spaces mixed",
+   "pattern": "(?:[^\\s|]\\x20[;:!?»](?=\\s|$|[.,)])|«\\x20[^\\s»]|\\d\\x20[%€])(?=[\\s\\S]{0,3000}?(?:[\\u00a0\\u202f][;:!?»%€]|«[\\u00a0\\u202f]))|(?:[\\u00a0\\u202f][;:!?»%€]|«[\\u00a0\\u202f])(?![\\s\\S]{0,3000}?(?:[\\u00a0\\u202f][;:!?»%€]|«[\\u00a0\\u202f]))(?=[\\s\\S]{0,3000}?(?:[^\\s|]\\x20[;:!?»](?=\\s|$|[.,)])|«\\x20[^\\s»]|\\d\\x20[%€]))",
+   "flags": "m",
+   "severity": "weak",
+   "note": "The text uses both kinds of space before ; : ! ? % € or inside « ». Unify on the no-break one."
+  },
+  {
+   "id": "fr-t08",
+   "name": "wrong ordinal abbreviation",
+   "pattern": "\\b\\d+\\s?(?:[èeé]me|ième)s?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Write 2e, 3e; 1er, 1re."
+  },
+  {
+   "id": "fr-t09",
+   "name": "English number or currency format",
+   "pattern": "(?<![\\d.,])\\d{1,3}(?:,\\d{3})+(?:\\.\\d+|(?:,\\d{3})+)(?![\\d,])|[$€£]\\s?\\d",
+   "flags": "",
+   "severity": "weak",
+   "note": "Write 1 250,50 € with the symbol after the amount."
+  },
+  {
+   "id": "fr-t10",
+   "name": "apostrophe as thousands separator",
+   "pattern": "(?<!\\d)\\d{1,3}(?:['\\u2019]\\d{3})+(?!\\d)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Everyday Swiss habit; Swiss federal texts use a no-break space."
+  },
+  {
+   "id": "fr-t11",
+   "name": "capital without its accent",
+   "pattern": "\\b(?:Etats?|Ecoles?|Etudes?|Evidemment|Egalement|Equipes?|Eglises?|Energie|A\\s(?:partir|propos|travers|cause|noter|condition|ce\\sjour))\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "Accents belong on capitals: État, École, À partir. Very common in human typing; correct it in finished copy."
+  },
+  {
+   "id": "fr-t12",
+   "name": "comma before the final et of a list",
+   "pattern": "(?<=,\\s)(?:(?:des|du|les|la|le|l['\\u2019]|un|une|de)\\s?)?[^\\W\\d_]+,\\set\\s(?=(?:des|du|les|la|le|un|une)\\s[^\\W\\d_]+[.;])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "French lists take no comma before the last et, unless it is there for emphasis."
+  },
+  {
+   "id": "fr-t13",
+   "name": "12-hour clock",
+   "pattern": "\\b\\d{1,2}(?::\\d\\d)?\\s?(?:AM|PM|a\\.m\\.|p\\.m\\.)(?!\\w)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Write 14 h 30."
+  },
+  {
+   "id": "fr-01d",
+   "name": "redirected question (le vrai sujet n'est pas X)",
+   "pattern": "\\b(?:le|la)\\s(?:vrai|véritable|vraie)\\s(?:sujet|question|problème|enjeu|défi)\\s(?:n['\\u2019]est\\s(?:pas|plus)|est\\sailleurs)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "State the point the second half makes. Fine when the text answers someone who did ask the first question."
+  },
+  {
+   "id": "fr-01e",
+   "name": "clipped denial tail (zéro prise de tête)",
+   "pattern": "\\bzéro\\s(?:prise\\sde\\stête|friction|stress|contrainte|compromis|effort|surprise|tracas|souci|blabla)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what is spared, or cut."
+  },
+  {
+   "id": "fr-40",
+   "name": "performed candour",
+   "pattern": "\\bsoyons\\s(?:honnêtes|clairs|francs|réalistes|directs)\\b|\\bla\\svérité\\s?[?:]|\\bla\\svérité,?\\sc['\\u2019]est\\sque\\b|\\bdisons-le\\s(?:franchement|clairement|sans\\sdétour|tout\\snet)|(?:^|[.!?]\\s)(?:franchement|honnêtement)\\s?\\?|\\bparlons\\s(?:franchement|vrai)\\b|\\ben\\stoute\\stransparence\\s?[,:]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut the frame and keep the statement. Fine when a real disclosure follows."
+  },
+  {
+   "id": "fr-41",
+   "name": "importance stamped on by the text itself",
+   "pattern": "\\bet\\s(?:ça|cela)\\scompte\\s?[.!]|\\bce\\sn['\\u2019]est\\spas\\s(?:rien|anodin|un\\sdétail|un\\shasard)\\s?[.!]|\\b(?:la\\snuance|la\\sdifférence)\\sest\\sde\\staille\\b|\\bc['\\u2019]est\\s(?:justement\\s|précisément\\s|exactement\\s)?là\\sque\\stout\\sse\\sjoue\\b|\\ble\\svrai\\stravail\\sest\\slà\\b|\\btoute\\sla\\s(?:nuance|subtilité)\\sest\\slà\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Delete the verdict, or give the consequence it hints at."
+  },
+  {
+   "id": "fr-42",
+   "name": "lecturing frame (ce qu'il faut comprendre, c'est que)",
+   "pattern": "\\bce\\squ['\\u2019]il\\sfaut\\s(?:bien\\s)?(?:comprendre|retenir|savoir),?\\sc['\\u2019]est\\b|\\bil\\sfaut\\s(?:bien\\s)?comprendre\\sque\\b|\\bn['\\u2019]oublions\\spas\\sque\\b|\\bretenez\\s(?:bien\\s)?(?:ceci|cela)\\b|\\bgardons\\sà\\sl['\\u2019]esprit\\b|\\bvoici\\sce\\squ['\\u2019]il\\sfaut\\s(?:savoir|retenir)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Give the information; let the reader draw the conclusion. Normal in teaching."
+  },
+  {
+   "id": "fr-43",
+   "name": "announced nuance",
+   "pattern": "\\b(?:une\\s)?réalité\\s(?:bien\\s|beaucoup\\s)?plus\\s(?:nuancée|complexe|contrastée)\\b|\\bplus\\s(?:complexe|nuancée?|subtile?|simple)\\squ['\\u2019](?:il|elle)\\sn['\\u2019]y\\sparaît\\b|\\bla\\sréalité\\sest\\s(?:bien\\s|souvent\\s|toutefois\\s|cependant\\s)?plus\\s(?:nuancée|complexe)\\b|\\btout\\sn['\\u2019]est\\spas\\s(?:tout\\s)?noir\\sou\\s(?:tout\\s)?blanc\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut the announcement and give the nuance."
+  },
+  {
+   "id": "fr-44",
+   "name": "insider framing",
+   "pattern": "\\bce\\sque\\s(?:personne|presque\\spersonne|nul)\\sne\\s(?:vous\\s|te\\s)?(?:dit|dira|raconte|voit)\\b|\\b(?:que|ce\\sque)\\stout\\sle\\smonde\\s(?:rate|ignore|oublie|néglige)\\b|\\ble\\ssecret\\sle\\smieux\\sgardé\\b|\\bce\\squ['\\u2019]on\\sne\\s(?:vous|te)\\sdit\\s(?:pas|jamais)\\b|\\bpeu\\sde\\sgens\\sle\\ssavent\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "State the fact without the secret. Fine when the text shows that others did miss it."
+  },
+  {
+   "id": "fr-45",
+   "name": "slogan anaphora or word-by-word drama",
+   "pattern": "(?:^|[.!?]\\s)(pour\\s(?:ceux|celles)\\squi|une?|des|moins\\sde|plus\\sde|zéro|pas\\s(?:de|d['\\u2019]))\\s?[^.!?\\n]{2,45}[.!]\\s\\1\\s?[^.!?\\n]{2,45}[.!]\\s\\1\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fuse the run into one sentence that says something exact."
+  },
+  {
+   "id": "fr-46",
+   "name": "product entrance (découvrez, dites oui à)",
+   "pattern": "(?:^|[.!?]\\s)découvrez\\s(?:dès\\smaintenant\\s|sans\\sattendre\\s)?(?:comment|notre|nos|la|le|les|une?|l['\\u2019])|\\bnous\\ssommes\\s(?:ravis|fiers|heureux|enchantés)\\sde\\s(?:vous\\s)?(?:annoncer|présenter|dévoiler|partager)\\b|\\bbienvenue\\sdans\\s(?:ce|cet|cette|notre)\\s(?:guide|article|tutoriel|dossier)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name what it is or does.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-47",
+   "name": "generic call for reactions",
+   "pattern": "\\bqu['\\u2019]en\\spensez-vous\\s?\\?|\\bet\\s(?:vous|toi)\\s?,[^.!?\\n]{2,80}\\?\\s*(?:dites|racontez|partagez|venez)|\\b(?:dites|partagez|racontez)[^.!?\\n]{0,40}\\s(?:en|dans\\sles)\\scommentaires?\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut it, or ask the one question the author wants answered."
+  },
+  {
+   "id": "fr-47b",
+   "name": "row of hashtags",
+   "pattern": "(?:#[^\\W\\d_]\\w+[ \\t]*){4,}",
+   "flags": "",
+   "severity": "medium",
+   "note": "Keep the one or two that name the subject."
+  },
+  {
+   "id": "fr-48",
+   "name": "moral drawn from the story",
+   "pattern": "\\b(?:nous|vous)?\\s?rappelle(?:nt)?\\s(?:une\\sfois\\s(?:de\\splus|encore)\\s|à\\squel\\spoint\\s|combien\\s)?l['\\u2019]importance\\sd|\\bla\\s(?:leçon|morale)\\s(?:à\\s(?:en\\s)?(?:retenir|tirer)\\s)?[?:]|\\bune\\sleçon\\sde\\svie\\b|\\bla\\s(?:prudence|vigilance)\\sreste\\sde\\smise\\b|\\bmontre\\s(?:bien\\s)?(?:toute\\s)?l['\\u2019]importance\\sd",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Stop at the fact. Fine where advice is what the reader came for."
+  },
+  {
+   "id": "fr-49",
+   "name": "prestige by list",
+   "pattern": "\\b(?:a|ont)\\sété\\s(?:cité|présenté|relayé|repris|mentionné)e?s?\\s(?:dans|par)\\sde\\snombreux\\s(?:médias|journaux|titres)\\b|\\b(?:forte|large|importante|solide)\\sprésence\\s(?:en\\sligne|sur\\sles\\sréseaux)|\\bcouverture\\smédiatique\\s(?:importante|significative|indépendante|internationale)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what was said or done. Named outlets are facts: keep them unless the user agrees."
+  },
+  {
+   "id": "fr-50",
+   "name": "unnamed relation",
+   "pattern": "\\bdans\\sune\\s(?:optique|logique|perspective|dynamique)\\sd(?:e|['\\u2019])|\\b(?:est|sont|était|étaient|a\\sété)\\s(?:étroitement\\s|intimement\\s|profondément\\s)?(?:associée?s?\\sà|en\\slien\\savec|ancrée?s?\\sdans)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Name the relation if the text gives it; if not, keep the vague word and ask."
+  },
+  {
+   "id": "fr-51",
+   "name": "range with no scale (de X à Y, en passant par Z)",
+   "pattern": "\\ben\\spassant\\spar\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "List what is covered. Fine for a real route or scale.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-52",
+   "name": "application-letter formula",
+   "pattern": "\\bforte?s?\\sd(?:e|['\\u2019])\\s?(?:mon|ma|mes|notre|nos|son|ses|sa|plus|une|un|cette)\\s?(?:\\w+\\s){0,2}(?:expériences?|expertise|savoir-faire|parcours|compétences|ans)\\b|\\brelever\\sde\\snouveaux\\s(?:défis|challenges)\\b|\\bmon\\sprofil\\ssaura\\b|\\bconvaincue?\\sque\\s(?:mon|mes|ma)\\b|\\bmettre\\s(?:mes|mon)\\s(?:compétences|expérience|savoir-faire|dynamisme)\\sau\\sservice\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Replace by the fact in the text that shows it; ask for one if there is none."
+  },
+  {
+   "id": "fr-53",
+   "name": "stock praise of reviews",
+   "pattern": "\\bplume\\s(?:ciselée|acérée|sensible|élégante|délicate)\\b|\\brécit\\s(?:poignant|bouleversant|haletant)\\b|\\binterroge\\s(?:avec\\s\\w+\\s)?notre\\srapport\\s(?:à|au|aux)\\b|\\bmélodies\\senvoûtantes\\b|\\btextes\\spoignants\\b|\\bne\\slaisse(?:ra)?\\spersonne\\sindifférent\\b|\\bravira\\sles\\s(?:amateurs|passionnés|audiophiles|amoureux|fans|petits|plus)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the scene, song or passage the judgement rests on. In a signed review the opinion stays."
+  },
+  {
+   "id": "fr-54",
+   "name": "cheap lyricism",
+   "pattern": "\\b(?:instant|moment|temps)\\ssuspendu\\b|\\bsilence\\s(?:vibrant|assourdissant|complice)\\b|\\bcomme\\ssi\\sle\\s(?:temps|monde)\\s(?:s['\\u2019]était\\s(?:arrêté|figé)|retenait\\sson\\ssouffle)|\\bretenait\\sson\\ssouffle\\b|\\bpromesse\\s(?:murmurée|silencieuse)\\b|\\bdanse\\s(?:délicate|subtile)\\b|\\bsymphonie\\sde\\s(?:couleurs|saveurs|parfums|sons)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Give the gesture or detail the text already has, or cut."
+  },
+  {
+   "id": "fr-55",
+   "name": "gap filled with a disclaimer or a guess",
+   "pattern": "\\bselon\\sles\\s(?:informations|données|sources)\\s(?:disponibles|accessibles|dont\\sje\\sdispose)\\b|\\bbien\\sque\\sles\\s(?:détails|informations)[^.!?\\n]{0,40}\\s(?:limitée?s|rares|peu\\s)|\\bà\\sma\\sconnaissance\\s?,|\\bà\\sla\\sdate\\sde\\s(?:ma|mes)\\s(?:dernière|connaissances)\\b|\\breste\\s(?:très\\s)?discr(?:et|ète)\\ssur\\ssa\\svie\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Say what the source does not show, or cut. Fine when a researcher states a real limit."
+  },
+  {
+   "id": "fr-56",
+   "name": "filler periphrase",
+   "pattern": "\\ben\\sraison\\sdu\\sfait\\sque\\b|\\bcompte\\stenu\\sdu\\sfait\\sque\\b|\\bdu\\sfait\\sque\\b|\\bdans\\sl['\\u2019]éventualité\\soù\\b|\\bà\\sl['\\u2019]heure\\sactuelle\\b|\\b(?:a|ont|avoir)\\sla\\scapacité\\sde\\b|\\bde\\smanière\\sà\\sce\\sque\\b|\\bdans\\sl['\\u2019]optique\\sde\\b|\\bfaire\\spart\\sde\\s(?:son|leur|notre|mon)\\ssouhait\\b|\\bl['\\u2019]ensemble\\sdes\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Use the short word: parce que, si, aujourd'hui, peut, pour que, pour. Legal texts keep theirs.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "fr-57",
+   "name": "overworked everyday images",
+   "pattern": "\\b(?:verrouill(?:er|é|ée|és|ées|e|ons)|garde-fous?|briques?|socles?|boucl(?:er|é|ée|ons)|angles?\\smorts?|filets?\\sde\\ssécurité|brancher|branchée?s?|câblée?s?)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Look at the cluster: say fixer, limite, partie, base, finir. Literal and trade senses stay.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "fr-17c",
+   "name": "empty adverbs, dense",
+   "pattern": "\\b(?:véritablement|pleinement|profondément|résolument|considérablement|significativement|remarquablement|indéniablement|intrinsèquement|fondamentalement|incroyablement|extrêmement|parfaitement|absolument)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Cut, or give the figure the text has.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "fr-17d",
+   "name": "summing-up adverb at the head of a sentence",
+   "pattern": "(?:^|[.!?]\\s)(?:fondamentalement|globalement|essentiellement|en\\ssubstance|concrètement|incontestablement|indéniablement)\\s?,",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Cut it if the sentence stands without it.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-58",
+   "name": "impersonal distance",
+   "pattern": "\\bil\\ss['\\u2019]avère\\sque\\b|\\bil\\sapparaît\\s(?:clairement\\s|également\\s|donc\\s|ainsi\\s)?que\\b|\\bon\\s(?:peut\\s)?(?:constater?|observer?)\\sque\\b|\\bil\\sressort\\s(?:de\\s(?:cette|ces|ce|l['\\u2019])|que)|\\bil\\sva\\ssans\\sdire\\sque\\b|\\bcela\\ssoulève\\sla\\squestion\\sd",
+   "flags": "i",
+   "severity": "weak",
+   "note": "State the finding, with its subject.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-18b",
+   "name": "venir + infinitive as decoration",
+   "pattern": "\\b(?:vient|viennent|venant)\\s(?:ainsi\\s|également\\s|parfaitement\\s|encore\\s)?(?:renforcer|compléter|enrichir|sublimer|souligner|parfaire|appuyer|consolider|apporter|corriger|ajouter|illustrer|confirmer)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Use the verb itself.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-59",
+   "name": "collective appeal",
+   "pattern": "(?:^|[.!?]\\s)ensemble\\s?,\\s|\\bnous\\sdevons\\s(?:tous\\s|collectivement\\s|ensemble\\s|donc\\s)?(?:repenser|réinventer|agir|continuer|relever|œuvrer)\\b|\\bil\\s(?:est\\stemps|nous\\sappartient)\\s(?:de|désormais\\sde)\\s(?:repenser|réinventer|transformer|agir|construire)\\b|\\b(?:construisons|imaginons|bâtissons|inventons)\\sensemble\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say who should do what. Normal in a speech or a campaign."
+  },
+  {
+   "id": "fr-60",
+   "name": "text about its own layout",
+   "pattern": "\\bcomme\\s(?:mentionné|évoqué|indiqué|vu|souligné)\\s(?:précédemment|ci-dessus|plus\\shaut)\\b|\\b(?:le\\stableau|la\\sliste|la\\ssection|le\\sgraphique)\\s(?:ci-dessous|suivante?)\\s(?:présente|compare|résume|récapitule|détaille)\\b|\\bcette\\ssection\\s(?:présente|détaille|explore|aborde)\\b|\\bnous\\s(?:verrons|aborderons|étudierons)\\s(?:dans\\sun\\spremier\\stemps|ensuite|tout\\sd['\\u2019]abord|d['\\u2019]abord)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Give the content. Papers, manuals and long reports need some of these.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-61",
+   "name": "routine caveat",
+   "pattern": "\\b(?:il\\sest\\s)?(?:toujours\\s|vivement\\s|fortement\\s)?(?:recommandé|conseillé)\\sde\\sconsulter\\sun\\s(?:professionnel|expert|spécialiste)\\b|\\bles\\srésultats\\speuvent\\svarier\\b|\\bn['\\u2019]hésitez\\spas\\sà\\s(?:consulter|faire\\sappel\\sà)\\sun\\s(?:professionnel|expert|spécialiste)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Cut where nothing is at stake. Health, safety, money and law: keep it."
+  },
+  {
+   "id": "fr-62",
+   "name": "factors announced, not given",
+   "pattern": "\\bplusieurs\\s(?:facteurs|éléments|critères|paramètres)\\s(?:entrent\\sen\\s(?:jeu|compte|ligne\\sde\\scompte)|sont\\sà\\sprendre\\sen\\scompte|doivent\\sêtre\\spris)|\\btout\\sdépend\\s(?:du\\scontexte|de\\svos\\sbesoins|de\\svos\\sobjectifs)\\b|\\bil\\sn['\\u2019](?:existe|y\\sa)\\spas\\sde\\s(?:solution|réponse|recette)\\s(?:unique|universelle|miracle|toute\\sfaite)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Name the factors at once, or the thing it depends on."
+  },
+  {
+   "id": "fr-63",
+   "name": "label heading that fits any text",
+   "pattern": "^#{1,6}\\s+(?:[^\\w\\s]+\\s*)?(?:introduction|conclusion|aperçu|vue\\sd['\\u2019]ensemble|points\\sclés(?:\\sà\\sretenir)?|(?:ce\\squ['\\u2019]il\\sfaut|à)\\sretenir|le\\smot\\sde\\sla\\sfin|pour\\saller\\splus\\sloin|défis\\set\\sperspectives|enjeux\\set\\sperspectives|perspectives(?:\\sd['\\u2019]avenir)?|en\\srésumé|pourquoi\\sc['\\u2019]est\\simportant)\\s*[?:!]?\\s*$",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name what the section says. Normal in reports, papers and manuals.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-38b",
+   "name": "emoji at the head of lines",
+   "pattern": "^[ \\t]*(?:#{1,6}\\s+|[-*•]\\s+)?[\\U0001F300-\\U0001FAFF\\u2600-\\u27BF\\u2B50]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Decoration in series. Keep an emoji that carries tone.",
+   "min_hits": 3
+  },
+  {
+   "id": "fr-38c",
+   "name": "bold scattered through prose",
+   "pattern": "(?<=[^\\W_] )\\*\\*[^*\\n:]{2,60}\\*\\*(?!\\s?:)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Keep bold for defined terms, interface labels and warnings.",
+   "min_hits": 4,
+   "max_per_1000": 10
+  },
+  {
+   "id": "fr-39c",
+   "name": "reasoning or reply frame left in the text",
+   "pattern": "\\b(?:procédons|voyons\\s(?:cela|ça)|regardons\\s(?:cela|ça))\\sétape\\spar\\sétape\\b|\\bdécomposons\\s(?:cela|ça|le\\sproblème|la\\squestion)\\b|\\bpour\\srépondre\\sà\\svotre\\squestion\\b|\\bvous\\savez\\s(?:tout\\sà\\sfait|entièrement|absolument)\\sraison\\b|\\b(?:souhaitez|voulez)-vous\\sque\\sje\\b|\\bje\\ssuis\\sdésolée?,\\smais\\sje\\sne\\speux\\spas\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Give the answer itself. In a real reply to a person it can be ordinary."
+  },
+  {
+   "id": "fr-15b",
+   "name": "forecast nobody can check",
+   "pattern": "\\bseul\\s(?:l['\\u2019]avenir|le\\stemps)\\s(?:nous\\s)?(?:le\\s)?dira\\b|\\bl['\\u2019]avenir\\s(?:nous\\s)?(?:le\\s)?dira\\b|\\bune\\snouvelle\\sère\\s(?:s['\\u2019]ouvre|commence)\\b|\\bà\\sl['\\u2019]aube\\sd['\\u2019]une\\s(?:nouvelle\\sère|révolution)\\b|\\bun\\s(?:nouveau\\schapitre|chapitre\\spassionnant)\\s(?:s['\\u2019]ouvre|commence)\\b|\\bpourraient?\\sbien\\s(?:redéfinir|transformer|révolutionner|devenir)\\b|\\b(?:pas|étape)\\s(?:de\\splus\\s)?dans\\sla\\sbonne\\sdirection\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Cut, or keep the dated plan the text gives."
+  },
+  {
+   "id": "fr-10b",
+   "name": "heritage and scale words",
+   "pattern": "\\bplus\\sque\\sjamais\\b|\\bempreinte\\s(?:indélébile|durable)\\b|\\bs['\\u2019]impose(?:nt)?\\s(?:désormais\\s|aujourd['\\u2019]hui\\s)?comme\\s(?:une?\\s|la\\s|le\\s)(?:référence|incontournable|acteur|leader|solution)|\\bmoment\\scharnière\\b|\\bprofondément\\s(?:ancrée?s?|enracinée?s?)\\b|\\bredéfini(?:t|ssent|r)\\s(?:notre|la|les|le)\\b|\\bchangements?\\sde\\sparadigme\\b|\\btransforme(?:nt)?\\s(?:en\\sprofondeur\\s)?(?:la\\sfaçon|la\\smanière|notre\\sfaçon|notre\\smanière)\\sdont\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Give the fact and drop the scale.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-12b",
+   "name": "brochure offer formula",
+   "pattern": "\\badaptée?s?\\sà\\s(?:tous\\s)?vos\\s(?:besoins|envies|attentes|objectifs)\\b|\\bsolutions?\\s(?:clés?\\sen\\smains?|complètes?|sur\\smesure|innovantes?|tout-en-un)\\b|\\bde\\spointe\\b|\\bsans\\s(?:sacrifier|renoncer\\sà|rogner\\ssur)\\b|\\baccompagnement\\s(?:personnalisé|sur\\smesure)\\b|\\brépond(?:re|ant|ent)?\\sà\\stous\\svos\\b|\\bchaque\\s(?:minute|seconde|détail)\\scompte\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Say what it does, for whom, in what time or size.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-24c",
+   "name": "calque from English letters and sales copy",
+   "pattern": "\\bbasiquement\\b|\\bà\\sla\\sfin\\sde\\sla\\sjournée\\s?,\\s(?:ce|c['\\u2019]|tout|il\\ss['\\u2019]agit)|\\bce\\s(?:message|mail|courriel)\\svous\\strouve(?:ra)?\\s(?:bien|en\\s(?:bonne|pleine))|\\bsans\\scouture\\b(?!s)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Say en gros, au fond, sans étape en plus. Check the variety and the genre first."
+  },
+  {
+   "id": "fr-19b",
+   "name": "is and has in disguise, dense",
+   "pattern": "\\b(?:constitue(?:nt)?|représente(?:nt)?(?!\\s(?:près|environ|plus|moins|\\d))|se\\sveu(?:t|lent)|fai(?:t|sant)\\soffice\\sde|se\\spositionne(?:nt)?\\scomme|s['\\u2019]articule(?:nt)?\\sautour|se\\straduit\\spar|dispose(?:nt)?\\s(?:de|du|des|d['\\u2019])|bénéficie(?:nt)?\\s(?:de|du|des|d['\\u2019])|se\\srévèle(?:nt)?\\sêtre|demeure(?:nt)?)(?!\\w)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Try est or a. Legal « constitue » and « représente 12 % » stay.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "fr-17b",
+   "name": "notamment and également, dense",
+   "pattern": "\\b(?:notamment|également)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Ordinary words: thin them out only when they return every few lines.",
+   "min_hits": 4,
+   "max_per_1000": 6
+  },
+  {
+   "id": "fr-21",
+   "name": "near-synonym adjective pair",
+   "pattern": "\\b(?:simples?\\set\\s(?:intuiti(?:f|ve)s?|accessibles?|efficaces?)|robustes?\\set\\sfiables?|fiables?\\set\\srobustes?|innovante?s?\\set\\s(?:performante?s?|avant-gardistes?)|riches?\\set\\svariée?s?|complète?s?\\set\\sexhausti(?:f|ve)s?|claire?s?\\set\\stransparente?s?|fluides?\\set\\sintuiti(?:f|ve)s?|globales?\\set\\scohérente?s?|cruciale?s?\\set\\sessentiel(?:le)?s?|rapides?\\set\\sefficaces?)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Keep the more exact of the two."
+  },
+  {
+   "id": "fr-34",
+   "name": "abstract triad summed up (autant de)",
+   "pattern": "\\bsont\\sautant\\sd|\\b(?:innovation|excellence|performance|créativité|passion|expertise|agilité|transparence|confiance),\\s\\w+\\set\\s\\w+\\s?[.!]",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Keep the items that say something different."
+  },
+  {
+   "id": "fr-36",
+   "name": "claim taken back at once",
+   "pattern": "\\bcertes\\s?,?[^.!?\\n]{5,140}\\bmais\\b[^.!?\\n]{0,60}\\b(?:n['\\u2019]en\\s(?:reste|demeure)|reste|demeure)\\b|\\bil\\sn['\\u2019]en\\s(?:reste|demeure)\\spas\\smoins\\b|\\bsi\\s[^.!?\\n]{5,90}\\s(?:présente|comporte)(?:nt)?\\s(?:des|certaines|quelques)\\s(?:limites|contraintes|inconvénients|défis)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Does the objection change the conclusion? If not, keep only what informs."
+  },
+  {
+   "id": "fr-09",
+   "name": "stock reaction before the fact",
+   "pattern": "\\bce\\squi\\s(?:me|m['\\u2019])\\s?(?:frappe|fascine|interpelle|marque)\\b|\\bce\\sque\\sje\\strouve\\s(?:fascinant|remarquable|passionnant)\\b|\\bj['\\u2019]ai\\sété\\sfasciné|\\bce\\squi\\sest\\s(?:frappant|fascinant|remarquable|intéressant),?\\sc['\\u2019]est\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Cut the frame unless the author says why it struck them."
+  },
+  {
+   "id": "fr-28",
+   "name": "detached participle opener",
+   "pattern": "(?:^|[.!?]\\s)(?:offrant|proposant|alliant|combinant|bénéficiant\\sd|disposant\\sd|conçue?s?\\spour|pensée?s?\\spour|dotée?s?\\sd|située?s?\\sau\\scœur|nichée?s?)[^.!?\\n]{5,110},\\s",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Make the participle the verb. Fine when its subject is the subject of the sentence and the prose is literary or press.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-t14",
+   "name": "capital after a colon",
+   "pattern": "[^\\W\\d_][ \\u00a0\\u202f]?:[ \\u00a0\\u202f](?:Les?|La|Une?|Des|Il|Elle|Nous|Vous|Ce|Cette|Ces|Pour|Avec|Dans|Votre|Notre|On)\\s[a-zà-ÿ]",
+   "flags": "",
+   "severity": "weak",
+   "note": "Lower case after a colon, except for a quotation, a title or a label line.",
+   "min_hits": 2
+  },
+  {
+   "id": "fr-t16",
+   "name": "etc. with an ellipsis",
+   "pattern": "\\betc\\.?\\s?(?:\\.\\.+|…)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Write etc. alone."
+  },
+  {
+   "id": "fr-t17",
+   "name": "English abbreviation of a courtesy title",
+   "pattern": "\\bMr\\.?\\s(?=[A-ZÀ-Þ])",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Write M."
+  }
+ ]
+}

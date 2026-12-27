@@ -1,0 +1,731 @@
+{
+ "lang": "de",
+ "frozen": {
+  "negation": [
+   "nicht",
+   "nichts",
+   "kein",
+   "keine",
+   "keinen",
+   "keinem",
+   "keiner",
+   "keines",
+   "nie",
+   "niemals",
+   "niemand",
+   "weder",
+   "ohne"
+  ],
+  "hedges": [
+   "möglicherweise",
+   "vermutlich",
+   "wahrscheinlich",
+   "vielleicht",
+   "eventuell",
+   "voraussichtlich",
+   "könnte",
+   "könnten",
+   "dürfte",
+   "dürften",
+   "ungefähr",
+   "rund",
+   "ca.",
+   "circa",
+   "unter Umständen",
+   "in der Regel",
+   "meist",
+   "meistens",
+   "oft",
+   "häufig",
+   "manchmal",
+   "teilweise"
+  ],
+  "limits": [
+   "nur",
+   "höchstens",
+   "mindestens",
+   "maximal",
+   "bis zu",
+   "sofern",
+   "falls",
+   "es sei denn",
+   "außer",
+   "ausser",
+   "ausschließlich",
+   "ausschliesslich",
+   "solange",
+   "spätestens",
+   "frühestens"
+  ]
+ },
+ "rules": [
+  {
+   "id": "de-r01",
+   "name": "tool residue or tracking parameter",
+   "pattern": "oaicite|contentReference|oai_citation|turn\\d+(?:search|image|news|file)\\d+|\\[cite:\\s?\\d+|\\[span_\\d+\\]|grok_card|<grok|【\\d+†|</?think>|utm_source=(?:chatgpt|openai|claude|gemini|perplexity|copilot)",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-1. Delete it, unless the text is about such markup."
+  },
+  {
+   "id": "de-r02",
+   "name": "chat reply left in the text",
+   "pattern": "\\bals (?:ein )?KI-(?:Sprachmodell|Modell|Assistent)\\b|\\bbis zu meinem (?:letzten Update|Wissensstand)\\b|\\bich hoffe, (?:das|dies|es|dieser text) hilft\\b|\\bhier ist (?:ihr|dein|der|die|eine) (?:überarbeitete|optimierte|verbesserte|gewünschte)\\w*|\\b(?:gerne|natürlich|selbstverständlich)! hier (?:ist|sind|kommt)\\b|\\bals KI kann ich\\b|\\b(?:mir|uns) (?:liegen )?keine aktuellen Informationen\\b[^.\\n]{0,12}\\bvorlieg|\\bzum Zeitpunkt meines Wissensstand|\\bgehen wir das Schritt für Schritt durch\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-1. Delete it. Fine in a real reply to a person."
+  },
+  {
+   "id": "de-r03",
+   "name": "unfilled placeholder",
+   "pattern": "\\[[^\\]\\n]{0,30}\\b(?:einfügen|eintragen|ergänzen|platzhalter)\\b[^\\]\\n]{0,20}\\]|\\blorem ipsum\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-2. Ask for the missing item; never guess. Fine in templates."
+  },
+  {
+   "id": "de-r04",
+   "name": "hidden characters",
+   "pattern": "[\\u200b\\u2060-\\u2064\\ufeff\\u202a-\\u202e\\u2066-\\u2069]",
+   "flags": "",
+   "severity": "strong",
+   "note": "Remove. Soft hyphens and emoji joiners are not flagged."
+  },
+  {
+   "id": "de-r05",
+   "name": "comma after a sentence adverb",
+   "pattern": "\\b(?:Zudem|Außerdem|Ausserdem|Darüber hinaus|Des Weiteren|Ferner|Daher|Deshalb|Dennoch|Trotzdem|Somit|Folglich|Zusätzlich|Schließlich|Schliesslich|Zunächst|Gleichzeitig|Heutzutage|Letztendlich|Insgesamt|Allerdings|Heute|Oft|Manchmal), (?:ist|sind|war|waren|hat|haben|wird|werden|wurde|wurden|kann|können|muss|müssen|soll|sollte|sollten|gibt|bietet|bieten|geht|ermöglicht)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "de-12. German has no comma here: delete it."
+  },
+  {
+   "id": "de-r06",
+   "name": "comma after a fronted phrase",
+   "pattern": "(?:^|(?<=[.!?] ))(?:In|Im|Am|Nach|Mit|Bei|Für|Durch|Auf|Seit|Trotz|Wegen)(?: (?!zu\\b|\\w+zu\\w+en\\b|welche[mnrs]?\\b)[\\w-]+){1,5}(?<! ist)(?<! hat)(?<! war)(?<! sind)(?<! haben)(?<! wird)(?<! werden)(?<! kann)(?<! können)(?<!schlossen)(?<!geführt)(?<!gegründet), (?:ist|sind|war|waren|hat|haben|wird|werden|wurde|wurden|kann|können|muss|müssen|sank|stieg|gibt)\\b",
+   "flags": "m",
+   "severity": "strong",
+   "note": "de-12. Delete the comma, unless it closes a clause or an infinitive group."
+  },
+  {
+   "id": "de-r07",
+   "name": "in + year",
+   "pattern": "\\b[Ii]n (?:19|20)\\d{2}\\b(?! [A-ZÄÖÜ\\d])(?!\\s?[%€])",
+   "flags": "",
+   "severity": "strong",
+   "note": "de-14. Write the year alone or 'im Jahr 2024'. Tolerable in dense tables and financial shorthand."
+  },
+  {
+   "id": "de-r08",
+   "name": "open compound",
+   "pattern": "\\b(?:KI|SEO|IT|B2B|B2C|PDF|API|CRM|HR|PR|E-Mail|Online|Social Media|Content Marketing) (?:Strategie|Tool|Agentur|Adresse|Kampagne|Abteilung|System|Lösung|Datei|Kunde|Kurs|Shop|Marketing|Experte|Beratung|Projekt|Modell)(?:s|e|n|en|ien)?\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "de-17. Hyphenate throughout: KI-Strategie. Leave registered names alone."
+  },
+  {
+   "id": "de-r09",
+   "name": "ermöglicht es Ihnen/dir",
+   "pattern": "\\bermöglich(?:t|en) es (?:Ihnen|dir|euch)\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "de-13. Use 'können' or the plain verb."
+  },
+  {
+   "id": "de-r10",
+   "name": "era-of opener",
+   "pattern": "\\bin der heutigen,? (?:[\\w-]+,? ){0,3}(?:welt|zeit|gesellschaft|landschaft|geschäftswelt|arbeitswelt)\\b|\\bim (?:heutigen )?(?:digitalen zeitalter|zeitalter (?:der digitalisierung|der künstlichen intelligenz|der ki|von ki))\\b|\\bin einer welt, in der\\b|\\bin einer (?:zunehmend|immer|sich (?:schnell|ständig|rasant|stetig)) [\\w ]{3,30} (?:welt|gesellschaft|arbeitswelt)\\b|\\bin einer (?:zunehmend )?(?:vernetzten|digitalen|digitalisierten) welt\\b|\\bseit (?:menschengedenken|anbeginn der)\\b|\\bseit jeher (?:suchen|streben|träumen|sehnen)\\b|\\bschon die alten (?:griechen|römer|ägypter)\\b|\\bhaben sie sich (?:jemals|schon (?:ein)?mal) gefragt\\b|\\bhast du dich (?:jemals|schon (?:ein)?mal) gefragt\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-28. Delete the phrase; keep the claim behind it."
+  },
+  {
+   "id": "de-r11",
+   "name": "dive-in invitation",
+   "pattern": "\\btauchen (?:wir|sie)\\b[^.!?\\n]{0,40}\\bein\\b|\\btauche? (?:mit uns |jetzt )?ein in\\b|\\bschauen wir uns\\b[^.\\n]{0,40}\\ban\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-27. Start with the content. Fine in spoken scripts."
+  },
+  {
+   "id": "de-r12",
+   "name": "announcing formula",
+   "pattern": "\\bes (?:ist|sei) (?:\\w+ )?(?:wichtig|entscheidend|erwähnenswert) zu (?:beachten|betonen|erwähnen|verstehen|wissen), dass\\b|\\bes (?:sei|ist) (?:darauf hingewiesen|darauf hinzuweisen|erwähnt|anzumerken|zu beachten), dass\\b|\\bin diesem (?:artikel|beitrag|leitfaden|abschnitt) (?:werden|erfahren|lernen) (?:sie|wir)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-27. Say the thing itself. Keep a genuine warning."
+  },
+  {
+   "id": "de-r13",
+   "name": "summary formula",
+   "pattern": "\\b(?:zusammenfassend|abschließend|abschliessend) (?:lässt|kann|ist)\\b[^.\\n]{0,40}\\b(?:sagen|festhalten|festzuhalten|feststellen|zu sagen)\\b|\\bes lässt sich (?:also )?festhalten\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-39. State the conclusion."
+  },
+  {
+   "id": "de-r14",
+   "name": "hier kommt … ins Spiel",
+   "pattern": "\\bhier (?:kommt|kommen)\\b[^.!?\\n]{1,60}\\bins spiel\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-29. Name the thing and what it does."
+  },
+  {
+   "id": "de-r15",
+   "name": "next-level formula",
+   "pattern": "\\bauf (?:das|ein|die|eine) (?:nächste|neue|ganz neue|nächsthöhere)[sn]? (?:Level|Stufe|Niveau|Ebene) (?:zu )?(?:heb\\w+|bring\\w+|geho\\w+)",
+   "flags": "",
+   "severity": "strong",
+   "note": "de-6. Name the improvement."
+  },
+  {
+   "id": "de-r16",
+   "name": "participle tail",
+   "pattern": ",[^,.\\n]{3,50}\\b(?:senkend|steigernd|verbessernd|ermöglichend|schaffend|bietend|unterstreichend|sicherstellend|gewährleistend|erhöhend|optimierend|vereinfachend|fördernd|stärkend)\\b(?=[,.]| und)",
+   "flags": "",
+   "severity": "strong",
+   "note": "de-18. Make it a clause or a new sentence."
+  },
+  {
+   "id": "de-r17",
+   "name": "title case in a heading",
+   "pattern": "^#{1,6} [^\\n]*?(?<![:.?!–|„«»\\\"]) (?:Für|Und|Oder|Mit|Ohne|Von|Vom|Zum|Zur|Auf|Bei|Durch|Ist|Sind|Wie|Als)\\b",
+   "flags": "m",
+   "severity": "strong",
+   "note": "de-42. Only nouns, names and the first word take a capital. 'Ihr' and 'Sie' as formal address stay capitalised."
+  },
+  {
+   "id": "de-r18",
+   "name": "English date",
+   "pattern": "\\b(?:January|February|March|May|June|July|October|December) \\d{1,2}, \\d{4}\\b|\\b\\d{1,2}(?:st|nd|rd|th) (?:January|March|May|October|December)\\b|\\b(?:Januar|Jänner|Februar|März|April|Mai|Juni|Juli|August|September|Oktober|November|Dezember) \\d{1,2}, \\d{4}\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Write 12. Mai 2026. Leave quoted English titles."
+  },
+  {
+   "id": "de-r19",
+   "name": "half-converted quotation marks",
+   "pattern": "„[^“„”\"\\n]*[”\"]",
+   "flags": "",
+   "severity": "medium",
+   "note": "Close „ with “ (U+201C)."
+  },
+  {
+   "id": "de-r20",
+   "name": "inflated significance",
+   "pattern": "\\bspiel(?:t|en|te|ten)\\b[^.\\n]{0,40}\\b(?:entscheidende|zentrale|maßgebliche|massgebliche|essenzielle|Schlüssel)[ -]?[Rr]olle\\b|\\b(?:ist|steht|dient als) (?:ein )?Zeugnis (?:für|von)\\b|\\b[Pp]aradigmenwechsel\\b|\\bGame-?[Cc]hanger\\b|\\b(?:bahnbrechend|wegweisend|zukunftsweisend|zukunftsorientiert)(?:e|en|er|es|em)?\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "de-6. State the effect. Fine when the text shows why."
+  },
+  {
+   "id": "de-r21",
+   "name": "pseudo-analysis tail",
+   "pattern": ", was [^.,\\n]{0,60}\\b(?:unterstreicht|verdeutlicht|unterstrich|verdeutlichte|widerspiegelt|hervorhebt)\\b|\\bund (?:unterstreicht|verdeutlicht) (?:damit |so )?(?:die|den|das|ihre|seine|wie)\\b|\\bund zeig(?:t|en) damit, (?:wie|dass)\\b|\\bund macht (?:damit )?deutlich, wie\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "de-19. Cut it unless it adds a fact."
+  },
+  {
+   "id": "de-r22",
+   "name": "authority without a source",
+   "pattern": "\\b(?:Studien|Untersuchungen|Experten|Expertinnen|Fachleute|Branchenberichte|Branchenkenner) (?:zeigen|belegen|sagen|meinen|sind sich einig|gehen davon aus|bestätigen)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "de-3. Fine if the source is named nearby; otherwise ask for it."
+  },
+  {
+   "id": "de-r23",
+   "name": "puffed-up substitutes for ist/hat",
+   "pattern": "\\bfungier(?:t|en|te|ten) als\\b|\\bverfüg(?:t|en|te|ten) über\\b|\\bstell(?:t|en|te|ten)\\b[^.!?\\n]{1,60}\\bdar\\b|\\bzeichne(?:t|n) sich\\b[^.!?\\n]{1,60}\\baus\\b|\\berweis(?:t|en) sich als\\b|\\bpräsentier(?:t|en) sich als\\b|\\bbeherberg(?:t|en)\\b|\\bwarte(?:t|n) mit\\b[^.!?\\n]{1,40}\\bauf\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-8. Try ist, hat, dient als. Leave formal and legal prose.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "de-r24",
+   "name": "buzzword cluster",
+   "pattern": "\\b(?:ganzheitlich|nahtlos|innovativ|maßgeschneidert|massgeschneidert|vielschichtig|facettenreich|vielfältig|maßgeblich|massgeblich|atemberaubend|einzigartig|faszinierend|essenziell|essentiell|unerlässlich|dynamisch|spannend|revolutionär|zukunftssicher|skalierbar|proaktiv|tiefgreifend)(?:e|en|er|es|em)?\\b|\\bbeleucht(?:en|et|ete)\\b|\\b(?:Mehrwert|Synergien?|Meilensteine?|Spannungsfeld)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-5, de-7. A cluster, not single words, is the finding.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "de-r25",
+   "name": "umbrella nouns",
+   "pattern": "\\b(?:Maßnahmen|Massnahmen|Aspekten?|Lösungen|Herausforderungen|Faktoren|Potenziale?)\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "de-9. Name the thing itself; keep defined terms.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "de-r26",
+   "name": "review and shop formulas",
+   "pattern": "\\bpunkte(?:t|n) (?:\\w+ )?mit\\b|\\bbesticht (?:\\w+ )?(?:durch|mit)\\b|\\büberzeugt (?:\\w+ )?(?:durch|mit)\\b|\\bkeine wünsche offen\\b|\\brunde(?:t|n)\\b[^.\\n]{1,40}\\bab\\b|\\bvoll auf (?:seine|ihre) kosten\\b|\\bherzstück\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-11. One per article is ordinary copywriting.",
+   "min_hits": 2
+  },
+  {
+   "id": "de-r27",
+   "name": "literal English idiom",
+   "pattern": "\\bam ende des tages\\b|\\bfreue mich darauf, (?:bald )?von (?:ihnen|dir) zu hören\\b|\\b(?:diese|meine) (?:e-?mail|nachricht)\\b[^.\\n]{0,15}\\berreicht (?:sie|dich|euch)\\b|\\bdas gesagt, |\\bfühlen sie sich frei\\b|\\bfühl dich frei\\b|\\bwillkommen zu (?:unser|mein|dies)\\w+ \\w+|\\bherausforderungen\\b[^.\\n]{0,25}\\bnavigier\\w+|\\bnavigier\\w+[^.\\n]{0,40}\\bherausforderungen\\b|\\bpotenzial\\w*\\b[^.\\n]{0,25}\\b(?:entfessel\\w+|freischalt\\w+|freigeschaltet)|\\bwandel\\b[^.\\n]{0,15}\\bumarm\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-15 and the calque table. Leave quoted speech; 'am Ende des Tages' can be literal."
+  },
+  {
+   "id": "de-r28",
+   "name": "nicht nur … sondern auch, repeated",
+   "pattern": "\\bnicht (?:nur|bloß|bloss|allein)\\b[^.!?\\n]{1,120}\\bsondern\\b[^.!?\\n]{0,30}\\bauch\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-26. Once is ordinary German.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "de-r29",
+   "name": "staged contrast",
+   "pattern": "\\bes geht (?:hier |dabei )?nicht (?:nur |bloß )?(?:um|darum)\\b[^.!?\\n]{1,60}[–.,;] ?(?:sondern |es geht )(?:um|darum)\\b|\\bkein(?:e|en)? [\\w-]+\\. kein(?:e|en)? [\\w-]+\\.",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-26. Say what it is."
+  },
+  {
+   "id": "de-r30",
+   "name": "staged mini-question",
+   "pattern": "\\b(?:Das Ergebnis|Die Lösung|Der Grund|Die Folge|Der Haken|Das Beste daran)\\?|\\b(?:Aber|Doch) was (?:bedeutet|heißt) das\\b[^?\\n]{0,50}\\?|\\bWarum ist das (?:so )?wichtig\\?|\\bKlingt [\\w ]{2,25}\\?",
+   "flags": "",
+   "severity": "medium",
+   "note": "de-30. Give the answer without the question. Fine in FAQ and interviews."
+  },
+  {
+   "id": "de-r31",
+   "name": "fake depth",
+   "pattern": "\\bim kern geht es\\b|\\bdie eigentliche frage (?:ist|lautet)\\b|\\bist die (?:neue |härteste |wichtigste )?währung\\b|\\bhand aufs herz\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-31. Cut the frame, keep the claim."
+  },
+  {
+   "id": "de-r32",
+   "name": "everyone-is-meant opener",
+   "pattern": "\\b(?:egal|ganz gleich),? ob\\b[^.\\n:–]{3,60}\\boder\\b[^.\\n:–]{2,40}(?::| –)|\\bvo[nm] (?:Einsteiger|Anfänger)n? bis (?:zum |hin zum )?(?:Profi|Experten)",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-32. Cut unless both groups are then treated separately."
+  },
+  {
+   "id": "de-r33",
+   "name": "challenges-and-outlook formula",
+   "pattern": "\\bvor (?:\\w+ )?Herausforderungen\\b|\\bdie zukunft bleibt spannend\\b|\\bbestens (?:aufgestellt|gerüstet)\\b|\\bes bleibt (?:spannend|abzuwarten)\\b|\\bdie möglichkeiten sind (?:grenzenlos|endlos|nahezu unbegrenzt)\\b|\\bspannende zeiten\\b|\\bdie weichen\\b[^.\\n]{0,40}\\bgestellt\\b|\\bdie zeit wird (?:es )?zeigen\\b|\\bman darf gespannt sein\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-33. Name the problem and the plan, or cut."
+  },
+  {
+   "id": "de-r34",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:könnte|könnten|dürfte|kann|scheint)\\b(?:[^\\w.!?\\n]+\\w+){0,3}[^\\w.!?\\n]+(?:möglicherweise|eventuell|vielleicht|unter Umständen)(?:[^\\w.!?\\n]+\\w+){0,2}[^\\w.!?\\n]+(?:möglicherweise|eventuell|vielleicht|unter Umständen|potenziell)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-34. Keep exactly one hedge, never zero."
+  },
+  {
+   "id": "de-r35",
+   "name": "ganz-ohne tail",
+   "pattern": "[–-] (?:und das )?(?:ganz|völlig|komplett) ohne\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-37. Fine once when the absence is the selling point."
+  },
+  {
+   "id": "de-r36",
+   "name": "letter calque",
+   "pattern": "\\bzögern sie (?:bitte )?nicht\\b|\\bzögere (?:bitte )?nicht\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-40. 'Melden Sie sich gern.'"
+  },
+  {
+   "id": "de-r37",
+   "name": "paragraph-opening connectors",
+   "pattern": "^(?:Darüber hinaus|Zudem|Außerdem|Ausserdem|Des Weiteren|Ferner|Gleichzeitig|Folglich|Somit|Letztendlich|Infolgedessen)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "de-35. Delete most; do not swap one for another. Fine in legal and scholarly argument.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "de-r38",
+   "name": "bold label list items",
+   "pattern": "^[ \\t]*(?:[-*+]|\\d+\\.) (?:\\*\\*[^*\\n]{2,40}:\\*\\*|\\*\\*[^*\\n]{2,40}\\*\\*:)(?=[ \\t]+(?![„“\\\"»])(?:[^\\n]{60,}|[^\\n]{15,}\\.)[ \\t]*$)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "de-41. Counts labels followed by a sentence; short entries (glossary, parameters, link lists) are left alone.",
+   "min_hits": 3
+  },
+  {
+   "id": "de-r39",
+   "name": "colon headings in series",
+   "pattern": "^#{1,6} [^:\\n]{2,60}(?<!\\d): \\S",
+   "flags": "m",
+   "severity": "weak",
+   "note": "de-43. Vary from the second on. Fine in FAQ and papers; numbered series (Platz 3: …) are not counted.",
+   "min_hits": 3
+  },
+  {
+   "id": "de-r40",
+   "name": "emoji in a heading or list marker",
+   "pattern": "^(?:#{1,6}|[-*+]) (?:\\*\\*)?[\\u2600-\\u27bf\\U0001f300-\\U0001faff]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "de-43. Remove unless the platform's style calls for it."
+  },
+  {
+   "id": "de-r41",
+   "name": "dash density",
+   "pattern": "(?<=\\S) – (?=\\S)",
+   "flags": "",
+   "severity": "medium",
+   "note": "de-44. Resolve some into commas, brackets or full stops. The spaced en dash itself is correct.",
+   "min_hits": 4,
+   "max_per_1000": 15
+  },
+  {
+   "id": "de-r42",
+   "name": "em dash",
+   "pattern": "(?<!\\d\\.)—",
+   "flags": "",
+   "severity": "medium",
+   "note": "German uses the spaced en dash ( – )."
+  },
+  {
+   "id": "de-r43",
+   "name": "hyphen used as a dash",
+   "pattern": "(?<=[\\w,.)“]) --? (?=[\\w„(])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Write a spaced en dash ( – ). Ignore subtraction and tables.",
+   "min_hits": 2
+  },
+  {
+   "id": "de-r44",
+   "name": "decimal point before a unit",
+   "pattern": "(?<![\\d.,])\\d{1,3}\\.\\d{1,2}\\s?(?:%|Prozent\\b|€|Euro\\b|kg\\b|km\\b|Mio\\b|Millionen\\b|Milliarden\\b|Sterne\\b)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Decimal comma: 3,5 %. Swiss money amounts take a point."
+  },
+  {
+   "id": "de-r45",
+   "name": "English thousands comma",
+   "pattern": "(?<![\\d.,])[1-9]\\d{0,2}(?:,\\d{3})+(?![\\d,])(?!\\*{0,2}\\s?(?:Millionen|Milliarden|Billionen|Mio|Mrd|Prozent|%))",
+   "flags": "",
+   "severity": "medium",
+   "note": "1,500 reads as one and a half. Check the source: 3,125 kg may be a real decimal. Decimals before Millionen, Milliarden and Prozent are not reported."
+  },
+  {
+   "id": "de-r46",
+   "name": "genitive or plural apostrophe",
+   "pattern": "\\b(?!(?:Geht|Gibt|Who|What|Wie|Was|Wo|Wer|Ist|Hat|Hab|Wenn|Wird|War|Mach|Machen|Los|Er|Sie|Ich|Du|Ob|Nimm|Steht|Läuft|Kommt|Macht|Für|Auf|An|In|Durch|Um|Vor|Bin|Wär|Bis|Ab|Dass|Weil|Da|Jetzt|Hier|So|Und|Aber|Man|Wir|Tut|Tu|Lass|Sag|Bring|Schaff|Gefällt|Glaubt|Klappt|Reicht|Passt|Hört|Sieht|Let|McDonald|Levi|Children|Women|Men)['’]s)[A-ZÄÖÜ][A-Za-zÄÖÜäöüß]+['’]s(?= [A-Za-zÄÖÜäöü]|[.,;:!?]|$)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Peters Rad, die PDFs. Correct in business names (Eva’s Blumenladen). Ignore English quotations and short forms of es (gefällt’s)."
+  },
+  {
+   "id": "de-r47",
+   "name": "comma after the letter closing",
+   "pattern": "(?:Freundliche|freundlichen|Viele|Herzliche|Beste|Liebe|besten) Grü(?:ß|ss)en?,",
+   "flags": "",
+   "severity": "medium",
+   "note": "No punctuation after the closing formula."
+  },
+  {
+   "id": "de-r48",
+   "name": "pre-1996 spelling",
+   "pattern": "\\b(?:[Dd]aß|[Mm]uß(?:te|ten)?|[Kk]ußte|[Ll]äßt|[Bb]ewußt\\w*|Einfluß|Schluß|[Ii]n bezug auf)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "dass, muss, lässt. Leave quotations and older authors."
+  },
+  {
+   "id": "de-r49",
+   "name": "transliterated umlauts",
+   "pattern": "\\b(?:[Ff]uer|[Uu]eber|[Kk]oennen|[Mm]oeglich\\w*|[Ww]aehrend|[Nn]atuerlich|[Ww]uerden?|[Zz]urueck|[Mm]uessen)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Write ä, ö, ü. Names keep their spelling."
+  },
+  {
+   "id": "de-r50",
+   "name": "ß and Swiss ss in one text",
+   "pattern": "\\A(?=[\\s\\S]*ß)(?=[\\s\\S]*\\b(?:Strassen?|[Gg]ross(?:e|en|er|es|em)?|[Aa]usser(?:dem|halb)?|[Hh]eiss(?:t|en|e)|(?:Freundliche|freundlichen) Grüssen?|[Ss]chliesslich|[Rr]egelmässig\\w*|[Gg]emäss|Massnahmen?|[Ss]chliessen|dreissig)\\b)\\s*\\S+",
+   "flags": "",
+   "severity": "medium",
+   "note": "Two spelling systems: settle the market first. Shown at the first word of the text; look for Strasse, gross, ausser next to ß."
+  },
+  {
+   "id": "de-r51",
+   "name": "du and Sie in one text",
+   "pattern": "\\A(?=[\\s\\S]*(?<![\\w-])(?:du|dir|dich|dein(?:e|en|em|er|es)?)\\b)(?=[\\s\\S]*[a-zäöüß,] (?:Sie|Ihnen|Ihr(?:e|en|em|er|es)?)\\b)\\s*\\S+",
+   "flags": "",
+   "severity": "weak",
+   "note": "de-38. Shown at the first word of the text. Look first at teasers, buttons and boxes pasted around the text, where people slip too. Quotations and dialogue are the usual false alarm."
+  },
+  {
+   "id": "de-r52",
+   "name": "Billion: check the source",
+   "pattern": "\\bBillion(?:en)?\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "de-16. German Billion = 1,000,000,000,000; English billion = Milliarde."
+  },
+  {
+   "id": "de-r53",
+   "name": "first-hand experience: check it is real",
+   "pattern": "\\b(?:neulich|kürzlich|letztens) (?:erzählte|fragte|sagte|schrieb) mir (?:ein|eine) \\w+|\\b(?:ein|eine) (?:kunde|kundin|klient|klientin) (?:erzählte|fragte|sagte) (?:mir|uns) (?:neulich|kürzlich|letztens|einmal)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-46. Ask whether it happened. Fine in the author's own story."
+  },
+  {
+   "id": "de-r54",
+   "name": "filler phrase",
+   "pattern": "\\b(?:aufgrund|angesichts|ungeachtet) der tatsache,? dass\\b|\\bzum (?:jetzigen|gegenwärtigen) zeitpunkt\\b|\\bin der heutigen zeit\\b|\\bin vielerlei hinsicht\\b|\\bes besteht die möglichkeit\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-48. weil, derzeit, können. Leave legal and official wording."
+  },
+  {
+   "id": "de-r55",
+   "name": "sincerity marker",
+   "pattern": "\\bseien wir (?:mal |doch )?ehrlich\\b|\\bdie (?:unbequeme|ungeschminkte|nackte) wahrheit\\b|\\bum (?:ganz )?ehrlich zu sein\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "de-49. Delete it unless a real admission follows."
+  },
+  {
+   "id": "de-r56",
+   "name": "virtue read into a fact",
+   "pattern": "\\bspiegel(?:t|n)\\b[^.\\n]{0,60}\\b(?:engagement|anspruch|streben|leidenschaft|bedeutung)\\b[^.\\n]{0,40}\\bwider\\b|\\bzeug(?:t|en) von (?:unserem|unserer|dem|der|einem|einer|ihrem|ihrer|seinem|seiner)\\b[^.\\n]{0,40}\\b(?:engagement|anspruch|leidenschaft|innovationskraft|streben|hingabe)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-6. State the fact that is meant to show it."
+  },
+  {
+   "id": "de-r57",
+   "name": "self-certified quality",
+   "pattern": "\\bhöchste[nr]? (?:\\w+ )?(?:qualitäts|sicherheits)?(?:standards|ansprüchen?|anforderungen|maßstäben?)\\b|\\bstate[- ]of[- ]the[- ]art\\b|\\bbest[- ]in[- ]class\\b|\\bsorgfältig (?:recherchiert|kuratiert)\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-52. Name the norm, the test or the material."
+  },
+  {
+   "id": "de-r58",
+   "name": "strategy or culture as decision-maker",
+   "pattern": "\\bdie (?:strategie|roadmap|unternehmenskultur|vision|kennzahl) (?:entschied|entscheidet|verlangt|duldet|erzwang|erzwingt|beschloss|priorisiert)\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "de-51. Name who decided, if the text says so; otherwise ask."
+  },
+  {
+   "id": "de-r59",
+   "name": "padded kann helfen",
+   "pattern": "\\bk(?:ann|önnen) (?:\\w+ ){0,2}(?:dabei helfen|dazu beitragen|hilfreich sein)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "de-54. Shorten the wording; keep the possibility.",
+   "min_hits": 2
+  },
+  {
+   "id": "de-r60",
+   "name": "announced content with werden",
+   "pattern": "\\b(?:werden wir|wir werden) (?:uns |ihnen |dir )?(?:\\w+ ){0,6}(?:untersuchen|betrachten|beleuchten|ansehen|anschauen|erkunden|besprechen|erörtern)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-54, de-27. German uses the present, or needs no announcement."
+  },
+  {
+   "id": "de-r61",
+   "name": "clipped impersonal wording",
+   "pattern": "\\bes wird empfohlen\\b|\\bkeine (?:installation|konfiguration|anmeldung|registrierung|vorkenntnisse|programmierkenntnisse) (?:nötig|erforderlich|notwendig)\\.",
+   "flags": "i",
+   "severity": "weak",
+   "note": "de-55. Fine in interface text and short feature lists.",
+   "min_hits": 2
+  },
+  {
+   "id": "de-r62",
+   "name": "praise before the answer",
+   "pattern": "\\b(?:gute|tolle|großartige|ausgezeichnete|spannende|hervorragende) frage!|\\b(?:sie haben|du hast) (?:völlig|absolut|vollkommen) recht!",
+   "flags": "i",
+   "severity": "strong",
+   "note": "de-56. Start with the answer. Fine in a live exchange."
+  },
+  {
+   "id": "de-r63",
+   "name": "comparison instead of description",
+   "pattern": "\\bweniger\\b[^.!?\\n,]{3,50},? als vielmehr\\b|\\bnicht so sehr\\b[^.!?\\n]{2,60}\\bsondern (?:vielmehr|vor allem|eher)\\b|\\bfühlt sich (?:eher|mehr|weniger)\\b[^.!?\\n]{2,50}\\bals\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-57. Say what the thing is. Keep a comparison that can be checked."
+  },
+  {
+   "id": "de-r64",
+   "name": "relabelled problem",
+   "pattern": "\\bkein(?:e|en)? [\\w-]*problem\\b[^.\\n]{0,30}(?:, sondern|\\. sondern|[.–] (?:sie|er|es|wir|du) (?:haben|hat|hast))[^.\\n]{0,20}\\bein(?:e|en)? [\\w-]*problem\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-26. State the actual cause."
+  },
+  {
+   "id": "de-r65",
+   "name": "clipped negative tail",
+   "pattern": ", kein(?:e|en)? [\\w-]+(?:, kein(?:e|en)? [\\w-]+)*\\.(?=\\s|$)",
+   "flags": "i",
+   "severity": "weak",
+   "note": "de-26. Make it part of the sentence. A slogan may keep it.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "de-r66",
+   "name": "announcing cleft",
+   "pattern": "(?:^|(?<=[.!?] ))Was (?:mich|uns|dabei|hier|am Ende|am meisten|besonders|wirklich|\\s)*(?:überrascht|beeindruckt|fasziniert|auffiel|auffällt|fehlte|fehlt|zählt|funktionierte)(?: hat| haben)?(?:, (?:war|ist|sind|waren)\\b|:)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "de-58. Say the thing directly. One cleft for contrast is fine.",
+   "min_hits": 2
+  },
+  {
+   "id": "de-r67",
+   "name": "reveal label",
+   "pattern": "\\b(?:Die (?:gute|schlechte) Nachricht|Der Clou|Das Entscheidende|Der entscheidende Punkt|Die Quintessenz|Der Knackpunkt|Warum das wichtig ist|Das große Bild|Das Fazit)(?: (?:dabei|daran))?(?::| –)",
+   "flags": "",
+   "severity": "medium",
+   "note": "de-59. Start with the statement. One in a long article is ordinary."
+  },
+  {
+   "id": "de-r68",
+   "name": "stamped importance",
+   "pattern": "\\bund genau (?:das|darin|darum|hier) (?:ist|liegt|geht|macht|beginnt|zeigt)\\b|\\bdas macht den (?:entscheidenden |feinen |ganzen )?unterschied\\b|\\bdas (?:ver)?ändert alles\\b|\\blass(?:en sie)? das (?:mal |kurz |erst (?:ein)?mal )?sacken\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-59. Give the reason or cut it."
+  },
+  {
+   "id": "de-r69",
+   "name": "insider framing",
+   "pattern": "\\bwas (?:dir|ihnen|euch) (?:niemand|keiner|kaum jemand) (?:sagt|erzählt|verrät)\\b|\\bwas (?:die )?(?:wenigsten|meisten nicht|viele nicht|kaum jemand) (?:wissen|weiß|sehen)\\b|\\bwas (?:die )?(?:meisten|viele) (?:übersehen|unterschätzen)\\b|\\bbestgehütete\\w* geheimnis\\w*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-60. Say the thing. Keep it if the text shows that people get it wrong."
+  },
+  {
+   "id": "de-r70",
+   "name": "staged product entrance",
+   "pattern": "\\bwir freuen uns(?: sehr)?,? (?:ihnen|euch|dir) [^.\\n]{0,60}(?:vorstellen|präsentieren|ankündigen) zu (?:dürfen|können)\\b|\\bentdecken sie (?:die|das|den|unsere?n?|jetzt|noch heute|mit|wie)\\b|\\bsagen sie (?:adieu|tschüss|lebewohl)\\b|\\bwillkommen in der welt (?:der|des|von)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-61. Say what the product is or does."
+  },
+  {
+   "id": "de-r71",
+   "name": "stacked calls to action",
+   "pattern": "\\büberzeugen sie sich selbst\\b|\\bschlie(?:ß|ss)en sie sich\\b[^.\\n]{0,50}\\ban\\b|\\b(?:registrieren|sichern) sie sich (?:noch heute|jetzt)\\b|\\bstarten sie (?:noch heute|jetzt)\\b|\\bworauf warte(?:n sie|st du)\\b|\\bwerden sie teil\\b|\\bmachen sie den (?:ersten|nächsten) schritt\\b|\\btausende zufriedene\\w* \\w+|\\bsind sie bereit für\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-61, de-64. One call to action is enough.",
+   "min_hits": 2
+  },
+  {
+   "id": "de-r72",
+   "name": "answer put off",
+   "pattern": "\\bhäng(?:t|en) von (?:verschiedenen|vielen|mehreren|zahlreichen|einer reihe von) faktoren ab\\b|\\b(?:mehrere|verschiedene|zahlreiche) faktoren (?:spielen|zu (?:berücksichtigen|beachten))\\b|\\bpauschale antwort\\b|\\bes gibt vor- und nachteile\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-62. Give the answer or name the factors."
+  },
+  {
+   "id": "de-r73",
+   "name": "objection nobody raised",
+   "pattern": "\\bman könnte (?:nun |jetzt |hier |natürlich )?(?:argumentieren|einwenden)\\b|\\bmanche (?:mögen|könnten) (?:nun |jetzt |hier )?(?:argumentieren|einwenden|denken|meinen)\\b|\\bversteh(?:en sie|t|e)? mich nicht falsch\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "de-62. Fine when the text answers a real objection."
+  },
+  {
+   "id": "de-r74",
+   "name": "routine caveat",
+   "pattern": "\\bkonsultieren sie (?:immer |stets |bitte )?(?:einen|eine|ihren|ihre)\\b|\\bergebnisse können (?:je nach|variieren|abweichen)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "de-63. Frozen in health, safety, law and money."
+  },
+  {
+   "id": "de-r75",
+   "name": "generic engagement ending",
+   "pattern": "\\bwas (?:denkt ihr|denkst du|meinst du|meint ihr|denken sie)\\? (?:schreib|lass|teil)\\w*|\\bschreib(?:t|en sie)? (?:es |uns |mir )?(?:gerne? )?(?:unten )?in die kommentare\\b|(?:#\\w+[ \\t]+){4,}#\\w+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-64. Ask something specific or stop."
+  },
+  {
+   "id": "de-r76",
+   "name": "stock section heading",
+   "pattern": "^#{1,6} (?:\\d+\\.? )?(?:Ausblick|Zukunftsperspektiven|Zukunftsaussichten|Zukunftsausblick|Bedeutung und Relevanz|Relevanz|Chancen und Risiken|Herausforderungen|Chancen und Herausforderungen|Herausforderungen und Chancen|Herausforderungen und (?:Ausblick|Lösungen)|Fazit und Ausblick|Kernpunkte|Überblick)\\s*$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "de-65. Check that the section says something of its own.",
+   "min_hits": 2
+  },
+  {
+   "id": "de-r77",
+   "name": "bold scattered through prose",
+   "pattern": "(?<=[a-zäöüß,] )\\*\\*[^*\\n]{2,60}\\*\\*(?= [a-zäöüß])",
+   "flags": "",
+   "severity": "weak",
+   "note": "de-66. Keep bold for terms, labels and warnings.",
+   "min_hits": 5,
+   "max_per_1000": 10
+  },
+  {
+   "id": "de-r78",
+   "name": "text about its own revision",
+   "pattern": "\\bwurde(?:n)? (?:nun|jetzt|neu) (?:\\w+ ){0,4}(?:ergänzt|hinzugefügt|überarbeitet|erweitert)\\b|\\bneu hinzugefügt\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "de-70. Say what applies now. Fine in changelogs and news."
+  },
+  {
+   "id": "de-r79",
+   "name": "significance formula, second set",
+   "pattern": "\\bein (?:wichtiger|zentraler|entscheidender|wesentlicher) (?:baustein|pfeiler|eckpfeiler)\\b|\\b(?:eröffne|ebne)\\w*\\b[^.\\n]{0,40}\\b(?:neue möglichkeiten|neue perspektiven|neue horizonte|den weg für)\\b|\\bvolles? potenzial\\b[^.\\n]{0,20}\\b(?:aus\\w*schöpf\\w+|entfalt\\w+)|\\bauf (?:ihre|deine) (?:individuellen )?bedürfnisse zugeschnitten\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "de-6, word list. Say what it does or makes possible.",
+   "min_hits": 2
+  },
+  {
+   "id": "de-r80",
+   "name": "empty significance words",
+   "pattern": "\\bwichtiger denn je\\b|\\b(?:umfassende[nrs]?|ganzheitliche[nrs]?) (?:lösung|plattform|leitfaden|ansatz)\\w*|\\bwertvolle (?:einblicke|erkenntnisse)\\b|\\btiefere[ns]? (?:verständnis|einblick)\\w*",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Word list. Name what it covers or what one learns.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  }
+ ]
+}

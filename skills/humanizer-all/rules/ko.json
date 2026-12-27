@@ -1,0 +1,778 @@
+{
+ "lang": "ko",
+ "frozen": {
+  "negation": [
+   "않",
+   "없",
+   "못",
+   "아니",
+   " 안 ",
+   "말아",
+   "마세요",
+   "마십시오"
+  ],
+  "hedges": [
+   "수 있",
+   "수도",
+   "것으로 보",
+   "것으로 예상",
+   "것으로 추정",
+   "것 같",
+   "듯",
+   "아마",
+   "가능성",
+   "예정",
+   "계획",
+   "추정",
+   "전망"
+  ],
+  "limits": [
+   "이상",
+   "이하",
+   "미만",
+   "초과",
+   "최대",
+   "최소",
+   "까지",
+   "이내",
+   "이전",
+   "이후",
+   "경우에만",
+   "때만",
+   "에 한해",
+   "에 한하여",
+   "제외",
+   "다만",
+   "뿐",
+   "약 ",
+   "가량",
+   "정도",
+   "해야",
+   "거의",
+   "대부분",
+   "일부"
+  ]
+ },
+ "rules": [
+  {
+   "id": "KO01",
+   "name": "double passive (되어지다, 보여지다, 쓰여지다)",
+   "pattern": "(?:되어|보여|쓰여|잊혀|담겨|나뉘어|놓여|읽혀|불려|닫혀|묶여|짜여|믿겨|섞여)(?:지|진|질|졌|집|져|짐)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "S1: use one passive (분류된다, 보인다, 쓰인다). Leave quotations and titles."
+  },
+  {
+   "id": "KO02",
+   "name": "unresolved particle template such as 을(를)",
+   "pattern": "을\\(를\\)|를\\(을\\)|은\\(는\\)|는\\(은\\)|이\\(가\\)|가\\(이\\)|와\\(과\\)|과\\(와\\)|\\(으\\)로",
+   "flags": "m",
+   "severity": "strong",
+   "note": "T10: pick the particle that fits the noun. Fine in forms, open templates and grammar texts."
+  },
+  {
+   "id": "KO03",
+   "name": "Chinese or Japanese word outside brackets",
+   "pattern": "(?<![(（\\[〔《「『\\u3040-\\u30ff\\u3400-\\u9fff])[\\u3040-\\u30ff\\u3400-\\u9fff]{2,}",
+   "flags": "m",
+   "severity": "strong",
+   "note": "T10: a stray foreign word. Fine for names, quotations and texts about the characters."
+  },
+  {
+   "id": "KO04",
+   "name": "chat-assistant residue",
+   "pattern": "도움이 되(?:셨|었)(?:으면|기를|길)|물론입니다[!.]|(?:좋은|훌륭한|날카로운|예리한|깊은) 질문(?:입니다|이에요|이네요|이세요|이십니다)|(?:정리|설명|작성|요약)해 ?드리겠습니다|원하시면[^.\\n]{0,40}드릴(?:게요|까요)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "T2: delete in a finished text. Fine in a real support reply."
+  },
+  {
+   "id": "KO05",
+   "name": "announcing the topic (살펴보겠습니다)",
+   "pattern": "(?:살펴|알아|짚어|들여다) ?(?:보겠습니다|보도록 하겠습니다|보려고 합니다|볼게요|보겠다)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "R5: start with the content. Fine once in a talk or video script."
+  },
+  {
+   "id": "KO09",
+   "name": "announced importance",
+   "pattern": "시사하는 바가 [크적]|새로운 지평|한 획을 [긋그]",
+   "flags": "m",
+   "severity": "strong",
+   "note": "V1: cut, or say what actually changed. Leave it in quotations."
+  },
+  {
+   "id": "KO11",
+   "name": "stock hopeful ending",
+   "pattern": "귀추가 주목|행보가 (?:더욱 )?(?:기대|주목)|앞으로가 (?:더(?:욱)? )?기대|(?:밝은|더 나은) 미래[가를][^.\\n]{0,20}(?:기대|열|만들)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "R13: end on the last concrete fact or plan."
+  },
+  {
+   "id": "KO12",
+   "name": "era opener",
+   "pattern": "급변하는 [^.\\n]{0,15}(?:시대|환경|사회|시장)|4차 산업혁명 시대[를에] (?:맞|접어|들어)|시대가 도래",
+   "flags": "m",
+   "severity": "strong",
+   "note": "R13: open with the subject of the text."
+  },
+  {
+   "id": "KO35",
+   "name": "wording nobody says (calque or coined image)",
+   "pattern": "성공을 달성|정보에 입각한|잠재력[을를] (?:잠금 ?해제|해제)|논의의 결|실행 가능한 (?:인사이트|통찰)|(?:진단|분석|문장|결론)[은는이가] 서늘하|(?:강력한|견고한) 이해[를도]",
+   "flags": "m",
+   "severity": "strong",
+   "note": "V5, V7: use the plain word; flag it if the meaning is unclear."
+  },
+  {
+   "id": "KO39",
+   "name": "decomposed hangul or invisible characters",
+   "pattern": "[\\u1100-\\u11ff]+|[\\u200b\\u2060\\ufeff\\u00ad]+",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Clean up: normalise to NFC, delete zero-width characters, then scan again. Fine in texts with historical hangul."
+  },
+  {
+   "id": "KO40",
+   "name": "를 after a final consonant",
+   "pattern": "[가-힣](?<![가개갸걔거게겨계고과괘괴교구궈궤귀규그긔기까깨꺄꺠꺼께껴꼐꼬꽈꽤꾀꾜꾸꿔꿰뀌뀨끄끠끼나내냐냬너네녀녜노놔놰뇌뇨누눠눼뉘뉴느늬니다대댜댸더데뎌뎨도돠돼되됴두둬뒈뒤듀드듸디따때땨떄떠떼뗘뗴또똬뙈뙤뚀뚜뚸뛔뛰뜌뜨띄띠라래랴럐러레려례로롸뢔뢰료루뤄뤠뤼류르릐리마매먀먜머메며몌모뫄뫠뫼묘무뭐뭬뮈뮤므믜미바배뱌뱨버베벼볘보봐봬뵈뵤부붜붸뷔뷰브븨비빠빼뺘뺴뻐뻬뼈뼤뽀뽜뽸뾔뾰뿌뿨쀄쀠쀼쁘쁴삐사새샤섀서세셔셰소솨쇄쇠쇼수숴쉐쉬슈스싀시싸쌔쌰썌써쎄쎠쎼쏘쏴쐐쐬쑈쑤쒀쒜쒸쓔쓰씌씨아애야얘어에여예오와왜외요우워웨위유으의이자재쟈쟤저제져졔조좌좨죄죠주줘줴쥐쥬즈즤지짜째쨔쨰쩌쩨쪄쪠쪼쫘쫴쬐쬬쭈쭤쮀쮜쮸쯔쯰찌차채챠챼처체쳐쳬초촤쵀최쵸추춰췌취츄츠츼치카캐캬컈커케켜켸코콰쾌쾨쿄쿠쿼퀘퀴큐크킈키타태탸턔터테텨톄토톼퇘퇴툐투퉈퉤튀튜트틔티파패퍄퍠퍼페펴폐포퐈퐤푀표푸풔풰퓌퓨프픠피하해햐햬허헤혀혜호화홰회효후훠훼휘휴흐희히])를(?![가-힣])|(?:API|URI|UI|AI|PC|ID)을(?![가-힣])|(?:URL|HTML|XML|SQL|VPN)를(?![가-힣])",
+   "flags": "m",
+   "severity": "strong",
+   "note": "T10: 을 after a final consonant, 를 after a vowel."
+  },
+  {
+   "id": "KO07",
+   "name": "contrast frame \"A가 아니라 B\"",
+   "pattern": "[이가] 아니라|[이가] 아닌 (?=[가-힣])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R1: keep the ones that correct a real misunderstanding, state the rest directly.",
+   "min_hits": 3,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "KO08",
+   "name": "\"단순한 A를 넘어\", \"A에 그치지 않고\"",
+   "pattern": "단순(?:한|히) [^.\\n]{1,25}(?:넘어|아니라|아닌|그치지)|에 그치지 않고",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R1: say what it is. Fine when the narrower reading is a real one."
+  },
+  {
+   "id": "KO10",
+   "name": "weaker importance words",
+   "pattern": "전환점|이정표|패러다임의 전환|간과할 수 없|주목할 만[하한]|의의가 크|시사점을 (?:제공|던|준)|중요한 (?:역할|의미)[을를]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V1: keep one if the text shows the reason. Normal in history and research.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO13",
+   "name": "sentence that passes a verdict on the paragraph",
+   "pattern": "[는한은던] 이유(?:다|이다|입니다)\\.|(?:으로|로) 이어(?:진다|집니다)\\.|직결(?:된다|됩니다)\\.",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R3: join the cause to the fact. One in a feature is fine; so is a road that leads somewhere.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO14",
+   "name": "cleft emphasis (중요한 것은, 핵심은)",
+   "pattern": "(?:필요한|중요한|주목할) (?:것은|건|점은)|(?:^|[.!?] )(?:결국 )?(?:문제는|핵심은|관건은|본질은) ",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R4: join subject and predicate. Once is normal Korean.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "KO16",
+   "name": "connective opening sentence after sentence",
+   "pattern": "(?:^|(?<=[.!?] ))(?:또한|나아가|더 나아가|아울러|게다가|더욱이|이를 통해|이에 따라|이와 함께|결과적으로|그러므로|따라서)(?=[, ])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R6: order often carries the logic. Keep real contrast and cause.",
+   "min_hits": 3,
+   "max_per_1000": 12.0
+  },
+  {
+   "id": "KO17",
+   "name": "\"에 있어(서)\" for 에서 or 에게",
+   "pattern": "(?<![집안앞옆곁위밖곳속])에 있어서?(?:는|도)?(?=[ ,])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S5: 에서, 에게, ~할 때. Check that it does not mean being in a place."
+  },
+  {
+   "id": "KO18",
+   "name": "stacked particles (에서의, 으로의)",
+   "pattern": "에서의|에로의|(?<!앞)으로의|로부터의|에게로의|에의(?= )",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S7: unpack with a verb. Fine in titles and papers.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "KO19",
+   "name": "two or more 의 in a row",
+   "pattern": "(?<![가-힣])(?:(?!(?:회|주|동|합|결|논|강|정|호|항|편|예|고|모|창|토|문|질|협|심|상|거|건|유|수|부|제|내|임)의 )[가-힣A-Za-z0-9]{1,10}의 ){2,}(?=[가-힣])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S7: turn one link into a verb. Check nouns that end in 의."
+  },
+  {
+   "id": "KO20",
+   "name": "에 의해 with a passive",
+   "pattern": "에 의(?:해|해서|하여) [^.\\n]{0,20}(?:된다|됩니다|되었|됐|되는|되며|되고|된 )",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S2: make the agent the subject. Fine in law, science and for natural causes.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO22",
+   "name": "noun + 진행/수행/실시하다",
+   "pattern": "[을를] (?:진행|수행|실시)(?:하|했|한|할|합|해)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S4: use the verb itself. Fine for events, missions, elections.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "KO23",
+   "name": "passive progressive (되고 있다)",
+   "pattern": "(?:되|(?<!가)지)고 있(?:다|습니다|으며|고|는|어)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R11: state the change plainly. Fine for a process still under way.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "KO24",
+   "name": "\"가장 ~ 중 하나\"",
+   "pattern": "가장 [^.\\n]{1,30} (?:중|가운데) 하나",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S14: 손꼽히는, 매우, or the real rank. Never upgrade it to the single 가장."
+  },
+  {
+   "id": "KO28",
+   "name": "authority with no name",
+   "pattern": "(?:많은 |대다수 )?전문가들은|일각에서는|(?:여러|다수의|많은) 연구(?:에 따르면|에서|들은)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T6: name the source if the text has one. Fine when it follows in the same passage."
+  },
+  {
+   "id": "KO30",
+   "name": "emoji at the start of lines",
+   "pattern": "^[ \\t]*(?:[-*#]+[ \\t]*)?(?:\\*\\*)?[🌀-🫿☀-➿]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F2: remove in articles and documents. Fine in social posts and chat.",
+   "min_hits": 2
+  },
+  {
+   "id": "KO31",
+   "name": "bold label on every bullet",
+   "pattern": "^[ \\t]*(?:[-*]|\\d+\\.)[ \\t]+\\*\\*[^*\\n]{1,30}(?::\\*\\*|\\*\\*\\s*:)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F1: write sentences or plain items. Fine in reference documents.",
+   "min_hits": 3
+  },
+  {
+   "id": "KO34",
+   "name": "interface calque (성공적으로 저장되었습니다)",
+   "pattern": "성공적으로 [가-힣]+(?:되었|됐)|[는은] 데 실패(?:했|하였)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S18: 저장했습니다, 결제하지 못했습니다. Fine when success was really in doubt."
+  },
+  {
+   "id": "KO36",
+   "name": "spelling slip",
+   "pattern": "되요|됬|할께|몇일|왠만|어떻해|컨텐츠|메세지|어플리케이션",
+   "flags": "m",
+   "severity": "medium",
+   "note": "돼요, 됐, 할게, 며칠, 웬만, 어떡해, 콘텐츠, 메시지, 애플리케이션. Leave brand names and quotations."
+  },
+  {
+   "id": "KO37",
+   "name": "-고있다 written together",
+   "pattern": "[가-힣]고있(?:다|습니다|어요|는|었)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Always two words: 하고 있다. Leave casual chat."
+  },
+  {
+   "id": "KO41",
+   "name": "stacked hedges",
+   "pattern": "수도 있을 것으로|가능성이 있을 (?:수|것)|있을 것으로 (?:보|예상)[^.\\n]{0,10}(?:수 있|것 같)|라고 (?:할|볼) 수도 있을",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T5: keep exactly one hedge at the original strength. Leave medical and legal wording."
+  },
+  {
+   "id": "KO42",
+   "name": "honorific given to a thing",
+   "pattern": "(?:품절|매진|무료|유료|할인)이(?:십니다|세요|셨습니다)|(?:커피|음료|상품|제품|메뉴|사이즈|재고|객실)[가이는은]? ?(?:나오셨|없으[세십]|있으[세십])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T4: 품절입니다, 나왔습니다."
+  },
+  {
+   "id": "KO43",
+   "name": "advertising clichés",
+   "pattern": "명실상부|잊지 못할 (?:추억|경험|순간)|게임 ?체인저|(?:경관|풍경|위용|자태)[을를] 자랑|추억을 선사",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T8: name what one sees or gets. Fine in ad copy and personal reviews.",
+   "min_hits": 2
+  },
+  {
+   "id": "KO44",
+   "name": "question answered at once",
+   "pattern": "(?:그렇다면|그럼) [^.?\\n]{0,30}까요?\\?|답은 (?:의외로 |생각보다 )?간단",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R12: give the answer. Fine in FAQ, interviews, lectures."
+  },
+  {
+   "id": "KO45",
+   "name": "secret nobody tells you",
+   "pattern": "아무도 (?:말해|알려|가르쳐) ?주지 않는 (?:사실|비밀|진실|이야기|방법)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R12: state the fact itself."
+  },
+  {
+   "id": "KO46",
+   "name": "catch-all policy verbs",
+   "pattern": "(?:체계|기반|방안|환경|생태계|네트워크|역량|경쟁력|협력|시스템)[을를] (?:더욱 |지속적으로 )?(?:구축|마련|강화|조성|확대|확보)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V4: name the action if the text gives it. Normal in plans and laws.",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "KO47",
+   "name": "\"~하는 것이 가능하다\"",
+   "pattern": "[가-힣]는 것(?:이|도) 가능(?:하|합|해|했)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Usually ~할 수 있다.",
+   "min_hits": 2
+  },
+  {
+   "id": "KO06",
+   "name": "comma after a connective ending",
+   "pattern": "(?:(?<=[가-힣])(?:며|면서|는데|아서|어서|해서)|(?<=[가-힣] )(?!하)지만|(?<=[가-힣])(?<!하지)지만|(?<=[하되있없였했었았겠갔왔됐졌렸냈지르니이들])고),(?=\\s)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R2: a comma between clauses is correct Korean; only this density is unusual. Join or split some sentences.",
+   "min_hits": 4,
+   "max_per_1000": 25.0
+  },
+  {
+   "id": "KO15",
+   "name": "summary signpost at the start of a paragraph",
+   "pattern": "^(?:결론적으로|요약하(?:면|자면)|종합하(?:면|자면)|종합해 보면|요컨대|궁극적으로)[, ]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Cut if the paragraph only repeats. Fine in papers."
+  },
+  {
+   "id": "KO21",
+   "name": "\"have\" calque (~을 가지고 있다)",
+   "pattern": "[을를] (?:가지고|갖고) 있",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S3: adjective or double subject. Fine for real possession and in speech.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "KO25",
+   "name": "보다 as an adverb with nothing compared",
+   "pattern": "(?:^|(?<![을를]) )보다 [가-힣]+(?:한|인|게|히|은|적으로)(?![가-힣])",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Word list: standard Korean; 더 or nothing reads lighter when it repeats.",
+   "min_hits": 2
+  },
+  {
+   "id": "KO26",
+   "name": "pronouns carried over from English",
+   "pattern": "(?<![가-힣])(?:그것(?:은|이|을|들)|그녀(?:는|의|가|를)|그들(?:은|의|이|을)|당신(?:은|의|이|을))(?![가-힣])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S9: drop it or repeat the noun. Normal in fiction and biography.",
+   "min_hits": 3,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "KO27",
+   "name": "dense -적 adjectives",
+   "pattern": "(?<![가-힣])(?!일반적|기본적|개인적|구체적)[가-힣]{2,}적(?:인|이고|이며|으로)(?![가-힣])",
+   "flags": "m",
+   "severity": "weak",
+   "note": "V3: replace the ones that distinguish nothing. Normal in academic prose.",
+   "min_hits": 4,
+   "max_per_1000": 20.0
+  },
+  {
+   "id": "KO29",
+   "name": "dash asides",
+   "pattern": "[—―]|(?<=\\s)–(?=\\s)|(?<=\\s)--(?=\\s)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F3: allowed in Korean but rare; rebuild some sentences. Keep the author's own rate.",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "KO32",
+   "name": "headings that are full sentences",
+   "pattern": "^#{2,4} .*(?:(?:이|한|된|있|없|는|었|았|했|니)다|(?:해|세|예|에|어)요|죠)\\.?\\s*$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F5: use a short noun phrase. Fine in FAQ and news.",
+   "min_hits": 2
+  },
+  {
+   "id": "KO38",
+   "name": "space before punctuation",
+   "pattern": "(?<=[가-힣]) [,.!?](?=[ \\n]|$)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Attach the mark to the word."
+  },
+  {
+   "id": "KO48",
+   "name": "다양한 repeated",
+   "pattern": "(?<![가-힣])다양한(?![가-힣])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V2: 여러, or the list itself. One or two are normal.",
+   "min_hits": 4,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "KO49",
+   "name": "loanword jargon",
+   "pattern": "레버리지(?!드)|모멘텀|마일스톤|페인 ?포인트|심리스|로버스트|딜리버리(?:하|합|해|한)|인사이트|임팩트|시너지|얼라인",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V8: say it in Korean unless readers use the word as a term.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "KO50",
+   "name": "doubled synonyms",
+   "pattern": "중요하고 핵심적|핵심적이고 중요|지속적이고 꾸준|꾸준하고 지속적|역할과 기능[을이]|의미와 가치[를가]|과반수 이상|쉽고 간편하|새롭고 혁신적|빠르고 신속",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V10: keep one of the two."
+  },
+  {
+   "id": "KO51",
+   "name": "inflated 'is' (역할을 수행하고 있다)",
+   "pattern": "역할을 수행하고 있|(?:으로|로) 기능(?:하고 있|한다|합니다)|(?:으로|로)서의 (?:역할|기능)을 (?:하고|수행)|(?:으로|로) (?:자리 ?잡고 있|자리매김하고 있|평가받고 있)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V11: 이다 or the plain verb. Fine for an assigned duty.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO52",
+   "name": "aphorism equation (X는 Y의 언어다)",
+   "pattern": "[은는] (?:[가-힣]+ )?[가-힣]+의 (?:언어|화폐|통화|다른 이름|거울|심장|문법|나침반|또 다른 얼굴)(?:다|이다|입니다)(?=[.\\n!]|$)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "V12: state the claim behind the image."
+  },
+  {
+   "id": "KO53",
+   "name": "stock press metaphors",
+   "pattern": "청구서를 (?:내밀|들이밀|받아)|잠식|발목을 (?:잡|붙잡)|신호탄|적신호|주범|짓누르|청사진|직격탄|갈림길|버팀목|디딤돌|나침반|견인차",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V13: say it literally, at the same strength.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "KO54",
+   "name": "foundation formula (발판을 마련하다)",
+   "pattern": "(?:발판|토대|초석|기틀|주춧돌|교두보)[을를] (?:마련|다지|다졌|다진|다질|놓았|놓는|구축)|새로운 장을 (?:열|연)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V14: say what was done. Fine in history when the later result is shown."
+  },
+  {
+   "id": "KO55",
+   "name": "hype adjectives",
+   "pattern": "압도적|파격적|폭발적|전례 ?없는|독보적|막강한|혁명적|경이로운|기념비적",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V15: give the figure or drop the adjective.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "KO56",
+   "name": "officialese in plain prose",
+   "pattern": "(?<![가-힣])상기(?: |의 )(?=[가-힣])|전술한|양지하시|사료(?:됩|된|되)|만전을 기|강구(?:하|할|해)|[을를] 요(?:합니다|한다|하는)|구비하(?:여|시)|득하(?:여|고)|(?:불가|필요)함을",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V16: everyday verb, unless the text is an official document.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "KO57",
+   "name": "들 after a quantity word",
+   "pattern": "(?<![가-힣])(?:많은|여러|모든|수많은|대부분의|각종|다양한) (?!사람들|아이들|이들|친구들)[가-힣]{1,7}들(?:[은이을의도과]|에게|에)(?![가-힣])",
+   "flags": "m",
+   "severity": "weak",
+   "note": "S10: the quantity word already marks the plural.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "KO58",
+   "name": "더 이상 ~않다 repeated",
+   "pattern": "더 ?이상 [^.\\n]{1,40}(?:않|없|아니)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S12: 이제, or the plain negative. Keep the negation.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO59",
+   "name": "formal-noun ending (~다는 점에 있다)",
+   "pattern": "다는 (?:점|데)에 있(?:다|습니다)|다는 것을 (?:의미|뜻)(?:한다|합니다)|(?:다는|라는) (?:것은|점은|사실은) (?:명확|분명|자명|명백)(?:하|한|합)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S16: end on the verb; keep certainty with 분명히.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO60",
+   "name": "ability noun (~할 수 있는 능력)",
+   "pattern": "수 있는 능력을 (?:보유|제공|지니|갖추|갖고|가지)|능력을 보유",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S19: ~할 수 있다. Fine where ability is what is measured."
+  },
+  {
+   "id": "KO61",
+   "name": "abstract giver (감소를 가져왔다)",
+   "pattern": "(?:변화|감소|증가|향상|개선|성장|혼란|혁신|절감)[을를] (?:가져(?:왔|온|올|다|옵)|초래)|(?:이해|통찰|가치)[을를] 제공",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S21: ~ 덕분에, ~ 때문에 plus the verb.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO62",
+   "name": "same subject opening three sentences",
+   "pattern": "(?:^|(?<=[.!?] ))(나는|저는|우리는|그는|그녀는|회사는|연구팀은) [^.!?\\n]+[.!?] \\1 [^.!?\\n]+[.!?] \\1 ",
+   "flags": "m",
+   "severity": "medium",
+   "note": "S20: drop the repeated subject where it stays clear."
+  },
+  {
+   "id": "KO63",
+   "name": "three matched adverbs",
+   "pattern": "[가-힣]+(?:하게|롭게|르게), (?:더 )?[가-힣]+(?:하게|롭게|르게),? (?:그리고 |더 )?[가-힣]+(?:하게|롭게|르게)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R8: keep the ones that carry a claim."
+  },
+  {
+   "id": "KO64",
+   "name": "from-A-to-B slogan",
+   "pattern": "['\"‘“][^'\"’”\\n]{1,15}['\"’”]에서 ['\"‘“][^'\"’”\\n]{1,15}['\"’”](?:으로|로)(?![가-힣])(?! (?:변경|바꾸|바꿨|바뀌|개명|개편|이름))",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R15: say what changed."
+  },
+  {
+   "id": "KO65",
+   "name": "rallying close (~할 때다)",
+   "pattern": "해야 할 (?:때|시점|시간)(?:다|이다|입니다)|지금이야말로|(?:할|될) 시점(?:이다|입니다)|우리 모두가? (?:함께 )?(?:고민|노력|관심)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R16: end on the last fact, or name who must do what."
+  },
+  {
+   "id": "KO66",
+   "name": "empty challenge slot",
+   "pattern": "과제[는도가] (?:여전히 |아직 )?(?:남아 ?있|산적|적지 않)|한계도 (?:분명|존재|뚜렷)|넘어야 할 산|(?:전망|미래)[은는] (?:여전히 )?밝",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R17: name the problem or cut."
+  },
+  {
+   "id": "KO67",
+   "name": "lesson or epiphany ending",
+   "pattern": "어쩌면 [^.\\n]{2,60}(?:인지도|일지도|는지도) 모[른르릅를]|(?:소중함|중요성|의미)[을를] (?:깨달|배웠|일깨)|깨달을 수 있었",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R18: end on the event. Keep a thought only this author could have."
+  },
+  {
+   "id": "KO68",
+   "name": "sentence that restates the last one",
+   "pattern": "(?:^|(?<=[.!?] ))(?:즉|다시 말해|바꿔 말하면),? [^.\\n]{0,60}(?:의미|뜻|말|것)(?:이다|입니다|다)\\.|(?:^|(?<=[.!?] ))이는 [^.\\n]{1,60}(?:의미|뜻)(?:한다|합니다|이다|입니다)\\.",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R20: keep the clearer of the two. Fine for a definition.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO69",
+   "name": "changelog wording in a description",
+   "pattern": "(?:새롭게|새로) 추가(?:되었|됐)|기존과(?:는)? 달리",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R21: describe the current state. Fine in release notes."
+  },
+  {
+   "id": "KO70",
+   "name": "scripted empathy or staged candour",
+   "pattern": "(?:답답|속상|힘드|막막)(?:하)?셨(?:죠|지요|을 텐데|겠)|충분히 (?:그럴 수 있|이해(?:합니다|됩니다|해요))|솔직히 말(?:해|하면|하자면|씀드리면)[,:]|혼자가 아닙니다|잘하고 계(?:십|세)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T3: go to the answer. Real condolence and confession stay."
+  },
+  {
+   "id": "KO71",
+   "name": "knowledge disclaimer",
+   "pattern": "제가 (?:아는|가진|보유한) 정보|제 (?:지식|학습 데이터)|실시간 정보[를에] (?:접근|확인|제공)할 수 없|마지막 (?:학습|업데이트) (?:시점|기준)|(?:정확|구체적)(?:히|으로) (?:공개|알려)[^.\\n]{0,10}않[^.\\n]{0,40}(?:추정|보입니다|보인다)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "T7: cut, and report the gap outside the text."
+  },
+  {
+   "id": "KO72",
+   "name": "fame without particulars",
+   "pattern": "(?:여러|주요|각종|국내외|유수의) (?:언론|매체|미디어)(?:의|에서|에|로부터) ?(?:큰 |많은 |집중적인 )?(?:주목|호평|관심|조명|소개)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T9: name the outlet and year if the text has them."
+  },
+  {
+   "id": "KO73",
+   "name": "viral-post tone",
+   "pattern": "모르면 (?:진짜 |정말 |완전 )?손해|역대급|저장해 ?(?:두|놓)세요|저장 필수|미친 듯이|꿀팁|끝까지 읽어|소름 돋는|충격적인 (?:사실|진실)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T11: cut in articles; in a real social post only report it.",
+   "min_hits": 2
+  },
+  {
+   "id": "KO74",
+   "name": "application-letter clichés",
+   "pattern": "귀사의|역량을 (?:함양|배양)|깊이 (?:체감|공감)(?:하|했)|맞닿아 있|밑거름이 되|준비된 인재|(?:끊임없이|부단히) (?:노력|성장)하",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T13: the concrete episode instead. Never invent one.",
+   "min_hits": 2,
+   "max_per_1000": 4.0
+  },
+  {
+   "id": "KO75",
+   "name": "scare quotes on ordinary words",
+   "pattern": "(?<![가-힣])['‘][가-힣]{1,6}['’](?=[가-힣 ,])",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F6: quotes only for a quoted, new or questioned word.",
+   "min_hits": 6,
+   "max_per_1000": 25.0
+  },
+  {
+   "id": "KO76",
+   "name": "arrows in running text",
+   "pattern": "[가-힣)] ?(?:→|⇒|=>|->) ?[가-힣]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F8: write the steps as a sentence. Fine in menus and diagrams.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO77",
+   "name": "safe-balance filler",
+   "pattern": "(?:양쪽|양측|둘) (?:모두|다) (?:나름의 )?일리|신중(?:하게|히) 접근|균형 ?(?:잡힌|있는) (?:접근|시각)|정답은 없|(?:상황|경우)에 따라 다를 수",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T5: keep the position or condition the text really holds.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO78",
+   "name": "paragraph after paragraph ending in 해야 한다",
+   "pattern": "[가-힣]야 (?:한다|합니다|할 것이다)\\.[ \\t]*$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R19: vary where the duty stands; never delete or soften it.",
+   "min_hits": 3
+  },
+  {
+   "id": "KO79",
+   "name": "verdict with no owner (~라는 평가다)",
+   "pattern": "(?:다는|라는) (?:분석|평가|지적|관측|목소리)(?:이다|입니다|다\\.|(?:이|가|도) (?:나온|나옵|지배적|많|높))",
+   "flags": "m",
+   "severity": "medium",
+   "note": "T6: name who said it, or cut and report.",
+   "min_hits": 2,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "KO80",
+   "name": "에게 with an organisation",
+   "pattern": "(?<![가-힣])(?:회사|정부|기관|시청|구청|학교|은행|법원|국회|병원|부서|기업)에게",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Organisations take 에 in the standard; 에게 is for people and animals."
+  },
+  {
+   "id": "KO81",
+   "name": "more spelling slips",
+   "pattern": "(?<=[가-힣])읍니다|수(?:있|없)(?:다|습|어|는|을|고|으)|[할될볼쓸갈올]수 (?=있|없)|(?<![가-힣])바램(?:입|이|은|을)|(?:으로|로)써의|(?:얼마나|어찌나) [^.\\n]{1,15}든지|금새|오랫만|설겆이|역활|(?<![가-힣])구지 |희안",
+   "flags": "m",
+   "severity": "medium",
+   "note": "습니다, 할 수 있다, 바람, 로서의, 던지, 금세, 오랜만, 설거지, 역할, 굳이, 희한."
+  },
+  {
+   "id": "KO82",
+   "name": "mixed officialese postpositions",
+   "pattern": "라는 사실에 기인|(?:에도|함에도) 불구하고|현 ?시점에서|에 대한 (?:이해|인식|논의|접근)(?:이|가|를) (?:필요|요구)|하는 데 있어",
+   "flags": "m",
+   "severity": "weak",
+   "note": "S5: ~ 때문에, ~인데도, 지금.",
+   "min_hits": 3,
+   "max_per_1000": 4.0
+  }
+ ]
+}

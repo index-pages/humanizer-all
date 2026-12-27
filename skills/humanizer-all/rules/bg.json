@@ -1,0 +1,688 @@
+{
+ "lang": "bg",
+ "frozen": {
+  "negation": [
+   "не",
+   "няма",
+   "нямаше",
+   "нямат",
+   "без",
+   "никога",
+   "нищо",
+   "никой",
+   "нито",
+   "недей",
+   "недейте",
+   "никъде",
+   "никакъв",
+   "никаква",
+   "никакво",
+   "никакви"
+  ],
+  "hedges": [
+   "може",
+   "могат",
+   "може би",
+   "вероятно",
+   "навярно",
+   "изглежда",
+   "около",
+   "приблизително",
+   "почти",
+   "обикновено",
+   "понякога",
+   "според",
+   "би",
+   "биха"
+  ],
+  "limits": [
+   "най-много",
+   "най-малко",
+   "поне",
+   "само",
+   "единствено",
+   "освен ако",
+   "освен",
+   "максимум",
+   "минимум",
+   "при условие",
+   "стига да",
+   "ако"
+  ]
+ },
+ "rules": [
+  {
+   "id": "bg-r01",
+   "name": "letter that is not in the Bulgarian alphabet",
+   "pattern": "[ыэёіїєґЫЭЁІЇЄҐ]",
+   "flags": "",
+   "severity": "strong",
+   "note": "Usually Russian or Ukrainian contamination. Leave names and quotes in those languages, and pre-1945 spelling."
+  },
+  {
+   "id": "bg-r02",
+   "name": "quotation closed with the wrong mark",
+   "pattern": "„[^“”\"\\n]{1,200}[”\"]",
+   "flags": "",
+   "severity": "weak",
+   "note": "The Bulgarian standard is „…“ (U+201E, U+201C). Unify within the text; people close with ” every day."
+  },
+  {
+   "id": "bg-r03",
+   "name": "\"в\" before a word in в/ф",
+   "pattern": "(?<![\\w.-])[вВ] (?=[вфВФ][а-я]{2})",
+   "flags": "",
+   "severity": "strong",
+   "note": "Write „във“: във Варна, във февруари."
+  },
+  {
+   "id": "bg-r04",
+   "name": "\"с\" before a word in с/з",
+   "pattern": "(?<![\\w.-])[сС] (?=[сзСЗ][а-я]{2})",
+   "flags": "",
+   "severity": "strong",
+   "note": "Write „със“: със захар, със същия."
+  },
+  {
+   "id": "bg-r05",
+   "name": "\"й\" for the pronoun ѝ",
+   "pattern": "(?<=[а-я] )й(?= [а-я])",
+   "flags": "",
+   "severity": "strong",
+   "note": "Write ѝ (U+045D): каза ѝ, майка ѝ. Always an error, and a common one in human text: correct it in anyone's."
+  },
+  {
+   "id": "bg-r06",
+   "name": "comparative without hyphen",
+   "pattern": "(?<![\\w-])най (?=[а-я]{4,})",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Write най-добър, най-много."
+  },
+  {
+   "id": "bg-r07",
+   "name": "plural instead of the count form",
+   "pattern": "\\b(?:два|три|четири|пет|шест|седем|осем|девет|десет|няколко|\\d+)\\s+(?:проекти|продукти|сайтове|модели|въпроси|месеци|документи|файлове|градове|часове|процеси|етапи|начини|лева?ове|метри|километри)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "After a number: пет проекта, няколко въпроса, два часа. The ordinary plural is right after a verb or preposition in between."
+  },
+  {
+   "id": "bg-r08",
+   "name": "commenting -йки tail",
+   "pattern": ",\\s+(?:като\\s+)?(?:осигурявайки|позволявайки|гарантирайки|предоставяйки|предлагайки|подчертавайки|допринасяйки|създавайки|превръщайки|отразявайки|подобрявайки|улеснявайки|давайки)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-08. Cut a comment; turn an effect into a clause. Subject must match the main verb."
+  },
+  {
+   "id": "bg-r09",
+   "name": "sentences opening with \"Това позволява/означава\"",
+   "pattern": "(?:^|(?<=[.!?…]\\s))Това\\s+(?:позволява|означава|прави|гарантира|осигурява|помага|дава|води)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern bg-09. Join with „затова“, „така“, „което“. One or two per page are normal.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "bg-r10",
+   "name": "\"не само X, но и Y\" / \"не е просто X, а Y\"",
+   "pattern": "\\bне\\s+само\\b[^.!?\\n]{1,120}?\\bно\\s+и\\b|\\bне\\s+(?:е|са)\\s+просто\\b[^.!?\\n]{1,120}?,\\s+а\\b|\\bповече\\s+от\\s+просто\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-01. One is ordinary Bulgarian; look at repeats.",
+   "min_hits": 2,
+   "max_per_1000": 1.5
+  },
+  {
+   "id": "bg-r11",
+   "name": "changing-world opener",
+   "pattern": "\\bв\\s+(?:днешния|съвременния)\\s+(?:[а-я-]+\\s+){0,3}свят\\b|\\bв\\s+(?:дигиталната\\s+(?:ера|епоха)|ерата\\s+на\\s+дигитал)|\\bв\\s+свят,\\s+в\\s+който\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern bg-02. Start with the fact that follows."
+  },
+  {
+   "id": "bg-r12",
+   "name": "\"it is worth noting\"",
+   "pattern": "\\bважно\\s+е\\s+да\\s+(?:се\\s+)?(?:отбележ|подчерта|спомен)[а-я]+|\\b(?:следва|трябва)\\s+да\\s+се\\s+(?:отбележи|подчертае)\\b|\\bструва\\s+си\\s+да\\s+(?:се\\s+)?(?:отбележ|спомен)[а-я]+",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern bg-04. State the fact; keep it for one legal or safety condition."
+  },
+  {
+   "id": "bg-r13",
+   "name": "\"plays a key role\"",
+   "pattern": "\\bигра(?:е|ят)\\s+(?:ключова|важна|решаваща|основна|съществена|централна|значителна)\\s+роля\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-03. Say what the thing does; fine for people in events."
+  },
+  {
+   "id": "bg-r14",
+   "name": "English loan phrase",
+   "pattern": "\\b(?:прави|правят)\\s+смисъл\\b|\\bна\\s+(?:дневна|ежедневна|седмична|месечна|годишна)\\s+база\\b|\\bадресира[а-я]*\\s+(?:[а-я]+\\s+)?(?:проблем|въпрос|нужд|предизвикателств)[а-я]*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern bg-13: има смисъл; всеки ден; решавам, занимавам се с."
+  },
+  {
+   "id": "bg-r15",
+   "name": "chatbot opener",
+   "pattern": "^\\s*(?:Разбира се|Чудесен въпрос|Отличен въпрос|Страхотен въпрос|Абсолютно|С удоволствие)\\s*!",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern bg-20. Cut; leave it in dialogue."
+  },
+  {
+   "id": "bg-r16",
+   "name": "chatbot closer",
+   "pattern": "\\bнадявам\\s+се[^.!?\\n]{0,50}(?:полезн|помогн|помага)[а-я]*|\\bне\\s+се\\s+колебай(?:те)?\\s+да\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern bg-20. In letters: „При въпроси пишете на…“."
+  },
+  {
+   "id": "bg-r17",
+   "name": "capitalised month in a date",
+   "pattern": "\\b\\d{1,2} (?:Януари|Февруари|Март|Април|Май|Юни|Юли|Август|Септември|Октомври|Ноември|Декември)\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Months are lower case; street and institution names keep the capital."
+  },
+  {
+   "id": "bg-r18",
+   "name": "full possessive \"вашия/вашата\", dense",
+   "pattern": "\\bваш(?:ия|ият|ата|ето|ите)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern bg-12. Use си / ви or nothing. Marketing copy leans on it as well.",
+   "min_hits": 3,
+   "max_per_1000": 12
+  },
+  {
+   "id": "bg-r19",
+   "name": "English comma after an opening adverbial",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Освен това|Въпреки това|Също така|В допълнение|В заключение|В резултат(?: на това)?|Благодарение на това|Същевременно|Междувременно|Всъщност|Следователно|В днешно време|През последните години|През (?:19|20)\\d\\d г\\.),(?!\\s+(?:че|което|който|която|които|когато|докато|където|ако|макар|като|както|тъй|понеже|за\\s+да|предвид|[а-я]+йки)\\b)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Pattern bg-22. Bulgarian writes no comma here: „Освен това предлагаме…“. People make the slip too: correct it in anyone's text."
+  },
+  {
+   "id": "bg-r20",
+   "name": "\"обаче\" or \"например\" fenced by commas",
+   "pattern": "[а-я],\\s+(?:обаче|например),\\s+[а-я]",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern bg-22. These words take no commas of their own. People make the slip too."
+  },
+  {
+   "id": "bg-r21",
+   "name": "unspaced or hyphenated numeric range",
+   "pattern": "(?<![\\d.\\-–/])\\d{1,4}[–](?=\\d{1,4}(?![\\d\\-–/]))",
+   "flags": "",
+   "severity": "weak",
+   "note": "The norm is a spaced dash: 10 – 12 страници, 2024 – 2026 г. Scores, codes and phone numbers stay."
+  },
+  {
+   "id": "bg-r22",
+   "name": "everyone address (\"независимо дали сте…\")",
+   "pattern": "\\bнезависимо\\s+дали\\s+(?:сте|си)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-16. Say who it is for, or cut."
+  },
+  {
+   "id": "bg-r23",
+   "name": "empty ending",
+   "pattern": "\\bбъдещето\\s+(?:е|изглежда)\\s+(?:обещаващо|светло)\\b|\\bвремето\\s+ще\\s+покаже\\s*[.!…]|\\bкрачка\\s+(?:в\\s+правилната\\s+посока|към\\s+по-добро\\s+бъдеще)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern bg-07. End on the last fact."
+  },
+  {
+   "id": "bg-r24",
+   "name": "stock marketing phrase",
+   "pattern": "\\bна\\s+(?:следващо|следващото|ново)\\s+ниво\\b|\\bбезпроблемн(?:о|ото)\\s+(?:изживяване|преживяване)\\b|\\bотключ[а-я]+\\s+(?:пълния\\s+)?(?:(?:си|ви|своя)\\s+)?потенциал[а-я]*",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Say what the thing does. „На следващо ниво“ is literal in games and courses."
+  },
+  {
+   "id": "bg-r25",
+   "name": "empty intensifiers, dense",
+   "pattern": "\\b(?:наистина|истински|изключително|невероятно|несъмнено|безспорно|действително|безкрайно|абсолютно|изцяло|напълно)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern bg-23. Cut unless the word confirms something doubted nearby.",
+   "min_hits": 4,
+   "max_per_1000": 6
+  },
+  {
+   "id": "bg-r26",
+   "name": "brochure adjectives, dense",
+   "pattern": "\\b(?:иновативн|революционн|уникал(?:ен|н)|безпроблемн|първокласн|авангардн|най-съвременн|високотехнологичн|несравним|ненадминат|изключител(?:ен|н(?:и|а|ата|ия|ите)\\b)|незабравим)[а-я]*|\\bцялостн[а-я]+\\s+решени[а-я]+|\\bот\\s+(?:ново|последно|следващо)\\s+поколение\\b|\\bвисоко\\s+качество\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-05. Name the feature; keep literal uses.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "bg-r27",
+   "name": "benefit with its cost denied",
+   "pattern": "\\bбез\\s+(?:да\\s+(?:се\\s+)?(?:прав(?:ите|им|и|ят)\\s+)?(?:компромис|жертва)[а-я]*|(?:никакви\\s+|какъвто\\s+и\\s+да\\s+е\\s+)?компромис[а-я]*)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-05. Say how, or state the claim plainly; do not weaken it."
+  },
+  {
+   "id": "bg-r28",
+   "name": "postcard words",
+   "pattern": "\\b(?:в|от)\\s+(?:самото\\s+)?сърцето\\s+на\\b|\\bнезабравим[а-я]*\\s+(?:изживяван|преживяван|спомен|момент|емоц)[а-я]*|\\bкътче\\s+от\\s+рая\\b|\\bскрит[а-я]*\\s+(?:съкровищ|бисер|перл)[а-я]*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-24. Give the place or the fact.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "bg-r29",
+   "name": "saying that sounds deep",
+   "pattern": "\\b(?:е|са)\\s+новият\\s+(?:петрол|нефт)\\b|\\b(?:е|са)\\s+новото\\s+злато\\b|\\bистинският\\s+въпрос\\s+е\\b|\\b(?:е|са)\\s+(?:новата\\s+)?валутата\\s+на\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-26. State the claim underneath."
+  },
+  {
+   "id": "bg-r30",
+   "name": "\"despite the challenges\"",
+   "pattern": "\\bвъпреки\\s+(?:тези\\s+|всички\\s+|многото\\s+|многобройните\\s+|редица\\s+)?(?:предизвикателства(?:та)?|трудности(?:те)?)\\b(?=\\s*[,.]|\\s+[а-я]+\\s+(?:продължава|остава))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-27. Name the difficulty and the answer, or cut."
+  },
+  {
+   "id": "bg-r31",
+   "name": "commitment read into a fact",
+   "pattern": "\\b(?:подчертава|отразява|демонстрира|показва|потвърждава)(?:т|йки)?\\s+(?:[а-я]+\\s+){0,2}(?:ангажимент|отдаденост|стремеж|грижа)[а-я]*|\\bкоето\\s+подчертава\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-08. Keep the fact, drop the comment."
+  },
+  {
+   "id": "bg-r32",
+   "name": "unnamed authority",
+   "pattern": "\\b(?:експертите|специалистите|учените|анализаторите)\\s+(?:са\\s+единодушни|твърдят|смятат|съветват|препоръчват|казват|са\\s+категорични)\\b|(?:^|(?<=[.!?…]\\s))(?:Редица\\s+|Множество\\s+|Последните\\s+|Много\\s+)?(?:проучвания|изследвания|Проучвания|Изследвания)(?:та)?\\s+(?:[а-я]+\\s+){0,2}(?:показват|доказват|сочат|потвърждават)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern bg-06. Fine when the source stands nearby; otherwise keep the attribution and ask for the source.",
+   "min_hits": 1
+  },
+  {
+   "id": "bg-r33",
+   "name": "forecast nobody can check",
+   "pattern": "\\bбъдещето\\s+(?:на\\s+[а-я]+\\s+)?(?:вече\\s+)?е\\s+(?:тук|сега)\\b|\\bима\\s+(?:всички\\s+шансове|потенциала)\\s+да\\s+(?:се\\s+превърне|стане|промени)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-07. Keep it if it has a date, a condition or an author."
+  },
+  {
+   "id": "bg-r34",
+   "name": "\"due to the fact that\"",
+   "pattern": "\\bпоради\\s+факта,?\\s+че\\b|\\bвъпреки\\s+факта,?\\s+че\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-28. Write „защото“, „тъй като“; „въпреки че“."
+  },
+  {
+   "id": "bg-r35",
+   "name": "wordy prepositions, dense",
+   "pattern": "\\b(?:по\\s+отношение\\s+на|с\\s+оглед\\s+на|посредством|в\\s+рамките\\s+на|към\\s+(?:настоящия|днешния)\\s+момент|във\\s+връзка\\s+с|с\\s+цел(?:\\s+да)?|в\\s+случай\\s+че|на\\s+базата\\s+на)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern bg-28. Normal in legal and administrative text.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "bg-r36",
+   "name": "\"when it comes to\", repeated",
+   "pattern": "\\bкогато\\s+става\\s+(?:въпрос|дума|реч)\\s+за\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern bg-28. Write „при“, „за“.",
+   "min_hits": 2,
+   "max_per_1000": 1
+  },
+  {
+   "id": "bg-r37",
+   "name": "officialese in ordinary prose",
+   "pattern": "\\b(?:гореупоменат|горепосочен|гореспоменат|горецитиран|долуподписан)[а-я]*\\b|\\bнастоящ(?:ото|ия|ият)\\s+(?:писмо|имейл)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-14. Write „този“ or name the thing; leave contracts and acts."
+  },
+  {
+   "id": "bg-r38",
+   "name": "verb hidden in a noun, repeated",
+   "pattern": "\\b(?:извърш(?:ва|ват|вате|ваме|и|ена|ено|ени|ване|ването)|осъществ(?:ява|яват|яваме|и|ена|ено|ени|яване|яването))\\s+(?:се\\s+|на\\s+)?[а-я]+(?:не|ние|ка|та|нето|нието)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-14: проверявам, плащам. Leave contracts and procurement.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "bg-r39",
+   "name": "chain of на phrases",
+   "pattern": "\\bна[^\\S\\n]+(?:[а-я]+[^\\S\\n]+)?[а-я]+[^\\S\\n]+на[^\\S\\n]+(?:[а-я]+[^\\S\\n]+)?[а-я]+[^\\S\\n]+на[^\\S\\n]+(?:[а-я]+[^\\S\\n]+)?[а-я]+[^\\S\\n]+на[^\\S\\n]+[а-я]+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-14. Restore a verb; official names stay."
+  },
+  {
+   "id": "bg-r40",
+   "name": "\"може да бъде\" + participle, dense",
+   "pattern": "\\b(?:може|могат|трябва|ще)\\s+(?:да\\s+)?бъд(?:е|ат)\\s+[а-я]{3,}(?:ан|ен|ат|ят|ана|ена|ата|ано|ено|ато|ани|ени|ати|яна|яно|яни)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern bg-29. Use „може да се“, „можете да“ or a plain verb; normal in legal text.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "bg-r41",
+   "name": "heavy copula, dense",
+   "pattern": "\\bпредставлява(?:т)?\\b|\\bсе\\s+явява(?:т)?\\b|\\bслужи\\s+като\\b|\\bслужат\\s+като\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern bg-10. Write „е“; definitions and laws keep it.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "bg-r42",
+   "name": "universal verbs, dense",
+   "pattern": "\\b(?:осигурява|предоставя|позволява|гарантира|допринася|способства|насърчава|улеснява|подпомага)(?:т|ме|йки)?\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Name the real verb if the text has it; keep the force of a guarantee.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "bg-r43",
+   "name": "\"Ние\" / \"Вие\" opening sentences",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Ние|Вие)\\s+(?!и\\b)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern bg-30. The verb ending already names the person.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "bg-r44",
+   "name": "false friend",
+   "pattern": "\\bдраматично\\s+(?:[а-я]+\\s+)?(?:намал|увелич|подобр|пониж|повиш|нарас|спад|съкра|промен)[а-я]*|\\b(?:нашата|дългогодишната|богатата)\\s+експертиза\\b|\\bекспертизата\\s+(?:ни|си)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-32: рязко, опит. If the sense is unclear, ask."
+  },
+  {
+   "id": "bg-r45",
+   "name": "detached \"С над N …, ние\"",
+   "pattern": "(?:^|(?<=[.!?…]\\s))С\\s+(?:над|повече\\s+от)\\s+\\d[^,.\\n]{3,60},\\s+(?:ние|нашият|нашата|нашето|компанията|фирмата|екипът)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern bg-33. Write „Имаме над … и …“."
+  },
+  {
+   "id": "bg-r46",
+   "name": "detached \"Създаден за …,\" opener",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Създаден|Проектиран|Разработен|Замислен)[аои]?\\s+(?:за\\b|специално|с\\s+мисъл)[^.,\\n]{3,80},\\s+[а-я]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Pattern bg-33. Fine when it gives a cause or a contrast."
+  },
+  {
+   "id": "bg-r47",
+   "name": "clitic in the wrong place",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Се|Го|Ги|Му)\\s+[а-я]+|\\b[щЩ]е\\s+(?:свърж|обад|върн|срещн|погриж|постара)[а-я]+\\s+се\\b",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Pattern bg-34: „Обадете се“, „Ще се свържем“."
+  },
+  {
+   "id": "bg-r48",
+   "name": "perfective verb after започвам, спирам, продължавам",
+   "pattern": "\\b(?:започ(?:на|не|нат|нем|нете|ва|ват|ваме|вате)|спр(?:а|е|ат|ем|ете|я|яха)|продълж(?:и|а|ат|им|ите|ава|ават|аваме))\\s+да\\s+(?:напиш|направ|изпрат|провер|подготв|купя|купи|избер|запиш|покаж|реш|отговор)(?:а|я|е|и|ат|ят|ем|им|ете|ите)?\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern bg-34. These verbs take the imperfective: „започна да пише“."
+  },
+  {
+   "id": "bg-r49",
+   "name": "nominative in address",
+   "pattern": "\\bУважаема\\s+госпожа\\b|\\b(?:Здравейте|Добър\\s+ден|Добро\\s+утро),\\s+(?:госпожа|господин(?=\\s*[,!]))\\b",
+   "flags": "",
+   "severity": "strong",
+   "note": "Write „Уважаема госпожо Иванова“, „Здравейте, господине“."
+  },
+  {
+   "id": "bg-r50",
+   "name": "connector at the start, dense",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Освен\\s+това|Също\\s+така|Нещо\\s+повече|В\\s+допълнение|Допълнително|Още\\s+повече|Не\\s+на\\s+последно\\s+място|Важно\\s+е|В\\s+същото\\s+време|Следователно|По\\s+този\\s+начин)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern bg-17. Join the facts; keep words that carry a real turn.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "bg-r51",
+   "name": "\"Не е просто X. Това е Y.\"",
+   "pattern": "\\bне\\s+(?:е|са)\\s+просто\\s+[^.!?\\n]{2,60}\\.\\s+(?:Това|Те|Той|Тя|То)\\s+(?:е|са)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Pattern bg-01. State Y directly."
+  },
+  {
+   "id": "bg-r52",
+   "name": "verdict or maxim as a closer",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:И\\s+)?(?:точно\\s+|именно\\s+)?(?:т|Т)ова\\s+(?:променя\\s+всичко|прави\\s+(?:цялата\\s+)?разлика(?:та)?|има\\s+значение|е\\s+(?:истинската\\s+)?силата\\s+на)\\b|\\bи\\s+(?:точно\\s+|именно\\s+)?това\\s+(?:променя\\s+всичко|прави\\s+(?:цялата\\s+)?разликата)\\b|\\bмалк(?:и|ите)\\s+(?:стъпки|промени|неща),\\s+голям[а-я]*",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Pattern bg-37. Stop at the last fact."
+  },
+  {
+   "id": "bg-r53",
+   "name": "stated moral",
+   "pattern": "\\bтази\\s+история\\s+ни\\s+(?:учи|показва|напомня)\\b|\\bпоуката\\s+(?:е|от)\\b|\\bурокът\\s*\\?",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-37. Cut, unless the lesson is what the reader came for."
+  },
+  {
+   "id": "bg-r54",
+   "name": "staged reveal",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:А\\s+)?(?:[Рр]езултатът|[Уу]ловката|[Рр]ешението|[Пп]ричината|[Оо]тговорът|[Ии]зводът|[Тт]айната)\\s*\\?|(?:^|(?<=[.!?…]\\s))(?:Ето\\s+(?:я\\s+)?(?:истината|уловката|тайната)|(?:Но\\s+|И\\s+)?[Тт]ук\\s+(?:идва|е\\s+уловката|става\\s+интересно))\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern bg-38. Join the announcement to the fact."
+  },
+  {
+   "id": "bg-r55",
+   "name": "question as a bridge",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Но\\s+|И\\s+така,?\\s+|А\\s+)?(?:к|К)акво\\s+(?:означава|значи)\\s+това\\s+за\\b[^?\\n]{0,60}\\?|(?:^|(?<=[.!?…]\\s))(?:Но\\s+|А\\s+)?(?:з|З)ащо\\s+(?:това\\s+)?е\\s+(?:това\\s+)?(?:толкова\\s+)?важно\\b[^?\\n]{0,40}\\?",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern bg-38. State the answer; leave FAQ headings."
+  },
+  {
+   "id": "bg-r56",
+   "name": "run of negative fragments",
+   "pattern": "\\b(?:Без|Никакв[а-я]+|Няма)\\s+[а-я -]{2,30}\\.\\s+(?:Без|Никакв[а-я]+|Няма)\\s+[а-я -]{2,30}\\.",
+   "flags": "",
+   "severity": "medium",
+   "note": "Pattern bg-39. One sentence is enough."
+  },
+  {
+   "id": "bg-r57",
+   "name": "text announcing itself",
+   "pattern": "\\bв\\s+(?:тази|настоящата)\\s+(?:статия|публикация)\\s+(?:ще|нека)\\b|\\bнека\\s+(?:заедно\\s+)?(?:да\\s+)?(?:разгледаме|се\\s+потопим|навлезем|се\\s+задълбочим)\\b|(?:^|(?<=[.!?…]\\s))Потопете\\s+се\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Pattern bg-40. Start with the subject; one map line in a long guide is fine, and bloggers write it too."
+  },
+  {
+   "id": "bg-r58",
+   "name": "performed candour",
+   "pattern": "\\bнека\\s+(?:да\\s+)?(?:си\\s+)?(?:бъдем|сме|признаем)\\s+(?:честни|откровени)\\b|\\b(?:ще\\s+бъда|бъдете)\\s+(?:честен|честна|откровен|откровена)\\b|\\bнеудобната\\s+истина\\b|\\bбез\\s+заобикалки\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-41. Delete the phrase; keep a real disclosure."
+  },
+  {
+   "id": "bg-r59",
+   "name": "secret knowledge",
+   "pattern": "\\bникой\\s+(?:няма\\s+да\\s+|не\\s+)(?:ви|ти)\\s+(?:каже|казва|споменава)\\b|\\bмалцина\\s+(?:знаят|осъзнават)\\b|\\b(?:това,\\s+)?за\\s+което\\s+(?:никой|малцина)\\s+не\\s+говор[а-я]+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-41. State the fact."
+  },
+  {
+   "id": "bg-r60",
+   "name": "hook that fits any topic",
+   "pattern": "(?:^|(?<=[.!?…]\\s))(?:Представете\\s+си\\s+(?:свят|следното|ситуация|следната)|(?:Чудили|Замисляли|Питали)\\s+ли\\s+сте\\s+се|Някога\\s+(?:чудили|замисляли|питали))",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern bg-02. Start with the fact."
+  },
+  {
+   "id": "bg-r61",
+   "name": "two hedges on one claim",
+   "pattern": "\\b(?:може\\s+би|вероятно|възможно\\s+е|евентуално|потенциално)\\b[^.!?,\\n]{0,60}\\b(?:може\\s+би|вероятно|евентуално|потенциално|в\\s+известна\\s+степен|донякъде)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-42. Leave one of the same strength."
+  },
+  {
+   "id": "bg-r62",
+   "name": "empty balance",
+   "pattern": "\\bсвоите\\s+(?:плюсове\\s+и\\s+минуси|предимства\\s+и\\s+недостатъци)\\b|\\bняма\\s+(?:универсално|едно(?:-единствено)?\\s+правилно)\\s+решение\\b|\\bвсичко\\s+зависи\\s+от\\s+(?:конкретн|вашите|индивидуалн)[а-я]*",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-42. Name the plus and the minus."
+  },
+  {
+   "id": "bg-r63",
+   "name": "double \"from X to Y\"",
+   "pattern": "\\bот\\s+[^,.\\d\\n]{2,40}\\s+до\\s+[^,.\\d\\n]{2,40}(?:,|\\s+и)\\s+от\\s+[^,.\\d\\n]{2,40}\\s+до\\s+",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-44. List the things."
+  },
+  {
+   "id": "bg-r64",
+   "name": "dash asides, dense",
+   "pattern": "(?<=[а-я]) [–—] [^–—.!?\\n:;]{2,90} [–—] (?=[а-я])",
+   "flags": "",
+   "severity": "weak",
+   "note": "Pattern bg-45. Recast some; a single aside is normal.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "bg-r65",
+   "name": "English capitals in a heading",
+   "pattern": "^\\s*(?:#{1,4} [А-Я][а-я-]+|\\d+ [А-Я][а-я-]+|Как|Защо|Какво|Кога|Къде|Най-[а-яА-Я]+)[:,]?(?: (?:(?:и|на|за|в|във|с|със|от|до|по|при|или|да|се|си|ви) )*[А-Я][а-я-]+[:,]?){2,}[^\\S\\n]*[!?]?\\s*$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Pattern bg-46. Sentence case; names keep their capitals."
+  },
+  {
+   "id": "bg-r66",
+   "name": "emoji opening lines",
+   "pattern": "^\\s*(?:#{1,4}\\s*|[-*•]\\s*)?[\\U0001F300-\\U0001FAFF\\u2705\\u274C\\u2728\\u26A1\\u2B50]\\ufe0f?\\s*(?=\\S)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Pattern bg-46. Fine if it is the house style.",
+   "min_hits": 3
+  },
+  {
+   "id": "bg-r67",
+   "name": "bold label with a colon, repeated",
+   "pattern": "\\*\\*[^*\\n]{2,40}:\\*\\*|\\*\\*[^*\\n]{2,40}\\*\\*\\s*[:–—]",
+   "flags": "",
+   "severity": "medium",
+   "note": "Pattern bg-21. Turn connected points into sentences; leave specifications.",
+   "min_hits": 3
+  },
+  {
+   "id": "bg-r68",
+   "name": "product entrance",
+   "pattern": "\\b(?:запознайте|запознай)\\s+се\\s+(?:с|със)\\b|\\bс\\s+(?:гордост|удоволствие|радост|вълнение|нетърпение)\\s+(?:ви\\s+|да\\s+ви\\s+)?(?:представяме|обявяваме|съобщаваме|споделяме)\\b|\\b(?:развълнувани|щастливи|горди|въодушевени)\\s+сме\\s+да\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-48. Say what is new."
+  },
+  {
+   "id": "bg-r69",
+   "name": "letter cliché",
+   "pattern": "\\bнадявам(?:е)?\\s+се\\s+(?:това|този|настоящ[а-я]+)\\s+(?:писмо|имейл|съобщение)\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Pattern bg-48. Start with the reason for writing."
+  },
+  {
+   "id": "bg-r70",
+   "name": "call for reactions",
+   "pattern": "\\bсподел(?:ете|и)\\s+(?:го\\s+|я\\s+|ни\\s+|своето\\s+|вашето\\s+)?(?:мнение(?:то)?(?:\\s+си)?\\s+)?(?:в|с)\\s+коментар(?:ите|а)?|\\bкакво\\s+мислите\\s+(?:вие|вие\\s+по\\s+въпроса)?\\s*\\?|\\bне\\s+забравяйте\\s+да\\s+(?:споделите|харесате|се\\s+абонирате|последвате)\\b|\\bа\\s+(?:вие|ти)\\s+какво\\s+мисли(?:те|ш)\\b",
+   "flags": "i",
+   "severity": "weak",
+   "note": "Pattern bg-50. Cut, or ask something specific."
+  },
+  {
+   "id": "bg-r71",
+   "name": "chat wrapper or unfilled slot",
+   "pattern": "\\bкато\\s+(?:изкуствен\\s+интелект|езиков\\s+модел|AI)\\b,?\\s+(?:аз|не|нямам|мога)|(?:^|(?<=[.!?…]\\s))Ето\\s+(?:една?\\s+|ви\\s+|ти\\s+)?(?:[а-я]+\\s+){0,2}(?:версия|вариант|чернова)\\b[^.\\n]{0,60}:|\\bискате\\s+ли\\s+да\\s+(?:го\\s+|я\\s+|ги\\s+)?(?:направя|добавя|съкратя|преработя|подготвя)\\b|\\[(?:Вашето|Вашата|Името?|Дата|Фирма|Компания|Телефон)[^\\]\\n]{0,40}\\]|\\bкъм\\s+(?:момента|датата)\\s+на\\s+(?:последното\\s+ми|последната\\s+ми)\\b|\\b(?:Вие\\s+сте|Имате)\\s+(?:абсолютно|напълно)\\s+прав[аи]?\\s*!",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Pattern bg-20. Cut the wrapper; leave an unfilled slot and report it."
+  },
+  {
+   "id": "bg-r72",
+   "name": "capitalised weekday",
+   "pattern": "(?<=[а-я] )(?:Понеделник|Вторник|Сряда|Четвъртък|Петък|Събота|Неделя)\\b(?! [А-Я])",
+   "flags": "",
+   "severity": "medium",
+   "note": "Days of the week are lower case."
+  },
+  {
+   "id": "bg-r73",
+   "name": "Russian word",
+   "pattern": "\\b(?:если|только|также|спасибо|пожалуйста|сейчас|сегодня|потому|является|конечно|однако|например,\\s+если)\\b",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Contamination from Russian. Leave quotations and names."
+  },
+  {
+   "id": "bg-r74",
+   "name": "comma before \"и\" in a list",
+   "pattern": "\\b[а-я]+, [а-я]+, и [а-я]+(?=[.!?;])",
+   "flags": "i",
+   "severity": "medium",
+   "note": "No comma before a single „и“: „спорт, музика и танци“."
+  },
+  {
+   "id": "bg-r75",
+   "name": "calqued verb phrase",
+   "pattern": "\\b(?:отива|отиват)\\s+(?:далеч\\s+)?отвъд\\b|\\b(?:прави|правят)\\s+(?:цялата|голямата|истинската)\\s+разлика\\b",
+   "flags": "i",
+   "severity": "medium",
+   "note": "From \"goes beyond\" and \"makes a difference\". Say what is added or what changes."
+  }
+ ]
+}

@@ -1,0 +1,507 @@
+{
+ "lang": "th",
+ "frozen": {
+  "negation": [
+   "ไม่",
+   "มิได้",
+   "ห้าม"
+  ],
+  "hedges": [
+   "อาจจะ",
+   "น่าจะ",
+   "คาดว่า",
+   "ประมาณ",
+   "เท่าที่ทราบ"
+  ],
+  "limits": [
+   "ไม่เกิน",
+   "อย่างน้อย",
+   "เว้นแต่",
+   "ยกเว้น",
+   "เท่านั้น"
+  ]
+ },
+ "rules": [
+  {
+   "id": "th-r01",
+   "name": "\"not just X but Y\" frame",
+   "pattern": "(?:ไม่ใช่แค่|ไม่ใช่เพียงแค่|ไม่ใช่เพียง)[^\\n]{1,70}?แต่(?:ยัง|คือ|เป็น)",
+   "flags": "",
+   "severity": "strong",
+   "note": "Say Y directly. Fine when it corrects a real misunderstanding."
+  },
+  {
+   "id": "th-r21",
+   "name": "repeated \"not only ... but also\"",
+   "pattern": "ไม่เพียง(?:แต่|แค่)?[^\\n]{1,90}?แต่ยัง",
+   "flags": "",
+   "severity": "weak",
+   "note": "Normal once in formal prose; reported only from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "th-r02",
+   "name": "\"in the fast-changing age\" opener",
+   "pattern": "ใน(?:ยุค|โลก)[^\\n]{0,30}?(?:เปลี่ยนแปลง|พัฒนา|เปลี่ยนไป)(?:ไป)?อย่างรวดเร็ว",
+   "flags": "",
+   "severity": "strong",
+   "note": "Cut, or name the actual period."
+  },
+  {
+   "id": "th-r03",
+   "name": "wrapper verb ทำการ",
+   "pattern": "(?<!ผู้)(?<!วัน)(?<!เวลา)(?<!ที่)(?<!เปิด)(?<!ปิด)(?<!กระ)(?<!นอก)(?<!ใน)ทำการ(?!บ้าน|ทดลอง(?!ใช้)|แข่งขัน|แสดง(?!ผล|ข้อมูล|ราย)|รบ(?!กวน)|สอน|แทน|ค้า|งาน|ตลาด|เกษตร|ประมง|กุศล|ใด|ของ)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Use the bare verb. People write it too, mostly in reports and reference texts. Fine in official procedure."
+  },
+  {
+   "id": "th-r04",
+   "name": "noun chain instead of a verb",
+   "pattern": "มีความ(?!สามารถในการ(?:แข่งขัน|จ่าย|ชำระ))(?:จำเป็น|สามารถ|ต้องการ)(?:ที่จะ|ในการ|ต้อง)",
+   "flags": "",
+   "severity": "medium",
+   "note": "ต้อง, …ได้, อยาก usually do the job."
+  },
+  {
+   "id": "th-r05",
+   "name": "\"allows you to\"",
+   "pattern": "(?:อนุญาตให้|ช่วยให้|ทำให้)คุณ(?!ภาพ|ค่า|สมบัติ|ธรรม|ประโยชน์|พ่อ|แม่|ครู|หมอ|ลูกค้า)(?:สามารถ)?",
+   "flags": "",
+   "severity": "medium",
+   "note": "Start with the verb and put ได้ after it. Fine for real permission."
+  },
+  {
+   "id": "th-r22",
+   "name": "คุณสามารถ repeated",
+   "words": [
+    "คุณสามารถ"
+   ],
+   "severity": "medium",
+   "note": "One is fine, especially for a right the reader holds; a series is English \"you can\".",
+   "min_hits": 2,
+   "boundary": false
+  },
+  {
+   "id": "th-r06",
+   "name": "\"which reflects\" tail",
+   "pattern": "(?:ซึ่ง|อัน)(?:เป็นการ)?(?:สะท้อน|แสดง|ตอกย้ำ)(?:ให้เห็น)?ถึง",
+   "flags": "",
+   "severity": "medium",
+   "note": "Cut when it adds praise; keep when it states a finding."
+  },
+  {
+   "id": "th-r07",
+   "name": "particle misspelled นะค่ะ",
+   "pattern": "นะค่ะ",
+   "flags": "",
+   "severity": "strong",
+   "note": "The correct form is นะคะ."
+  },
+  {
+   "id": "th-r08",
+   "name": "chatbot closer",
+   "pattern": "หวังว่าข้อมูล(?:นี้|เหล่านี้)?จะเป็นประโยชน์|หาก(?:คุณ)?มีคำถามเพิ่มเติม",
+   "flags": "",
+   "severity": "strong",
+   "note": "Cut outside support mail."
+  },
+  {
+   "id": "th-r09",
+   "name": "chatbot opener",
+   "pattern": "^\\s*แน่นอน(?:ครับ|ค่ะ)\\s*(?:!|ยินดี|ผมยินดี|ดิฉันยินดี|นี่คือ)|(?:เป็น)?คำถามที่(?:ดีมาก|ยอดเยี่ยม)|ยินดี(?:เป็นอย่างยิ่ง|อย่างยิ่ง)?ที่จะช่วย",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Cut unless it is dialogue or live chat."
+  },
+  {
+   "id": "th-r23",
+   "name": "announcing the article",
+   "pattern": "(?:ใน)?บทความนี้\\s?(?:เรา)?จะพา(?:คุณ|ทุกคน|ไป)|มาเจาะลึก|สิ่งสำคัญที่(?:ต้อง|ควร)รู้คือ",
+   "flags": "",
+   "severity": "strong",
+   "note": "Say the thing itself. Fine once in a spoken intro."
+  },
+  {
+   "id": "th-r24",
+   "name": "stock ending",
+   "pattern": "(?:กล่าวโดยสรุป|ท้ายที่สุดนี้|โดยสรุปแล้ว)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Cut when nothing new follows. Fine in academic text or before a real result."
+  },
+  {
+   "id": "th-r10",
+   "name": "doubled list marker",
+   "pattern": "อาทิเช่น|เป็นต้น\\s*ฯลฯ|ฯลฯ\\s*เป็นต้น",
+   "flags": "",
+   "severity": "medium",
+   "note": "Keep one of the two."
+  },
+  {
+   "id": "th-r12",
+   "name": "mai yamok between different words",
+   "pattern": "คน\\s*ๆ\\s*นี้|(?<![ก-๎])นา\\s*ๆ|ผล\\s*ๆ\\s*ละ",
+   "flags": "",
+   "severity": "medium",
+   "note": "Write คนคนนี้, นานา, ผลละ."
+  },
+  {
+   "id": "th-r13",
+   "name": "full stops ending Thai sentences",
+   "pattern": "[ก-๎]{8,}\\.(?=\\s+[ก-ฮเ-ไ]|\\s*$)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Allowed by the official rules, unusual in everyday prose: act only if the text mixes both habits.",
+   "min_hits": 2
+  },
+  {
+   "id": "th-r14",
+   "name": "semicolon after Thai",
+   "pattern": "[ก-๎]\\s?;",
+   "flags": "",
+   "severity": "weak",
+   "note": "Usually carried over from English; a space does the job.",
+   "min_hits": 2
+  },
+  {
+   "id": "th-r15",
+   "name": "paired long dashes",
+   "pattern": "[—–] ?[^\\n—–\\d]{1,80} ?[—–]",
+   "flags": "",
+   "severity": "weak",
+   "note": "Rare in Thai; a space or brackets usually read better."
+  },
+  {
+   "id": "th-r16",
+   "name": "stock advertising phrases",
+   "pattern": "ปลดล็[อ]?[กค]ศักยภาพ|ไร้รอยต่อ|(?<!วัน)เปิดศักราชใหม่|ภูมิทัศน์ของ|เหนือระดับ",
+   "flags": "",
+   "severity": "strong",
+   "note": "Say what the thing does. ภูมิทัศน์ is literal in landscaping."
+  },
+  {
+   "id": "th-r25",
+   "name": "cluster of promotional words",
+   "words": [
+    "ยกระดับ",
+    "พลิกโฉม",
+    "ตอบโจทย์",
+    "ครบวงจร",
+    "ขับเคลื่อน",
+    "ล้ำสมัย",
+    "หัวใจสำคัญ",
+    "บทบาทสำคัญ",
+    "กุญแจสำคัญ",
+    "เติมเต็ม",
+    "ก้าวล้ำ",
+    "ระดับโลก"
+   ],
+   "severity": "medium",
+   "note": "Each is normal alone; reported from three hits.",
+   "min_hits": 3,
+   "max_per_1000": 5,
+   "boundary": false
+  },
+  {
+   "id": "th-r26",
+   "name": "manner adverbs translated from \"-ly\"",
+   "pattern": "อย่าง(?:มีประสิทธิภาพ|ราบรื่น|แท้จริง|ต่อเนื่อง|ยั่งยืน|รวดเร็ว)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Cut or give the result. Reported from three hits.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "th-r27",
+   "name": "connector density",
+   "pattern": "(?:^|\\s)(?:นอกจากนี้|ยิ่งไปกว่านั้น|อย่างไรก็ตาม|ในขณะเดียวกัน)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Join the sentences or drop the connector. Reported only when dense.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "th-r17",
+   "name": "coined Thai technical terms",
+   "pattern": "คำขอดึง(?!ดูด|ดัน|รั้ง|ตัว)|คำขอผสาน|ความขัดแย้งในการผสาน|จุดปลายทาง(?:ของ)?\\s*(?:API|เอพีไอ)|ส่วนต่อประสานโปรแกรมประยุกต์|สภาพแวดล้อมการผลิต|ตัวแปรสภาพแวดล้อม|การรั่วไหลของหน่วยความจำ|หน่วยความจำแคช|การย้อนกลับรุ่น|ตัวปรับสมดุลโหลด|ฟังก์ชันเรียกกลับ",
+   "flags": "",
+   "severity": "medium",
+   "note": "Use the term developers say (PR, merge conflict, endpoint, API, production, env var, memory leak, cache, rollback, load balancer, callback)."
+  },
+  {
+   "id": "th-r18",
+   "name": "percent marked twice",
+   "pattern": "ร้อยละ\\s*[\\d.,๐-๙]+\\s*(?:%|เปอร์เซ็นต์)",
+   "flags": "",
+   "severity": "strong",
+   "note": "ร้อยละ 10 or 10%, not both."
+  },
+  {
+   "id": "th-r19",
+   "name": "ครับ and ค่ะ in one paragraph",
+   "pattern": "(?<!ไป)ครับ[^\\n]*?ค่ะ|ค่ะ[^\\n]*?ครับ",
+   "flags": "",
+   "severity": "weak",
+   "note": "One narrator uses one. Fine in dialogue or a team account."
+  },
+  {
+   "id": "th-r28",
+   "name": "politeness particle on every sentence",
+   "pattern": "(?:ครับ|ค่ะ)(?=\\s|$)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "In an article keep one or none. Normal in chat and comments, where people do the same.",
+   "min_hits": 3,
+   "max_per_1000": 25
+  },
+  {
+   "id": "th-r20",
+   "name": "common misspellings",
+   "pattern": "อนุญาติ|สังเกตุ",
+   "flags": "",
+   "severity": "medium",
+   "note": "อนุญาต, สังเกต."
+  },
+  {
+   "id": "th-r29",
+   "name": "\"make sure that\" in instructions",
+   "pattern": "ตรวจสอบให้แน่ใจว่า",
+   "flags": "",
+   "severity": "medium",
+   "note": "เช็กว่า…, ดูว่า… or ต้อง… . Keep where the warning protects money, safety or data."
+  },
+  {
+   "id": "th-r30",
+   "name": "\"want to / able to\" with ที่จะ",
+   "pattern": "ในกรณีที่คุณ(?:ต้องการ|จำเป็น|อยาก)|(?:ต้องการ|สามารถ)ที่จะ",
+   "flags": "",
+   "severity": "weak",
+   "note": "ถ้าจะ…, อยาก…, …ได้. Reported when repeated.",
+   "min_hits": 2,
+   "max_per_1000": 0.5
+  },
+  {
+   "id": "th-r31",
+   "name": "documentation calques",
+   "pattern": "คืนค่า(?:กลับมา)?ซึ่ง|(?:ข้อผิดพลาด|ข้อยกเว้น|error)\\s*(?:จะ)?ถูกโยน|โยน(?:ข้อผิดพลาด|ข้อยกเว้น)|(?:โฟลเดอร์|ไฟล์|หน้า|ไดเรกทอรี|ตาราง)\\s?ที่ซึ่ง",
+   "flags": "i",
+   "severity": "medium",
+   "note": "คืน…, จะได้ error …, …ที่… ."
+  },
+  {
+   "id": "th-r32",
+   "name": "English gloss repeated in one paragraph",
+   "pattern": "[ก-๎]\\s*\\(([A-Za-z][A-Za-z0-9 _/-]{1,35})\\)[^\\n]{1,600}?[ก-๎]\\s*\\(\\1\\)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Gloss a term once at most, then use one form."
+  },
+  {
+   "id": "th-r33",
+   "name": "ได้แก่ closed with an open-list marker",
+   "pattern": "ได้แก่[^\\n]{1,120}?(?:ฯลฯ|เป็นต้น(?!ไป|แบบ|เหตุ|ทุน|ตอ|กำเนิด|น้ำ))",
+   "flags": "",
+   "severity": "weak",
+   "note": "ได้แก่ gives the full list. Drop the tail, or use เช่น if the list is partial."
+  },
+  {
+   "id": "th-r34",
+   "name": "spoken number without เอ็ด",
+   "pattern": "(?:ยี่|สาม|สี่|ห้า|หก|เจ็ด|แปด|เก้า)สิบ(?:เดียว|หนึ่ง)(?!ใน)",
+   "flags": "",
+   "severity": "medium",
+   "note": "21 is ยี่สิบเอ็ด. …สิบเดียว may mean \"only\": ask before changing it."
+  },
+  {
+   "id": "th-r35",
+   "name": "exclamation marks throughout",
+   "pattern": "[ก-๎]\\s?!",
+   "flags": "",
+   "severity": "weak",
+   "note": "Fine in posts and chat; in an article keep one or none.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "th-r36",
+   "name": "era opener without a date",
+   "pattern": "^[ \\t]*(?:ใน(?:ยุค|โลก)(?:ปัจจุบัน|ดิจิทัล|สมัยใหม่|ยุคใหม่)?ที่|(?:คง)?ปฏิเสธไม่ได้(?:เลย)?ว่า)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Start with the subject. Keep a named period."
+  },
+  {
+   "id": "th-r37",
+   "name": "handover line or talk of a draft",
+   "pattern": "(?:^|\\s)นี่คือ(?:บทความ|ข้อความ|เนื้อหา|ฉบับ|ร่าง|โพสต์|อีเมล)(?:ที่|แนะนำ|สำหรับ|ฉบับ|เกี่ยวกับ|เวอร์ชัน)|ใน(?:ฉบับ|เวอร์ชัน)(?:ที่)?ปรับปรุง(?:ใหม่|แล้ว)?นี้|\\[(?:ชื่อ|วันที่|ใส่|ระบุ)[^\\]\\n]{0,30}\\]",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Delete it. Fine in a real changelog or a template."
+  },
+  {
+   "id": "th-r38",
+   "name": "model talking about its knowledge",
+   "pattern": "ในฐานะ(?:ที่เป็น)?\\s*(?:โมเดลภาษา|AI\\s?ผู้ช่วย|ผู้ช่วย\\s?AI)|ข้อมูลล่าสุดที่(?:ฉัน|ผม|ดิฉัน|เรา)?\\s?มี(?:อยู่)?|ตามข้อมูลที่มีอยู่(?:\\s?ณ)?",
+   "flags": "",
+   "severity": "strong",
+   "note": "Delete it, unless a researcher states a real limit of the data."
+  },
+  {
+   "id": "th-r39",
+   "name": "rallying ending",
+   "pattern": "เริ่มต้น(?:ได้)?(?:ตั้งแต่)?วันนี้\\s?เพื่อ|มาร่วม(?:กัน)?(?:ปลดล็อก|ก้าว|เป็นส่วนหนึ่ง)|อยู่ในมือ(?:ของ)?คุณ|ก้าวแรกสู่(?:ความสำเร็จ|อนาคต)|อนาคตที่(?:ดีกว่า|สดใส)",
+   "flags": "",
+   "severity": "medium",
+   "note": "End on the last useful sentence. Fine as a slogan the client asked for."
+  },
+  {
+   "id": "th-r40",
+   "name": "\"whether you are A or B\"",
+   "pattern": "ไม่ว่าคุณจะ(?:เป็น|กำลัง|อยู่|เพิ่ง)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Name the real reader, or start with the point."
+  },
+  {
+   "id": "th-r41",
+   "name": "benefit with the cost denied",
+   "pattern": "โดยไม่(?:ลดทอน|ต้องแลก(?:กับ|มา)|(?:กระทบ|เสีย|ทิ้ง)(?:ต่อ)?คุณภาพ|ต้องเสียสละ)",
+   "flags": "",
+   "severity": "medium",
+   "note": "It is a claim: state it plainly, or ask how it is achieved."
+  },
+  {
+   "id": "th-r42",
+   "name": "question or scene used as a bridge",
+   "pattern": "แล้ว[^\\s\\n]{0,30}(?:หมายความว่า|แปลว่า)(?:อย่างไร|อะไร|ยังไง)|ลองจินตนาการ(?:ถึง|ว่า|ดู)|เคยสงสัย(?:ไหม|หรือไม่|บ้างไหม)|ผลลัพธ์(?:น่ะ|ล่ะ)?(?:หรือ|เหรอ)?\\s?\\?",
+   "flags": "",
+   "severity": "medium",
+   "note": "Give the answer directly. Fine in talks, FAQs and teaching."
+  },
+  {
+   "id": "th-r43",
+   "name": "arguing with an absent critic",
+   "pattern": "อย่า(?:เพิ่ง)?เข้าใจ(?:ฉัน|ผม)?ผิด|(?:หลายคน|บางคน|คุณ)อาจ(?:จะ)?(?:กำลัง)?(?:คิด|สงสัย|แย้ง)ว่า",
+   "flags": "",
+   "severity": "medium",
+   "note": "State the point. Keep an objection that someone in the text raised."
+  },
+  {
+   "id": "th-r44",
+   "name": "importance stamped on",
+   "pattern": "(?:สิ่งที่)?ไม่ควรมองข้าม|เป็นสิ่งที่(?:สำคัญ|จำเป็น)|มีความสำคัญเป็นอย่างยิ่ง",
+   "flags": "",
+   "severity": "weak",
+   "note": "Give the consequence, or just the fact."
+  },
+  {
+   "id": "th-r45",
+   "name": "staged product entrance",
+   "pattern": "(?:ตื่นเต้น|ภูมิใจ)(?:เป็นอย่างยิ่ง|มาก)?ที่(?:จะ)?(?:ได้)?(?:ประกาศ|แนะนำ|นำเสนอ|เปิดตัว)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say what is new. One warm line in a personal post is fine."
+  },
+  {
+   "id": "th-r46",
+   "name": "secret-knowledge framing",
+   "pattern": "ไม่มีใคร(?:เคย)?บอกคุณ|ความ(?:จริง|ลับ)ที่(?:ไม่มีใคร|หลายคน(?:ยัง)?ไม่)(?:เคย)?(?:รู้|บอก|พูด)",
+   "flags": "",
+   "severity": "medium",
+   "note": "State the fact."
+  },
+  {
+   "id": "th-r47",
+   "name": "generic call for comments",
+   "pattern": "(?:คุณ|ทุกคน|เพื่อน\\s?ๆ)(?:ล่ะ|ละ)?\\s?(?:คิดเห็น|คิดว่า|มีความเห็น)[^\\s\\n]{0,12}(?:อย่างไร|ยังไง)|(?:คอมเมนต์|คอมเมนท์|คอมเม้นท์)(?:บอก|มา|ไว้|กัน|ใต้|ด้านล่าง)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Ask something specific or stop. Normal in a page's own posts."
+  },
+  {
+   "id": "th-r48",
+   "name": "\"despite the challenges\" formula",
+   "pattern": "แม้(?:ว่า)?จะ(?:ต้อง)?(?:เผชิญ|มี)[^\\n]{0,15}(?:ความท้าทาย|อุปสรรค)|ความท้าทายเหล่านี้",
+   "flags": "",
+   "severity": "medium",
+   "note": "Name the problem and the result."
+  },
+  {
+   "id": "th-r49",
+   "name": "\"is designed to\"",
+   "pattern": "(?:ถูก|ได้รับการ)ออกแบบ(?:ขึ้น)?(?:มา)?เพื่อ",
+   "flags": "",
+   "severity": "weak",
+   "note": "Say what it does. Reported from two hits.",
+   "min_hits": 2
+  },
+  {
+   "id": "th-r50",
+   "name": "authority without a name",
+   "pattern": "จากการศึกษาพบว่า|งานวิจัย(?:หลายชิ้น|หลายฉบับ|จำนวนมาก|มากมาย)|ผู้เชี่ยวชาญ(?:หลาย(?:คน|ท่าน|ฝ่าย)|ส่วนใหญ่|ต่างให้|ต่างเห็น|ต่างยอมรับ)",
+   "flags": "",
+   "severity": "weak",
+   "note": "Ask for the source. Do not drop only the attribution."
+  },
+  {
+   "id": "th-r51",
+   "name": "stacked hedges",
+   "pattern": "อาจ(?:จะ)?น่าจะ|น่าจะอาจ|อาจ(?:จะ)?มีความเป็นไปได้ที่(?:อาจ)?จะ",
+   "flags": "",
+   "severity": "medium",
+   "note": "Keep one hedge of the same strength."
+  },
+  {
+   "id": "th-r52",
+   "name": "superlatives and scenery with nothing behind them",
+   "pattern": "สวรรค์ของ(?:คน|นัก|สาย)|ไร้ขีดจำกัด|อันทรงพลัง|มหาศาลอันประเมิน|(?:คุณค่า|ศักยภาพ)(?:อัน)?มหาศาล|อย่างที่ไม่เคยมีมาก่อน",
+   "flags": "",
+   "severity": "medium",
+   "note": "Name the feature or cut the praise."
+  },
+  {
+   "id": "th-r53",
+   "name": "bold label on every bullet",
+   "pattern": "^[ \\t]*(?:[-*•]|\\d+\\.|[\\u2600-\\u27bf\\U0001f300-\\U0001faff]\\ufe0f?)[ \\t]+(?:[^\\w\\s*][^\\s*]?[ \\t]*)?\\*\\*[^*\\n]+\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Fine in reference pages. Connected reasoning reads better as sentences.",
+   "min_hits": 3
+  },
+  {
+   "id": "th-r54",
+   "name": "สิ่งนี้ as a carried-over \"this\"",
+   "pattern": "(?:^|\\s)(?:สิ่งนี้|สิ่งเหล่านี้)(?:ยัง|จะ)*(?:ช่วย|ทำให้|หมายความว่า|แสดง|สะท้อน)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Drop it, or use จึง, เลย, ทำให้."
+  },
+  {
+   "id": "th-r55",
+   "name": "English plural kept in Thai",
+   "pattern": "\\b(?:PR|API|bug|file|user|test|commit|feature|server|endpoint|issue|ticket|log|branch)e?s\\s+(?:หลาย|ทั้งหมด|ต่าง|จำนวน|ทุก|[\\d]+\\s*(?:ตัว|อัน|ไฟล์|คน))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "PR หลายตัว, ไฟล์ทั้งหมด: the English word takes no plural."
+  },
+  {
+   "id": "th-r56",
+   "name": "run of \"no X, no Y, just Z\"",
+   "pattern": "ไม่(?:มี|ต้อง)[^\\s\\n]{1,30}\\s+ไม่(?:มี|ต้อง)[^\\s\\n]{1,30}\\s+(?:ไม่(?:มี|ต้อง)[^\\s\\n]{1,30}\\s+)?(?:แค่|มีแค่|มีเพียง|มีแต่|เพียงแค่)",
+   "flags": "",
+   "severity": "medium",
+   "note": "One sentence listing what is absent. Fine in a headline."
+  },
+  {
+   "id": "th-r57",
+   "name": "English glossing of an everyday word",
+   "pattern": "(?:ข้อมูล\\s*\\(data\\)|ผู้ใช้(?:งาน)?\\s*\\(users?\\)|ลูกค้า\\s*\\(customers?\\)|ปัญหา\\s*\\(problems?\\)|เป้าหมาย\\s*\\(goals?\\)|ความท้าทาย\\s*\\(challenges?\\)|ประสิทธิภาพ\\s*\\(efficiency\\)|ระบบ\\s*\\(systems?\\)|โอกาส\\s*\\(opportunit(?:y|ies)\\))",
+   "flags": "i",
+   "severity": "medium",
+   "note": "The Thai word is enough."
+  }
+ ]
+}

@@ -1,0 +1,716 @@
+{
+ "lang": "id",
+ "frozen": {
+  "negation": [
+   "tidak",
+   "tak",
+   "bukan",
+   "belum",
+   "jangan",
+   "tanpa",
+   "nggak",
+   "enggak",
+   "gak"
+  ],
+  "hedges": [
+   "mungkin",
+   "barangkali",
+   "bisa jadi",
+   "kemungkinan",
+   "diduga",
+   "diperkirakan",
+   "sekitar",
+   "kira-kira",
+   "kurang lebih",
+   "hampir",
+   "cenderung",
+   "berpotensi",
+   "konon",
+   "tampaknya",
+   "agaknya",
+   "biasanya",
+   "umumnya"
+  ],
+  "limits": [
+   "maksimal",
+   "minimal",
+   "paling lama",
+   "paling banyak",
+   "paling sedikit",
+   "paling lambat",
+   "setidaknya",
+   "sedikitnya",
+   "lebih dari",
+   "kurang dari",
+   "hanya",
+   "cuma",
+   "sebagian",
+   "kecuali",
+   "asalkan",
+   "jika",
+   "kalau",
+   "apabila",
+   "harus",
+   "wajib",
+   "dilarang"
+  ]
+ },
+ "rules": [
+  {
+   "id": "id-era",
+   "name": "era opener (di era digital)",
+   "pattern": "\\b(?:di|dalam|pada)\\s+(?:era|zaman)\\s+(?:(?:yang\\s+)?serba\\b|(?:digital|modern|globalisasi|teknologi)(?:isasi)?\\b(?=\\s+(?:saat|sekarang|yang|ini)|\\s*,))",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut it and start with the subject (id-28). Fine when a real period is the topic."
+  },
+  {
+   "id": "id-seiring",
+   "name": "\"as technology develops\" opener",
+   "pattern": "\\bseiring\\s+(?:dengan\\s+)?(?:(?:pesatnya|semakin\\s+pesatnya)\\s+)?(?:perkembangan|kemajuan|berkembangnya|majunya)\\s+(?:teknologi|zaman|dunia|digital)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut it (id-28)."
+  },
+  {
+   "id": "id-announce",
+   "name": "announcing filler before bahwa",
+   "pattern": "\\b(?:penting\\s+(?:untuk|bagi\\s+kita\\s+untuk)\\s+(?:dicatat|diingat|dipahami|diketahui|digarisbawahi)|(?:perlu|patut)\\s+(?:diketahui|dicatat|dipahami|digarisbawahi))\\s*,?\\s+bahwa\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Start with the statement itself (id-17). Keep a genuine safety warning."
+  },
+  {
+   "id": "id-undeniable",
+   "name": "\"it cannot be denied\"",
+   "pattern": "\\b(?:tidak|tak)\\s+(?:dapat|bisa)\\s+(?:dipungkiri|dimungkiri|disangkal)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut it (id-17)."
+  },
+  {
+   "id": "id-host",
+   "name": "tour-guide line (mari kita bahas, yuk simak)",
+   "pattern": "\\b(?:mari|yuk|ayo),?\\s+(?:kita\\s+)?(?:bahas|simak|selami|telusuri|kupas|jelajahi|telaah|intip)\\b|\\btanpa\\s+(?:basa-basi|berlama-lama)\\s+lagi\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Start with the content (id-29). Fine in scripts and live hosting."
+  },
+  {
+   "id": "id-dive",
+   "name": "calque of \"dive deeper\"",
+   "pattern": "\\bmenyelami\\s+(?:lebih\\s+(?:dalam|jauh)|dunia)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Say membahas or cut (id-07)."
+  },
+  {
+   "id": "id-calque",
+   "name": "translated idiom",
+   "pattern": "\\bketika\\s+datang\\s+ke\\b|\\bmembawa\\s+(?:\\w+\\s+){1,4}ke\\s+(?:level|tingkat)\\s+(?:berikutnya|selanjutnya)\\b|\\bmerangkul\\s+(?:perubahan|teknologi|digitalisasi|inovasi|masa\\s+depan)\\b|\\bmembuka\\s+potensi(?:\\s+penuh)?\\b|\\bdi\\s+penghujung\\s+hari\\s*,",
+   "flags": "im",
+   "severity": "strong",
+   "note": "English idiom word for word (id-07). Restate the idea."
+  },
+  {
+   "id": "id-allow-you",
+   "name": "\"allows you to\"",
+   "pattern": "\\bmemungkinkan\\s+(?:Anda|kamu|pengguna|kita|pelanggan)\\s+untuk\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Use bisa or dapat (id-05)."
+  },
+  {
+   "id": "id-ideal-choice",
+   "name": "\"making it the ideal choice\"",
+   "pattern": "\\b(?:menjadikan|membuat)nya\\s+(?:menjadi\\s+)?(?:sebagai\\s+)?(?:pilihan|solusi|tempat|destinasi)\\s+(?:yang\\s+)?(?:ideal|tepat|sempurna|terbaik|utama)",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut, or say who it suits if the text says so (id-05)."
+  },
+  {
+   "id": "id-whether",
+   "name": "\"whether you are X or Y\"",
+   "pattern": "\\b(?:baik|apakah)\\s+(?:Anda|kamu)\\s+(?:adalah\\s+)?seorang\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Name the groups plainly (id-06). Fine as a real quiz question."
+  },
+  {
+   "id": "id-notonly",
+   "name": "staged contrast (bukan sekadar, tidak hanya ... tetapi juga)",
+   "pattern": "\\b(?:tidak|tak|bukan)\\s+(?:hanya|cuma|sekadar|sekedar|semata)\\b[^.!?\\n]{1,140}\\b(?:tetapi|tapi|melainkan|namun)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Fine when both halves inform (id-26). Look when it repeats or the first half denies nothing real.",
+   "max_per_1000": 3.5,
+   "min_hits": 2
+  },
+  {
+   "id": "id-morethan",
+   "name": "\"more than just\"",
+   "pattern": "(?<!\\btidak\\s)(?<!\\btak\\s)\\b(?:lebih\\s+dari|bukan)\\s+sek[ae]dar\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State what the thing is (id-26). \"Tidak lebih dari sekadar\" (no more than) is a different phrase and is skipped."
+  },
+  {
+   "id": "id-denial",
+   "name": "denial of something nobody claimed",
+   "pattern": "\\b(?:hal\\s+)?ini\\s+bukan\\s+berarti\\b|(?:^|[.!?]\\s+)bukan\\s+berarti\\b|\\bjangan\\s+salah\\s+paham\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Join the qualification to the claim (id-27). Keep it when the misunderstanding is real."
+  },
+  {
+   "id": "id-tail",
+   "name": "empty tail after a comma",
+   "pattern": ",\\s+(?:sekaligus\\s+)?(?:mencerminkan|menegaskan|menggarisbawahi|menyoroti|melambangkan|memastikan|menunjukkan)\\s+(?:betapa\\s+)?(?:komitmen\\w*|pentingnya|peran\\w*|dedikasi\\w*|pengalaman|kepedulian\\w*)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Cut the tail (id-22). Keep it if it carries a fact."
+  },
+  {
+   "id": "id-signif",
+   "name": "inflated significance",
+   "pattern": "\\b(?:menandai\\s+(?:babak|era)\\s+baru|(?:menjadi|merupakan)\\s+tonggak|bukti\\s+nyata\\s+(?:dari|atas|bahwa|komitmen)|membuka\\s+jalan\\s+bagi)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "State the event (id-19). Fine when the text argues the turning point."
+  },
+  {
+   "id": "id-role",
+   "name": "\"plays a crucial role\"",
+   "pattern": "\\b(?:memainkan|memegang)\\s+peran(?:an)?\\s+(?:yang\\s+)?(?:sangat\\s+)?(?:penting|krusial|vital|kunci|sentral)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what it does, if the text says so (id-19). One use in formal prose is normal."
+  },
+  {
+   "id": "id-brochure",
+   "name": "brochure phrase",
+   "pattern": "\\b(?:surga\\s+tersembunyi|memanjakan\\s+(?:mata|lidah)|di\\s+jantung\\s+kota|wajib\\s+dikunjungi|(?:pengalaman|momen)\\s+(?:yang\\s+)?tak\\s+terlupakan)\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Name the feature instead (id-20). One may stay in an advertisement."
+  },
+  {
+   "id": "id-experts",
+   "name": "nameless authority",
+   "pattern": "\\b(?:para\\s+(?:ahli|pakar|pengamat)|(?:berbagai|banyak|beberapa|sejumlah)\\s+(?:studi|penelitian|riset|ahli|pakar|pihak))\\s+(?:\\w+\\s+)?(?:menunjukkan|berpendapat|menilai|sepakat|menyatakan|percaya|menyebutkan|membuktikan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Check whether the source is named nearby; if not, ask (id-21)."
+  },
+  {
+   "id": "id-hope",
+   "name": "hopeful ending",
+   "pattern": "\\bmasa\\s+depan\\s+(?:\\w+\\s+)?(?:yang\\s+)?(?:lebih\\s+)?(?:cerah|gemilang)\\b|\\bke\\s+depannya,?\\s+diharapkan\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "End on the last fact or step (id-34)."
+  },
+  {
+   "id": "id-conclude",
+   "name": "formula conclusion",
+   "pattern": "\\b(?:dapat|bisa)\\s+(?:kita\\s+)?(?:disimpulkan|simpulkan)\\s+bahwa\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Normal in papers and reports; cut in a blog post (id-34)."
+  },
+  {
+   "id": "id-chat",
+   "name": "chat residue",
+   "pattern": "^\\s*(?:tentu(?:\\s+saja)?[!,]\\s*(?:berikut|ini)|pertanyaan\\s+(?:yang\\s+)?(?:sangat\\s+)?bagus)|\\bsemoga\\s+(?:ini\\s+)?membantu\\b|\\bjangan\\s+ragu\\s+untuk\\s+(?:bertanya|menghubungi)\\b|\\bberi\\s*tahu\\s+saya\\s+jika\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Remove from an article (id-37). Fine in a real letter or support reply."
+  },
+  {
+   "id": "id-cutoff",
+   "name": "model disclaimer",
+   "pattern": "\\bsebagai\\s+(?:sebuah\\s+)?(?:model\\s+bahasa|asisten\\s+(?:AI|virtual))\\b|\\b(?:pembaruan|data)\\s+pelatihan\\s+(?:terakhir\\s+)?saya\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Remove (id-37), unless the text is about AI."
+  },
+  {
+   "id": "id-light-verb",
+   "name": "light verb plus noun (melakukan pengecekan)",
+   "pattern": "\\b(?:melakukan|memberikan|mengalami|melaksanakan|mengadakan)\\s+(?:pengecekan|pemeriksaan|pengukuran|pengujian|pembayaran|pembelian|pengiriman|pendaftaran|penyimpanan|perubahan|perbaikan|perbandingan|pencatatan|pengembangan|pemantauan|pemindaian|penelusuran|analisis|evaluasi|implementasi|bantuan|penjelasan|pengaruh|kontribusi|peningkatan|penurunan|kenaikan|kerusakan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use the verb: mengecek, membayar, naik (id-01). Fine in official text or when the noun has its own modifier.",
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "id-official",
+   "name": "officialese",
+   "pattern": "\\b(?:dalam\\s+rangka\\s+(?:untuk\\s+)?me\\w+|demi\\s+tercapainya|dalam\\s+upaya\\s+(?:untuk\\s+)?me\\w+|sehubungan\\s+dengan\\s+hal\\s+(?:tersebut|itu)|terkait\\s+dengan\\s+hal\\s+(?:tersebut|itu|ini)|memiliki\\s+kemampuan\\s+untuk)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Untuk, bisa, or cut (id-16). Correct in official letters."
+  },
+  {
+   "id": "id-dimana-join",
+   "name": "dimana written as one word",
+   "pattern": "\\bdimana\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Spelling: di mana; as a relative word use tempat, yang or a new sentence (id-02)."
+  },
+  {
+   "id": "id-dimana-rel",
+   "name": "di mana as a relative word",
+   "pattern": ",\\s+di\\s+mana\\b|\\b(?:era|masa|kondisi|situasi|proses|sistem|konsep)\\s+di\\s*mana\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use tempat, ketika, yang, or a new sentence (id-02). People write it too: one is a habit, look when it repeats. Fine in an embedded question.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "id-yangmana",
+   "name": "yang mana as \"which\"",
+   "pattern": ",\\s+yang\\s+mana\\b|\\byang\\s+mana\\s+(?:hal|ini|itu|merupakan|adalah|telah|akan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use yang or a new sentence (id-02). Fine in a question of choice."
+  },
+  {
+   "id": "id-doublecop",
+   "name": "doubled copula (adalah merupakan)",
+   "pattern": "\\badalah\\s+merupakan\\b|\\bmerupakan\\s+adalah\\b",
+   "flags": "im",
+   "severity": "strong",
+   "note": "Keep one, or none (id-14)."
+  },
+  {
+   "id": "id-hadir",
+   "name": "hadir sebagai / hadir dengan for a product or place",
+   "pattern": "\\bhadir\\s+(?:sebagai|dengan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Use adalah, punya or no verb (id-14). Fine for people attending."
+  },
+  {
+   "id": "id-doubleconj",
+   "name": "two conjunctions for one relation",
+   "pattern": "(?:^|[.!?]\\s+)(?:meski(?:pun)?|walau(?:pun)?)\\b[^.!?\\n]{3,120},\\s*(?:tetapi|tapi|namun)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop one in edited prose (id-24)."
+  },
+  {
+   "id": "id-nosubject",
+   "name": "preposition swallows the subject",
+   "pattern": "(?:^|[.!?]\\s+)(?:dalam|pada|dari|berdasarkan)\\s+(?:\\w+\\s+){1,4}(?:ini|itu|tersebut)\\s+(?:menunjukkan|menjelaskan|membahas|menyatakan|membuktikan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Drop the preposition or add a subject (id-11)."
+  },
+  {
+   "id": "id-pleonasm",
+   "name": "pleonasm",
+   "pattern": "\\b(?:agar\\s+supaya|demi\\s+untuk|disebabkan\\s+karena|dan\\s+lain\\s+sebagainya|dikarenakan\\s+oleh\\s+(?:karena|fakta))\\b|\\bsangat\\s+\\w+\\s+sekali\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Keep one half (id-24). Leave in speech."
+  },
+  {
+   "id": "id-doubleplural",
+   "name": "plural marked twice",
+   "pattern": "\\b(?:para|banyak|beberapa|berbagai|sejumlah)\\s+(?!undang|kanak|kupu|laba|kura|cumi|ubur|biri|kunang|paru|alun|rata|oleh|gado|layang|laki|mata)(\\w{3,})-\\1\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop the reduplication (id-24)."
+  },
+  {
+   "id": "id-hedge",
+   "name": "stacked hedges",
+   "pattern": "\\b(?:mungkin|bisa\\s+jadi|barangkali|cenderung)\\s+(?:\\w+\\s+)?(?:berpotensi|kemungkinan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Keep the one hedge that fits the evidence (id-36)."
+  },
+  {
+   "id": "id-prestige",
+   "name": "prestige words piling up",
+   "pattern": "\\b(?:krusial|vital|esensial|holistik|komprehensif|inovatif|transformatif|revolusioner|signifikan|optimal|sinergi|ekosistem|lanskap)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Each is fine alone or as a technical term; several together replace information (id-18).",
+   "min_hits": 3,
+   "max_per_1000": 6.0
+  },
+  {
+   "id": "id-connector",
+   "name": "sentences opening with a connector",
+   "pattern": "(?:^|[.!?]\\s+)(?:Selain itu|Lebih lanjut|Di sisi lain|Oleh karena itu|Oleh sebab itu|Dengan demikian|T(?:ak|idak) hanya itu|Lebih dari itu),",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Normal one by one; join sentences when most paragraphs start like this (id-31).",
+   "min_hits": 3,
+   "max_per_1000": 8.0
+  },
+  {
+   "id": "id-anda-chain",
+   "name": "Anda or kamu on noun after noun in one sentence",
+   "pattern": "\\b(?:Anda|kamu)\\b(?:[^.!?\\n]*?\\b(?:Anda|kamu)\\b(?=\\s*[,.;:!?]|\\s+(?:dan|atau|dengan|dari|di|ke|untuk|secara|lebih)\\b)){2}|\\b(?:Anda|kamu)\\b(?=\\s*[,.;:!?]|\\s+(?:dan|atau|dengan|dari|di|ke|untuk|secara|lebih)\\b)[^.!?\\n]*?\\b(?:Anda|kamu)\\b[^.!?\\n]*?\\b(?:Anda|kamu)\\b(?=\\s*[,.;:!?]|\\s+(?:dan|atau|dengan|dari|di|ke|untuk|secara|lebih)\\b)",
+   "flags": "",
+   "severity": "medium",
+   "note": "Say it once or not at all (id-04)."
+  },
+  {
+   "id": "id-article",
+   "name": "sebuah / suatu used as an English article twice in a sentence",
+   "pattern": "\\b(?:sebuah|suatu)\\b[^.!?\\n]*?\\b(?:sebuah|suatu)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop the classifier where nothing new and countable is introduced (id-03).",
+   "max_per_1000": 2.0
+  },
+  {
+   "id": "id-mixed-address",
+   "name": "Anda next to casual forms in one paragraph",
+   "pattern": "\\bAnda\\b[^\\n]*?\\b(?:kamu|udah|gue|lo)\\b|\\b(?:kamu|udah|gue)\\b[^\\n]*?\\bAnda\\b",
+   "flags": "",
+   "severity": "medium",
+   "note": "Keep the register that dominates (id-38). Fine across a quotation. Anda with a stray nggak is a columnist's habit and is not listed."
+  },
+  {
+   "id": "id-label",
+   "name": "bold label opening a bullet",
+   "pattern": "^\\s*(?:[-*\\u2022]|\\d+\\.)\\s+\\*\\*[^*\\n]{2,60}(?::\\*\\*|\\*\\*\\s*:)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Merge label and sentence, or write prose (id-40). Fine in reference lists.",
+   "min_hits": 3
+  },
+  {
+   "id": "id-spaced-dash",
+   "name": "spaced dash inside a sentence",
+   "pattern": "(?<=[a-z,)])[ \\t]+(?:\\u2014|\\u2013|--)[ \\t]+(?=(?:[a-z]|Anda\\b|Ini\\b|Itu\\b|Kami\\b|Kita\\b))",
+   "flags": "",
+   "severity": "weak",
+   "note": "EYD sets the dash without spaces; most sentences want a comma or full stop. Common in translated articles by people too. Respect an author who uses it.",
+   "min_hits": 3,
+   "max_per_1000": 5.0
+  },
+  {
+   "id": "id-rp-dot",
+   "name": "full stop after Rp",
+   "pattern": "\\bRp\\.\\s*\\d",
+   "flags": "",
+   "severity": "medium",
+   "note": "EYD: Rp50.000, no full stop."
+  },
+  {
+   "id": "id-rp-space",
+   "name": "space after Rp",
+   "pattern": "\\bRp[ \\u00a0]+\\d",
+   "flags": "",
+   "severity": "weak",
+   "note": "EYD examples join it: Rp50.000. Some newspapers use a space as house style; be consistent."
+  },
+  {
+   "id": "id-thousands",
+   "name": "English thousands commas",
+   "pattern": "(?<![\\d.,])\\d{1,3}(?:,\\d{3}){2,}(?![\\d,])|\\bRp[ \\u00a0]?\\d{1,3}(?:,\\d{3})+(?![\\d,])",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Thousands take a point: 1.250.000."
+  },
+  {
+   "id": "id-decimalpoint",
+   "name": "English decimal point before a unit",
+   "pattern": "(?<![\\d.,])\\d+\\.\\d{1,2}\\s*(?:%|(?:persen|juta|miliar|triliun)\\b)",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Decimals take a comma: 3,5 juta."
+  },
+  {
+   "id": "id-anda-lower",
+   "name": "anda without a capital",
+   "pattern": "\\banda\\b",
+   "flags": "",
+   "severity": "weak",
+   "note": "EYD writes Anda in every position. Leave in chat-style text."
+  },
+  {
+   "id": "id-title-particle",
+   "name": "capitalised particle inside a heading",
+   "pattern": "^#{1,6}[ \\t]+\\S+.*?[^:.?!\\n][ \\t](?:Di|Ke|Dari|Dan|Yang|Untuk|Dalam)[ \\t]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Particles are lower case inside a title: di, ke, dan, yang."
+  },
+  {
+   "id": "id-nonstandard",
+   "name": "nonstandard spelling",
+   "pattern": "\\b(?:analisa|praktek|resiko|aktifitas|efektifitas|standarisasi|ijin|obyek|nasehat|jaman|konkrit|negoisasi|frustasi|merubah|mempengaruhi|apotik|silahkan|diantara|disamping|sekedar|himbauan|menunjukan|ditunjukan|objektifitas|sintesa|hipotesa|metoda|sistim|kwalitas|prosentase|kuisioner|jadual|tehnik|nopember|pebruari|produktifitas|kreatifitas|sinergitas|apapun|siapapun|kerjasama|tolak\\s+ukur)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Correct in edited and formal text; a human slip, not a tell. Leave names and quotes."
+  },
+  {
+   "id": "id-oleh-pronoun",
+   "name": "\"by you\", \"by us\" (oleh + pronoun)",
+   "pattern": "\\bdi\\w{3,}\\s+(?:\\w+\\s+)?oleh\\s+(?:saya|aku|kami|kita|Anda|kamu|kalian)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Put the pronoun before the bare verb: bisa Anda pakai, kami ambil (id-41). Fine when the doer is stressed."
+  },
+  {
+   "id": "id-daripada",
+   "name": "daripada for \"of\"",
+   "pattern": "\\b(?:tujuan|hasil|dampak|manfaat|hakikat|bagian|sebagian|fungsi|akibat|isi|biaya|makna)\\s+daripada\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Drop it, or use dari for a part (id-42). Fine in a comparison."
+  },
+  {
+   "id": "id-dari-poss",
+   "name": "dari as English \"of\"",
+   "pattern": "\\b(?:tujuan|manfaat|kualitas|fungsi|kelebihan|keunggulan|harga|kinerja|efektivitas|pentingnya|desain|keamanan|ukuran|kerapatan)\\s+dari\\s+(?:sebuah\\s+|suatu\\s+)?(?!sekadar|biasanya|Rp|\\d)\\w+",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Possession needs no preposition: kualitas kain (id-42). Fine before a long phrase.",
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "id-fronted",
+   "name": "fronted feature phrase (Dengan desain ..., Dilengkapi ...)",
+   "pattern": "(?:^|[.!?]\\s+)(?:Dengan\\s+(?:berbagai|beragam|desain|fitur|konsep|suasana|lokasi|tampilan|kombinasi|perpaduan)\\w*|Terletak|Berlokasi|Dilengkapi|Didukung|Dibekali|Mengusung|Tersembunyi)\\s[^.!?,\\n]{3,110},",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Say what the thing is and has (id-44). One is fine; look when they repeat.",
+   "min_hits": 2
+  },
+  {
+   "id": "id-halini",
+   "name": "Hal ini / Hal tersebut opening sentence after sentence",
+   "pattern": "(?:^|[.!?]\\s+)Hal\\s+(?:ini|itu|tersebut)\\b",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Join with sehingga, or name the thing (id-46). Normal now and then.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "id-deep",
+   "name": "saying that sounds deep",
+   "pattern": "\\bpertanyaan\\s+(?:sebenarnya|sesungguhnya)\\s+adalah\\b|\\b(?:adalah|merupakan)\\s+(?:mata\\s+uang|bahasa|jantung|arsitektur|fondasi)\\s+(?:baru\\s+)?dari\\b|\\byang\\s+(?:benar-benar|sesungguhnya)\\s+penting\\s+adalah\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the plain point (id-47). Fine for a proverb or a literal use."
+  },
+  {
+   "id": "id-padded-truth",
+   "name": "pada intinya, sejatinya, pada hakikatnya",
+   "pattern": "\\b(?:pada\\s+(?:intinya|hakikatnya|dasarnya)|sejatinya)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Usually cut (id-47). One is a habit; look at a cluster.",
+   "min_hits": 2,
+   "max_per_1000": 1.0
+  },
+  {
+   "id": "id-insider",
+   "name": "insider framing",
+   "pattern": "\\b(?:jarang|tidak\\s+banyak|belum\\s+banyak)\\s+(?:orang\\s+)?(?:yang\\s+)?(?:dibahas|dibicarakan|disadari|bicarakan)\\s+(?:orang|banyak\\s+orang|publik)\\b|\\bbukan\\s+rahasia\\s+lagi\\b|\\brahasia\\s+di\\s*balik\\b|\\bapa\\s+jadinya\\s+(?:kalau|jika)\\s+saya\\s+bilang\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Start with the fact (id-48). Fine if the text shows that others missed it."
+  },
+  {
+   "id": "id-candour",
+   "name": "performed candour",
+   "pattern": "(?:^|[.!?]\\s+)(?:Jujur\\?|Kenyataannya\\s+begini|Faktanya\\?|Terus\\s+terang\\?)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Cut the pose, keep the statement (id-48)."
+  },
+  {
+   "id": "id-nocost",
+   "name": "benefit with the cost denied",
+   "pattern": "\\btanpa\\s+(?:harus\\s+|perlu\\s+)?(?:mengorbankan|mengompromikan|kompromi\\s+(?:pada|terhadap|soal))\\s+(?:pada\\s+|soal\\s+)?(?:kualitas|keamanan|kenyamanan|performa|kinerja|rasa|gaya|estetika|kecepatan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "State the claim plainly or ask how it is achieved (id-49). Never drop it."
+  },
+  {
+   "id": "id-guest",
+   "name": "product introduced like a guest star",
+   "pattern": "(?:^|[.!?]\\s+)(?:Perkenalkan[,:]|Sambutlah\\s+[A-Z])|\\b[Dd]i\\s+(?:sinilah|situlah)\\s+(?:peran\\s+)?[A-Z]?\\w+(?:\\s+\\w+){0,3}\\s+(?:hadir|berperan)\\b|\\b[Dd]engan\\s+bangga\\s+(?:kami\\s+)?(?:memperkenalkan|mempersembahkan|menghadirkan|mengumumkan)\\b",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Say what it does (id-50). Fine when introducing a person."
+  },
+  {
+   "id": "id-triad",
+   "name": "three virtues in a row",
+   "pattern": "\\b(?:cepat|mudah|aman|nyaman|efektif|efisien|praktis|akurat|andal|transparan|te(?:r)?percaya|modern|inovatif|berkelanjutan|berkualitas|terjangkau|fleksibel|ramah|profesional|inklusif|adaptif|kreatif|kolaboratif|responsif|akuntabel|tanggap|sigap|inovasi|kolaborasi|kreativitas|efisiensi|transparansi|integritas|keberlanjutan|kecepatan|keamanan|kenyamanan|kemudahan),\\s+(?:lebih\\s+)?(?:cepat|mudah|aman|nyaman|efektif|efisien|praktis|akurat|andal|transparan|te(?:r)?percaya|modern|inovatif|berkelanjutan|berkualitas|terjangkau|fleksibel|ramah|profesional|inklusif|adaptif|kreatif|kolaboratif|responsif|akuntabel|tanggap|sigap|inovasi|kolaborasi|kreativitas|efisiensi|transparansi|integritas|keberlanjutan|kecepatan|keamanan|kenyamanan|kemudahan),?\\s+(?:dan|serta)\\s+(?:lebih\\s+)?(?:cepat|mudah|aman|nyaman|efektif|efisien|praktis|akurat|andal|transparan|te(?:r)?percaya|modern|inovatif|berkelanjutan|berkualitas|terjangkau|fleksibel|ramah|profesional|inklusif|adaptif|kreatif|kolaboratif|responsif|akuntabel|tanggap|sigap|inovasi|kolaborasi|kreativitas|efisiensi|transparansi|integritas|keberlanjutan|kecepatan|keamanan|kenyamanan|kemudahan)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Merge the ones that overlap (id-51). Keep three real things."
+  },
+  {
+   "id": "id-closer",
+   "name": "quotable closer",
+   "pattern": "\\b(?:perubahan|langkah|hal|usaha)\\s+(?:kecil|sederhana),\\s+(?:dampak|hasil|makna|arti)\\w*\\s+(?:yang\\s+)?(?:besar|luar\\s+biasa|nyata)\\b|(?:^|[.!?]\\s+)(?:Itulah|Inilah)\\s+(?:kuncinya|intinya|esensinya|kemenangan\\s+\\w+|kekuatan\\s+(?:sejati|sesungguhnya|sebenarnya)|keindahannya)\\b[^.!?\\n]{0,60}[.!]|\\bdan\\s+itu\\s+mengubah\\s+segalanya\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "End on the last fact (id-52, id-30)."
+  },
+  {
+   "id": "id-staccato",
+   "name": "run of fragments (Tanpa X. Tanpa Y.)",
+   "pattern": "(?:\\b(?:Tanpa|Tidak\\s+ada|Tak\\s+ada|Bukan)\\s+[^.!?,\\n]{2,30}[.!]\\s+){2,}",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Join into one sentence and keep every item (id-53)."
+  },
+  {
+   "id": "id-topic",
+   "name": "sentence that only names the topic",
+   "pattern": "\\b(?:ada|terdapat)\\s+(?:beberapa|berbagai|sejumlah)\\s+(?:hal|faktor|alasan|aspek|kendala|tantangan|manfaat|langkah)\\s+(?:(?:penting|utama|kunci)\\s*)?(?:yang\\s+(?:perlu|harus|patut|bisa|dapat)\\s+(?:\\w+\\s+)?(?:diperhatikan|dipertimbangkan|diketahui|dilakukan|dicermati))\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Start with the first item (id-54). Fine as the lead-in of a real list."
+  },
+  {
+   "id": "id-bridge",
+   "name": "question as a bridge",
+   "pattern": "(?:^|[.!?]\\s+)(?:Lalu|Lantas|Jadi),?\\s+(?:apa\\s+(?:arti|makna|dampak|hubungan)nya|mengapa\\s+(?:hal\\s+)?ini\\s+penting|apa\\s+artinya\\s+(?:ini\\s+)?bagi)\\b[^.!?\\n]{0,60}\\?",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Give the answer directly (id-55). Fine in an FAQ, teaching or an interview."
+  },
+  {
+   "id": "id-challenge",
+   "name": "challenges-and-prospects formula",
+   "pattern": "\\b(?:terlepas\\s+dari|meski(?:pun)?\\s+(?:menghadapi|dihadapkan\\s+pada)|di\\s+tengah)\\s+(?:berbagai|sejumlah|segala|beragam|banyak)\\s+(?:tantangan|kendala|rintangan)\\b|^#{1,6}[ \\t]+Tantangan\\s+dan\\s+(?:Prospek|Peluang|Warisan|Masa\\s+Depan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Name the trouble and drop the vague success (id-56). Keep every real limitation."
+  },
+  {
+   "id": "id-range",
+   "name": "range without a scale",
+   "pattern": "\\bmulai\\s+dari\\s+(?!Rp|\\d|pukul|tanggal|usia|harga)[^.!?\\n]{3,120}?\\s+(?:hingga|sampai)\\b(?!\\s+(?:Rp|\\d))",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Name the two things (id-57). Fine for a real scale or route.",
+   "min_hits": 2,
+   "max_per_1000": 0.5
+  },
+  {
+   "id": "id-etc",
+   "name": "open list closed twice (seperti ... dan lain-lain)",
+   "pattern": "\\b(?:seperti|misalnya|antara\\s+lain|contohnya)\\b[^.!?\\n]{3,140}\\b(?:dan\\s+lain-lain|dan\\s+sebagainya|dan\\s+seterusnya|dll|dsb)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Keep one of the two (id-57). Leave in casual text.",
+   "min_hits": 2
+  },
+  {
+   "id": "id-cta",
+   "name": "generic call at the end",
+   "pattern": "\\btunggu\\s+apa\\s+lagi\\b|\\b(?:tulis|tinggalkan|bagikan|sampaikan)\\s+(?:\\w+\\s+){0,3}(?:di|lewat|pada)\\s+kolom\\s+komentar\\b|\\bbagaimana\\s+(?:menurut|pendapat)\\s*(?:Anda|kamu|kalian|mu)\\s*\\?",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut, or ask something specific (id-60). Fine when a call to action was ordered."
+  },
+  {
+   "id": "id-citation",
+   "name": "formula citation",
+   "pattern": "\\b(?:senada|sejalan|selaras)\\s+dengan\\s+(?:itu|hal\\s+(?:tersebut|itu|ini)|pendapat\\s+(?:tersebut|itu))\\b|\\bhal\\s+(?:serupa|senada|yang\\s+sama)\\s+(?:juga\\s+)?(?:diungkapkan|dikemukakan|disampaikan|dinyatakan)\\b|\\bmenurut\\s+\\([A-Z]",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Group sources that say the same thing (id-61). Names and years stay as they are."
+  },
+  {
+   "id": "id-gap",
+   "name": "knowledge-gap filler",
+   "pattern": "\\b(?:meski(?:pun)?|walau(?:pun)?)\\s+(?:informasi|detail|rincian)\\s+(?:[\\w-]+\\s+){0,6}(?:terbatas|tidak\\s+(?:banyak\\s+)?tersedia)\\b|\\bberdasarkan\\s+informasi\\s+yang\\s+tersedia\\b|\\btidak\\s+terdokumentasi\\s+(?:secara\\s+luas|dengan\\s+baik)\\b|\\bkemungkinan\\s+besar\\s+(?:tumbuh|dibesarkan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Cut the guess and tell the author (id-62). Fine for a real limit of the evidence."
+  },
+  {
+   "id": "id-press",
+   "name": "prestige by list",
+   "pattern": "\\b(?:diliput|dimuat|dikutip|ditampilkan)\\s+(?:oleh\\s+|di\\s+)?(?:berbagai|sejumlah|beberapa|banyak)\\s+media\\b|\\bkehadiran\\s+(?:yang\\s+)?(?:kuat|aktif)\\s+di\\s+media\\s+sosial\\b|\\bkehadiran\\s+media\\s+sosial\\s+yang\\s+(?:kuat|aktif)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Ask what was reported; named outlets are facts (id-21)."
+  },
+  {
+   "id": "id-upside",
+   "name": "vague upside",
+   "pattern": "\\b(?:membuka|menciptakan)\\s+(?:peluang|kemungkinan)\\s+(?:baru|tak\\s+terbatas|tanpa\\s+batas)\\b(?!\\s+(?:bagi|untuk)\\s+\\w+\\s+me)|\\blangkah\\s+(?:besar\\s+)?(?:ke|menuju)\\s+arah\\s+yang\\s+(?:tepat|benar)\\b|\\bpotensi\\s+(?:yang\\s+)?tak\\s+terbatas\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Say what changes, or cut (id-34). A forecast with a basis stays."
+  },
+  {
+   "id": "id-phantom",
+   "name": "phantom critic",
+   "pattern": "\\bmungkin\\s+ada\\s+yang\\s+(?:berpikir|bertanya|mengira|beranggapan)\\b|\\bsaya\\s+(?:tidak|bukan)\\s+(?:bilang|mengatakan)\\s+bahwa\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "State the position (id-27). Fine when the objection is real and gets an answer."
+  },
+  {
+   "id": "id-selfref",
+   "name": "article describing itself",
+   "pattern": "\\b(?:dalam|di|pada)\\s+(?:artikel|panduan|ulasan)\\s+(?:kali\\s+)?ini,?\\s+(?:kita|kami|saya|Anda|kamu)\\s+akan\\b|\\bartikel\\s+ini\\s+akan\\s+(?:membahas|mengulas|mengupas|menjelaskan)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Start with the subject (id-29). Fine once in a long paper."
+  },
+  {
+   "id": "id-collocation",
+   "name": "collocation copied from English",
+   "pattern": "\\bmembuat\\s+perbedaan\\s+(?:besar|nyata|yang)?\\b|\\bmenghormati\\s+batas\\w*\\s+(?:memori|planet|sistem|privasi|teknis)\\b|\\b(?:tidak|tak)\\s+datang\\s+tanpa\\s+(?:harga|biaya|tantangan|risiko)\\b|\\bpermadani\\s+(?:budaya|kehidupan|rasa|sejarah)\\b|\\bmerajut\\s+(?:kisah|cerita|narasi|kolaborasi|masa\\s+depan)\\b|\\bpengubah\\s+permainan\\b|\\bsimfoni\\s+(?:rasa|warna)\\b|\\bmeninggalkan\\s+jejak\\s+(?:yang\\s+)?(?:tak\\s+terhapus\\w*|abadi|mendalam)\\b",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Restate the idea in ordinary words (id-07)."
+  },
+  {
+   "id": "id-secara",
+   "name": "secara + adjective as English \"-ly\"",
+   "pattern": "\\bsecara\\s+(?:signifikan|efektif|efisien|optimal|maksimal|mendalam|menyeluruh|komprehensif|holistik|aktif|konsisten|berkelanjutan)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "Drop secara or the whole phrase. Each is fine alone.",
+   "min_hits": 3,
+   "max_per_1000": 3.0
+  },
+  {
+   "id": "id-interface",
+   "name": "message built on a noun (telah berhasil dilakukan)",
+   "pattern": "\\b(?:telah|sudah)\\s+berhasil\\s+(?:dilakukan|diproses|disimpan|dikirim|diperbarui)\\b|\\bsilakan\\s+(?:untuk\\s+)?melakukan\\s+pe\\w+",
+   "flags": "im",
+   "severity": "medium",
+   "note": "Pembayaran berhasil; Silakan cek (id-64). Fine in receipts with fixed wording."
+  },
+  {
+   "id": "id-prep",
+   "name": "preposition the verb does not take",
+   "pattern": "\\b(?:membahas|mendiskusikan|membicarakan|mempelajari|menguraikan)\\s+(?:tentang|mengenai)\\b",
+   "flags": "im",
+   "severity": "weak",
+   "note": "The verb takes its object directly (id-24). A human slip; correct in edited text."
+  },
+  {
+   "id": "id-emoji-heading",
+   "name": "emoji or arrow in a heading",
+   "pattern": "^#{1,6}[ \\t].*(?:[\\u2190-\\u21ff\\u2600-\\u27bf]|[\\U0001f300-\\U0001faff])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Plain heading (id-65). Leave where the site does this everywhere."
+  }
+ ]
+}

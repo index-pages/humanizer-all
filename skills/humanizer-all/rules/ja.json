@@ -1,0 +1,725 @@
+{
+ "lang": "ja",
+ "frozen": {
+  "negation": [
+   "ません",
+   "なかった",
+   "ではない",
+   "ではなく",
+   "しない",
+   "できない",
+   "いない",
+   "せずに"
+  ],
+  "hedges": [
+   "かもしれ",
+   "可能性があ",
+   "と思われ",
+   "と考えられ",
+   "とみられ",
+   "とされてい",
+   "おそらく",
+   "たぶん",
+   "はずで",
+   "はずだ",
+   "見込み",
+   "予定",
+   "目指",
+   "およそ",
+   "ほぼ"
+  ],
+  "limits": [
+   "以上",
+   "以下",
+   "未満",
+   "以内",
+   "のみ",
+   "に限り",
+   "に限ら",
+   "最大",
+   "最低",
+   "少なくとも",
+   "ただし",
+   "場合",
+   "を除き",
+   "を除く",
+   "原則",
+   "一部",
+   "ほとんど",
+   "必ず"
+  ]
+ },
+ "rules": [
+  {
+   "id": "ja-v1-inflated",
+   "name": "inflated importance",
+   "pattern": "(?:極めて|きわめて|非常に|ますます)(?:重要|不可欠)な(?:役割|意義|意味|存在|要素|鍵|課題|テーマ)|(?:今後|これから)ますます重要|重要性(?:は|が)(?:ますます|一層|さらに)",
+   "severity": "strong",
+   "note": "V1. Say what the thing does or why it matters; cut the label."
+  },
+  {
+   "id": "ja-v1-role",
+   "name": "stock 'plays an important role'",
+   "pattern": "(?:重要な|主導的な|決定的な|中心的な|不可欠な|大きな)役割を(?:果た|担)|(?:重要|大切)な鍵(?:と|を)|(?:鍵|カギ)を握|不可欠な(?:存在|要素)|欠かせない存在|大きな意(?:義|味)を持",
+   "severity": "medium",
+   "note": "V1. Fine when the text explains the role; otherwise name what it does."
+  },
+  {
+   "id": "ja-v1-attention",
+   "name": "stock attention and praise",
+   "pattern": "(?:大きな|高い)?(?:注目|関心|期待)を集めて(?:い|お)|称賛の声|高い評価を(?:受け|得)て(?:い|お)",
+   "severity": "weak",
+   "note": "V1. Say who noticed and how, if the text has it.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-v9-acclaim",
+   "name": "acclaim with nobody named",
+   "pattern": "(?:国内外|各方面|各界|世界中)(?:の[^。\\n]{1,12})?から(?:高い評価|称賛|注目|支持|熱い視線)|世界的に(?:認め|評価さ)れ(?:た|て)|(?:多く|数々|数多く)の(?:メディア|媒体)(?:で|に)(?:取り上げ|掲載|紹介)",
+   "severity": "medium",
+   "note": "V9, V12. Say who praised it and how, if the text has it."
+  },
+  {
+   "id": "ja-v2-empty-verbs",
+   "name": "dense abstract nouns used as verbs (活用, 実現, 促進...)",
+   "pattern": "(?:活用|実現|促進|推進|向上|提供|創出|最大化|最適化|寄与|貢献|強化)(?=し|す|さ|を|に|が|へ|、|。)",
+   "severity": "medium",
+   "note": "V2. Use a plain verb where one fits; one or two are normal.",
+   "min_hits": 4,
+   "max_per_1000": 12
+  },
+  {
+   "id": "ja-v3-teki-stack",
+   "name": "three 〜的 words in one sentence",
+   "pattern": "(?:[一-龠々]{1,4}的(?:な|に|かつ|で|、)[^。\\n]{0,25}){3,}",
+   "severity": "medium",
+   "note": "V3. Keep real terms, restate the rest in concrete words."
+  },
+  {
+   "id": "ja-v4-katakana",
+   "name": "business katakana",
+   "words": [
+    "ソリューション",
+    "レバレッジ",
+    "シナジー",
+    "ペインポイント",
+    "モメンタム",
+    "アジェンダ",
+    "ゲームチェンジャー",
+    "パラダイムシフト",
+    "エンゲージメント",
+    "ベストプラクティス",
+    "イノベーティブ",
+    "トランスフォーメーション",
+    "サステナブル",
+    "レジリエンス",
+    "マイルストーン",
+    "ディシジョンメイキング",
+    "スーパーチャージ"
+   ],
+   "boundary": false,
+   "severity": "medium",
+   "note": "V4. Fine for terms the readers use daily and in names.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-v5-breadth",
+   "name": "vague breadth (さまざまな, 幅広い...)",
+   "pattern": "さまざまな|様々な|多様な|幅広い|多岐にわたる",
+   "severity": "weak",
+   "note": "V5. Name the items if the text has them, or cut the adjective.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "ja-v5-needs",
+   "name": "多様なニーズに応える",
+   "pattern": "(?:多様な|さまざまな|様々な|幅広い)ニーズに(?:応|対応|こた)",
+   "severity": "strong",
+   "note": "V5. Name the need, or cut."
+  },
+  {
+   "id": "ja-v6-hype",
+   "name": "advertising adjectives",
+   "pattern": "革命的な|息をのむような|唯一無二の|他に類を見ない|魅力あふれる|(?:圧倒的|驚異的|革新的|画期的|究極)[なの](?=[^。\\n]{0,15}(?:ソリューション|体験|アプローチ|サービス))|(?:業界|概念|当たり前)を(?:再定義|塗り替え|覆す)|常識を再定義|新たな(?:基準|スタンダード)を(?:設定|確立|打ち立て)|(?:潜在能力|ポテンシャル|魅力|価値|力)を最大限に(?:引き出|発揮)|フロンティアを(?:開拓|切り)|根本(?:的に|から)変革|感動的な体験|伝統と(?:現代|革新|最新技術)[のが](?:融合|調和|交差)",
+   "severity": "medium",
+   "note": "V6. Fine in advertising, fiction and quotations."
+  },
+  {
+   "id": "ja-v6-praise",
+   "name": "repeated praise adjectives (圧倒的な, 究極の...)",
+   "pattern": "(?:圧倒的|驚異的|革新的)な|(?:究極|珠玉|至高)の|魔法のよう(?:な|に)|常識を(?:塗り替え|覆す)",
+   "severity": "weak",
+   "note": "V6. People use one freely in news and reviews; several in one text read as an advertisement.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "ja-v7-anon",
+   "name": "unnamed authority",
+   "pattern": "(?:^|[。\\n])\\s*(?:多くの|一部の)?(?:専門家|業界関係者|研究者|(?:最新の|ある)?(?:研究|調査|データ))(?:たち)?に(?:よると|よれば)|多くの専門家(?:が|は|も)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "V7. Fine if the source is named nearby. Never add one; do not harden the claim."
+  },
+  {
+   "id": "ja-v10-intens",
+   "name": "dense intensifiers (非常に, まさに...)",
+   "pattern": "非常に|極めて|きわめて|まさに|(?<!写)真に|大変(?=[一-龠々]|う|あ|お)|圧倒的に",
+   "severity": "weak",
+   "note": "V10. Cut most of them. Keep the ones the text measures or warns with.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "ja-v11-gloss",
+   "name": "English gloss in brackets, repeated",
+   "pattern": "[ぁ-んァ-ヶー一-龠々][（(](?=[A-Za-z \\-]*[a-z])[A-Za-z][A-Za-z\\-]+(?: [A-Za-z\\-]+){0,4}[）)]",
+   "severity": "weak",
+   "note": "V11. Once, at first mention, and only if readers meet the English term.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "ja-v13-nocost",
+   "name": "benefit with the cost denied",
+   "pattern": "(?:品質|性能|使いやすさ|安全性|快適さ|味|精度|機能性|デザイン性|利便性|セキュリティ)(?:や[^。、\\n]{1,10})?を(?:一切)?(?:損なう|犠牲にする|落とす|妥協する)ことなく|妥協(?:する)?ことなく",
+   "severity": "medium",
+   "note": "V13. State both facts plainly, or ask how it is achieved."
+  },
+  {
+   "id": "ja-s1-can",
+   "name": "dense することができる / することが可能",
+   "pattern": "することが(?:でき|可能)|することも(?:でき|可能)",
+   "severity": "medium",
+   "note": "S1. Usually できる or the potential verb. Keep it for rights in contracts and law.",
+   "min_hits": 2,
+   "max_per_1000": 5
+  },
+  {
+   "id": "ja-s2-enable",
+   "name": "を可能にする",
+   "pattern": "を可能に(?:し|す)",
+   "severity": "medium",
+   "note": "S2. Usually the action itself + できる."
+  },
+  {
+   "id": "ja-s3-noun-do",
+   "name": "dense noun + を行う / 実施する",
+   "pattern": "[一-龠々]{2,}を(?:行(?:う|い|っ|わ|え)|実施(?:する|し))",
+   "severity": "weak",
+   "note": "S3. Use the verb. Fine for events and official procedures.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "ja-s6-passive-by",
+   "name": "によって + passive, repeated",
+   "pattern": "(?:によって|により)[^。\\n]{0,30}(?:され|われ)(?:る|た|て|ま)",
+   "severity": "weak",
+   "note": "S6. Name the actor as subject if it is known. 'By means of' is not this pattern.",
+   "min_hits": 4,
+   "max_per_1000": 8
+  },
+  {
+   "id": "ja-s7-particles",
+   "name": "dense heavy particles (において, に関して...)",
+   "pattern": "において|における|に関して|に関する|に対して|に対する",
+   "severity": "weak",
+   "note": "S7. Often で, の, を are enough. Normal in papers and law.",
+   "min_hits": 4,
+   "max_per_1000": 10
+  },
+  {
+   "id": "ja-s9-no-chain",
+   "name": "four nouns linked by の",
+   "pattern": "(?:[一-龠々ァ-ヶー]{2,8}の){3,}[一-龠々ァ-ヶー]{2,}",
+   "severity": "weak",
+   "note": "S9. Turn one noun into a verb. Fine in names and addresses."
+  },
+  {
+   "id": "ja-s10-suru-koto-de",
+   "name": "repeated することで",
+   "pattern": "(?:する|う|く|ぐ|す|つ|ぶ|む|る)ことで(?:、|[一-龠々])",
+   "severity": "weak",
+   "note": "S10. Fine once; for a condition or reason use と, ば, ので.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "ja-s12-yori",
+   "name": "repeated より + adjective",
+   "pattern": "(?:^|(?<=[、。をにがはでもと]))より(?=(?:多く|良|よい|よく|高|深|強|早|速|広|幅広|大き|詳し|具体|効[率果]|安[全心]|快適|便利|簡単|豊か|身近|柔軟|正確|明確|鮮明|自然|魅力|積極|慎重|[ァ-ヶー]{2,8}な|[一-龠々]{2}的))",
+   "flags": "m",
+   "severity": "weak",
+   "note": "S12. Use もっと, 今より or さらに, or cut it if nothing is compared.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "ja-s11-calque",
+   "name": "translated or stock idioms",
+   "pattern": "可能性を(?:解き放|切り(?:開|拓))|無限の可能性|次の(?:レベル|ステージ)(?:へ|に)と?引き上げ|新たな(?:地平を|章の幕開け|扉を開)|未来を切り(?:拓|開)|(?:課題|困難|複雑さ)をナビゲート",
+   "severity": "strong",
+   "note": "S11. State the result in plain words. Fine in slogans, fiction and literal use."
+  },
+  {
+   "id": "ja-s11-slogan",
+   "name": "company slogan phrases",
+   "pattern": "(?:新しい|新たな)価値を(?:生み出|創出|創造)し(?:ます|てい|続け)|可能性を(?:大きく)?広げ(?:ます|てくれ)|より良い未来(?:を|へ|の)|これからの時代に(?:求められる|ふさわしい)|一歩踏み出す(?:きっかけ|勇気)",
+   "severity": "medium",
+   "note": "S11. Name the result the text gives, or cut."
+  },
+  {
+   "id": "ja-s13-chain",
+   "name": "clauses chained with しており / しつつ / とともに",
+   "pattern": "(?:[^。、\\n]*(?:しており|されており|しつつ|ながら|するとともに)、){2}",
+   "severity": "medium",
+   "note": "S13. Split the sentence. Do not add a causal link the text does not state."
+  },
+  {
+   "id": "ja-s14-long",
+   "name": "very long sentences",
+   "pattern": "(?:[^。！？\\s][ 　]*){180,}。",
+   "severity": "weak",
+   "note": "S14. Split by point; keep topic and predicate close.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "ja-s14-commas",
+   "name": "a comma after every short phrase",
+   "pattern": "[^。、\\n]{1,8}[はが]、[^。、\\n]{1,6}、[^。、\\n]{1,8}[でにをのへと]、(?=[^。、\\n]{1,14}[。、])",
+   "severity": "weak",
+   "note": "S14. Keep commas at clause borders and where a phrase could be misread.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-s9-jijitsu",
+   "name": "という事実 / ということ as padding",
+   "pattern": "という事実[はをがに]|ということが(?:必要|重要|大切|可能)",
+   "severity": "weak",
+   "note": "S9. Turn it into a plain clause."
+  },
+  {
+   "id": "ja-s15-doubled",
+   "name": "doubled words",
+   "pattern": "まず最初に|あらかじめ予(?:測|想)|後で後悔|各[一-龠々]{1,4}(?:ごと|毎)に|およそ[0-9０-９,]+[一-龠々]{1,2}(?:ほど|くらい|程度)",
+   "severity": "weak",
+   "note": "S15. Keep one of the two. Common in speech."
+  },
+  {
+   "id": "ja-s16-natteiru",
+   "name": "repeated となっています",
+   "pattern": "となって(?:い|お)(?:ます|り(?!ます)|る(?=。))|となっております",
+   "severity": "weak",
+   "note": "S16. です or an ordinary verb, unless a state has come about.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "ja-r1-connectives",
+   "name": "dense connectives at sentence start",
+   "pattern": "(?:^|(?<=[。！？]))[ 　]*(?:また|さらに|加えて|そのため|そして|一方で?|このように|したがって|これにより|その結果)、",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R1. Join sentences or drop those that carry no turn or cause.",
+   "min_hits": 3,
+   "max_per_1000": 12
+  },
+  {
+   "id": "ja-r2-announce",
+   "name": "announcing the content",
+   "pattern": "(?:見て|解説して|紹介して|説明して|掘り下げて|ご紹介して)(?:いき|まいり)ま(?:しょう|す)|(?:本|この)記事では[^。\\n]{0,60}(?:解説|紹介|説明)",
+   "severity": "medium",
+   "note": "R2. Start with the content. One road map in a long guide or a lecture is fine."
+  },
+  {
+   "id": "ja-r3-label",
+   "name": "importance labels",
+   "pattern": "(?:ここで|特に|最も)?(?:重要|大切|大事)なのは|(?:注目|特筆)すべき(?:は|点は|なのは)|注目に値(?:し|す)|(?:留意|理解しておく|認識しておく)(?:する)?(?:必要|こと)が(?:あります|重要|大切)",
+   "severity": "medium",
+   "note": "R3. State the point itself. Fine when it picks one of several items or warns of danger."
+  },
+  {
+   "id": "ja-r4-candour",
+   "name": "staged candour",
+   "pattern": "(?:^|(?<=。))[ 　]*(?:正直に言うと|正直に言えば|ここだけの話|結局のところ|端的に言えば)|誰も教えてくれない|(?:^|(?<=。))本質的には",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R4. Cut the preface unless a real admission follows."
+  },
+  {
+   "id": "ja-r5-not-just",
+   "name": "negation set-up (単なるAではなく)",
+   "pattern": "(?:単なる|(?<!簡)単に|ただの)[^。\\n]{1,25}(?:では(?:なく|ない|ありません)|にとどまら|だけでなく)",
+   "severity": "strong",
+   "note": "R5. State B. Keep both halves if readers really believe A."
+  },
+  {
+   "id": "ja-r5-split",
+   "name": "Aではない。Bだ。 repeated",
+   "pattern": "(?:ではない|ではありません|じゃない)。[^。\\n]{1,30}(?:だ|です|である)。",
+   "severity": "weak",
+   "note": "R5. Fine for a real correction.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-r5-beyond",
+   "name": "inflated 〜にとどまらず / のみならず",
+   "pattern": "にとどまらず|に留まらず|のみならず|(?:の枠|という枠)を(?:超え|越え)(?:て|た)",
+   "severity": "weak",
+   "note": "R5. Name both things with と, も, or cut the first.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "ja-r6-count",
+   "name": "announced count or factors",
+   "pattern": "(?:ポイント|理由|コツ|メリット|特徴|要素)は(?:主に|大きく(?:分けて)?)?[、]?(?:[0-9０-９一二三四五]つ|いくつか)(?:あります|です|ある。)|(?:考慮|検討|注意)すべき(?:点|要素|要因|ポイント)(?:は|が)(?:いくつか|多く|複数)",
+   "severity": "weak",
+   "note": "R6. Give the items. Keep a number the reader needs.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-r7-question",
+   "name": "self-answered questions",
+   "pattern": "(?:のか|でしょうか|のでしょう)[。？?][ 　]*(?:その)?(?:答え|理由|秘密|原因)は|(?:^|(?<=。))[ 　]*(?:では|それでは)、[^。？?\\n]{0,10}(?:なぜ|どうして|どうすれば|どのように)[^。？?\\n]{1,40}(?:のか|でしょうか|のでしょう)[。？?]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R7. Turn into a statement. Fine in FAQ, interviews, lectures."
+  },
+  {
+   "id": "ja-r9-tacked",
+   "name": "interpretation tacked on to a fact",
+   "pattern": "(?:こと|姿|高まり|高さ|深さ|重要性|変化)を(?:如実に)?(?:物語って|浮き彫りにして|示唆して(?:い|お))|如実に(?:示|表|物語)",
+   "severity": "medium",
+   "note": "R9. Cut if the text does not support it; keep an argued inference."
+  },
+  {
+   "id": "ja-r13-colon",
+   "name": "colon reveal",
+   "pattern": "(?:^|(?<=。))[ 　]*(?:オチ|実は|ネタバレ|答え|結果|そして結論|驚き|[^。、：:\\n]{1,14}(?:なの|いの|たの)は)[:：](?=\\s*[^\\s\\d])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "R13. One plain sentence. A label in a list or a definition keeps its colon."
+  },
+  {
+   "id": "ja-r14-equation",
+   "name": "definition by metaphor",
+   "pattern": "の(?:通貨|設計図|羅針盤|共通言語|鼓動|DNA|ＤＮＡ|生命線|屋台骨|署名|原動力|潤滑油|道しるべ|架け橋|結晶|縮図)(?:だ|です|であ(?:る|り)|に(?:ほかなら|他なら)|と言え|といえ)",
+   "severity": "weak",
+   "note": "R14. State the claim under the image. Fine when the text goes on to use the image.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-r15-challenge",
+   "name": "challenges-and-hope formula",
+   "pattern": "(?:さまざまな|様々な|多くの|いくつかの)?課題(?:は|も|が)?(?:残|多|ある|あり|山積)[^。\\n]{0,10}(?:ものの|一方|が、|けれど)[^。\\n]{0,60}(?:期待|前進|発展|成長|飛躍|明る)|(?:さまざまな|様々な|多くの|こうした|これらの)(?:課題|困難|壁)を(?:乗り越え|克服し)|百年に一度の|100年に一度の(?:変革|大変革|転換)",
+   "severity": "medium",
+   "note": "R15. Name the problem and the result; cut the balancing."
+  },
+  {
+   "id": "ja-r16-moral",
+   "name": "stated moral",
+   "pattern": "(?:この|こうした|今回の)(?:経験|出来事|体験|話|物語|事例|エピソード)(?:から|は|が|を通じて|を通して)[^。\\n]{0,40}(?:学び(?:まし|を)|学んだ|教えてくれ|気づかせ|気付かせ|示して(?:い|く))|(?:大切さ|重要性|尊さ)を(?:改めて|あらためて)?(?:学び|学ん|教えてくれ|物語)",
+   "severity": "medium",
+   "note": "R16. Stop at the story, unless the lesson is what the reader came for."
+  },
+  {
+   "id": "ja-r17-recap",
+   "name": "recap and restating signals",
+   "pattern": "(?:^|(?<=[。！？]))[ 　]*(?:結論として|まとめると|総じて|総括すると|言い換えれば|言い換えると|換言すれば|以上のことから|以上を踏まえ|以上から|要するに|つまり)(?:、|は)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R17. Cut the signal, or the sentence if it only repeats. Keep つまり before a real consequence.",
+   "min_hits": 2,
+   "max_per_1000": 2.5
+  },
+  {
+   "id": "ja-r18-empathy",
+   "name": "guessing at the reader’s worry",
+   "pattern": "(?:と(?:感じ|思っ|考え|悩ん|お悩み|お考え|お感じ)[^。\\n]{0,8}|という)(?:方|人)(?:も|は)(?:多い|少なくない|いる|いらっしゃる)(?:の)?(?:では|でしょう|かもしれ)|(?:お悩み|お困り)では(?:ありませんか|ないでしょうか)|と(?:思わ|感じ)れるかもしれません(?:。|が)",
+   "severity": "weak",
+   "note": "R18. Start with the answer. Fine on sales pages and where the worry is the subject."
+  },
+  {
+   "id": "ja-r19-hook",
+   "name": "social-media hooks",
+   "pattern": "(?:知ら|見|読ま)ない(?:と|なんて)(?:損|後悔|ヤバ|やば)|保存(?:必須|推奨)|神(?:アプデ|ツール|ワザ|技(?=[！!で、])|コスパ|機能)|未来の(?:自分|あなた)(?:が|に)(?:必ず)?感謝|人生(?:が)?変わ(?:る|り)(?:ます)?[！!]|(?:有料|門外不出)級の",
+   "severity": "medium",
+   "note": "R19. Say the thing itself. Fine in ads and personal posts."
+  },
+  {
+   "id": "ja-r20-nuance",
+   "name": "nuance announced, not given",
+   "pattern": "(?:現実|実際|実態|事情|話)は(?:もう少し|もっと|それほど|そう|そこまで)(?:複雑|単純|簡単)|実は?もう少し(?:微妙|複雑|繊細)|(?:^|(?<=[。！？]))[ 　]*(?:より正確に(?:は|言えば|言うと)|公平に見れば|一概に(?:は)?言え(?:ません|ない))",
+   "flags": "m",
+   "severity": "weak",
+   "note": "R20. Give the condition, drop the preface."
+  },
+  {
+   "id": "ja-r10-opening",
+   "name": "formula opening",
+   "pattern": "^[ 　]*(?:近年|昨今|今日)、[^。\\n]{0,40}(?:急速|高まっ|高まる|注目|多様化|加速|進展|進む中)|現代社会において|デジタル(?:時代|社会)(?:において|の今|を迎え)|(?:目まぐるしく|急速に)変化する(?:現代|時代|社会|世界|ビジネス|市場)|変化の激しい(?:時代|現代)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "R10. Open with the subject. Keep a trend that is dated or measured."
+  },
+  {
+   "id": "ja-r10-reader",
+   "name": "whoever-you-are opener",
+   "pattern": "(?:初心者|初めて|ビギナー)(?:の方)?(?:から|も|でも)、?(?:上級者|経験者|ベテラン|プロ)(?:の方)?(?:まで|も|でも)|(?:想像|イメージ)してみてください",
+   "severity": "weak",
+   "note": "R10. Start with the subject; keep it if the text really serves both groups.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-r11-expect",
+   "name": "formula closing (期待されます)",
+   "pattern": "(?:今後|さらなる|より一層|ますます)[^。\\n]{0,25}(?:期待され(?:ます|る。|てい)|注目され(?:ます|る。)|(?:に|が)(?:期待|注目)(?:です|が集まり|が高まり)|が待たれ|目が離せ)|輝かしい未来|大いに期待",
+   "severity": "strong",
+   "note": "R11. End on the last fact. A sourced forecast in news is fine."
+  },
+  {
+   "id": "ja-r11-blog",
+   "name": "blog closers",
+   "pattern": "いかがでした(?:か|でしょうか)|参考に(?:して(?:みて)?(?:ください|いただ)|なれば(?:幸い|うれしい|嬉しい))",
+   "severity": "medium",
+   "note": "R11. Cut outside letters."
+  },
+  {
+   "id": "ja-r11-engage",
+   "name": "generic call for comments",
+   "pattern": "(?:みなさん|皆さん|皆様|あなた)は(?:、)?(?:どう(?:思い|感じ|お考え)|いかが(?:お考え|でしょう))[^。！\\n]{0,15}[。？?！]|(?:ぜひ)?コメント(?:欄)?(?:で|に|にて)[^。\\n]{0,12}(?:教えて|聞かせて|お寄せ)",
+   "severity": "weak",
+   "note": "R11. Cut, or ask one thing the writer wants to know."
+  },
+  {
+   "id": "ja-t1-mix",
+   "name": "です・ます and だ・である mixed in running text",
+   "pattern": "(?:です|ます|でした|ました|ません)。[ 　]*[^。\\n「」]{4,80}(?:である|であった|だった|(?<!ま)(?<!で)した|する|(?<!ん)だ|ている|ていた|なる|なった)。",
+   "severity": "medium",
+   "note": "T1. Unify to the main style. Quotes, lists and deliberate inner speech stay.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-t2-endings",
+   "name": "same ending three or more times running",
+   "pattern": "(?:[^。\\n]*てい(?:ます)。\\s*){3,}|(?:[^。\\n]*があります。\\s*){3,}|(?:[^。\\n]*ことができます。\\s*){2,}|(?:[^。\\n]*となっています。\\s*){2,}|(?:[^。\\n]*(?<!の)です。\\s*){5,}",
+   "severity": "weak",
+   "note": "T2. Join sentences. Do not change tense or aspect for variety."
+  },
+  {
+   "id": "ja-t3-say",
+   "name": "empty 'one could say'",
+   "pattern": "と(?:も)?(?:言|い)える(?:でしょう|のではないでしょうか)",
+   "severity": "medium",
+   "note": "T3. Drop it on a plain fact; keep real uncertainty."
+  },
+  {
+   "id": "ja-t3-darou",
+   "name": "repeated と言えるだろう",
+   "pattern": "と(?:も)?(?:言|い)えるだろう",
+   "severity": "weak",
+   "note": "T3. One is ordinary in columns and reviews; drop it where the sentence states a plain fact.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-t3-stack",
+   "name": "stacked hedges",
+   "pattern": "(?:可能性|おそらく|たぶん)[^。\\n]{0,20}(?:かもしれ|と(?:考えら|思わ)れ|ではないでしょうか)|と考えられるのではない",
+   "severity": "medium",
+   "note": "T3. Keep one hedge, never zero."
+  },
+  {
+   "id": "ja-t4-sase",
+   "name": "repeated させていただく",
+   "pattern": "(?:さ)?せていただ(?:き|く|い)",
+   "severity": "weak",
+   "note": "T4. いたします or します, unless permission is involved. Leave client mail alone.",
+   "min_hits": 2,
+   "max_per_1000": 6
+  },
+  {
+   "id": "ja-t5-assistant",
+   "name": "assistant residue",
+   "pattern": "素晴らしい(?:ご)?質問|知識のカットオフ|(?:私の|学習)(?:データ|知識)は[^。\\n]{0,15}(?:時点|まで)|以下に[^。\\n]{0,20}(?:まとめ|作成し)ました|^(?:承知(?:し|いたし)ました|かしこまりました|もちろんです[。！!][^\\n]{0,40}(?:以下|作成|ご?(?:案内|説明|紹介|提案|回答)(?:し|いたし)ます|まとめ(?:ました|ます)))|他に(?:も)?(?:ご)?(?:質問|不明な点)[^。\\n]{0,15}(?:お知らせ|お聞かせ|お申し付け)|(?:^|(?<=[。！？]))[ 　]*(?:おっしゃる(?:通り|とおり)(?:です|、)|(?:非常に|とても|大変)?(?:鋭い|良い|いい|素晴らしい)(?:ご)?(?:指摘|着眼点|視点)です)|リアルタイム(?:の)?情報にはアクセスでき",
+   "flags": "m",
+   "severity": "strong",
+   "note": "T5. Delete outside a real chat or support mail."
+  },
+  {
+   "id": "ja-t5-slot",
+   "name": "unfilled placeholder",
+   "pattern": "[\\[［【](?:名前|氏名|会社名|貴社名|日付|商品名|ここに[^\\]］】\\n]{1,20})[\\]］】]",
+   "severity": "strong",
+   "note": "T5. Ask the author for the missing item."
+  },
+  {
+   "id": "ja-t5-help",
+   "name": "support-mail closers",
+   "pattern": "お役に立てれば幸い|(?:ご不明|ご質問)[^。\\n]{0,20}お気軽に|お気軽にお(?:尋ね|問い合わせ|声がけ)",
+   "severity": "medium",
+   "note": "T5. Normal in mail and contact pages; cut from articles.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-t8-gap",
+   "name": "guess dressed as knowledge",
+   "pattern": "(?:詳細|詳しい[一-龠々]{1,4}|具体的な[一-龠々]{1,4})(?:は|について)[^。\\n]{0,25}(?:(?:ませ|な)んが|(?:い|な)ないが|ないものの|ていないが|不明(?:だ|です)が)[^。\\n]{0,60}(?:と(?:思わ|考えら|推測さ|推察さ)れ|でしょう|可能性が)",
+   "severity": "medium",
+   "note": "T8. Say what is not known and stop. Never supply the missing fact."
+  },
+  {
+   "id": "ja-t9-caveat",
+   "name": "routine caveats",
+   "pattern": "個人差があり(?:ます|、)|専門家(?:に|へ|の(?:指導|助言))[^。\\n]{0,12}(?:相談|お問い合わせ)|(?:状況|環境|場合|条件)によって(?:は)?異なり(?:ます|得ます)(?:ので|。)|最新(?:の)?情報(?:は|を|については)[^。\\n]{0,20}ご確認ください",
+   "severity": "weak",
+   "note": "T9. Cut only where nothing depends on it. In health, law, money and safety it stays.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-w-stiff",
+   "name": "editorial set phrases",
+   "pattern": "と言わざるを得ない|(?:一助|一端)と(?:なれば|なることを)|[にを]鑑み(?:るに|れば|ると)|言うまでもなく|周知の(?:通り|とおり)|論を(?:俟|ま)たない|と言っても過言|感(?:が|は)否めない|と言えよう|想像に難くない",
+   "severity": "weak",
+   "note": "T6. Say it plainly in everyday text. Fine in editorials, papers and speeches.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-t7-anata",
+   "name": "repeated あなた",
+   "pattern": "あなた(?:の|は|が|を|に|も|だけ|自身)",
+   "severity": "weak",
+   "note": "T7. Japanese usually leaves the reader unnamed. Fine in ads, quizzes, lyrics.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "ja-f1-bold-label",
+   "name": "bold label + colon bullets",
+   "pattern": "^\\s*(?:[-*+・]|\\d+[.)])\\s*\\*\\*[^*\\n]+(?:[:：]\\*\\*|\\*\\*\\s*[:：]|\\*\\*\\s+[-—–]\\s)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "F1. Write prose, or drop the bold in a real list. Fine in specs and glossaries.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-f1-info-label",
+   "name": "bold info label (**注意：**)",
+   "pattern": "\\*\\*(?:注意|注意点|重要|ポイント|メモ|参考|補足|確認|チェック|推奨|おすすめ|ヒント|例|使用例|結論)(?:[:：][^*\\n]*)?\\*\\*",
+   "severity": "weak",
+   "note": "F1. One real warning is enough; the rest is ordinary text.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-f2-bold-broken",
+   "name": "bold that will not render",
+   "pattern": "^(?:[^*\\n]*\\*\\*[^*\\n]+\\*\\*)*?[^*\\n]*(?:\\*\\*[^*\\s][^*\\n]{0,60}[」』）】。、！？]\\*\\*(?=[ぁ-んァ-ヶ一-龠々A-Za-z0-9])|(?<=[ぁ-んァ-ヶ一-龠々A-Za-z0-9])\\*\\*[「『（【][^*\\n]{0,60}\\*\\*)",
+   "flags": "m",
+   "severity": "strong",
+   "note": "F2. ** between a bracket and a letter is not parsed as bold in CommonMark; move the brackets outside."
+  },
+  {
+   "id": "ja-f2-bold-dense",
+   "name": "scattered bold",
+   "pattern": "\\*\\*[^*\\n]+\\*\\*",
+   "severity": "weak",
+   "note": "F2. Keep bold for warnings and UI labels.",
+   "min_hits": 5,
+   "max_per_1000": 12
+  },
+  {
+   "id": "ja-f2-bold-heading",
+   "name": "bold inside a heading",
+   "pattern": "^#{1,6}\\s[^\\n]*\\*\\*[^*\\n]+\\*\\*",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F2. A heading is already emphasis."
+  },
+  {
+   "id": "ja-f3-colon",
+   "name": "colon after a predicate",
+   "pattern": "(?:ます|です|ました|ください|する|した)[:：]\\s*$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F3. Usually 。 Common before a code block in software docs; a noun label may take a colon.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-f3-connective-stop",
+   "name": "connective as a full sentence before a list",
+   "pattern": "(?:^|(?<=。))[ 　]*(?:例えば|たとえば|具体的には|詳細は|以下)[。:：]\\s*$",
+   "flags": "m",
+   "severity": "medium",
+   "note": "F3. Write a full lead-in (次の3つです) or none."
+  },
+  {
+   "id": "ja-f4-dash",
+   "name": "dash insertions",
+   "pattern": "(?<=[ぁ-んァ-ヶー一-龠々」）])\\s?[—–―]{1,2}\\s?(?=[ぁ-んァ-ヶ一-龠々「（A-Za-z])",
+   "severity": "weak",
+   "note": "F4. Fold the aside into the sentence. Fine in fiction, essays, subtitles.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-f5-quotes",
+   "name": "「」 around ordinary abstract words",
+   "pattern": "「(?:気づき|気付き|学び|つながり|つなぐ|寄り添う|寄り添い|自分らしさ|らしさ|体験|価値|成長|挑戦|共創|余白|想い|思い|安心|信頼|未来|本質|問い|場|居場所)」",
+   "severity": "medium",
+   "note": "F5. Drop the brackets unless it is a quotation or a term being defined.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-f6-emoji",
+   "name": "emoji at line start",
+   "pattern": "^\\s*(?:#{1,6}\\s*|[-*+]\\s*|\\d+[.)]\\s*)?[✅❌⭐✨⚡❗💡🚀🎯🔥📌📝📊📈🎉🌟👉🔑🌱📋🏆💪🔍🧠💬⚠🛠📢🎁]",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F6. Fine in social posts and chat.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-f7-stock-headings",
+   "name": "stock section headings",
+   "pattern": "^#{1,6}\\s*(?:\\d+[.．]\\s*)?(?:はじめに|導入|概要|背景|特徴|メリット|デメリット|注意点|ポイント|課題|今後の展望|展望|結論|まとめ|おわりに|最後に)\\s*$",
+   "flags": "m",
+   "severity": "weak",
+   "note": "F7. Merge short sections, or name what each says. Fine in manuals and reports.",
+   "min_hits": 3
+  },
+  {
+   "id": "ja-f8-simplified",
+   "name": "simplified Chinese characters",
+   "pattern": "[这们说时对为发问间关开东车长门让该应实现题频图层转换设选择边还进远运]",
+   "severity": "strong",
+   "note": "F8. Replace with the Japanese form, except in Chinese names and quotations."
+  },
+  {
+   "id": "ja-p-half-punct",
+   "name": "half-width , or . as Japanese punctuation",
+   "pattern": "(?<=[ぁ-ん])[,.](?=\\s|$)|(?<=[ぁ-んァ-ヶ一-龠々ー])[,.](?=[ぁ-んァ-ヶ一-龠々])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Typography. Use 、 and 。",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-p-west-quote",
+   "name": "Western quotes around Japanese",
+   "pattern": "\"[^\"\\n]*[ぁ-んァ-ヶ一-龠々][^\"\\n]*\"",
+   "severity": "weak",
+   "note": "Typography. Usually 「」. “ ” is accepted in some house styles.",
+   "min_hits": 2
+  },
+  {
+   "id": "ja-p-word-space",
+   "name": "half-width spaces between Japanese words",
+   "pattern": "(?<=[ぁ-ん一-龠々、。]) (?=[ぁ-ん一-龠々])",
+   "severity": "weak",
+   "note": "Typography. Japanese has no word spaces; children's text and tables aside.",
+   "min_hits": 3
+  }
+ ]
+}

@@ -1,0 +1,925 @@
+{
+ "lang": "zh-hant",
+ "default_variant": "tw",
+ "frozen": {
+  "negation": [
+   "不是",
+   "不會",
+   "不能",
+   "不可",
+   "不得",
+   "不必",
+   "不需",
+   "不要",
+   "不應",
+   "不再",
+   "不含",
+   "不包括",
+   "不適用",
+   "沒有",
+   "並未",
+   "尚未",
+   "從未",
+   "未經",
+   "無法",
+   "無須",
+   "無需",
+   "未必",
+   "並非",
+   "禁止",
+   "請勿",
+   "切勿"
+  ],
+  "hedges": [
+   "可能",
+   "或許",
+   "也許",
+   "大概",
+   "大約",
+   "似乎",
+   "據說",
+   "疑似",
+   "推測",
+   "估計",
+   "預計",
+   "可望",
+   "有望",
+   "初步",
+   "應該",
+   "通常",
+   "尚待"
+  ],
+  "limits": [
+   "至少",
+   "最多",
+   "至多",
+   "最高",
+   "不超過",
+   "超過",
+   "以內",
+   "以上",
+   "未滿",
+   "為限",
+   "僅限",
+   "限於",
+   "除非",
+   "否則",
+   "除外",
+   "截至",
+   "前提",
+   "必須",
+   "才能",
+   "只有",
+   "逾期"
+  ]
+ },
+ "rules": [
+  {
+   "id": "r1-tech",
+   "name": "mainland computing word",
+   "pattern": "(?<!電)視頻(?![道率繁頻])|(?<![電誠])信息(?![息怒])|(?<![國境院館室體店庫期限年月日週行區縣市園校場])內存(?![款放入錢貨活在有留取續])|(?<![數文])字符(?![號合])|異步(?![伐驟])|搜索(?:引擎|結果|框|欄|功能|關鍵字)|納米(?!比)|智能(?:手機|手錶|家居|音箱|硬件|設備)|在線(?:課程|教育|客服|支付|學習|購物|觀看|直播)|移動(?:支付|互聯網|端(?!點))|屏幕|鼠標|軟件|硬件|服務器|數據庫|人工智能|程序員|源代碼|緩存|文件夾|二維碼|充電寶|互聯網|鏈接|打印|硬盤|芯片|賬號|賬戶|短信|知識產權|集成電路",
+   "severity": "strong",
+   "note": "Use the Taiwan term (影片, 螢幕, 軟體, 伺服器...). Keep it in quotes, product names and law titles.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r1-dev",
+   "name": "mainland software-development word",
+   "pattern": "調試(?![鏡])|兼容|(?<!網)域名|(?<![改主總])編程(?![表度先])|移動(?:設備|硬盤)|(?<![0-9０-９數])字節(?![奏錄目點慶日])|匯編語言|(?<![皮領地攜腰])帶寬(?![裕度廣大鬆])|二叉樹|布爾[值型]|(?<![匯彙加])總線(?![上索下])|復選框|雲計算|[構析][造構]函數|(?<![管品])控件(?![數量])|分布式|拖拽|(?<!勝)枚舉(?!了)|(?<![堅牢加穩])固件|閃存|(?<!完)全屏(?![東山幕])|(?<!關)網關(?![閉係注])|句柄|哈希|頭文件|(?<![地試意企])圖標(?![示準題的明])|標識符|(?<![增附外施參添追更])加載(?![客貨人重運送具滿])|(?<!多)元數據|中間件(?!數)|模塊(?!狀)|(?<![許諸眾太很更最繁])多任務|嵌套|面向對象|粘貼|(?<![終上末前])端口(?![味罩水])|(?<![團部車球樂艦])隊列|遞歸|重定向(?!量)|寄存器|分辨率|回滾(?![球滾動燙])|滾動條|狀態欄(?!位)|選項卡|(?<![路曲無直航])線程(?![序度式])|遍歷|通配符|幀率|剪貼板|運行時(?=錯誤|環境|庫)",
+   "severity": "medium",
+   "note": "Taiwan terms: 除錯, 相容, 網域, 程式設計, 位元組, 頻寬, 模組, 載入, 佇列, 遞迴, 解析度, 執行緒... Keep code, quotes and the names used by a mainland product.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r1-daily",
+   "name": "mainland everyday word",
+   "pattern": "出租車(?![輛位庫道廂])|酸奶(?![油酪])|方便麵(?![店包食])|公交車|西紅柿|保質期|宇航員|圓珠筆|立交橋|公共衛生間",
+   "severity": "strong",
+   "note": "Use the Taiwan word (計程車, 公車, 優格, 番茄, 泡麵, 保存期限...). Keep it in quotes and texts about China.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r1-device",
+   "name": "mainland word for devices and online services",
+   "pattern": "掃描儀|攝像頭|筆記本電腦|台式(?:機(?!車)|電腦)|寬帶|局域網|優盤|(?<![時])光盤(?!點)|宕機|死機(?!率)|點贊(?=[，。！、數了和]|收藏|轉發)|駕駛證|短視頻|直播帶貨|網約車|(?<![擴補填])充值(?![得此])|數字(?:簽名|貨幣|經濟|化轉型)|智能(?:化|音響|客服|電視|門鎖)|(?<![文課流])教程(?![度式])",
+   "severity": "medium",
+   "note": "Taiwan terms: 掃描器, 鏡頭, 筆記型電腦, 桌上型電腦, 寬頻, 區域網路, 當機, 按讚, 駕照, 短影音, 儲值, 數位..., 教學.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r1-network",
+   "name": "網絡 in a computing sense",
+   "pattern": "(?<!神經)(?<!人際)(?<!社會)(?<!關係)(?<!交通)(?<!合作)(?<!神經元)(?<!貿易)(?<!社交)(?<!銷售)(?<!社群)(?<!系統)(?<!部位的)(?<!更大的)(?<!運輸)(?<!物流)(?<!犯罪)(?<!血管)網絡",
+   "severity": "medium",
+   "note": "Taiwan writes 網路 for the internet and computer networks. 人際網絡, 社群網絡, 神經網絡 and similar figurative or scientific uses are fine.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r2-sense",
+   "name": "word with a different meaning in Taiwan",
+   "pattern": "項目(?:經理|組|進度|負責人)|(?:開源|軟體|軟件)項目|(?:下載|壓縮|打開|配置|安裝|音頻)文件(?![櫃夾袋])|(?:應用|小|打開|運行|手機|編寫)程序|(?:服務|產品|睡眠|教學|生活|畫面|圖像|高)質量(?!測)|(?:生活|技術|管理|專業|教育|消費|收入|醫療|文化|英語|知識)水平(?![線面方])|支持(?:\\s?(?:iOS|Android|Windows|Linux|macOS|USB|Wi-?Fi|JSON|PDF)|藍牙|離線|多平台|多語言|無線充電|快充)|(?:系統|參數|隱私|語言|密碼)設置|設置(?:密碼|選項|頁面|參數|權限)|(?:帳號|重新|請先|自動)登錄|登錄(?:帳|頁面|密碼|狀態|失敗)|通過(?:以下方式|這種方式|手機|電子郵件|郵件|點擊|掃描|微信|App|API)|默認(?:值|設定|設置|情況|保存|開啟|關閉|為|選項|密碼|瀏覽器)|(?:下拉|彈出|右鍵|導航)菜單|操作系統(?![時後前])",
+   "flags": "i",
+   "severity": "medium",
+   "note": "Check the sense: 專案, 檔案, 程式, 品質, 水準, 支援, 設定, 登入, 透過, 預設, 選單, 作業系統. Never replace blindly.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r2-algo",
+   "name": "算法 or 實時 in a computing sense",
+   "pattern": "(?:推薦|排序|加密|搜尋|機器學習|核心|優化)算法|算法(?:工程師|模型|推薦|優化)|(?<![落現真確事誠充核屬其平老紮踏])實時(?=更新|監控|監測|數據|資料|通訊|同步|資訊|信息|顯示|翻譯|定位|追蹤)",
+   "severity": "medium",
+   "note": "演算法 and 即時 in Taiwan. 這種算法 meaning a way of counting is fine.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r2-code",
+   "name": "program term with another everyday sense",
+   "pattern": "(?:源|偽|這段|寫|一行|行|段)代碼|調用(?:函[數式]|方法|接口|API)|(?:網頁|頁面|瀏覽器|點擊)刷新|刷新(?:頁面|網頁|一下頁)|(?:服務器|伺服器|頁面)響應|返回(?:值|結果|數據|資料|null|true|false)|全局變[量數]|(?:網絡|網路|通信|通訊|傳輸|TCP|HTTP)協議(?!書)|運行日誌|(?:遠程|導出)(?:連接|登[錄入]|訪問|桌面|辦公|數據|文件|報表)|(?:程序|程式|應用|App)崩潰|(?:緩衝區|內存|整數)溢出",
+   "flags": "i",
+   "severity": "medium",
+   "note": "程式碼, 呼叫, 重新整理, 回應, 回傳, 全域變數, 協定, 記錄檔, 遠端, 匯出, 當機, 溢位 in Taiwan. 協議 as an agreement and 股票代碼 are fine.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r2-user",
+   "name": "用戶 used often",
+   "pattern": "(?<!使)用戶(?![外口端])",
+   "severity": "weak",
+   "note": "使用者 is the usual software term; 用戶 is also common in Taiwan, and normal for telecom and utilities. Look only if the text also has other mainland words.",
+   "min_hits": 4,
+   "max_per_1000": 8,
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r3-trillion",
+   "name": "萬億 for 10^12",
+   "pattern": "(?<![千百])萬億",
+   "severity": "medium",
+   "note": "Taiwan writes 兆. Convert only when the origin and the figure are clear.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r4-jargon",
+   "name": "mainland business jargon",
+   "pattern": "賦能|抓手(?![機臂腕指心工法上背環把足部汗套銬])|顆粒度|底層邏輯|降本增效|全鏈路|閉環(?!控制|系統|迴路)",
+   "severity": "strong",
+   "note": "Say what is actually done; a Taiwanese synonym does not help.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r4-benchmark",
+   "name": "對標 as a verb",
+   "pattern": "(?<![針面相反絕])對標(?![準示的題籤點語誌案售])",
+   "severity": "weak",
+   "note": "比照, 以…為目標 or 與…競爭 is clearer, though Taiwanese business media also use 對標.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r5-netslang",
+   "name": "mainland internet slang",
+   "pattern": "絕絕子|保姆級|誰懂啊|yyds|一文讀懂|建議收藏|(?:全是|滿滿的?)乾貨|乾貨滿滿|寶子們",
+   "flags": "i",
+   "severity": "strong",
+   "note": "Use a plain description. Do not swap in Taiwanese slang the author did not use.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r6-function",
+   "name": "mainland greeting or verb pattern",
+   "pattern": "[早晚]上好(?=[，。！!]|$)|給到[您你]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "早安 / 晚安 or 您好; 給您 instead of 給到您. Leave dialogue alone.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r6-er",
+   "name": "這兒, 那兒, 咱們",
+   "pattern": "[這那哪]兒(?![子童女歌])|咱們",
+   "severity": "weak",
+   "note": "Uncommon in current Taiwanese prose but found in literary and older writing. Look only in a localised text.",
+   "min_hits": 2,
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r7-units",
+   "name": "mainland unit names",
+   "pattern": "(?:平方|立方)[千厘]?米|厘米|\\d\\s?千米(?!粉)",
+   "severity": "weak",
+   "note": "公尺, 公分, 公里, 平方公尺 in Taiwan. Rename the unit, never convert the figure.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r7-names",
+   "name": "mainland or Hong Kong transliteration",
+   "pattern": "特朗普|奧巴馬|悉尼(?![泊龍克古])|新西蘭|(?<![注願])意大利(?![益多空率潤])|迪拜|老撾",
+   "severity": "medium",
+   "note": "川普, 歐巴馬, 雪梨, 紐西蘭, 義大利, 杜拜, 寮國 in Taiwan.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r8-glyph",
+   "name": "glyph not used in Taiwan",
+   "pattern": "[裏綫爲着衞衆僞啓羣牀麪内説悦税閲脱户黄温録緑]",
+   "severity": "strong",
+   "note": "裡, 著, 為, 線, 群, 床, 啟, 內, 說, 戶... Keep registered names. Correct in Hong Kong: scan with --variant hk.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r8-glyph2",
+   "name": "glyph from Japan, Hong Kong or an old font",
+   "pattern": "[鷄敎迹兑卽旣槪呑擡竈糉吴册]",
+   "severity": "medium",
+   "note": "Usual Taiwanese forms: 雞, 教, 跡, 兌, 即, 既, 概, 吞, 抬, 灶, 粽, 吳, 冊. Registered names keep their own.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "r8-simplified",
+   "name": "Simplified character left in",
+   "pattern": "[们这说话时问题对过还发现电脑网络个该让给从书车门开关东严为义习买卖红经级约纪线组织结统绝继维进运动场员华语记图视频简单头钱银饭馆]",
+   "severity": "strong",
+   "note": "Restore the Traditional character by meaning. Leave quoted Simplified text."
+  },
+  {
+   "id": "r8-convert",
+   "name": "wrong character after conversion",
+   "pattern": "(?<![街碼鏡石從帶起源龍開])頭發(?=[，。、的很長短上型絲色])|理發[店廳師]|幹淨|幹燥|(?<!若)干[淨燥]|(?<![天始])皇後(?![來代期繼裔面又再])|[\\d千百十萬幾一二兩三四五六七八九]\\s?公裡|裡麵(?![條包食粉團攤店糊線筋])|麵對[面麵困挑問壓現]|麵臨|麵積|方麵(?![包食條店])|表麵|日歷(?![史經任時屆年來])|[關聯]系(?![統列所主學級科])|(?<![選對助歌新好老高推水射])手表(?![現示達情演態揚明決])|老板(?![塊凳])|回復(?:訊息|信件|郵件|留言)|(?<![回吸營稅])收獲(?![利得益准勝選頒知])|詞匯(?![入出集])|匯整|咨詢|雜志|委托|(?<![機體控限管抑編法學稅])制造(?![成就])|(?<![機體控限管抑編法學稅])制作(?![用為出業動])|復制(?![度憲裁])|復雜|(?<!公)里面(?![積對臨向])|哪里(?!長)|[以之然最]后(?![羿妃土冠座宮位里])|[示規模]范(?!氏)|范圍|放松(?![鼠樹柏果木露香])|輕松|沖突|(?<!水流的)沖擊|[由關對]于(?![右謙斌美])|(?<![批核獲允])准備(?![案查用])|標准(?![許予用])|水准|(?<![風神文])采(?:用|購|取|訪)|泡面(?!積)|拉面(?![對向積])|(?<![表地])面粉(?!紅)",
+   "severity": "strong",
+   "note": "A one-to-many mapping went wrong. Pick the character by meaning."
+  },
+  {
+   "id": "r8-convert2",
+   "name": "wrong character after conversion (second set)",
+   "pattern": "規划|計划|(?<![瓜])划分|策划|別扭|其余|剩余|業余|多余|特征|征[求兆才稿]|象征|合并|并且|并[非未不列]|(?:戰|奮|搏|格|爭)斗|斗爭|旅游(?!泳)|游(?:戲|客|覽)|什么|怎么|那么|這么|(?<!茶)几[個乎年次位天]|生姜|胡[須子](?=[，。、都刮和])|防御|抵御|注册商標|(?<!目)標志(?![向願在])|日志(?![願工向明業])|分鍾|時鍾|鍾[表錶擺頭]|鐘[情愛]|台風(?:警報|來襲|過境|登陸|假|眼|季)|仆人|僕僕風塵仆|郁悶|憂郁|咸味|丑聞|出丑|谷物|稻谷|云端|電云|(?<![試考問答書案])卷入|尸體",
+   "severity": "strong",
+   "note": "One Simplified character, several Traditional ones: 劃, 彆, 餘, 徵, 併/並, 鬥, 遊, 麼, 幾, 薑, 鬍, 禦, 標誌, 日誌, 鐘/鍾, 颱, 鬱, 鹹, 醜, 穀, 雲, 捲, 屍."
+  },
+  {
+   "id": "v1-leadin",
+   "name": "empty lead-in",
+   "pattern": "值得(?:注意|一提|關注)的是|需要(?:指出|注意|強調)的是|不可否認(?:的是)?，|毋庸置疑，|無庸置疑，|眾所周知，|不難發現",
+   "severity": "weak",
+   "note": "Delete it and keep the statement. Fine before a real exception or warning, and news writers use one now and then."
+  },
+  {
+   "id": "v2-inflation",
+   "name": "inflated significance",
+   "pattern": "標誌著|(?:全新|嶄新|重要)的?里程碑|新篇章|劃時代|至關重要|舉足輕重|不可或缺的(?:一環|角色|一部分)|前所未有的",
+   "severity": "medium",
+   "note": "State the event; keep the claim only if the text gives grounds for it."
+  },
+  {
+   "id": "v2-weight",
+   "name": "vague weight",
+   "pattern": "(?:意義|影響)(?:非凡|深遠|重大)|深遠(?:的)?影響|奠定(?:了)?[^，。]{0,8}(?:堅實|穩固|良好)?(?:的)?基礎|不可磨滅|發人深省|值得(?:我們|大家|每個人)?(?:深思|省思|反思)|令人(?:矚目|深思)|不容忽視|轉捩點",
+   "severity": "weak",
+   "note": "Say what changed, for whom. One such phrase in an argued text is normal.",
+   "min_hits": 3,
+   "max_per_1000": 2
+  },
+  {
+   "id": "v3-promo",
+   "name": "promotional adjectives",
+   "pattern": "令人驚[豔艷]|無與倫比|不二之選|頂級饗宴|完美(?:融合|結合|詮釋)|極致(?:的)?(?:追求|體驗|工藝|享受|奢華|輕巧|美味)|無縫(?:接軌|整合|銜接)|重新定義",
+   "severity": "medium",
+   "note": "Fit any product. Keep the fact beside them; keep opinions the author marks as their own.",
+   "min_hits": 2
+  },
+  {
+   "id": "v3-tag",
+   "name": "clipped benefit tag",
+   "pattern": "省時(?:又|、)?省力|輕鬆(?:搞定|上手|掌握|駕馭|擁有)|事半功倍|告別(?:繁瑣|煩惱|雜亂|手忙腳亂)|不再(?:煩惱|手忙腳亂|是難題)|一次(?:搞定|滿足)|大幅(?:提升|降低|縮短)(?:了)?(?:[^，。]{0,6})(?:效率|體驗|成本)",
+   "severity": "weak",
+   "note": "Keep one plain statement of the benefit. A figure in the text beats the tag.",
+   "min_hits": 3
+  },
+  {
+   "id": "v3-warm",
+   "name": "lifestyle-brand wording",
+   "pattern": "有溫度的|儀式感|職人精神|質感(?:生活|日常|空間|選物)|用心(?:打造|陪伴|感受)|美好(?:生活|日常|時光|的?想像)|療癒(?:時光|身心|人心)|不只是[^，。]{1,8}，是[^，。]{0,8}(?:日常|態度|溫度)|生活態度",
+   "severity": "weak",
+   "note": "Say what the thing or the service is like. Fine as a brand line the client chose.",
+   "min_hits": 2
+  },
+  {
+   "id": "v4-corporate",
+   "name": "press-release boilerplate",
+   "pattern": "全方位|一站式|攜手|共創(?:雙贏|多贏|未來|美好|佳績)|注入(?:了)?(?:全)?新(?:的)?(?:活力|動能)|擘劃|敬請期待",
+   "severity": "medium",
+   "note": "Say who does what with whom. If 一站式 or 全方位 is never explained, ask the author.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "v5-source",
+   "name": "claim with an unnamed source",
+   "pattern": "(?:^|[。！？，])(?:許多|多項|有|近期|最新|相關|根據)?(?:研究(?:顯示|指出|發現|表明|證實)|專家(?:指出|認為|表示|建議))|業界普遍認為|(?:^|[。，])數據顯示",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Look for a citation nearby. None: flag it to the author, never supply one."
+  },
+  {
+   "id": "v5-applause",
+   "name": "attention claimed, not shown",
+   "pattern": "廣受(?:好評|歡迎|喜愛|矚目|關注)|備受(?:矚目|關注|好評|期待|推崇)|引發(?:了)?(?:熱議|熱烈討論|廣泛(?:的)?(?:討論|迴響))|獲得(?:了)?(?:各界|一致|廣泛)(?:的)?(?:好評|肯定|認可)|佳評如潮|好評不斷",
+   "severity": "weak",
+   "note": "Name who said what, the rating or the number, if the text has it. Otherwise one plain statement.",
+   "min_hits": 2
+  },
+  {
+   "id": "v6-role",
+   "name": "扮演…角色",
+   "pattern": "扮演(?:著|了)?[^，。！？\\n]{0,12}角色",
+   "severity": "weak",
+   "note": "Often just 是, or cut. Fine once, or for actors.",
+   "min_hits": 2
+  },
+  {
+   "id": "v8-hedges",
+   "name": "stacked hedges",
+   "pattern": "可能[^，。！？\\n]{0,6}(?:(?<!有)一定程度|某種程度|或許|大概|也許)|(?:或許|也許)[^，。！？\\n]{0,4}可能",
+   "severity": "medium",
+   "note": "Keep one hedge of the same strength; do not delete the uncertainty."
+  },
+  {
+   "id": "v9-intens",
+   "name": "strings of intensifiers",
+   "pattern": "非常(?!時|態|上訴|務|任|規|設)|(?<![\\d一二三四五六七八九兩幾])十分(?![鐘之位])|極[其為度](?![重輕]度)|無比|格外|相當(?=[重大高好多有具完成豐])",
+   "severity": "weak",
+   "note": "Drop most of them. Replacing 極其 with 非常 changes nothing.",
+   "min_hits": 5,
+   "max_per_1000": 6
+  },
+  {
+   "id": "v10-pose",
+   "name": "engineer or diagnostician pose",
+   "pattern": "兜[住底](?!風)|坐實|掰開揉碎|(?:問題|原因|元兇|癥結)[^，。]{0,3}[揪摳]出來|[揪摳]出(?:問題|原因|元兇|癥結)|補(?:上)?一刀|砍一刀|打掉問題|收口(?=[，。]|了)|(?:差異|範圍)[^，。]{0,3}收窄|收窄(?:到|差異|範圍)|根因|落盤(?!點)|狠狠(?:幹|地?優化)|說人話就是|對上了，",
+   "severity": "medium",
+   "note": "確認, 找到, 處理, 縮小範圍. Fine in real incident reports and with a concrete technical object.",
+   "min_hits": 2
+  },
+  {
+   "id": "v11-link",
+   "name": "vague link",
+   "pattern": "(?:有著|有|存在(?:著|了)?)(?:十分|非常|相當|極為)?(?:密切|緊密|密不可分|千絲萬縷|一定|某種)(?:程度)?的(?:聯繫|關聯|關係|連結|連繫)|息息相關|環環相扣|相輔相成|密不可分",
+   "severity": "weak",
+   "note": "If the text says what the relation is, state it. If it is unknown, leave the vague word.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "v13-image",
+   "name": "borrowed superlative image",
+   "pattern": "降維打擊|外科手術(?:般|式)?(?:的|地)?(?:精準|精確)|像手術刀|教科書(?:級|等級|般)|(?:業界|界的?|顏值|CP\\s?值)天花板|天花板(?:級|等級)|史詩級|現象級|核彈級|王炸",
+   "severity": "medium",
+   "note": "Say how good it is, or what it does. Fine in sport, games and humour."
+  },
+  {
+   "id": "s1-jinxing",
+   "name": "進行 / 做出 plus a verb",
+   "pattern": "進行(?:了|著)?(?:分析|討論|調整|測試|優化|改善|評估|確認|處理|溝通|說明|整理|比較|規劃|更新)|[做作]出(?:了)?(?:調整|改變|說明|回應|分析|修改)|加以(?:分析|說明|改善|處理|整理)",
+   "severity": "medium",
+   "note": "Use the verb: 分析問卷, not 對問卷進行分析. Normal in official style.",
+   "min_hits": 2,
+   "max_per_1000": 4
+  },
+  {
+   "id": "s2-de",
+   "name": "three or more 的 in one noun phrase",
+   "pattern": "(?:[^\\s，。、；：！？「」『』（）()的]{1,7}的){3,}[^\\s，。、；：！？]",
+   "severity": "weak",
+   "note": "Turn one modifier into a clause or drop a 的.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "s3-shiyige",
+   "name": "是一個…的 category statement",
+   "pattern": "是一(?:個|種|款|項|座|家|間)[^，。！？\\n]{2,25}的",
+   "severity": "weak",
+   "note": "Often the plain adjective or verb is enough. Fine when counting.",
+   "min_hits": 3,
+   "max_per_1000": 5
+  },
+  {
+   "id": "s4-ta",
+   "name": "它 opening several sentences",
+   "pattern": "(?:^|[。！？])\\s*它們?(?:的|是|會|能|可以|也|還|將|有|不僅|提供|支[持援]|讓)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Drop the subject or join the clauses with commas.",
+   "min_hits": 3,
+   "max_per_1000": 4
+  },
+  {
+   "id": "s5-dang",
+   "name": "當…的時候",
+   "pattern": "當[^，。！？\\n]{1,20}的時候",
+   "severity": "weak",
+   "note": "時 or 後 is often enough. Fine when the moment is stressed.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "s6-bei",
+   "name": "被 for a neutral event",
+   "pattern": "被(?:廣泛(?:地)?(?:應用|使用|採用|運用)|設計(?:用來|來|成|為)|用來|用於|添加|引入|應用)",
+   "severity": "medium",
+   "note": "Drop 被 or use the active verb if the text names the actor.",
+   "min_hits": 2
+  },
+  {
+   "id": "s7-possible",
+   "name": "使得…成為可能",
+   "pattern": "[讓使](?:得)?[^，。！？\\n]{1,20}成為(?:了)?可能",
+   "severity": "weak",
+   "note": "Say what can now be done: 就能…."
+  },
+  {
+   "id": "s7-enable",
+   "name": "讓您能夠 / 幫助您輕鬆",
+   "pattern": "(?:讓|使|幫助|協助)(?:您|你|使用者|用戶|企業|團隊|讀者|每個人)(?:都)?(?:能夠|得以|可以輕鬆|能輕鬆|能更|輕鬆|更輕鬆|更容易地?)",
+   "severity": "weak",
+   "note": "可以 or 能 is usually enough: 用這個功能可以…. Do not turn an ability into a result.",
+   "min_hits": 3,
+   "max_per_1000": 2
+  },
+  {
+   "id": "s8-million",
+   "name": "English number grouping",
+   "pattern": "\\d+\\.\\d+\\s?(?:百萬|十億)(?!元)|(?<![\\d.,])\\d{2,}\\s?(?:百萬|十億)(?!元)",
+   "severity": "medium",
+   "note": "Regroup in 萬 and 億 without changing the value (2.5 百萬 = 250 萬). Fine as a declared table unit."
+  },
+  {
+   "id": "s8-oneof",
+   "name": "最…之一 repeated",
+   "pattern": "最[^，。！？\\n]{1,14}之一",
+   "severity": "weak",
+   "note": "Often a reflex. If 之一 is a factual limit it must stay.",
+   "min_hits": 2
+  },
+  {
+   "id": "s10-result",
+   "name": "result packed into a noun",
+   "pattern": "(?:實現|達成|帶來|完成|取得|獲得|起到)(?:了)?(?:對)?[^，。；！？\\n]{0,14}的(?:顯著|大幅|全面|有效|明顯|重大|進一步)?(?:提升|優化|改善|轉變|轉型|整合|梳理|突破|飛躍|躍升|作用|效果)",
+   "severity": "weak",
+   "note": "Turn it round: 完成了對菜單的調整 → 調整了菜單. A goal stays a goal.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "s10-le",
+   "name": "成為了, 擁有了, 實現了",
+   "pattern": "(?:成為|擁有|實現|具備|象徵|意味)了",
+   "severity": "weak",
+   "note": "成為 already holds the result. Keep 了 where the change of state is the point.",
+   "min_hits": 3,
+   "max_per_1000": 2
+  },
+  {
+   "id": "s11-verbless",
+   "name": "opening that has no verb",
+   "pattern": "^\\s*(?:>\\s*)?一(?:個|款|套|種|本|支)[^，。！？\\n是有]{3,30}的[^，。！？\\n是有]{1,10}，(?:讓|專為|幫|旨在|為|能|可)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Add the subject and 是: X 是…. A caption or a table cell may stay a noun phrase."
+  },
+  {
+   "id": "s12-frame",
+   "name": "frames that delay the point",
+   "pattern": "在(?:很|極)大(?:的)?程度上|從[^，。！？\\n]{1,14}(?:的)?角度(?:來看|出發|而言|來說)|就[^，。！？\\n]{1,10}(?:而言|而論|來說)，|對於?[^，。！？\\n]{1,14}(?:而言|來說)，|在[^，。！？\\n]{1,12}(?:方面|層面|過程中)，|(?:^|[。！？])基於[^，。！？\\n]{1,16}，|存在(?:著|了)?[^，。！？\\n]{1,12}的(?:問題|情況|現象)|有鑑於",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Often the bare noun or 時 does the job. Keep the frame when it limits the claim.",
+   "min_hits": 4,
+   "max_per_1000": 5
+  },
+  {
+   "id": "s13-connect",
+   "name": "connective at every sentence",
+   "pattern": "(?:^|[。！？])\\s*(?:此外|同時|與此同時|因此|然而|另外|不僅如此|更重要的是|除此之外|值得一提的是|事實上|換句話說|總的來說)，",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Keep the ones that mark a real turn or cause; let word order carry the rest.",
+   "min_hits": 4,
+   "max_per_1000": 5
+  },
+  {
+   "id": "s14-adverb",
+   "name": "empty adverb before a verb noun",
+   "pattern": "(?:積極|有效|持續|全面|充分|深入|切實|大力|不斷|進一步)(?:地)?(?:推動|推進|提升|優化|落實|強化|發揮|整合|探索|深化|改善|促進|賦予|拓展|精進|創新)",
+   "severity": "medium",
+   "note": "Drop the adverb unless it gives a real manner, degree or duration. Normal in policy papers.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "s14-zhe",
+   "name": "lyrical 著 on abstract verbs",
+   "pattern": "(?:彰顯|體現|反映|象徵|見證|呼應|傳遞|訴說|承載|詮釋|映照|扮演)著",
+   "severity": "medium",
+   "note": "Plain statement, or cut. One 象徵著 in an essay on art or history is fine.",
+   "min_hits": 2,
+   "max_per_1000": 2
+  },
+  {
+   "id": "t1-contrast",
+   "name": "staged contrast used more than once",
+   "pattern": "不(?:僅僅|僅|只|單單|單)?是[^。！？\\n]{1,30}?(?:而是|更是)|不[僅只][^。！？\\n是]{1,30}?更",
+   "severity": "medium",
+   "note": "Keep the half that says something. Fine when it corrects a real misunderstanding.",
+   "min_hits": 2,
+   "max_per_1000": 3
+  },
+  {
+   "id": "t1-deny",
+   "name": "row of denials or 與其說",
+   "pattern": "(?:不是|沒有)[^，。！？\\n]{1,12}，(?:也)?(?:不是|沒有)[^，。！？\\n]{1,12}，(?:也不是[^，。\\n]{1,12}，)?(?:而是|只有|就是)|與其說[^。！？\\n]{1,24}?，(?:倒)?不如說|不在(?:於)?[^，。！？\\n]{1,16}，而在(?!場|此)",
+   "severity": "medium",
+   "note": "State the last part. Keep a denial that corrects something readers do believe.",
+   "min_hits": 2
+  },
+  {
+   "id": "t2-era",
+   "name": "era-hat opening",
+   "pattern": "在(?:這個|當今|現今|如今這個)[^，。]{0,14}(?:的時代|時代中|時代裡|社會中|浪潮[中下])|瞬息萬變的|資訊爆炸的",
+   "severity": "strong",
+   "note": "Try the text without this sentence. Fine when the trend is the topic."
+  },
+  {
+   "id": "t2-suizhe",
+   "name": "隨著…的發展 opening",
+   "pattern": "^\\s*(?:近年來，)?隨著[^，。]{1,16}(?:發展|進步|普及|興起|來臨|到來)",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Often a warm-up line. Fine with data, or as background the text uses."
+  },
+  {
+   "id": "t2-anyone",
+   "name": "opener for every reader",
+   "pattern": "(?:無論|不論|不管)(?:您|你)?是[^，。！？\\n]{2,18}(?:還是|或是|，還是)[^。！？\\n]{2,20}，(?:都|這|本)",
+   "severity": "medium",
+   "note": "Start with the point. Fine as a real condition (不論是否為會員，都要預約)."
+  },
+  {
+   "id": "t3-announce",
+   "name": "announcing the text",
+   "pattern": "廢話不多說|讓我們一起(?:來)?(?:看看|了解|認識|探索|探討|揭開|走進)|本文將(?:帶|為[您你]|深入)|帶[您你](?:深入|一次|全面)(?:了解|搞懂|認識|看懂)",
+   "severity": "medium",
+   "note": "Start with the content. Fine in speech scripts and academic roadmaps."
+  },
+  {
+   "id": "t4-tail",
+   "name": "meaning tail after a fact",
+   "pattern": "，(?:也|更|充分|充分地|再次)?(?:展現|體現|彰顯|凸顯|突顯|象徵|見證)(?:了|著|出)|(?:^|[。，])這(?:也)?意味著",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Cut the clause unless it gives a real cause, purpose or result."
+  },
+  {
+   "id": "t5-ending",
+   "name": "canned ending",
+   "pattern": "未來可期|拭目以待|(?:開啟|充滿|創造|迎向|擁有)(?:了|著)?(?:更多)?無限(?:的)?可能|期待更多(?:的)?可能|(?:^|[。])(?:總而言之|綜上所述|總的來說)，",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Stop at the last concrete sentence."
+  },
+  {
+   "id": "t5-challenge",
+   "name": "despite-the-challenges formula",
+   "pattern": "(?:儘管|雖然)[^。！？\\n]{0,14}(?:挑戰|困難|競爭激烈|不確定性)[^。！？\\n]{0,8}，(?:但|我們|仍|依然|未來)|(?:挑戰|危機)(?:與|和|也是)(?:機遇|機會|轉機)|前景(?:廣闊|可期|看好)|充滿(?:了)?挑戰(?:與|和)機[遇會]",
+   "severity": "medium",
+   "note": "Name the difficulty the text has, or cut. Keep a real limitation."
+  },
+  {
+   "id": "t5-pep",
+   "name": "pep-talk ending",
+   "pattern": "機會(?:永遠|總是)?(?:是)?留給(?:有)?準備好?的人|，不是嗎？|讓我們(?:一起|攜手|共同)(?:邁向|迎接|擁抱|期待|努力|創造|為|朝)|與其[^。！？\\n]{2,24}，(?:倒)?不如(?:現在就|從今天|勇敢|積極|主動|學會|擁抱)|擁抱(?:改變|變化|未來|新時代)",
+   "severity": "medium",
+   "note": "Cut it. Fine in a real speech or an appeal the author signs."
+  },
+  {
+   "id": "t6-aphorism",
+   "name": "aphorism or false depth",
+   "pattern": "說到底，|本質上，|歸根[結究][底柢]|(?:是|更是)一場[^，。！？\\n]{0,12}(?:旅程|對話|冒險|饗宴|修行)",
+   "severity": "medium",
+   "note": "Replace with the plain statement, or cut. Fine if the author explains the image."
+  },
+  {
+   "id": "t7-triple",
+   "name": "更…、更…、更…",
+   "pattern": "更[一-鿿]{1,4}[、，]更[一-鿿]{1,4}[、，](?:也)?更[一-鿿]{1,4}",
+   "severity": "medium",
+   "note": "Keep the one item the text supports."
+  },
+  {
+   "id": "t9-drama",
+   "name": "staged fragments",
+   "pattern": "沒有[^，。！？\\n]{1,6}。沒有[^，。！？\\n]{1,6}。|毫無預警。|愣了一下。|沉默了幾秒。",
+   "severity": "medium",
+   "note": "Join them into the sentence they comment on."
+  },
+  {
+   "id": "t10-range",
+   "name": "double from-to range",
+   "pattern": "從[^，。！？\\n]{1,10}到[^，。！？\\n]{1,10}，(?:再)?從[^，。！？\\n]{1,10}到",
+   "severity": "medium",
+   "note": "Name what is really covered."
+  },
+  {
+   "id": "t12-defence",
+   "name": "answer to an objection nobody raised",
+   "pattern": "(?:^|[。！？\\n])\\s*(?:請)?(?:別|不要)誤會|我(?:並|絕)?不是(?:在|要)?說[^。！？\\n]{2,24}，|這(?:並|絕)不(?:是說|代表|意味著|等於)|(?:或許|也許|可能)(?:會)?有(?:些)?人(?:會)?(?:認為|覺得|質疑|說|問)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "State the position. Keep an objection that someone did raise, and any limit inside the defence.",
+   "min_hits": 2
+  },
+  {
+   "id": "t13-verdict",
+   "name": "verdict or moral at the end of a passage",
+   "pattern": "這(?:，)?(?:才|就|正)是[^，。！？\\n]{0,14}(?:真正的?)?(?:關鍵|意義|價值|精神|力量|魅力|本質|真諦|初衷)(?:所在)?[。！]|(?:這件事|這個故事|這段經歷|這次經驗)(?:也)?(?:告訴|提醒|教會|讓)(?:了)?(?:我們|我)(?:明白|學到|體會)?",
+   "severity": "medium",
+   "note": "Stop at the fact before it. Fine if it is the thesis or the author’s own conclusion."
+  },
+  {
+   "id": "t14-question",
+   "name": "question answered at once",
+   "pattern": "如果我(?:告訴|跟)你|(?:為什麼|結果|答案|原因|重點|關鍵|祕訣|秘訣|代價)(?:呢|是什麼|是)?？(?:因為|答案|很簡單|其實|就是|很多|一個)",
+   "severity": "medium",
+   "note": "Give the answer as a statement. Fine in FAQs, teaching and interviews."
+  },
+  {
+   "id": "t15-again",
+   "name": "the same point again",
+   "pattern": "(?:^|[。！？])\\s*(?:換句話說|換言之|也就是說|簡單來說|簡單地說|簡言之|簡而言之|更準確地說|一言以蔽之|一句話總結)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "Merge the versions and keep what each adds. Fine when it explains a term.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "t16-steps",
+   "name": "首先, 其次, 最後 over any topic",
+   "pattern": "首先，[^\\n]{0,300}?(?:\\n[^\\n]{0,300}?){0,4}?(?:其次|再者)，(?=[\\s\\S]{0,600}(?:最後|第三)，)",
+   "severity": "weak",
+   "note": "Right for steps and rankings. Otherwise drop the signposts and any point added to make three."
+  },
+  {
+   "id": "t18-scene",
+   "name": "stock scenery",
+   "pattern": "第一[縷道抹]陽光|微風[輕徐](?:輕)?(?:拂|吹)|夜幕(?:低垂|降臨)|空氣中[瀰彌]漫著|陽光(?:透過|穿過)[^，。]{1,10}(?:灑|落)|時光(?:彷彿|仿佛)(?:靜止|凝結|倒流)|(?:眼底|眼中)閃過一[絲抹]|嘴角(?:微微)?(?:上揚|勾起)",
+   "severity": "weak",
+   "note": "Start with the news or the subject. A detail the author saw stays.",
+   "min_hits": 2
+  },
+  {
+   "id": "t19-guide",
+   "name": "telling the reader what to notice",
+   "pattern": "(?:擺|放)在一起(?:看)?，(?:你|您|我們)(?:就)?(?:會|可以)|(?:你|您)(?:可能|或許|也許)(?:已經|會|也)?(?:發現|注意到|好奇|想問|會想)|相信(?:大家|各位|你|您)(?:都|一定|也)|(?:背後|這)(?:所)?(?:透露|傳達)(?:的|出的)?(?:訊息|信號|訊號)(?:是|：)|更(?:關鍵|重要|有趣|可怕|驚人)的是[，：]",
+   "severity": "weak",
+   "note": "Say the thing itself. Direct address is normal in manuals, speeches and letters.",
+   "min_hits": 3,
+   "max_per_1000": 3
+  },
+  {
+   "id": "g1-chat",
+   "name": "chat residue",
+   "pattern": "希望(?:這|以上)?(?:篇文章|些資訊|內容)?(?:能|能夠)?對[您你]有(?:所)?幫助|以下是(?:為[您你])?(?:修改|潤飾|改寫|整理|優化)後的|^好問題[！!]|截至我的(?:知識|訓練)|作為(?:一個|一款)?\\s?(?:AI|人工智慧|語言模型)(?:助理|助手|模型)?，|需要我(?:幫[您你]|再|進一步)[^。！\\n]{1,20}嗎",
+   "flags": "m",
+   "severity": "strong",
+   "note": "Delete. In a real e-mail one polite closing is normal."
+  },
+  {
+   "id": "g1-offer",
+   "name": "eager offer left in the text",
+   "pattern": "要不要我(?:順手|直接|再|幫|來)|(?:只要)?你一?回覆(?:我)?，?我(?:就|馬上|立刻)|如果(?:你|您)(?:願意|需要|想要?)，我(?:也)?(?:可以|能)(?:再|直接|繼續|幫|為|進一步)|如需(?:我)?(?:進一步)?(?:調整|修改|協助)[^。\\n]{0,12}(?:請|歡迎)?(?:隨時)?告訴我|(?:你|您)可以直接複製(?:使用|貼上)",
+   "severity": "medium",
+   "note": "Remove from a document. In a real message keep the offer as one plain sentence."
+  },
+  {
+   "id": "g2-therapist",
+   "name": "therapist voice",
+   "pattern": "穩穩(?:地)?(?:的)?接住|接住[你您]的|[你您]已經做得(?:很|夠)好了|[你您]不是(?:想太多|太敏感)|我(?:完全|非常|很)?(?:能)?(?:理解|懂|明白)[你您]的(?:感受|心情|焦慮|不安)",
+   "severity": "strong",
+   "note": "Answer the question. A short, specific apology or condolence is fine."
+  },
+  {
+   "id": "g3-frank",
+   "name": "staged frankness",
+   "pattern": "說真的，|老實說，|坦白說，|講白了|說白了",
+   "severity": "weak",
+   "note": "Fine if something awkward follows or it is the author's habit.",
+   "min_hits": 2
+  },
+  {
+   "id": "g4-nin",
+   "name": "您 and 你 in one text",
+   "pattern": "您(?=[\\s\\S]*你)|你(?=[\\s\\S]*您)",
+   "severity": "weak",
+   "note": "Keep one form of address, except inside quotes.",
+   "min_hits": 3
+  },
+  {
+   "id": "g5-noview",
+   "name": "no position",
+   "pattern": "各有(?:其)?(?:優缺點|優劣|千秋|利弊|所長)|因人而異|見仁見智|沒有(?:所謂)?(?:的)?(?:標準|絕對|唯一|正確)(?:的)?(?:答案|對錯|好壞)|取決於(?:多方面|許多|多種|多個|個人)",
+   "severity": "weak",
+   "note": "Give the condition or the choice if the text has one; never invent a verdict.",
+   "min_hits": 2
+  },
+  {
+   "id": "g6-praise",
+   "name": "praise or verdict on the reader",
+   "pattern": "(?:問|切)(?:到|中)了?(?:問題的)?(?:核心|要害|本質)|(?:問|觀察|提)得(?:非常|很|真)(?:好|敏銳|深刻|棒)|你的(?:觀察|洞察|思路)(?:力)?(?:非常|很|太|相當)|(?:非常|很|真是)(?:棒|好)的(?:問題|觀察|提問)|(?:說明|代表|證明)你(?:已經|比|是個)|你已經(?:贏過|超越|走在|比)|這不是你的錯|你值得(?:更好|被)",
+   "severity": "medium",
+   "note": "Answer the question. Praise is fine when it is about one piece of work the person did."
+  },
+  {
+   "id": "g7-gap",
+   "name": "missing information announced or filled",
+   "pattern": "(?:資訊|資料|細節)(?:確實|目前|相對|相當|較為|十分|仍)*有限，|(?:想必|應該)(?:是)?(?:個)?[^，。\\n]{0,8}(?:低調|經歷了)|(?:根據|依)(?:我)?(?:現有|目前掌握)的?(?:資料|資訊)",
+   "severity": "medium",
+   "note": "Say once what is not known. A guess stays a marked guess, with its grounds."
+  },
+  {
+   "id": "g8-draft",
+   "name": "text about its own making",
+   "pattern": "(?:本|這)(?:段|節|稿|文)(?:是|為|已|內容)(?:新|剛|重新|依)?(?:補充|新增|改寫|調整|整理|修訂|加上)|依(?:照)?(?:作者|使用者|您的?|你的?)(?:的)?(?:指示|要求|決定)(?:，|調整|修改)|(?:相較於|依|比)(?:上|前)一(?:版|稿)|(?:以下|本文)已(?:依|根據|重新)",
+   "severity": "medium",
+   "note": "Readers never saw the earlier draft. Fine in changelogs and replies to reviewers."
+  },
+  {
+   "id": "g10-insider",
+   "name": "insider pose or hook",
+   "pattern": "\\d+\\s?[%％](?:以上)?的人(?:都)?(?:不知道|不曉得|搞錯|做錯|忽略)|沒(?:有)?人(?:會)?告訴你|(?:大多數|大部分|多數|很多)(?:的)?人(?:都)?(?:不知道|不曉得|搞錯|做錯)(?:的是)?|不藏私(?:公開|分享|大公開)|不能說的[秘祕]密|你一定(?:要知道|不知道)|看到最後|你猜(?:怎麼|結果)",
+   "severity": "medium",
+   "note": "Start with the fact. Fine in social posts, or with a sourced figure."
+  },
+  {
+   "id": "g11-social",
+   "name": "stacked platform words",
+   "pattern": "神器|無腦(?:推|入|買|衝)|封神|CP\\s?值爆[表棚]|手刀|必[收看追買吃](?=[！，。清的])|超有感|爆款|真心推薦|大推|閉眼入|根本太",
+   "flags": "i",
+   "severity": "weak",
+   "note": "One is ordinary Taiwanese social writing. Keep the one that fits and describe the rest.",
+   "min_hits": 3
+  },
+  {
+   "id": "f1-labels",
+   "name": "bold label at the start of each item",
+   "pattern": "^\\s*(?:(?:[-*•]|\\d+[.、])\\s+)?(?:[^\\w\\s*]+\\s*)?\\*\\*[^*\\n]{1,20}(?:[：:]\\*\\*|\\*\\*[：:])",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Write sentences unless this is reference material.",
+   "min_hits": 3
+  },
+  {
+   "id": "f1-emoji",
+   "name": "emoji used as bullets",
+   "pattern": "^\\s*(?:[-*•#]+\\s*)?[🚀✅✨💡🔥📌👉🎯⭐🌟📈🎉💪🔑]",
+   "flags": "m",
+   "severity": "medium",
+   "note": "Remove outside social posts with an established style.",
+   "min_hits": 3
+  },
+  {
+   "id": "f2-dash",
+   "name": "many dashes",
+   "pattern": "(?<![—─])(?:——|──)(?![—─])",
+   "severity": "weak",
+   "note": "Use a colon, comma or full stop where the dash only hides the logic.",
+   "min_hits": 3,
+   "max_per_1000": 6
+  },
+  {
+   "id": "f2-dashform",
+   "name": "dash written the wrong way",
+   "pattern": "[一-鿿] ?--+ ?[一-鿿]|[一-鿿] [—–-] [一-鿿]",
+   "severity": "medium",
+   "note": "破折號 fills two cells: ── or ——, no spaces. A single — or ～ marks a range."
+  },
+  {
+   "id": "f2-dashmix",
+   "name": "both dash forms in one text",
+   "pattern": "──(?=[\\s\\S]*——)|——(?=[\\s\\S]*──)",
+   "severity": "weak",
+   "note": "Keep one of ── and ——."
+  },
+  {
+   "id": "f3-title",
+   "name": "clickbait title frame",
+   "pattern": "懶人包|[一這]篇(?:就)?(?:搞懂|看懂)|看這篇就夠",
+   "severity": "weak",
+   "note": "Leave titles alone unless asked; mention it."
+  },
+  {
+   "id": "f6-title",
+   "name": "oversized heading",
+   "pattern": "^#{1,6}[^\\n]*(?:終極指南|完[整全]指南|完全攻略|全攻略|全解析|大解密|從入門到精通|從零開始到)",
+   "flags": "m",
+   "severity": "weak",
+   "note": "A plain title that says what is covered. Leave SEO titles and anchors alone unless asked."
+  },
+  {
+   "id": "p1-quotes",
+   "name": "Western quotation marks around Chinese",
+   "pattern": "“[^”\\n]*[一-鿿][^”\\n]*”|(?<![=:])(?<!: )\"(?=\\S)[^\"\\n]*[一-鿿][^\"\\n]*(?<=\\S)\"",
+   "severity": "medium",
+   "note": "Use 「」, and 『』 inside. Keep them in code and in English passages."
+  },
+  {
+   "id": "p2-halfwidth",
+   "name": "half-width mark next to Chinese",
+   "pattern": "[一-鿿][,;:?!](?![/\\d])|[,;?!][一-鿿]",
+   "severity": "weak",
+   "note": "Use ，；：？！ in Chinese sentences. People slip here too, mostly in technical and informal posts."
+  },
+  {
+   "id": "p3-ellipsis",
+   "name": "ellipsis written with periods",
+   "pattern": "[一-鿿]\\.{3,}|。{2,}",
+   "severity": "weak",
+   "note": "刪節號 is …… (two cells). Informal posts often keep ..."
+  },
+  {
+   "id": "p4-interpunct",
+   "name": "mainland interpunct in names",
+   "pattern": "(?<=[一-鿿])·(?=[一-鿿])",
+   "severity": "weak",
+   "note": "Taiwan's handbook uses ．; ‧ is also common. Keep one form.",
+   "variants": [
+    "tw"
+   ]
+  },
+  {
+   "id": "p5-gap",
+   "name": "space between Chinese characters",
+   "pattern": "(?<=[一-鿿]) +(?=[一-鿿])",
+   "severity": "weak",
+   "note": "Remove unless it is layout or a letter closing (敬祝 商祺).",
+   "min_hits": 3
+  },
+  {
+   "id": "p6-tai",
+   "name": "台灣 and 臺灣 in one text",
+   "pattern": "台灣(?=[\\s\\S]*臺灣)|臺灣(?=[\\s\\S]*台灣)",
+   "severity": "weak",
+   "note": "Keep one form; official names keep their own."
+  },
+  {
+   "id": "x1-trace",
+   "name": "AI tool residue",
+   "pattern": "turn\\d+(?:search|view|news)\\d+|contentReference\\[|oai_?cite|\\[cite(?:_start|:\\s?\\d)",
+   "severity": "strong",
+   "note": "Delete; restore the real citation if there was one."
+  },
+  {
+   "id": "x2-placeholder",
+   "name": "unfilled template",
+   "pattern": "【[^】\\n]{0,20}(?:填寫|填入|插入|請輸入)[^】\\n]{0,20}】|[\\[［](?:您|你|貴公司)的?[^\\]］\\n]{1,10}[\\]］]",
+   "severity": "strong",
+   "note": "Ask the author for the value."
+  }
+ ]
+}
